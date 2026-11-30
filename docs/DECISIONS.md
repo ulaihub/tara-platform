@@ -49,6 +49,11 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
   sinon frais partagés.
 - Reversements : rien ne part sous le minimum du prestataire (Sebpay 30 000 F) ; on le dit avant
   la recharge.
+- **Petits soldes sous le minimum de retrait** (30/11, après la PR 96), par exemple un livreur
+  qui ferme son compte avec moins de 30 000 F : pas de nouvelle règle pour l'instant. Ce sera
+  réglé en passant par **un autre agrégateur de paiement**, quand les papiers d'entreprise de
+  Tara seront prêts. D'ici là, ne rien changer à l'argent ; seuls les textes peuvent être
+  corrigés pour ne pas promettre un retrait impossible.
 
 ## Soldes et dettes
 

@@ -180,7 +180,9 @@ tara-platform/
     `ThemeExtension`, polices embarquées, un seul `Ticker` par écran pour le décor, mode effets
     réduits (sans flou, formes figées) sur les téléphones de 3 Go de RAM ou moins, arrêt des
     animations décoratives si le téléphone le demande. Chaque écran a ses captures de référence
-    (deux thèmes, 390 × 844 et 360 × 640, texte à 100 % et 130 %) vérifiées en CI.
+    (deux thèmes, 390 × 844 et 360 × 640, texte à 100 % et 130 %) vérifiées en CI. Elles se
+    produisent sous Linux comme la CI ; sur un ordinateur Windows, dans Docker
+    (`tools/design/captures-linux.sh`, PR 96).
 
 29. **App livreur : hors connexion d'abord.** Les actions de course (enlèvement, encaissement
     en espèces, livraison, échec, retour) passent par une file persistante dans le stockage

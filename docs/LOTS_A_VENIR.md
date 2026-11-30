@@ -25,7 +25,7 @@ Déroulé commun à chaque lot :
 - Retour du colis sans dette : PR 94 (voir `docs/historique/PR-094.md`). Reste : relecture
   des conditions 2026-11.12 par l'avocat, adresse définitive du bureau (`OFFICE_ADDRESS` et
   conditions), modèles WhatsApp des messages du bureau.
-- App livreur lot C (Recharger, Retirer, Reverser, Pièces, Profil) : PR 96. Écarts gardés et
+- App livreur lot C (Recharger, Retirer, Reverser, Pièces, Profil) : PR 96 (fusionnée le 30/11). Écarts gardés et
   comparaison de Fermer le compte, Support, Gain, Noter : `INVENTAIRE.md`.
 
 Utile pour les lots suivants (appris au lot C) :
@@ -47,6 +47,22 @@ attente), portefeuille, demander l'adresse, supprimer le compte, service client.
 premier passage sont dans `docs/design/maquettes/INVENTAIRE.md`. Faire un lot par groupe
 (envoi en masse d'abord), même méthode que ci-dessus.
 
+**Premier lot : envoi en masse** (maquettes en thème clair par défaut, version sombre = suffixe
+`-Sombre` ; captures dans `apps/client/test/screens_bulk_golden_test.dart`) :
+
+| Écran              | Maquette                  | Code (`apps/client/lib/features/`)        | Capture actuelle                  |
+| ------------------ | ------------------------- | ----------------------------------------- | --------------------------------- |
+| Coller une liste   | `Client-Coller-Liste`     | `bulk/paste_screen.dart` (+ `paste_parser`) | `07_coller`                       |
+| Contacts           | `Client-Contacts`         | `bulk/contacts_screen.dart`               | `07_contacts`                     |
+| Liste d'envoi      | `Client-Liste-Envoi`      | `bulk/bulk_screen.dart` (+ `line_editor`) | `07_liste_envoi`                  |
+| Vérifier et envoyer | `Client-Verifier-Envoyer` | `bulk/bulk_send_screen.dart`              | `07_envoi`, `07_envoi_parti`      |
+| Colis en attente   | `Client-Colis-Attente`    | `orders/orders_screen.dart`               | `07_commandes_en_attente`         |
+
+- Réutiliser les composants `tara_ui` (dont `components/money.dart` pour « Payer avec » et les
+  totaux) ; garder la vraie carte et les règles d'argent (frais, plafond de 100 colis, dette
+  boutique 3 000 F). Si une maquette montre un autre montant ou une autre règle : demander.
+- Captures sous Linux (`tools/design/captures-linux.sh client test/screens_bulk_golden_test.dart`).
+
 ---
 
 ## 1 bis. App livreur : Fermer le compte, Gain, Noter (écarts relevés au lot C)
@@ -55,8 +71,10 @@ premier passage sont dans `docs/design/maquettes/INVENTAIRE.md`. Faire un lot pa
 A, B, C ; captures sous Linux (`tools/design/captures-linux.sh`).
 
 - **Fermer le compte** (`account/close_account_screen.dart`, capture `16_fermer_compte`) : 3
-  contrôles cochés puis l'encadré « pièces effacées ». Attendre la décision d'argent ci-dessous
-  (solde sous le minimum de retrait) avant d'écrire le texte.
+  contrôles cochés puis l'encadré « pièces effacées ». Solde sous le minimum de retrait : décision
+  du 30/11 (`DECISIONS.md`), aucune règle d'argent nouvelle, réglé plus tard par un autre
+  agrégateur. Seul le texte change : ne plus dire « retirez-les d'abord » quand le solde est
+  sous le minimum ; proposer « appelez le service client » (à faire valider par le porteur).
 - **Gain** (`home/course_done_screen.dart`, `17_course_livree`) : détail course + prime
   d'approche, phrase de l'objectif du jour ; textes seulement.
 - **Noter** : écran absent. Le faire seulement si le porteur le veut : les pastilles (Colis prêt
@@ -84,11 +102,10 @@ A, B, C ; captures sous Linux (`tools/design/captures-linux.sh`).
 
 ## 3. Décisions et réglages en attente (pas de code sans réponse)
 
-- **Fermer le compte avec un petit solde** (relevé au lot C) : sous le minimum de retrait
-  Mobile Money (30 000 F), le livreur ne peut pas retirer. La maquette dit « appelez le service
-  client pour les récupérer » ; l'app dit « retirez-les d'abord » (impossible). Proposé : le
-  texte de la maquette, l'équipe rend l'argent autrement (espèces au bureau). Règle d'argent :
-  accord du porteur nécessaire.
+- **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara
+  seront prêts, le porteur passera par un autre agrégateur. À ce moment : revoir le minimum de
+  retrait (30 000 F chez Sebpay) et les petits soldes (fermeture de compte d'un livreur).
+  Rien à coder avant son signal.
 
 - **Code de livraison en QR** : la maquette Scanner le suggère ; recommandé **non** (le code
   n'est jamais affiché car le lien de suivi peut circuler ; il reste envoyé par SMS).

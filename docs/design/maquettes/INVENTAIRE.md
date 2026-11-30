@@ -42,7 +42,8 @@ Décisions à garder (prises par l'utilisateur, différentes des maquettes) :
 - Livreur, comparés au lot C (27/11) mais **pas encore refaits** :
   - Fermer le compte (`16_fermer_compte`) : la maquette montre 3 contrôles cochés (aucune
     course en cours, rien à reverser, solde restant en orange) puis l'encadré « pièces
-    effacées » ; l'app : un seul encadré et une ligne rouge. **Point d'argent à trancher** :
+    effacées » ; l'app : un seul encadré et une ligne rouge. Point d'argent (décision du 30/11 :
+    réglé plus tard par un autre agrégateur, `DECISIONS.md`) :
     pour un solde **sous le minimum de retrait (30 000 F)**, la maquette dit « appelez le
     service client pour les récupérer » ; l'app dit « retirez-les d'abord vers votre Mobile
     Money », ce qui est impossible sous le minimum.

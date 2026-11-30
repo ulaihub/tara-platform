@@ -57,9 +57,9 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 27/11/2026)
+## État et suite (mis à jour le 30/11/2026)
 
-Fait récemment : **app livreur lot C** (PR 96 : Recharger, Retirer, Reverser, Pièces fidèles
+Fait récemment : **app livreur lot C** (PR 96, fusionnée le 30/11 : Recharger, Retirer, Reverser, Pièces fidèles
 aux maquettes, Profil déjà conforme ; règles d'argent inchangées), retour du colis sans dette
 (PR 94), app livreur lots A et B, maquettes et outils dans le dépôt. Sous Windows, les captures
 de référence se font dans Docker (`tools/design/captures-linux.sh`).
@@ -70,8 +70,9 @@ de référence se font dans Docker (`tools/design/captures-linux.sh`).
 2. App livreur : Fermer le compte, Gain, Noter (écarts relevés au lot C).
 3. Repères de Douala : le téléchargement OpenStreetMap échouait depuis le cloud ; réessayer
    depuis son ordinateur, ou liste « à vérifier » confirmée par les livreurs.
-4. Décisions en attente : petit solde à la fermeture du compte livreur (sous 30 000 F) ;
-   scanner le code de livraison en QR (recommandé : non, SMS seulement).
+4. Décision en attente : scanner le code de livraison en QR (recommandé : non, SMS seulement).
+   Plus tard, au signal du porteur : autre agrégateur de paiement quand les papiers
+   d'entreprise de Tara seront prêts (minimum de retrait, petits soldes).
 
 À lui rappeler : faire relire par l'avocat les conditions 2026-11.12 (bureau, colis non
 réclamé) et donner l'adresse définitive du bureau ; recharger GitHub Actions (la CI ne démarre
