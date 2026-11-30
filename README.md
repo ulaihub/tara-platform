@@ -38,7 +38,7 @@ L'API répond alors sur <http://localhost:3000/health>.
 | 2. Attribution et temps réel       | Terminée                                              |
 | 3. Argent                          | Terminée (Sebpay en cours), retour sans dette (PR 94) |
 | 4. App livreur                     | Terminée, refonte : lots A, B, C faits                |
-| 5. App expéditeur et page de suivi | Terminée, refonte faite                               |
+| 5. App expéditeur et page de suivi | Terminée, refonte faite (envoi en masse : PR 98)      |
 | 6. Back-office                     | Terminé                                               |
 | 7. Préparation du pilote           | En cours                                              |
 

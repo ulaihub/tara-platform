@@ -7,8 +7,8 @@ import 'package:tara_core/phone/phone_format.dart';
 import 'package:tara_map/pin_picker_map.dart';
 import 'package:tara_ui/components/buttons.dart';
 import 'package:tara_ui/components/glass.dart';
-import 'package:tara_ui/components/inputs.dart';
 import 'package:tara_ui/components/layout.dart';
+import 'package:tara_ui/components/title_bar.dart';
 import 'package:tara_ui/format.dart';
 import 'package:tara_ui/motion/liquid_background.dart';
 import 'package:tara_ui/tara_colors.dart';
@@ -20,6 +20,7 @@ import '../../core/api/client_models.dart';
 import '../../l10n/app_localizations.dart';
 import '../common/scoped_page.dart';
 import '../order/address_editor.dart';
+import '../order/package_step.dart' show packageSizes;
 import '../order/pickup_step.dart';
 import '../order/recipient_step.dart';
 import 'bulk_draft.dart';
@@ -211,6 +212,20 @@ class _BulkScreenState extends ConsumerState<BulkScreen> {
     draft.pickup = address;
   }
 
+  Future<void> _chooseSize() async {
+    final draft = _draft!;
+    final size = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (context) => _SizeSheet(current: draft.defaultSize),
+    );
+    if (size == null || !mounted) return;
+    draft
+      ..defaultSize = size
+      ..touch();
+  }
+
   Future<void> _clear() async {
     final l = AppLocalizations.of(context);
     final draft = _draft!;
@@ -254,30 +269,14 @@ class _BulkScreenState extends ConsumerState<BulkScreen> {
         children: [
           Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 20, 0),
-                child: Row(
-                  children: [
-                    GlassIconButton(icon: TaraIcons.close, label: l.close, onPressed: widget.onClose),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Semantics(
-                            header: true,
-                            child: Text(l.bulkTitle, style: TaraText.titleForm.copyWith(color: c.textPrimary)),
-                          ),
-                          if (draft != null)
-                            Text(
-                              l.bulkCount(draft.lines.length),
-                              style: TaraText.label.copyWith(color: c.textSecondary, fontWeight: FontWeight.w700),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+              TitleBar(
+                title: l.bulkTitle,
+                subtitle: draft == null ? null : '${l.bulkCount(draft.lines.length)} · ${l.bulkUpTo}',
+                backLabel: l.back,
+                onBack: widget.onClose,
+                trailing: draft == null || draft.lines.isEmpty
+                    ? null
+                    : TaraLink(label: l.bulkClearAction, onPressed: () => unawaited(_clear())),
               ),
               Expanded(
                 child: draft == null
@@ -286,8 +285,12 @@ class _BulkScreenState extends ConsumerState<BulkScreen> {
                         horizontal: 20,
                         top: 16,
                         content: [
-                          _Settings(draft: draft, onPickup: () => unawaited(_choosePickup())),
-                          const SizedBox(height: 14),
+                          _Settings(
+                            draft: draft,
+                            onPickup: () => unawaited(_choosePickup()),
+                            onSize: () => unawaited(_chooseSize()),
+                          ),
+                          const SizedBox(height: 10),
                           Row(
                             children: [
                               for (final (i, (label, icon, action)) in [
@@ -310,42 +313,26 @@ class _BulkScreenState extends ConsumerState<BulkScreen> {
                             const SizedBox(height: 8),
                             Text(l.bulkFull, style: TaraText.small.copyWith(color: c.textTertiary)),
                           ],
-                          const SizedBox(height: 14),
+                          const SizedBox(height: 10),
                           if (draft.lines.isEmpty)
                             _Empty()
                           else ...[
-                            GlassCard(
-                              radius: 22,
-                              shadow: false,
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                              child: Column(
-                                children: [
-                                  for (final (i, line) in draft.lines.indexed) ...[
-                                    if (i > 0) Divider(height: 1, color: c.glassBorder),
-                                    BulkLineRow(
-                                      // Numéro du colis à l'envoi : les clients à compléter n'en ont pas.
-                                      number: line.state == LineState.incomplete
-                                          ? null
-                                          : draft.sendable.indexOf(line) + 1,
-                                      line: line,
-                                      defaultSize: draft.defaultSize,
-                                      onTap: () => unawaited(_edit(line)),
-                                    ),
-                                  ],
-                                ],
+                            for (final line in draft.lines) ...[
+                              BulkLineRow(
+                                // Numéro du colis à l'envoi : les clients à compléter n'en ont pas.
+                                number: line.state == LineState.incomplete ? null : draft.sendable.indexOf(line) + 1,
+                                line: line,
+                                defaultSize: draft.defaultSize,
+                                onTap: () => unawaited(_edit(line)),
                               ),
-                            ),
-                            Center(
-                              child: Padding(
-                                padding: const EdgeInsets.only(top: 8),
-                                child: TaraLink(label: l.bulkClear, onPressed: () => unawaited(_clear())),
-                              ),
-                            ),
+                              const SizedBox(height: 8),
+                            ],
                           ],
                         ],
                         footer: PrimaryButton(
                           label: l.bulkReview(draft.sendable.length),
-                          icon: TaraIcons.arrowRight,
+                          height: 58,
+                          strong: true,
                           onPressed: draft.pickup != null && draft.sendable.isNotEmpty
                               ? () => unawaited(_review())
                               : null,
@@ -379,48 +366,102 @@ class _BulkScreenState extends ConsumerState<BulkScreen> {
   }
 }
 
-/// « Pour tous les colis » : départ, quand, taille par défaut.
+/// Pour tous les colis, en une barre : départ (à toucher pour le changer), quand, taille
+/// par défaut (à toucher aussi).
 class _Settings extends StatelessWidget {
-  const _Settings({required this.draft, required this.onPickup});
+  const _Settings({required this.draft, required this.onPickup, required this.onSize});
 
   final BulkDraft draft;
   final VoidCallback onPickup;
+  final VoidCallback onSize;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final c = TaraColors.of(context);
     final pickup = draft.pickup;
+    final kg = packageSizes.where((s) => s.$1 == draft.defaultSize).firstOrNull?.$2;
+    Widget cell(String name, String value, VoidCallback? onTap, {bool missing = false}) => Expanded(
+      child: Semantics(
+        button: onTap != null,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap == null
+              ? null
+              : () {
+                  HapticFeedback.selectionClick();
+                  onTap();
+                },
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(name, style: TaraText.small.copyWith(color: c.textSecondary, height: 1.3)),
+              Text(
+                value,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TaraText.small.copyWith(
+                  color: missing ? c.accentText : c.textPrimary,
+                  fontWeight: FontWeight.w800,
+                  height: 1.3,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
     return GlassCard(
-      radius: 24,
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+      radius: 22,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      child: Row(
         children: [
-          Text(l.bulkSettings.toUpperCase(), style: TaraText.overline.copyWith(color: c.accentText)),
-          const SizedBox(height: 8),
-          AddressChoice(
-            icon: TaraIcons.package,
-            title: pickup?.label ?? (pickup == null ? l.bulkPickupMissing : l.stepPickup),
-            subtitle: [if (pickup != null) pickup.summary, l.bulkWhenNow].join('\n'),
-            selected: false,
-            onTap: onPickup,
+          cell(
+            l.bulkPickupShort,
+            pickup?.label ?? (pickup == null ? l.bulkPickupMissing : l.stepPickup),
+            onPickup,
+            missing: pickup == null,
           ),
-          const SizedBox(height: 12),
-          Text(l.bulkDefaultSize, style: TaraText.label.copyWith(color: c.textSecondary)),
-          const SizedBox(height: 8),
-          ChoiceChips<String>(
-            columns: 4,
-            options: [for (final size in BulkDraft.sizes) ChoiceOption(size, size)],
-            selected: draft.defaultSize,
-            onSelected: (size) {
-              HapticFeedback.selectionClick();
-              draft
-                ..defaultSize = size
-                ..touch();
-            },
-          ),
+          const SizedBox(width: 8),
+          cell(l.bulkWhenShort, l.bulkWhenNow, null),
+          const SizedBox(width: 8),
+          cell(l.bulkSizeShort, [draft.defaultSize, if (kg != null) l.sizeMax(kg)].join(' · '), onSize),
         ],
+      ),
+    );
+  }
+}
+
+/// Taille par défaut des colis de la liste (S, M, L, XL).
+class _SizeSheet extends StatelessWidget {
+  const _SizeSheet({required this.current});
+
+  final String current;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = TaraColors.of(context);
+    return SafeArea(
+      child: GlassPanel(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l.bulkDefaultSize, style: TaraText.cardTitle.copyWith(color: c.textPrimary)),
+            const SizedBox(height: 12),
+            for (final (size, kg) in packageSizes) ...[
+              AddressChoice(
+                icon: TaraIcons.package,
+                title: size,
+                subtitle: l.sizeMax(kg),
+                selected: size == current,
+                onTap: () => Navigator.of(context).pop(size),
+              ),
+              const SizedBox(height: 8),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -451,20 +492,24 @@ class _AddTile extends StatelessWidget {
                   onTap!();
                 },
           child: GlassCard(
-            radius: 20,
+            radius: 18,
             shadow: false,
             padding: const EdgeInsets.fromLTRB(6, 12, 6, 10),
-            child: Column(
-              children: [
-                IconTile(icon: icon, size: 40, radius: 13),
-                const SizedBox(height: 6),
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TaraText.label.copyWith(color: c.accentText, fontWeight: FontWeight.w800),
-                ),
-              ],
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 42),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  TaraIcon(icon, size: 18, color: c.accentText),
+                  const SizedBox(height: 4),
+                  Text(
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TaraText.small.copyWith(color: c.textPrimary, fontWeight: FontWeight.w800),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -532,39 +577,39 @@ class BulkLineRow extends StatelessWidget {
       LineState.waiting => [if (line.hint.isNotEmpty) line.hint, l.bulkLineWaiting].join(' · '),
       LineState.incomplete => '${l.bulkLineIncomplete} : ${problem ?? ''}',
     };
-    final size = line.size ?? defaultSize;
+    // Taille écrite seulement quand elle diffère de celle de la liste.
+    final size = line.size != null && line.size != defaultSize ? line.size : null;
+    final (tint, ink) = switch (state) {
+      LineState.ready => (c.accentTintBg, c.accentText),
+      LineState.waiting => (c.accentTintBg, c.accentText),
+      LineState.incomplete => (c.dangerTint, c.dangerText),
+    };
+    final statusColor = switch (state) {
+      LineState.ready => c.success,
+      LineState.waiting => c.accentText,
+      LineState.incomplete => c.warningText,
+    };
     return Semantics(
       button: onTap != null,
-      child: InkWell(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
+        child: GlassCard(
+          radius: 22,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: Row(
             children: [
               Container(
-                width: 38,
-                height: 38,
+                width: 30,
+                height: 30,
                 alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  gradient: state == LineState.ready ? TaraBrand.gradient : null,
-                  color: state == LineState.incomplete ? c.dangerTint : (state == LineState.waiting ? c.glass : null),
-                  border: state == LineState.waiting ? Border.all(color: TaraBrand.focusBorder, width: 1.5) : null,
-                  borderRadius: BorderRadius.circular(12),
-                ),
+                decoration: BoxDecoration(color: tint, borderRadius: BorderRadius.circular(10)),
                 child: Text(
                   number == null ? '!' : '$number',
-                  style: TaraText.cardTitle.copyWith(
-                    color: state == LineState.ready
-                        ? TaraBrand.onBrand
-                        : state == LineState.incomplete
-                        ? c.dangerText
-                        : c.accentText,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: TaraText.small.copyWith(color: ink, fontWeight: FontWeight.w800, fontSize: 11),
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -576,16 +621,26 @@ class BulkLineRow extends StatelessWidget {
                       ].join(' · '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TaraText.text.copyWith(color: c.textPrimary, fontWeight: FontWeight.w700),
+                      style: TaraText.label.copyWith(color: c.textPrimary, fontWeight: FontWeight.w800),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      status,
+                    Text.rich(
+                      TextSpan(
+                        text: status,
+                        children: [
+                          // Coche en icône : le glyphe manque aux polices de l'app.
+                          if (state == LineState.ready)
+                            WidgetSpan(
+                              alignment: PlaceholderAlignment.middle,
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 4),
+                                child: TaraIcon(TaraIcons.check, size: 11, strokeWidth: 3, color: statusColor),
+                              ),
+                            ),
+                        ],
+                      ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: TaraText.small.copyWith(
-                        color: state == LineState.incomplete ? c.dangerText : c.textSecondary,
-                      ),
+                      style: TaraText.small.copyWith(color: statusColor, fontSize: 11, height: 1.35),
                     ),
                   ],
                 ),
@@ -597,10 +652,14 @@ class BulkLineRow extends StatelessWidget {
                     children: [
                       if (line.codAmount > 0)
                         Text(
-                          '${formatAmount(line.codAmount)} F',
+                          '${formatAmount(line.codAmount)} F',
                           style: TaraText.label.copyWith(color: c.textPrimary, fontWeight: FontWeight.w800),
                         ),
-                      Text(size == 'BULKY' ? l.sizeBulky : size, style: TaraText.small.copyWith(color: c.textTertiary)),
+                      if (size != null)
+                        Text(
+                          size == 'BULKY' ? l.sizeBulky : size,
+                          style: TaraText.small.copyWith(color: c.textTertiary),
+                        ),
                     ],
                   ),
             ],

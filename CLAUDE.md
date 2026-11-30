@@ -59,14 +59,16 @@ Rester court : ce fichier est relu à chaque message.
 
 ## État et suite (mis à jour le 30/11/2026)
 
-Fait récemment : **app livreur lot C** (PR 96, fusionnée le 30/11 : Recharger, Retirer, Reverser, Pièces fidèles
-aux maquettes, Profil déjà conforme ; règles d'argent inchangées), retour du colis sans dette
-(PR 94), app livreur lots A et B, maquettes et outils dans le dépôt. Sous Windows, les captures
-de référence se font dans Docker (`tools/design/captures-linux.sh`).
+Fait récemment : **app expéditeur, envoi en masse** (PR 98 : Coller une liste, Contacts, Liste
+d'envoi, Vérifier et envoyer, nouvel écran « En attente d'adresse » ; règles d'argent inchangées,
+choix du porteur dans `DECISIONS.md`), app livreur lot C (PR 96), retour du colis sans dette
+(PR 94). Sous Windows, les captures de référence se font dans Docker
+(`tools/design/captures-linux.sh`).
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`) :
 
-1. App expéditeur : écrans pas encore comparés (envoi en masse d'abord).
+1. App expéditeur : portefeuille, demander l'adresse, supprimer le compte, service client
+   (comparés le 30/11, écarts dans `INVENTAIRE.md` ; texte du solde restant à faire valider).
 2. App livreur : Fermer le compte, Gain, Noter (écarts relevés au lot C).
 3. Repères de Douala : le téléchargement OpenStreetMap échouait depuis le cloud ; réessayer
    depuis son ordinateur, ou liste « à vérifier » confirmée par les livreurs.

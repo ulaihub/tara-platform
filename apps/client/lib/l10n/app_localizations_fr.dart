@@ -1368,9 +1368,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get codPaidToSales => 'Reversé sur vos ventes';
 
   @override
-  String get paymentLabel => 'Moyen de paiement';
-
-  @override
   String get payMtn => 'MTN Mobile Money';
 
   @override
@@ -2725,9 +2722,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bulkSettings => 'Pour tous les colis';
-
-  @override
   String get bulkPickupMissing => 'Choisissez d’où partent les colis';
 
   @override
@@ -2791,9 +2785,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get bulkClear => 'Vider la liste';
-
-  @override
   String bulkClearConfirm(int count) {
     return 'Retirer les $count clients de la liste ?';
   }
@@ -2818,7 +2809,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pasteBody =>
-      'Copiez vos commandes du jour depuis WhatsApp ou vos notes : une ligne par client, avec son numéro.';
+      'Une ligne par client, avec son numéro. Le quartier et le montant à encaisser sont facultatifs.';
 
   @override
   String get pasteLabel => 'Votre liste';
@@ -2836,10 +2827,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String pasteScore(int ok, int total) {
     return '$ok sur $total';
   }
-
-  @override
-  String get pasteNote =>
-      'Les montants sont ceux à encaisser auprès du client. Sans adresse connue, Tara envoie au client le lien pour placer son point.';
 
   @override
   String get pastePrivacy => 'Lu sur votre téléphone : rien ne part avant « Ajouter ».';
@@ -2984,7 +2971,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get bulkWaitingPaidLater =>
-      'Un colis qui attend son point est payé quand il part : par vos ventes s’il y en a assez, sinon on vous demande de payer.';
+      'Un colis qui attend son point est payé quand il part : par votre Solde Tara et vos ventes ; s’ils ne suffisent pas, on vous demande de payer.';
 
   @override
   String bulkQuoteError(int number, String name, String error) {
@@ -3055,9 +3042,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pendingResend => 'Renvoyer le lien';
-
-  @override
-  String get pendingShare => 'Envoyer le lien par WhatsApp';
 
   @override
   String pendingShareText(String name, String url) {
@@ -3517,4 +3501,116 @@ class AppLocalizationsFr extends AppLocalizations {
   String trackHeaderOffice(String reference) {
     return '$reference · bureau Tara';
   }
+
+  @override
+  String get pasteSubtitle => 'Depuis WhatsApp ou vos notes';
+
+  @override
+  String get contactsSubtitle => 'Cochez ceux à livrer aujourd’hui';
+
+  @override
+  String get contactsSearchLabel => 'Rechercher';
+
+  @override
+  String get bulkUpTo => 'jusqu’à 100';
+
+  @override
+  String get bulkPickupShort => 'Départ';
+
+  @override
+  String get bulkWhenShort => 'Quand';
+
+  @override
+  String get bulkSizeShort => 'Taille';
+
+  @override
+  String bulkSendSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clients dans la liste',
+      one: '1 client dans la liste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payWith => 'Payer avec';
+
+  @override
+  String get payWithChoose => 'Comment payer ?';
+
+  @override
+  String pendingEntry(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count colis attendent l’adresse du client',
+      one: '1 colis attend l’adresse du client',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pendingScreenTitle => 'En attente d’adresse';
+
+  @override
+  String pendingScreenSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count colis attendent le point du client',
+      one: '1 colis attend le point du client',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pendingIntro =>
+      'Chaque client a reçu un SMS avec un lien. Son colis part tout seul dès qu’il a placé son point ; vous êtes prévenu.';
+
+  @override
+  String pendingGaugeNote(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days jours', one: '1 jour');
+    return 'Le liquide montre le temps qui reste avant l’expiration du lien ($_temp0).';
+  }
+
+  @override
+  String pendingLeftDays(int count) {
+    return '$count j';
+  }
+
+  @override
+  String pendingLeftHours(int count) {
+    return '$count h';
+  }
+
+  @override
+  String pendingValidDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count jours', one: '1 jour');
+    return 'Lien valable encore $_temp0';
+  }
+
+  @override
+  String pendingValidHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count heures', one: '1 heure');
+    return 'Lien valable encore $_temp0';
+  }
+
+  @override
+  String get pendingRelaunch => 'Relancer par WhatsApp';
+
+  @override
+  String get pendingCancel => 'Annuler ce colis';
+
+  @override
+  String get pendingPay => 'Payer';
+
+  @override
+  String pendingNameNumber(String name, int number) {
+    return '$name · n° $number';
+  }
+
+  @override
+  String get pasteLinkSent => 'sans adresse : lien au client';
 }

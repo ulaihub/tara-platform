@@ -60,9 +60,53 @@ Décisions à garder (prises par l'utilisateur, différentes des maquettes) :
     ma note », « Plus tard ». Les pastilles demandent un changement du serveur (la note
     n'envoie qu'un chiffre).
 
+- Expéditeur, envoi en masse : PR 98 (30/11). Coller une liste, Contacts, Liste d'envoi,
+  Vérifier et envoyer, Colis en attente. Choix du porteur (`DECISIONS.md`) et écarts gardés :
+  - Coller : la liste collée garde la police de l'app avec des chiffres alignés (l'app
+    n'embarque pas de police à chasse fixe) ; lien « Coller ce que j'ai copié » gardé ; une
+    ligne à corriger est ajoutée aussi (« à compléter »), d'où « Ajouter 6 clients » (la
+    maquette n'ajoute que les lignes comprises).
+  - Contacts : la demande d'accès aux contacts reste (la maquette suppose l'accès donné) ;
+    numéros écrits en entier (maquette : masqués).
+  - Liste d'envoi : la taille d'un colis n'est écrite que si elle diffère de celle de la liste ;
+    coche de l'adresse en icône. « Saisir » ouvre la fiche d'un client.
+  - Vérifier et envoyer : « Qui paie la course ? » gardé ; « Payer avec » ouvre le choix
+    (ventes, MTN, Orange) ; pas de lien « Voir le reçu de l'envoi » (pas d'écran de reçu dans
+    l'app : l'écran « Envoi parti » montre le code et les numéros). Texte du paiement d'un colis
+    qui attend son point : ce que fait le serveur (Solde Tara puis ventes, sinon on demande de
+    payer), la maquette disait « sinon par votre Solde Tara ».
+  - Colis en attente : écran à part ouvert depuis une ligne en tête de Commandes ; lien valable
+    **72 h** (la maquette dit 7 jours) ; colis bloqué : bouton « Payer » (Mobile Money ou nouvel
+    essai) ; lien expiré : « Renvoyer le lien ».
+
+- Expéditeur, comparés le 30/11 (après le lot envoi en masse) mais **pas encore refaits** :
+  - Portefeuille (`09_portefeuille`) : proche. L'app a un bouton retour au-dessus du titre (la
+    maquette : titre seul, barre d'onglets visible) ; panneau « Recevoir » et carte « Réserve »
+    dépliés sous les 3 actions ; pas de tuile « Cette semaine · 386 500 F encaissés · +8 % »
+    avec sa courbe ; « Mouvements · Boutique » sans lien « Tout voir » ; icônes des mouvements
+    (flèches) au lieu du colis. Solde masqué (code secret) : gardé.
+  - Demander l'adresse (`10_demander_adresse`) : en-tête titre + sous-titre « Au destinataire,
+    par un lien » à faire ; champs Nom / Numéro côte à côte (l'app : l'un sous l'autre, avec
+    +237) ; boutons « Envoyer par WhatsApp » **vert** et « Par SMS » côte à côte (l'app : bouton
+    orange et lien) ; adresses demandées en cartes avec jauge ronde (vert reçu, liquide orange
+    en attente, gris expiré) et petit bouton « Créer la livraison » / « Renvoyer » à droite
+    (l'app : grand bouton orange sous la ligne).
+  - Supprimer le compte (`06_supprimer_compte`) : maquette « Mon compte et mes données ·
+    Télécharger ou supprimer » avec une carte « Télécharger mes données » en tête, titre rouge
+    « Supprimer mon compte », encadré orange du solde restant ; l'app : un seul encadré et le
+    bouton. **Point d'argent, même question que chez le livreur** : la maquette dit « Il vous
+    reste 3 500 F… moins que le plus petit envoi Mobile Money (30 000 F). Utilisez-les pour vos
+    livraisons, ou appelez le service client pour les récupérer » ; décision du 30/11 : pas de
+    nouvelle règle (autre agrégateur plus tard), seul le texte peut changer : à valider.
+  - Service client (`17_service_client`) : en-tête titre + sous-titre « L'équipe Tara vous
+    répond ici » ; « Signaler un problème » en grand bouton orange **en haut** (l'app :
+    « Nouvelle demande » en bas) ; demandes en cartes avec pastille En cours / Résolue / Close
+    (l'app : icône + pastille « Réponse ») ; lien « Urgent ? Appelez le service client » en bas.
+    Écran commun `tara_ui` (support_flow) : à faire avec le Support du livreur.
+
 ## Reste à comparer
-- Expéditeur, écrans listés plus bas sans PR ci-dessus (envoi en masse, portefeuille, contacts,
-  demander l'adresse, supprimer le compte…) : recomparer avant de les déclarer conformes
+- Expéditeur : tous les écrans du premier passage sont refaits ou comparés (voir ci-dessus) ;
+  restent à refaire : portefeuille, demander l'adresse, supprimer le compte, service client.
 
 Les listes d'écarts ci-dessous datent du premier passage (25 nov.).
 
@@ -86,11 +130,6 @@ Les listes d'écarts ci-dessous datent du premier passage (25 nov.).
 - Suivi livré : coche liquide, photo de remise, étoiles, mot pour l'équipe, « Envoyer ma note »
 - Suivi retour : « Code de retour » en grand, frais
 - Supprimer compte : « Mon compte et mes données », télécharger, avertissement solde
-- Coller liste : zone texte monospace, « Ce que Tara a compris » en lignes
-- Colis en attente : cartes avec jauge jours, relancer / annuler
-- Contacts : recherche en champ, sections, cases cochées
-- Liste d'envoi : barre départ/quand/taille, 3 boutons, lignes numérotées
-- Vérifier et envoyer : 3 bandeaux d'état, totaux, payer avec, glisser pour envoyer
 - Portefeuille : en-tête titre + œil + relevé, carte ventes, 3 actions, « Cette semaine », mouvements
 - Demander l'adresse : champs côte à côte, WhatsApp vert / SMS, adresses demandées
 - Service client : proche

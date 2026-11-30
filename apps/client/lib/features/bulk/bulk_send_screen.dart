@@ -12,6 +12,7 @@ import 'package:tara_ui/components/glass.dart';
 import 'package:tara_ui/components/inputs.dart';
 import 'package:tara_ui/components/layout.dart';
 import 'package:tara_ui/components/swipe_button.dart';
+import 'package:tara_ui/components/title_bar.dart';
 import 'package:tara_ui/feedback/tara_feedback.dart';
 import 'package:tara_ui/format.dart';
 import 'package:tara_ui/motion/confetti.dart';
@@ -282,6 +283,45 @@ class _BulkSendScreenState extends ConsumerState<BulkSendScreen> {
     }
   }
 
+  Future<void> _chooseMethod(({String title, String body}) walletOption) async {
+    final l = AppLocalizations.of(context);
+    final method = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (context) {
+        final c = TaraColors.of(context);
+        return SafeArea(
+          child: GlassPanel(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l.payWithChoose, style: TaraText.cardTitle.copyWith(color: c.textPrimary)),
+                const SizedBox(height: 12),
+                for (final (method, icon, title, body) in [
+                  ('WALLET', TaraIcons.wallet, walletOption.title, walletOption.body),
+                  ('MOMO_MTN', TaraIcons.phone, l.payMtn, l.payMomoBody),
+                  ('MOMO_ORANGE', TaraIcons.phone, l.payOrange, l.payMomoBody),
+                ]) ...[
+                  AddressChoice(
+                    icon: icon,
+                    title: title,
+                    subtitle: body,
+                    selected: _draft.paymentMethod == method,
+                    onTap: () => Navigator.of(context).pop(method),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
+    if (method != null && mounted) _setMethod(method);
+  }
+
   void _setMethod(String method) {
     HapticFeedback.selectionClick();
     _draft
@@ -344,26 +384,11 @@ class _BulkSendScreenState extends ConsumerState<BulkSendScreen> {
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(text, style: TaraText.label.copyWith(color: c.textSecondary)),
     );
-    Widget fact(TaraIconData icon, TintTone tone, String text, {Widget? action}) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          IconTile(icon: icon, size: 30, radius: 10, tone: tone),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(text, style: TaraText.text.copyWith(color: c.textPrimary, height: 1.35)),
-                ?action,
-              ],
-            ),
-          ),
-        ],
-      ),
+    Widget fact(int count, _Banner kind, String text, {Widget? action}) => Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: _StateBanner(count: count, kind: kind, text: text, action: action),
     );
-    Widget line(String name, String value, {bool strong = false}) => Padding(
+    Widget line(String name, String value, {bool strong = false, Color? valueColor}) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         children: [
@@ -371,15 +396,15 @@ class _BulkSendScreenState extends ConsumerState<BulkSendScreen> {
             child: Text(
               name,
               style: strong
-                  ? TaraText.text.copyWith(color: c.textPrimary, fontWeight: FontWeight.w700)
-                  : TaraText.text.copyWith(color: c.textSecondary),
+                  ? TaraText.label.copyWith(color: c.textPrimary, fontWeight: FontWeight.w800)
+                  : TaraText.label.copyWith(color: c.textPrimary),
             ),
           ),
           Text(
             value,
             style: strong
-                ? TaraText.amountL.copyWith(color: c.textPrimary)
-                : TaraText.text.copyWith(color: c.textPrimary, fontWeight: FontWeight.w700),
+                ? TaraText.cardTitle.copyWith(color: c.textPrimary, fontSize: 18, fontWeight: FontWeight.w800)
+                : TaraText.label.copyWith(color: valueColor ?? c.textPrimary, fontWeight: FontWeight.w800),
           ),
         ],
       ),
@@ -389,79 +414,59 @@ class _BulkSendScreenState extends ConsumerState<BulkSendScreen> {
       safeBottom: false,
       child: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 20, 0),
-            child: Row(
-              children: [
-                GlassIconButton(
-                  icon: TaraIcons.chevronLeft,
-                  label: l.back,
-                  onPressed: _sending ? null : () => Navigator.of(context).pop(false),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(l.bulkSendTitle, style: TaraText.titleForm.copyWith(color: c.textPrimary)),
-                  ),
-                ),
-              ],
-            ),
+          TitleBar(
+            title: l.bulkSendTitle,
+            subtitle: l.bulkSendSubtitle(draft.lines.length),
+            backLabel: l.back,
+            onBack: _sending ? null : () => Navigator.of(context).pop(false),
           ),
           Expanded(
             child: ScrollWithFooter(
               horizontal: 20,
               top: 16,
               content: [
-                GlassCard(
-                  radius: 22,
-                  padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
-                        [draft.pickup?.label ?? l.stepPickup, l.bulkWhenNow].join(' · '),
-                        style: TaraText.label.copyWith(color: c.textSecondary),
-                      ),
-                      const SizedBox(height: 6),
-                      if (ready > 0) fact(TaraIcons.check, TintTone.success, l.bulkReadyLine(ready)),
-                      if (waiting > 0) fact(TaraIcons.clock, TintTone.accent, l.bulkWaitingLine(waiting)),
-                      if (incomplete > 0)
-                        fact(
-                          TaraIcons.alertCircle,
-                          TintTone.danger,
-                          l.bulkIncompleteLine(incomplete),
-                          action: TaraLink(label: l.bulkFix, onPressed: () => Navigator.of(context).pop(false)),
-                        ),
-                    ],
+                if (ready > 0) fact(ready, _Banner.ready, l.bulkReadyLine(ready)),
+                if (waiting > 0) fact(waiting, _Banner.waiting, l.bulkWaitingLine(waiting)),
+                if (incomplete > 0)
+                  fact(
+                    incomplete,
+                    _Banner.incomplete,
+                    l.bulkIncompleteLine(incomplete),
+                    action: TaraLink(label: l.bulkFix, onPressed: () => Navigator.of(context).pop(false)),
                   ),
-                ),
                 for (final error in _errors) ...[
                   const SizedBox(height: 8),
                   ErrorLine(l.bulkQuoteError(draft.sendable.indexOf(error) + 1, error.firstName, error.quoteError!)),
                 ],
-                const SizedBox(height: 12),
+                if (_errors.isNotEmpty) const SizedBox(height: 10),
                 GlassCard(
                   radius: 22,
-                  shadow: false,
                   padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       line(l.bulkCourses(ready), _quoting ? '…' : '${formatAmount(total)} F'),
-                      if (draft.collectTotal > 0) line(l.bulkCollect, '${formatAmount(draft.collectTotal)} F'),
+                      if (draft.collectTotal > 0)
+                        line(l.bulkCollect, '${formatAmount(draft.collectTotal)} F', valueColor: c.success),
                       if (draft.mobileMoneyFeeAmount > 0)
                         line(l.mobileMoneyFeeLine, '+${formatAmount(draft.mobileMoneyFeeAmount)} F'),
                       Divider(height: 14, color: c.glassBorder),
-                      line(l.bulkPayNow, '${formatAmount(draft.amountToPay)} F', strong: true),
+                      line(
+                        '${l.bulkPayNow} · ${l.bulkSentSubtitle(ready)}',
+                        '${formatAmount(draft.amountToPay)} F',
+                        strong: true,
+                      ),
                       if (waiting > 0) ...[
                         const SizedBox(height: 6),
-                        Text(l.bulkWaitingPaidLater, style: TaraText.small.copyWith(color: c.textTertiary)),
+                        Text(
+                          l.bulkWaitingPaidLater,
+                          style: TaraText.small.copyWith(color: c.textTertiary, fontSize: 11, height: 1.45),
+                        ),
                       ],
                     ],
                   ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 14),
                 label(l.whoPays),
                 ChoiceChips<String>(
                   options: [ChoiceOption('SENDER', l.payerMe), ChoiceOption('RECIPIENT', l.payerRecipient)],
@@ -478,23 +483,18 @@ class _BulkSendScreenState extends ConsumerState<BulkSendScreen> {
                   Text(l.recipientPaysBody, style: TaraText.small.copyWith(color: c.textTertiary))
                 else ...[
                   const SizedBox(height: 12),
-                  label(l.paymentLabel),
-                  for (final (method, icon, title, body) in [
-                    ('WALLET', TaraIcons.wallet, walletOption.title, walletOption.body),
-                    ('MOMO_MTN', TaraIcons.phone, l.payMtn, l.payMomoBody),
-                    ('MOMO_ORANGE', TaraIcons.phone, l.payOrange, l.payMomoBody),
-                  ]) ...[
-                    AddressChoice(
-                      icon: icon,
-                      title: title,
-                      subtitle: body,
-                      selected: draft.paymentMethod == method,
-                      onTap: () => _setMethod(method),
-                    ),
-                    const SizedBox(height: 8),
-                  ],
+                  _PayWith(
+                    label: l.payWith,
+                    title: switch (draft.paymentMethod) {
+                      'MOMO_MTN' => l.payMtn,
+                      'MOMO_ORANGE' => l.payOrange,
+                      _ => walletOption.title,
+                    },
+                    body: draft.momo ? l.payMomoBody : walletOption.body,
+                    onTap: () => unawaited(_chooseMethod(walletOption)),
+                  ),
                   if (draft.momo) ...[
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 10),
                     TaraTextField(
                       label: l.payerPhoneLabel,
                       hint: l.phoneHint,
@@ -695,6 +695,93 @@ class BulkSent extends StatelessWidget {
         ),
         const Positioned.fill(child: Confetti()),
       ],
+    );
+  }
+}
+
+enum _Banner { ready, waiting, incomplete }
+
+/// Un état de la liste dans son bandeau teinté : vert (prêts), orange (attendent leur point),
+/// rouge orangé (à compléter, avec « Corriger » à droite). Le nombre est dans une pastille.
+class _StateBanner extends StatelessWidget {
+  const _StateBanner({required this.count, required this.kind, required this.text, this.action});
+
+  final int count;
+  final _Banner kind;
+  final String text;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = TaraColors.of(context);
+    final (bg, border, badge) = switch (kind) {
+      _Banner.ready => (c.successTintBg, c.successTintBorder, const Color(0xFF10A06E)),
+      _Banner.waiting => (c.accentTintBg, c.accentTintBorder, const Color(0xFFE5732A)),
+      _Banner.incomplete => (c.accentTintBg, TaraBrand.focusBorder, const Color(0xFFD9530A)),
+    };
+    return Container(
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: border),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ExcludeSemantics(
+            child: Container(
+              width: 30,
+              height: 30,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: badge, shape: BoxShape.circle),
+              child: Text(
+                '$count',
+                style: TaraText.label.copyWith(color: Colors.white, fontWeight: FontWeight.w800),
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(text, style: TaraText.label.copyWith(color: c.textPrimary, height: 1.45)),
+            ),
+          ),
+          if (action case final action?) ...[const SizedBox(width: 8), action],
+        ],
+      ),
+    );
+  }
+}
+
+/// « Payer avec » : le moyen choisi et ce qui restera ; toucher ouvre le choix.
+class _PayWith extends StatelessWidget {
+  const _PayWith({required this.label, required this.title, required this.body, required this.onTap});
+
+  final String label;
+  final String title;
+  final String body;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = TaraColors.of(context);
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          HapticFeedback.selectionClick();
+          onTap();
+        },
+        child: BoxedField(
+          label: label,
+          value: title,
+          helper: body.isEmpty ? null : body,
+          trailing: TaraIcon(TaraIcons.chevronRight, size: 18, color: c.textTertiary),
+        ),
+      ),
     );
   }
 }

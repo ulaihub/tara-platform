@@ -97,6 +97,16 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
   toujours gratuit : « Retrait gratuit » n'est écrit que quand c'est vrai). Montants proposés
   pour la recharge : ceux de la maquette, **5 000 / 10 000 / 20 000 + Autre** (simples
   raccourcis).
+- Envoi en masse de l'expéditeur (30/11, PR 98) : apparence des maquettes, **aucune règle
+  d'argent ne change**. Choix du porteur :
+  - les colis qui attendent l'adresse du client ont **leur écran** (« En attente d'adresse »),
+    ouvert depuis une ligne en tête de Commandes ;
+  - le lien envoyé au client reste valable **72 h** (la maquette dit 7 jours) ;
+  - un colis qui attend son point est payé quand il part, **par le Solde Tara puis les ventes ;
+    s'ils ne suffisent pas, on demande de payer** (texte de l'app aligné sur le serveur ; la
+    maquette disait « sinon par votre Solde Tara ») ;
+  - « Qui paie la course ? » (moi / le destinataire) reste sur Vérifier et envoyer, même absent
+    de la maquette.
 
 ## Façon de travailler
 
