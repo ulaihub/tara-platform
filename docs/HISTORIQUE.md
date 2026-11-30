@@ -116,3 +116,5 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [92](historique/PR-092.md) | 2026-11-27 | CLAUDE.md : consignes et état du projet, fichiers à tenir à jour                          |
 | [93](historique/PR-093.md) | 2026-11-27 | Mémoire du projet : décisions, historique complet, lots à venir                           |
 | [94](historique/PR-094.md) | 2026-11-27 | Retour du colis sans dette : payé d'avance, sinon gardé au bureau Tara                    |
+| [95](historique/PR-095.md) | 2026-11-27 | Démarrage sous Windows : chemin du back-office, étape generate dans le README             |
+| [96](historique/PR-096.md) | 2026-11-27 | Livreur lot C : Recharger, Retirer, Reverser, Pièces fidèles aux maquettes                |

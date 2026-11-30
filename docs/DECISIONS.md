@@ -86,6 +86,12 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
   **barre d'onglets en pilule** (PR 73, 79).
 - Back-office et pages web : pas de nouvelle refonte ; seulement la vraie carte sur les pages
   web (décision du 26/11, PR 88).
+- Écrans d'argent du livreur (27/11, PR 96, lot C) : quand la maquette montre une autre règle,
+  **la règle actuelle reste** : recharge minimum **500 F** (la maquette dit 1 000 F) ; retrait
+  **gratuit seulement à partir de 50 000 F**, frais partagés en dessous (la maquette dit
+  toujours gratuit : « Retrait gratuit » n'est écrit que quand c'est vrai). Montants proposés
+  pour la recharge : ceux de la maquette, **5 000 / 10 000 / 20 000 + Autre** (simples
+  raccourcis).
 
 ## Façon de travailler
 

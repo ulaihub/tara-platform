@@ -2645,4 +2645,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statusAtOffice => 'Dropped at the Tara office';
+
+  @override
+  String get amountOther => 'Other';
+
+  @override
+  String get amountKeypadErase => 'Erase';
+
+  @override
+  String get amountValidate => 'Confirm';
+
+  @override
+  String get topUpSheetTitle => 'Other amount to top up';
+
+  @override
+  String topUpSheetAfter(String amount) {
+    return 'Your balance will be $amount.';
+  }
+
+  @override
+  String topUpSheetAdds(String amount) {
+    return 'Your balance will receive $amount.';
+  }
+
+  @override
+  String topUpJustNow(String amount) {
+    return '+$amount just now';
+  }
+
+  @override
+  String get topUpDoneTitle => 'Balance topped up';
+
+  @override
+  String get topUpDoneButton => 'Topped up';
+
+  @override
+  String get depositDoneTitle => 'Cash paid back';
+
+  @override
+  String get depositDoneButton => 'Paid back';
+
+  @override
+  String get depositResume => 'You can take rides again.';
+
+  @override
+  String get withdrawCardSub => 'Earnings and bonuses to withdraw';
+
+  @override
+  String get withdrawSheetTitle => 'Other amount to withdraw';
+
+  @override
+  String withdrawSheetReceive(String amount) {
+    return 'You receive $amount.';
+  }
+
+  @override
+  String get operatorChange => 'Change';
+
+  @override
+  String operatorChangeLabel(String name) {
+    return 'Operator: $name. Change operator';
+  }
+
+  @override
+  String get documentsSubtitle => 'Each document photographed flat and readable';
+
+  @override
+  String docRejectedBecause(String reason) {
+    return 'Rejected · $reason';
+  }
+
+  @override
+  String get sendAgainShort => 'Retake';
+
+  @override
+  String get payWith => 'Pay with';
+
+  @override
+  String get docSentChecking => 'Sent · being checked';
 }

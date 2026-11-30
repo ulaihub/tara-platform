@@ -1910,5 +1910,69 @@
   "slideOfficeDropped": "Glisser · Colis déposé",
   "officeDropped": "Colis déposé au bureau",
   "queuedOfficeDrop": "Dépôt au bureau Tara",
-  "statusAtOffice": "Déposé au bureau Tara"
+  "statusAtOffice": "Déposé au bureau Tara",
+  "amountOther": "Autre",
+  "amountKeypadErase": "Effacer",
+  "amountValidate": "Valider",
+  "topUpSheetTitle": "Autre montant à recharger",
+  "topUpSheetAfter": "Votre solde passera à {amount}.",
+  "@topUpSheetAfter": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "topUpSheetAdds": "Votre solde recevra {amount}.",
+  "@topUpSheetAdds": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "topUpJustNow": "+{amount} à l’instant",
+  "@topUpJustNow": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "topUpDoneTitle": "Solde rechargé",
+  "topUpDoneButton": "Rechargé",
+  "depositDoneTitle": "Espèces reversées",
+  "depositDoneButton": "Reversé",
+  "depositResume": "Vous pouvez reprendre des courses.",
+  "withdrawCardSub": "Gains et primes à retirer",
+  "withdrawSheetTitle": "Autre montant à retirer",
+  "withdrawSheetReceive": "Vous recevez {amount}.",
+  "@withdrawSheetReceive": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorChange": "Changer",
+  "operatorChangeLabel": "Opérateur : {name}. Changer d’opérateur",
+  "@operatorChangeLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "documentsSubtitle": "Chaque pièce en photo, bien à plat et lisible",
+  "docRejectedBecause": "Refusée · {reason}",
+  "@docRejectedBecause": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "sendAgainShort": "Reprendre",
+  "payWith": "Payer avec",
+  "docSentChecking": "Envoyée · en vérification"
 }

@@ -7,3 +7,8 @@ champs, puces), animations liquides, icônes de la maquette, polices embarquées
 Un écran s'écrit avec ces briques ; une nouvelle couleur ou un nouveau composant s'ajoute
 ici, jamais dans une seule app. Polices : `packages/tara_ui/Sora` et
 `packages/tara_ui/PlusJakartaSans` (déclarées dans ce paquet, embarquées par les apps).
+
+Écrans d'argent (`components/money.dart`, PR 96) : carte de solde en relief `MoneyCard`, pavé
+« Autre montant » `showAmountSheet` (le contrôle du montant reste à l'app : il suit les règles
+du serveur), bouton de demande Mobile Money `MoneyActionButton` (orange, liquide pendant
+l'attente, vert une fois payé), encadré vert `DoneBox`, fond `moneyBlobs`.

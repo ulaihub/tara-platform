@@ -23,8 +23,43 @@ Décisions à garder (prises par l'utilisateur, différentes des maquettes) :
   encaisser » de `11_retour` est retirée) ; back-office « Bureau Tara ». À comparer si une
   maquette est dessinée plus tard.
 
+- Livreur lot C : Recharger, Retirer, Reverser, Pièces, Profil : PR 96. Écarts gardés :
+  - Recharger : solde **masqué** dans la carte (code secret, comme partout) ; minimum 500 F
+    (maquette : 1 000 F) ; numéro Mobile Money modifiable et écrit en entier.
+  - Retirer : « Retrait gratuit » seulement à partir de 50 000 F, frais affichés en dessous
+    (règle actuelle, maquette : toujours gratuit) ; la carte de l'opérateur se touche pour en
+    changer (« Changer ») ; bouton « Fermer » une fois le retrait parti (maquette : bouton
+    grisé « Retrait en cours… »).
+  - Reverser : précision de la carte « Espèces encaissées avant le solde prépayé » (la
+    maquette cite une course : l'app ne garde que le total).
+  - Pièces : liste du serveur (7 pièces, dont assurance et photo du visage ; maquette : 5) ;
+    lien « ou Contrat de location » gardé ; bouton « Envoyer mon dossier » gardé ; l'encadré
+    « Dossier en cours de vérification » est l'écran `00_verification` qui suit.
+  - Profil : déjà conforme, inchangé ; pas de « note 4,8 ★ » sous le nom (le serveur ne donne
+    pas la note du livreur à l'app) ; lignes en plus gardées (Ma moto, Support Tara, Code
+    secret, Langue et sons).
+
+- Livreur, comparés au lot C (27/11) mais **pas encore refaits** :
+  - Fermer le compte (`16_fermer_compte`) : la maquette montre 3 contrôles cochés (aucune
+    course en cours, rien à reverser, solde restant en orange) puis l'encadré « pièces
+    effacées » ; l'app : un seul encadré et une ligne rouge. **Point d'argent à trancher** :
+    pour un solde **sous le minimum de retrait (30 000 F)**, la maquette dit « appelez le
+    service client pour les récupérer » ; l'app dit « retirez-les d'abord vers votre Mobile
+    Money », ce qui est impossible sous le minimum.
+  - Support (`Livreur-Support`) : écran commun `tara_ui` (support_flow), sans capture dans
+    l'app livreur ; à comparer avec l'expéditeur (Client-Support, « proche »). La maquette :
+    liste des demandes avec pastilles En cours / Résolue / Close, « Nouvelle demande » en
+    orange, lien « Urgent ? Appelez le service client » en bas.
+  - Gain (`17_course_livree`) : proche. Maquette : détail « 950 F de course + 100 F de prime
+    d'approche · ajoutés à vos gains » (l'app : « Ajoutés à vos gains du jour ») et « Encore
+    5 courses pour la prochaine célébration » ; pas de « +1 050 F » au-dessus du colis.
+  - Noter (`Livreur-Noter`) : **écran absent** de l'app (la note se donne avec les étoiles de
+    l'écran Gain, envoyée tout de suite). La maquette : écran à part, étoiles, mot (« Bien »),
+    pastilles (Colis prêt à temps, Bien emballé, Accueil aimable, Adresse précise), « Envoyer
+    ma note », « Plus tard ». Les pastilles demandent un changement du serveur (la note
+    n'envoie qu'un chiffre).
+
 ## Reste à comparer
-- Livreur lot C : Recharger, Retirer, Reverser, Pièces, Profil
 - Expéditeur, écrans listés plus bas sans PR ci-dessus (envoi en masse, portefeuille, contacts,
   demander l'adresse, supprimer le compte…) : recomparer avant de les déclarer conformes
 

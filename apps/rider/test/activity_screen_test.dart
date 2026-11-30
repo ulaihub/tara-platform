@@ -6,6 +6,7 @@ import 'package:tara_rider/features/activity/deposit_screen.dart';
 import 'package:tara_rider/features/activity/withdraw_screen.dart';
 import 'package:tara_test/fake_pin.dart';
 import 'package:tara_ui/components/buttons.dart';
+import 'package:tara_ui/components/money.dart';
 
 import 'helpers/harness.dart';
 import 'screens_activity_golden_test.dart' show activity, activityApi;
@@ -17,6 +18,28 @@ void main() {
     await tester.pump();
     await tester.tap(find.text(text).last);
     await settle(tester);
+  }
+
+  /// Pavé « Autre montant » : ouvert depuis la puce [chip], montant tapé, validé si [confirm].
+  Future<void> keypad(WidgetTester tester, String chip, String digits, {bool confirm = true}) async {
+    await tapText(tester, chip);
+    final sheet = find.byType(AmountSheet);
+    expect(sheet, findsOneWidget);
+    for (final digit in digits.split('')) {
+      await tester.tap(find.descendant(of: sheet, matching: find.text(digit)));
+      await tester.pump();
+    }
+    if (confirm) {
+      await tester.tap(find.descendant(of: sheet, matching: find.text('Valider')));
+      await settle(tester);
+    }
+  }
+
+  /// Ferme le pavé sans valider (toucher au-dessus du panneau).
+  Future<void> closeKeypad(WidgetTester tester) async {
+    await tester.tapAt(const Offset(20, 20));
+    await settle(tester);
+    expect(find.byType(AmountSheet), findsNothing);
   }
 
   testWidgets('semaine en colonnes : aujourd’hui allumé, jour touché détaillé, jours à venir', (tester) async {
@@ -68,10 +91,10 @@ void main() {
     await tapText(tester, 'Recharger');
     expect(find.text('Recharger mon solde'), findsOneWidget);
 
-    await tapText(tester, '25\u00a0000\u00a0F');
+    await tapText(tester, '20\u00a0000');
     await tapText(tester, 'Envoyer la demande');
     // Numéro du livreur repris, MTN deviné d'après le 677.
-    expect(api.topUps.single.$1, 25000);
+    expect(api.topUps.single.$1, 20000);
     expect(api.topUps.single.$2, '+237677123456');
     expect(api.topUps.single.$3, 'MTN');
     expect(find.text('Validez la demande sur votre téléphone…'), findsOneWidget);
@@ -79,10 +102,12 @@ void main() {
     for (var i = 0; i < 12; i++) {
       await tester.pump(const Duration(seconds: 1));
     }
-    expect(find.text('25\u00a0000\u00a0F ajoutés à votre solde.'), findsOneWidget);
-    // 29 500 disponibles + 25 000 rechargés.
-    expect(find.text('54\u00a0500 FCFA', findRichText: true), findsOneWidget);
-    await tapText(tester, 'Fermer');
+    expect(find.text('Solde rechargé'), findsOneWidget);
+    expect(find.text('20\u00a0000\u00a0F ajoutés à votre solde.'), findsOneWidget);
+    // 29 500 disponibles + 20 000 rechargés.
+    expect(find.text('49\u00a0500 F', findRichText: true), findsOneWidget);
+    expect(find.text('+20\u00a0000\u00a0F à l’instant'), findsOneWidget);
+    await tapText(tester, 'Rechargé');
     expect(find.byType(DepositScreen), findsNothing);
   });
 
@@ -99,7 +124,7 @@ void main() {
     await settle(tester);
     await tapText(tester, 'Recharger');
     expect(
-      find.text(
+      find.textContaining(
         'Ce solde couvre l’argent à encaisser de vos courses. Il se retire vers Mobile Money à partir de 30\u00a0000\u00a0F.',
       ),
       findsOneWidget,
@@ -114,19 +139,21 @@ void main() {
     await settle(tester);
     await tapText(tester, 'Recharger');
 
-    await tester.enterText(find.byType(EditableText).first, '300');
-    await settle(tester);
-    await tapText(tester, 'Envoyer la demande');
+    // Sous le minimum : le pavé le dit et « Valider » ne fait rien.
+    await keypad(tester, 'Autre', '300', confirm: false);
     expect(find.text('Montant entre 500\u00a0F et 500\u00a0000\u00a0F.'), findsOneWidget);
+    await tester.tap(find.text('Valider'));
+    await settle(tester);
+    expect(find.byType(AmountSheet), findsOneWidget);
+    await closeKeypad(tester);
     expect(api.topUps, isEmpty);
 
     // Réseau coupé : la même demande renvoyée garde sa clé ; un autre montant en prend une autre.
-    await tester.enterText(find.byType(EditableText).first, '15000');
-    await settle(tester);
+    await keypad(tester, 'Autre', '15000');
+    expect(find.text('15\u00a0000'), findsOneWidget);
     await tapText(tester, 'Envoyer la demande');
     await tapText(tester, 'Envoyer la demande');
-    await tester.enterText(find.byType(EditableText).first, '20000');
-    await settle(tester);
+    await keypad(tester, '15\u00a0000', '20000');
     await tapText(tester, 'Envoyer la demande');
     expect([for (final t in api.topUps) t.$1], [15000, 15000, 20000]);
     expect(api.topUps[0].$4, api.topUps[1].$4);
@@ -263,13 +290,14 @@ void main() {
     await pumpVariant(tester, Variant.matrix.first, activity(enough, shown: true));
     await settle(tester);
     await tapText(tester, 'Retirer');
-    await tester.enterText(find.byType(EditableText).first, '20000');
-    await settle(tester);
-    await tapText(tester, 'Recevoir 0\u00a0F');
+    await keypad(tester, 'Autre', '20000', confirm: false);
     expect(find.text('Entre 30\u00a0000\u00a0F et 45\u00a0000\u00a0F, ou tout le solde.'), findsOneWidget);
+    await closeKeypad(tester);
     expect(enough.withdrawals, isEmpty);
-    await tester.enterText(find.byType(EditableText).first, '');
-    await settle(tester);
+    // Puce du minimum du prestataire, puis tout le solde.
+    await tapText(tester, '30\u00a0000');
+    expect(find.text('Recevoir 30\u00a0000\u00a0F'), findsOneWidget);
+    await tapText(tester, 'Tout · 45\u00a0000');
     await tapText(tester, 'Recevoir 45\u00a0000\u00a0F');
     await enterPin(tester, '2580');
     expect(enough.withdrawals.single.$1, isNull);
@@ -290,14 +318,15 @@ void main() {
     await pumpVariant(tester, Variant.matrix.first, activity(api, shown: true));
     await settle(tester);
     await tapText(tester, 'Retirer');
-    await tester.enterText(find.byType(EditableText).first, '200');
-    await settle(tester);
-    await tapText(tester, 'Recevoir 0\u00a0F');
+    await keypad(tester, 'Autre', '200', confirm: false);
     expect(find.text('Entre 500\u00a0F et 18\u00a0000\u00a0F, ou tout le solde.'), findsOneWidget);
+    await closeKeypad(tester);
     expect(api.withdrawals, isEmpty);
 
-    // Un autre montant : envoyé tel quel.
-    await tester.enterText(find.byType(EditableText).first, '5000');
+    // Un autre montant : le pavé dit ce qui arrive, puis il est envoyé tel quel.
+    await keypad(tester, 'Autre', '5000', confirm: false);
+    expect(find.text('Vous recevez 4\u00a0939\u00a0F.'), findsOneWidget);
+    await tester.tap(find.text('Valider'));
     await settle(tester);
     await tapText(tester, 'Recevoir 4\u00a0939\u00a0F');
     await enterPin(tester, '2580');
@@ -370,8 +399,8 @@ void main() {
     for (var i = 0; i < 12; i++) {
       await tester.pump(const Duration(seconds: 1));
     }
-    expect(find.text('37 500 F reversés à Tara.'), findsOneWidget);
-    await tapText(tester, 'Fermer');
+    expect(find.text('37 500 F reversés à Tara. Vous pouvez reprendre des courses.'), findsOneWidget);
+    await tapText(tester, 'Reversé');
     expect(find.byType(DepositScreen), findsNothing);
   });
 

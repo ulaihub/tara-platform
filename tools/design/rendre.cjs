@@ -95,7 +95,8 @@ function subst(s, scope) {
 
 for (const name of names) {
   const html = fs.readFileSync(`${src}/${name}.dc.html`, 'utf8');
-  const found = /class Component extends DCLogic \{[\s\S]*?\n\}\n/.exec(html);
+  // \r? : fins de ligne Windows (dépôt récupéré sous Windows).
+  const found = /class Component extends DCLogic \{[\s\S]*?\r?\n\}\r?\n/.exec(html);
   if (!found) continue;
   const body = html
     .replace(/<script[\s\S]*?<\/script>/g, '')

@@ -236,7 +236,20 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                       onBack: back,
                       onDone: done,
                     ),
-                    _Payment.deposit => DepositScreen(amount: snapshot.data?.cashHeld ?? 0, onBack: back, onDone: done),
+                    _Payment.deposit => DepositScreen(
+                      amount: snapshot.data?.cashHeld ?? 0,
+                      deadline: switch (snapshot.data) {
+                        final wallet? => cashDeadline(
+                          AppLocalizations.of(context),
+                          dueBy: wallet.cashDueBy,
+                          overdue: wallet.cashOverdue,
+                          now: widget.now?.call() ?? DateTime.now(),
+                        ),
+                        null => null,
+                      },
+                      onBack: back,
+                      onDone: done,
+                    ),
                     _Payment.withdraw => switch (snapshot.data) {
                       final wallet? => WithdrawScreen(
                         wallet: wallet,
@@ -647,6 +660,16 @@ class _ActionBox extends StatelessWidget {
   }
 }
 
+/// Échéance des espèces à reverser : « À déposer avant 18:00 », « … avant demain 09:40 »,
+/// ou en retard.
+String? cashDeadline(AppLocalizations l, {required DateTime? dueBy, required bool overdue, required DateTime now}) {
+  final due = dueBy?.toLocal();
+  if (overdue) return l.cashOverdueNotice;
+  if (due == null) return null;
+  final today = due.year == now.year && due.month == now.month && due.day == now.day;
+  return today ? l.cashDueAt(formatClock(due)) : l.cashDueTomorrow(formatClock(due));
+}
+
 /// Espèces encaissées avant le solde prépayé et pas encore reversées, bouton « Reverser ».
 class _CashBox extends StatelessWidget {
   const _CashBox({
@@ -666,14 +689,7 @@ class _CashBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final c = TaraColors.of(context);
-    final due = dueBy?.toLocal();
-    final deadline = overdue
-        ? l.cashOverdueNotice
-        : due == null
-        ? null
-        : (due.year == now.year && due.month == now.month && due.day == now.day)
-        ? l.cashDueAt(formatClock(due))
-        : l.cashDueTomorrow(formatClock(due));
+    final deadline = cashDeadline(l, dueBy: dueBy, overdue: overdue, now: now);
     return _ActionBox(
       tone: overdue ? TintTone.danger : TintTone.accent,
       icon: TaraIcons.cash,
