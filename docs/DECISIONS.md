@@ -54,6 +54,14 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
   réglé en passant par **un autre agrégateur de paiement**, quand les papiers d'entreprise de
   Tara seront prêts. D'ici là, ne rien changer à l'argent ; seuls les textes peuvent être
   corrigés pour ne pas promettre un retrait impossible.
+- **Textes du solde restant sous le minimum de retrait** (validés le 30/11, PR 99), sans
+  aucune nouvelle règle d'argent :
+  - Supprimer le compte (expéditeur) : « Il vous reste X F chez Tara, moins que le plus petit
+    envoi Mobile Money (30 000 F). Utilisez-les pour vos livraisons, ou appelez le service
+    client pour les récupérer. » Un lien « Appeler le service client » suit l'encadré. La
+    suppression reste bloquée tant qu'un solde existe.
+  - Fermer le compte (livreur, lot 1 bis) : sous le minimum, ne plus dire « retirez-les
+    d'abord » mais « appelez le service client pour les récupérer ».
 
 ## Soldes et dettes
 
@@ -107,6 +115,19 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
     maquette disait « sinon par votre Solde Tara ») ;
   - « Qui paie la course ? » (moi / le destinataire) reste sur Vérifier et envoyer, même absent
     de la maquette.
+- Portefeuille, demander l'adresse, supprimer le compte, service client de l'expéditeur
+  (30/11, PR 99) : apparence des maquettes, **aucune règle d'argent ne change**. Choix du
+  porteur :
+  - portefeuille : les actions (Recevoir, Recharger, Retirer) ouvrent une **feuille** au lieu
+    de déplier leur bloc sous les ronds ; « Réserve » ouvre directement le choix de la réserve ;
+  - tuile « Cette semaine » (boutiques) avec le **vrai pourcentage du serveur** (encaissé
+    depuis lundi comparé au même moment de la semaine dernière) ; rien n'est affiché quand le
+    serveur n'en donne pas (première semaine) ;
+  - demander l'adresse : un lien encore en attente garde son petit bouton « Créer la
+    livraison » (la maquette n'en montre pas) ; bouton « Envoyer par WhatsApp » vert avec le
+    logo WhatsApp fourni par le porteur ;
+  - service client : écran commun aux deux apps, « Signaler un problème » chez l'expéditeur,
+    « Nouvelle demande » chez le livreur (comme leurs maquettes).
 
 ## Façon de travailler
 

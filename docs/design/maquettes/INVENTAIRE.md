@@ -46,11 +46,10 @@ Décisions à garder (prises par l'utilisateur, différentes des maquettes) :
     réglé plus tard par un autre agrégateur, `DECISIONS.md`) :
     pour un solde **sous le minimum de retrait (30 000 F)**, la maquette dit « appelez le
     service client pour les récupérer » ; l'app dit « retirez-les d'abord vers votre Mobile
-    Money », ce qui est impossible sous le minimum.
-  - Support (`Livreur-Support`) : écran commun `tara_ui` (support_flow), sans capture dans
-    l'app livreur ; à comparer avec l'expéditeur (Client-Support, « proche »). La maquette :
-    liste des demandes avec pastilles En cours / Résolue / Close, « Nouvelle demande » en
-    orange, lien « Urgent ? Appelez le service client » en bas.
+    Money », ce qui est impossible sous le minimum. Texte de la maquette **validé le 30/11**
+    (`DECISIONS.md`), à mettre au prochain lot livreur.
+  - Support (`Livreur-Support`) : **refait à la PR 99** avec l'expéditeur (écran commun
+    `tara_ui`, capture `18_service_client`, voir plus bas).
   - Gain (`17_course_livree`) : proche. Maquette : détail « 950 F de course + 100 F de prime
     d'approche · ajoutés à vos gains » (l'app : « Ajoutés à vos gains du jour ») et « Encore
     5 courses pour la prochaine célébration » ; pas de « +1 050 F » au-dessus du colis.
@@ -79,34 +78,37 @@ Décisions à garder (prises par l'utilisateur, différentes des maquettes) :
     **72 h** (la maquette dit 7 jours) ; colis bloqué : bouton « Payer » (Mobile Money ou nouvel
     essai) ; lien expiré : « Renvoyer le lien ».
 
-- Expéditeur, comparés le 30/11 (après le lot envoi en masse) mais **pas encore refaits** :
-  - Portefeuille (`09_portefeuille`) : proche. L'app a un bouton retour au-dessus du titre (la
-    maquette : titre seul, barre d'onglets visible) ; panneau « Recevoir » et carte « Réserve »
-    dépliés sous les 3 actions ; pas de tuile « Cette semaine · 386 500 F encaissés · +8 % »
-    avec sa courbe ; « Mouvements · Boutique » sans lien « Tout voir » ; icônes des mouvements
-    (flèches) au lieu du colis. Solde masqué (code secret) : gardé.
-  - Demander l'adresse (`10_demander_adresse`) : en-tête titre + sous-titre « Au destinataire,
-    par un lien » à faire ; champs Nom / Numéro côte à côte (l'app : l'un sous l'autre, avec
-    +237) ; boutons « Envoyer par WhatsApp » **vert** et « Par SMS » côte à côte (l'app : bouton
-    orange et lien) ; adresses demandées en cartes avec jauge ronde (vert reçu, liquide orange
-    en attente, gris expiré) et petit bouton « Créer la livraison » / « Renvoyer » à droite
-    (l'app : grand bouton orange sous la ligne).
-  - Supprimer le compte (`06_supprimer_compte`) : maquette « Mon compte et mes données ·
-    Télécharger ou supprimer » avec une carte « Télécharger mes données » en tête, titre rouge
-    « Supprimer mon compte », encadré orange du solde restant ; l'app : un seul encadré et le
-    bouton. **Point d'argent, même question que chez le livreur** : la maquette dit « Il vous
-    reste 3 500 F… moins que le plus petit envoi Mobile Money (30 000 F). Utilisez-les pour vos
-    livraisons, ou appelez le service client pour les récupérer » ; décision du 30/11 : pas de
-    nouvelle règle (autre agrégateur plus tard), seul le texte peut changer : à valider.
-  - Service client (`17_service_client`) : en-tête titre + sous-titre « L'équipe Tara vous
-    répond ici » ; « Signaler un problème » en grand bouton orange **en haut** (l'app :
-    « Nouvelle demande » en bas) ; demandes en cartes avec pastille En cours / Résolue / Close
-    (l'app : icône + pastille « Réponse ») ; lien « Urgent ? Appelez le service client » en bas.
-    Écran commun `tara_ui` (support_flow) : à faire avec le Support du livreur.
+- Expéditeur, PR 99 (30/11) : portefeuille, demander l'adresse, supprimer le compte, service
+  client (commun avec le livreur). Choix du porteur (`DECISIONS.md`) et écarts gardés :
+  - Portefeuille (`09_portefeuille`) : actions qui ouvrent une feuille (Recevoir, Recharger,
+    Retirer ; Réserve ouvre son choix), tuile « Cette semaine » (boutique) avec le vrai
+    pourcentage du serveur et la courbe des jours, mouvements en ronds (colis pour une
+    commande). Gardés : vraie carte, solde masqué par le code secret, barre en pilule. Pas de
+    lien « Tout voir » (pas d'écran de tous les mouvements : « Voir plus » en bas de la liste) ;
+    pas de logo MTN / Orange sur les mouvements (le serveur ne dit pas l'opérateur d'une ligne) ;
+    reversements et relevés restent sous les mouvements. La tuile montre l'encaissé de la
+    semaine en clair, comme l'écran Activité.
+  - Demander l'adresse (`10_demander_adresse`) : en-tête et sous-titre, Nom / Numéro côte à
+    côte, « Envoyer par WhatsApp » vert avec le logo, « Par SMS » à côté, cartes à jauge ronde
+    (vert reçu, liquide orange en attente, gris expiré). Gardés : petit bouton « Créer la
+    livraison » sur un lien en attente ; date « jusqu'au 7 nov. à 11h00 » (maquette : 21/11) ;
+    numéro tapé en clair (maquette : masqué). Petit écran ou grand texte : champs, boutons et
+    petit bouton passent l'un sous l'autre.
+  - Supprimer le compte (`06_supprimer_compte`, nouvelle capture `solde_…`) : « Mon compte et mes
+    données », carte « Télécharger mes données », titre rouge, encadré orange, bouton à contour
+    rouge (gris tant que quelque chose bloque). Texte validé du solde sous 30 000 F, lien
+    « Appeler le service client » et « Ouvrir mon portefeuille » sous l'encadré. Gardé : la
+    phrase « Vos livraisons passées restent, sans votre nom, pour la comptabilité ».
+  - Service client (`17_service_client`, nouvelle capture `demandes_…` ; livreur :
+    `18_service_client`) : en-tête et sous-titre, grand bouton orange en haut, demandes en
+    cartes avec pastille (Envoyée et En cours en orange, Résolue en vert, Close en gris) et
+    « ● Réponse » quand l'équipe a répondu (maquette du livreur, gardé aussi chez
+    l'expéditeur), « Urgent ? Appelez le service client » en bas. Nouvelle demande : commande
+    liée en carte, champs à libellé dans la case. Pas de lien « Mes demandes » sous le bouton
+    d'envoi (le retour y mène) ; pas d'étiquette « AIDE » au-dessus du titre chez le livreur.
 
 ## Reste à comparer
-- Expéditeur : tous les écrans du premier passage sont refaits ou comparés (voir ci-dessus) ;
-  restent à refaire : portefeuille, demander l'adresse, supprimer le compte, service client.
+- Expéditeur : tous les écrans du premier passage sont refaits ou comparés (voir ci-dessus).
 
 Les listes d'écarts ci-dessous datent du premier passage (25 nov.).
 

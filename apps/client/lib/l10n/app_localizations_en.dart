@@ -1955,7 +1955,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deleteAccountSmallBalance(String amount, String min) {
-    return 'You still have $amount with Tara, less than the smallest Mobile Money transfer ($min). Use it for your deliveries, or call Tara customer service.';
+    return 'You still have $amount with Tara, less than the smallest Mobile Money transfer ($min). Use it for your deliveries, or call customer service to get it back.';
   }
 
   @override
@@ -2186,7 +2186,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askIntro =>
-      'Send your customer a link: they place their own point and write a landmark. You are told as soon as it is done, and the delivery is created with their address.';
+      'Send your customer a link: they place their own pin and write a landmark. You are notified as soon as it is done.';
 
   @override
   String get askSendWhatsapp => 'Send by WhatsApp';
@@ -2328,16 +2328,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'A question or a problem with a delivery? Write to us: the Tara team answers here and you are notified of its reply.';
 
   @override
-  String get supportNewRequest => 'New request';
+  String get supportNewRequest => 'Report a problem';
 
   @override
   String get supportEmpty =>
       'No requests yet. For a problem with a delivery, you can also report it from its tracking screen.';
 
   @override
-  String supportCallUs(String phone) {
-    return 'Urgent? Call $phone';
-  }
+  String get supportCallUs => 'Urgent? Call customer service';
 
   @override
   String get supportCategoryLostParcel => 'Parcel lost or not received';
@@ -3605,4 +3603,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pasteLinkSent => 'no address: link to customer';
+
+  @override
+  String get supportSubtitle => 'The Tara team answers you here';
+
+  @override
+  String get askSubtitle => 'To the recipient, by a link';
+
+  @override
+  String get askClientName => 'Customer name';
+
+  @override
+  String get accountDataTitle => 'My account and my data';
+
+  @override
+  String get accountDataSubtitle => 'Download or delete';
+
+  @override
+  String get callSupport => 'Call customer service';
+
+  @override
+  String get walletThisWeek => 'This week';
+
+  @override
+  String walletWeekCollected(String amount) {
+    return '$amount collected';
+  }
 }

@@ -418,3 +418,77 @@ class TaraLink extends StatelessWidget {
     );
   }
 }
+
+/// Vert de WhatsApp (bouton « Envoyer par WhatsApp » de la maquette Demander l'adresse).
+const whatsAppGreen = Color(0xFF25D366);
+
+/// « Envoyer par WhatsApp » : bouton vert de WhatsApp, son logo en blanc. Pendant l'envoi,
+/// une icône tourne et le bouton ne réagit plus.
+class WhatsAppButton extends StatelessWidget {
+  const WhatsAppButton({super.key, required this.label, required this.onPressed, this.loading = false});
+
+  final String label;
+  final VoidCallback? onPressed;
+  final bool loading;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onPressed != null && !loading;
+    const white = Color(0xFFFFFFFF);
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      label: label,
+      excludeSemantics: true,
+      child: Squish(
+        enabled: enabled,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: enabled
+              ? () {
+                  HapticFeedback.selectionClick();
+                  onPressed!();
+                }
+              : null,
+          child: AnimatedOpacity(
+            duration: const Duration(milliseconds: 160),
+            opacity: onPressed == null ? .5 : 1,
+            child: Container(
+              height: 54,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                color: whatsAppGreen,
+                borderRadius: BorderRadius.circular(18),
+                boxShadow: const [BoxShadow(color: Color(0x4025D366), blurRadius: 18, offset: Offset(0, 8))],
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (loading)
+                    const Spin(
+                      period: Duration(milliseconds: 900),
+                      child: TaraIcon(TaraIcons.refresh, size: 18, strokeWidth: 2.2, color: white),
+                    )
+                  else
+                    const TaraIcon(TaraIcons.whatsapp, size: 20, filled: true, color: white),
+                  const SizedBox(width: 8),
+                  // Texte réduit plutôt que coupé sur un petit écran.
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        style: TaraText.button.copyWith(color: white, fontSize: 14, fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

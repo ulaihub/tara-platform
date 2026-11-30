@@ -554,7 +554,7 @@
   "supportIntro": "A problem with a job, your earnings or the app? Write to us: the Tara team answers here and you are notified of its reply.",
   "supportNewRequest": "New request",
   "supportEmpty": "No requests yet.",
-  "supportCallUs": "Urgent? Call {phone}",
+  "supportCallUs": "Urgent? Call customer service",
   "supportCategoryPayment": "Earnings, balance or withdrawal",
   "supportCategoryLostParcel": "Lost parcel",
   "supportCategoryDamagedParcel": "Damaged parcel",
@@ -828,5 +828,6 @@
   "docRejectedBecause": "Rejected · {reason}",
   "sendAgainShort": "Retake",
   "payWith": "Pay with",
-  "docSentChecking": "Sent · being checked"
+  "docSentChecking": "Sent · being checked",
+  "supportSubtitle": "The Tara team answers you here"
 }

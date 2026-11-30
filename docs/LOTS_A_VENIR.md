@@ -31,6 +31,9 @@ Déroulé commun à chaque lot :
   envoyer, Colis en attente) : PR 98. Choix du porteur dans `DECISIONS.md` (écran à part pour
   les colis en attente, lien de 72 h, texte du paiement d'un colis qui attend son point, « Qui
   paie » gardé) ; écarts gardés dans `INVENTAIRE.md`.
+- App expéditeur, portefeuille, demander l'adresse, supprimer le compte, service client (commun
+  avec le livreur) : PR 99. Choix du porteur et textes validés du solde restant dans
+  `DECISIONS.md` ; écarts gardés dans `INVENTAIRE.md`.
 
 Utile pour les lots suivants (appris au lot C) :
 
@@ -52,49 +55,38 @@ Utile pour les lots suivants (appris à l'envoi en masse) :
 - Images des maquettes sous Windows : si Playwright ne télécharge pas Chromium, lancer
   `photo.cjs` avec Edge (`chromium.launch({ channel: 'msedge' })`).
 
----
+Utile pour les lots suivants (appris à la PR 99) :
 
-## 1. App expéditeur : portefeuille, demander l'adresse, supprimer le compte, service client
-
-Envoi en masse fait (PR 98). Les 4 écrans restants ont été **comparés le 30/11** : écarts
-détaillés dans `docs/design/maquettes/INVENTAIRE.md` (« Expéditeur, comparés le 30/11 »). Même
-méthode que l'envoi en masse ; réutiliser `TitleBar`, `BoxedField`, `components/money.dart`.
-
-| Écran              | Maquette                  | Code (`apps/client/lib/features/`)  | Capture actuelle      |
-| ------------------ | ------------------------- | ----------------------------------- | --------------------- |
-| Portefeuille       | `Portefeuille`            | `wallet/wallet_screen.dart`         | `09_portefeuille`     |
-| Demander l'adresse | `Client-Demander-Adresse` | `home/ask_address_screen.dart`      | `10_demander_adresse` |
-| Supprimer le compte | `Client-Supprimer-Compte` | `profile/delete_account_screen.dart` | `06_supprimer_compte` |
-| Service client     | `Client-Support`          | `tara_ui/components/support_flow.dart` | `17_service_client` |
-
-- **Supprimer le compte** : même question d'argent que la fermeture du compte livreur (solde
-  sous le minimum de retrait de 30 000 F). Décision du 30/11 : aucune règle nouvelle ; seul le
-  texte peut changer (« utilisez-les pour vos livraisons, ou appelez le service client »), à
-  faire valider par le porteur avant de coder.
-- **Portefeuille** : la tuile « Cette semaine » (total encaissé, évolution en %, courbe)
-  demande peut-être une donnée que l'app n'a pas : vérifier `GET /wallet` avant de promettre
-  le pourcentage ; sinon demander au porteur.
-- **Service client** : écran commun avec le livreur (`Livreur-Support`) : les faire ensemble.
-- Captures sous Linux (`tools/design/captures-linux.sh client <fichiers de test>`).
+- Une feuille du bas n'apparaît pas dans la capture `capture` (posée sous le MaterialApp) :
+  capturer `find.byType(Navigator).first`, qui prend tout l'écran, feuille comprise.
+- Une feuille qui doit suivre l'état de l'écran : `ValueNotifier` incrémenté dans un
+  `setState` redéfini (voir `wallet_screen.dart`, `_openSheet`).
+- Numéro du service client dans les tests de l'expéditeur : `supportPhoneConfig`
+  (`test/helpers/fake_config.dart`). Demandes d'exemple : `sampleTicket` (`tara_test`).
+- Montants : l'espace avant « F » est insécable (` `) ; une espace normale fait échouer
+  les tests qui cherchent le texte exact.
 
 ---
 
-## 1 bis. App livreur : Fermer le compte, Gain, Noter (écarts relevés au lot C)
+## 1. App livreur : Fermer le compte, Gain, Noter (écarts relevés au lot C)
 
 Écarts détaillés dans `INVENTAIRE.md` (section « comparés au lot C »). Même méthode que les lots
-A, B, C ; captures sous Linux (`tools/design/captures-linux.sh`).
+A, B, C et que la PR 99 ; captures sous Linux (`tools/design/captures-linux.sh`).
 
 - **Fermer le compte** (`account/close_account_screen.dart`, capture `16_fermer_compte`) : 3
   contrôles cochés puis l'encadré « pièces effacées ». Solde sous le minimum de retrait : décision
   du 30/11 (`DECISIONS.md`), aucune règle d'argent nouvelle, réglé plus tard par un autre
-  agrégateur. Seul le texte change : ne plus dire « retirez-les d'abord » quand le solde est
-  sous le minimum ; proposer « appelez le service client » (à faire valider par le porteur).
+  agrégateur. **Texte validé par le porteur le 30/11** : quand le solde est sous le minimum, ne
+  plus dire « retirez-les d'abord » mais « appelez le service client pour les récupérer ».
+  Modèle : l'écran Supprimer le compte de l'expéditeur (PR 99, `deleteAccountSmallBalance` et
+  le lien « Appeler le service client » sous l'encadré, numéro tiré de la configuration).
 - **Gain** (`home/course_done_screen.dart`, `17_course_livree`) : détail course + prime
   d'approche, phrase de l'objectif du jour ; textes seulement.
 - **Noter** : écran absent. Le faire seulement si le porteur le veut : les pastilles (Colis prêt
   à temps…) demandent d'étendre `POST /rider/orders/:id/rating` (aujourd'hui `{score}` seul),
   donc `docs/API.md` et `openapi.json`.
-- **Support** : à faire avec l'expéditeur (écran commun `tara_ui`).
+- **Support** : fait à la PR 99 avec l'expéditeur (écran commun `tara_ui`, capture
+  `18_service_client`).
 
 ---
 
@@ -128,10 +120,19 @@ A, B, C ; captures sous Linux (`tools/design/captures-linux.sh`).
   serveur et l'adresse de notification ; premier essai réel de 100 F (`docs/DEPLOIEMENT.md`).
 - **WhatsApp (Meta)** : le porteur doit d'abord faire vérifier son compte Meta (SMS non reçu) ;
   ensuite brancher le webhook en suivant `docs/DEPLOIEMENT.md`.
-- **Capture « 02 code » instable** (relevé à la PR 98) : sous Linux, une à quatre variantes de
-  `screens_onboarding_golden_test.dart` « 02 code » diffèrent de moins de 1 % d'un lancement à
-  l'autre (déjà sur `main`). Sans doute l'animation du liquide de « Lecture automatique » : figer
-  l'animation dans le test, puis refaire les captures sous Linux.
+- **Capture « 02 code » instable** (relevé à la PR 98, cause trouvée à la PR 99) : sous Linux,
+  une à quatre variantes de `screens_onboarding_golden_test.dart` « 02 code » diffèrent de moins
+  de 1 % d'un lancement à l'autre (déjà sur `main`). Cause : dans
+  `apps/client/lib/features/auth/code_screen.dart`, le compte à rebours « Renvoyer dans 0:41 »
+  se calcule avec `DateTime.now()` (heure réelle de la machine) alors que le test avance un
+  temps simulé : la capture montre 0:42, 0:41 ou 0:40 selon la vitesse de la machine.
+  **Aucun effet pour les utilisateurs** (sur un téléphone, le temps réel est le bon) ; seul
+  inconvénient : un faux échec à chaque lancement des tests, qui peut cacher un vrai problème
+  sur cet écran. Correction (petite, sans changer l'écran) : remplacer `DateTime.now()` par
+  `clock.now()` (paquet `clock`, déjà dans `pubspec.lock`, à déclarer dans `pubspec.yaml`),
+  que les tests Flutter font avancer avec le temps simulé ; puis refaire les captures
+  `02_code` sous Linux (elles montreront 0:39) et vérifier deux lancements de suite. Même
+  vérification dans l'app livreur (`apps/rider/lib/features/auth/code_screen.dart`).
 - **GitHub Actions** : crédit épuisé, la CI ne démarre plus ; à recharger par le porteur. En
   attendant, lancer les tests en local avant chaque fusion.
 - **Lecture automatique du SMS** (tâche ouverte) : vérifier sur un vrai téléphone, après

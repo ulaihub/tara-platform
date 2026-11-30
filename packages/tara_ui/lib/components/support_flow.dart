@@ -13,6 +13,7 @@ import 'buttons.dart';
 import 'glass.dart';
 import 'inputs.dart';
 import 'layout.dart';
+import 'title_bar.dart';
 
 /// Libellés du service client, traduits par chaque app.
 class SupportStrings {
@@ -20,6 +21,7 @@ class SupportStrings {
     required this.back,
     required this.retry,
     required this.title,
+    required this.subtitle,
     required this.intro,
     required this.newRequest,
     required this.empty,
@@ -41,18 +43,22 @@ class SupportStrings {
     required this.newAnswer,
     required this.waitingNote,
     required this.when,
+    required this.day,
     required this.errorText,
   });
 
   final String back;
   final String retry;
   final String title;
+
+  /// Sous le titre : « L'équipe Tara vous répond ici ».
+  final String subtitle;
   final String intro;
   final String newRequest;
   final String empty;
 
-  /// « Urgent ? Appelez le … » (numéro déjà mis en forme).
-  final String Function(String phone) callUs;
+  /// « Urgent ? Appelez le service client », en bas de la liste.
+  final String callUs;
   final String Function(SupportCategory category) category;
   final String Function(SupportStatus status) status;
   final String newTitle;
@@ -77,6 +83,9 @@ class SupportStrings {
   /// Date et heure lisibles (« 12 nov., 14:05 »).
   final String Function(DateTime at) when;
 
+  /// Jour seul, sous une demande de la liste (« 14 nov. »).
+  final String Function(DateTime at) day;
+
   /// Message d'une erreur (celui du serveur, ou réseau).
   final String Function(Object error) errorText;
 }
@@ -88,22 +97,6 @@ const _blobs = [
 
 const _subjectMin = 3;
 const _messageMin = 2;
-
-Widget _header(BuildContext context, {required String back, required VoidCallback onBack, required String title}) {
-  final c = TaraColors.of(context);
-  return Row(
-    children: [
-      GlassIconButton(icon: TaraIcons.chevronLeft, label: back, onPressed: onBack),
-      const SizedBox(width: 12),
-      Expanded(
-        child: Semantics(
-          header: true,
-          child: Text(title, style: TaraText.titleForm.copyWith(color: c.textPrimary)),
-        ),
-      ),
-    ],
-  );
-}
 
 /// Aide et service client : les demandes de l'utilisateur (une réponse de Tara est
 /// signalée), une nouvelle demande, et le numéro à appeler en cas d'urgence.
@@ -199,91 +192,219 @@ class _SupportHomeScreenState extends State<SupportHomeScreen> {
   Widget build(BuildContext context) {
     final s = widget.strings;
     final c = TaraColors.of(context);
+    final phone = widget.supportPhone;
+    final onCall = widget.onCall;
     return TaraScreen(
       blobs: _blobs,
-      child: ScrollWithFooter(
-        horizontal: 20,
-        top: 8,
-        content: [
-          _header(context, back: s.back, onBack: widget.onBack, title: s.title),
+      child: Column(
+        children: [
+          TitleBar(title: s.title, subtitle: s.subtitle, backLabel: s.back, onBack: widget.onBack),
+          Expanded(
+            child: CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+                  sliver: SliverList.list(
+                    children: [
+                      Text(s.intro, style: TaraText.label.copyWith(color: c.textSecondary, height: 1.5)),
+                      const SizedBox(height: 12),
+                      // Maquette : la nouvelle demande en grand bouton, en haut de la liste.
+                      PrimaryButton(label: s.newRequest, height: 54, strong: true, onPressed: () => unawaited(_new())),
+                      const SizedBox(height: 12),
+                      FutureBuilder<List<SupportTicket>>(future: _tickets, builder: _list),
+                    ],
+                  ),
+                ),
+                // « Urgent ? Appelez le service client » : tout en bas, même avec peu de demandes.
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: phone != null && onCall != null
+                        ? Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 8, 20, 8),
+                            child: _CallLink(label: s.callUs, phone: phone, onPressed: onCall),
+                          )
+                        : const SizedBox(height: 16),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _list(BuildContext context, AsyncSnapshot<List<SupportTicket>> snapshot) {
+    final s = widget.strings;
+    final c = TaraColors.of(context);
+    if (snapshot.hasError) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(s.errorText(snapshot.error!), style: TaraText.label.copyWith(color: c.dangerText)),
+          const SizedBox(height: 8),
+          TaraLink(label: s.retry, onPressed: _reload),
+        ],
+      );
+    }
+    final tickets = snapshot.data;
+    if (tickets == null) {
+      return const Center(
+        child: Padding(padding: EdgeInsets.all(24), child: GooLoader(compact: true)),
+      );
+    }
+    if (tickets.isEmpty) {
+      return GlassCard(
+        radius: 22,
+        shadow: false,
+        padding: const EdgeInsets.all(18),
+        child: Row(
+          children: [
+            const IconTile(icon: TaraIcons.headset),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(s.empty, style: TaraText.label.copyWith(color: c.textSecondary)),
+            ),
+          ],
+        ),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final ticket in tickets) ...[
+          _TicketCard(ticket: ticket, strings: s, onTap: () => unawaited(_open(ticket))),
           const SizedBox(height: 10),
-          Text(s.intro, style: TaraText.body.copyWith(color: c.textSecondary)),
-          if (widget.supportPhone case final phone? when widget.onCall != null) ...[
-            const SizedBox(height: 12),
-            TintBox(
+        ],
+      ],
+    );
+  }
+}
+
+/// Une demande de la liste (maquette) : titre, motif et jour, pastille de l'état, et
+/// « ● Réponse » quand l'équipe a répondu.
+class _TicketCard extends StatelessWidget {
+  const _TicketCard({required this.ticket, required this.strings, required this.onTap});
+
+  final SupportTicket ticket;
+  final SupportStrings strings;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = strings;
+    final c = TaraColors.of(context);
+    final answered = ticket.answered && ticket.status.acceptsReplies;
+    final (chipBg, chipInk) = switch (ticket.status) {
+      SupportStatus.resolved => (c.successTintBg, c.success),
+      SupportStatus.closed => (c.textPrimary.withValues(alpha: .08), c.textSecondary),
+      SupportStatus.open || SupportStatus.inProgress => (c.accentTintBg, c.accentText),
+    };
+    final small = TaraText.small.copyWith(fontSize: 11, fontWeight: FontWeight.w800);
+    return Semantics(
+      button: true,
+      child: Squish(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: GlassCard(
+            radius: 22,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: MergeSemantics(
               child: Row(
                 children: [
-                  TaraIcon(TaraIcons.phone, size: 18, color: c.accentText),
-                  const SizedBox(width: 10),
                   Expanded(
-                    child: TaraLink(label: s.callUs(phone), onPressed: widget.onCall),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          ticket.subject,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TaraText.text.copyWith(color: c.textPrimary, fontWeight: FontWeight.w700),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '${s.category(ticket.category)} · ${s.day(ticket.updatedAt.toLocal())}',
+                          style: TaraText.small.copyWith(color: c.textSecondary),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                        decoration: BoxDecoration(color: chipBg, borderRadius: BorderRadius.circular(999)),
+                        child: Text(s.status(ticket.status), style: small.copyWith(color: chipInk)),
+                      ),
+                      if (answered) ...[
+                        const SizedBox(height: 4),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 6,
+                              height: 6,
+                              decoration: BoxDecoration(color: c.accentText, shape: BoxShape.circle),
+                            ),
+                            const SizedBox(width: 4),
+                            Text(s.newAnswer, style: small.copyWith(color: c.accentText)),
+                          ],
+                        ),
+                      ],
+                    ],
                   ),
                 ],
               ),
             ),
-          ],
-          const SizedBox(height: 18),
-          FutureBuilder<List<SupportTicket>>(
-            future: _tickets,
-            builder: (context, snapshot) {
-              if (snapshot.hasError) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(s.errorText(snapshot.error!), style: TaraText.label.copyWith(color: c.dangerText)),
-                    const SizedBox(height: 8),
-                    TaraLink(label: s.retry, onPressed: _reload),
-                  ],
-                );
-              }
-              final tickets = snapshot.data;
-              if (tickets == null) {
-                return const Center(
-                  child: Padding(padding: EdgeInsets.all(24), child: CircularProgressIndicator()),
-                );
-              }
-              if (tickets.isEmpty) {
-                return GlassCard(
-                  radius: 22,
-                  shadow: false,
-                  padding: const EdgeInsets.all(18),
-                  child: Row(
-                    children: [
-                      const IconTile(icon: TaraIcons.headset),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(s.empty, style: TaraText.label.copyWith(color: c.textSecondary)),
-                      ),
-                    ],
-                  ),
-                );
-              }
-              return GlassCard(
-                radius: 22,
-                shadow: false,
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                child: Column(
-                  children: [
-                    for (final ticket in tickets)
-                      ListRow(
-                        leading: IconTile(
-                          icon: TaraIcons.message,
-                          tone: ticket.answered && ticket.status.acceptsReplies ? TintTone.success : TintTone.accent,
-                        ),
-                        title: ticket.subject,
-                        subtitle: '${ticket.reference} · ${s.status(ticket.status)} · ${s.when(ticket.updatedAt)}',
-                        trailing: ticket.answered && ticket.status.acceptsReplies
-                            ? InfoPill(label: s.newAnswer, tone: TintTone.success)
-                            : TaraIcon(TaraIcons.chevronRight, size: 18, color: c.textTertiary),
-                        onTap: () => unawaited(_open(ticket)),
-                      ),
-                  ],
-                ),
-              );
-            },
           ),
-        ],
-        footer: PrimaryButton(label: s.newRequest, icon: TaraIcons.message, onPressed: () => unawaited(_new())),
+        ),
+      ),
+    );
+  }
+}
+
+/// Lien d'appel du bas de la liste : icône du téléphone et texte de la marque.
+class _CallLink extends StatelessWidget {
+  const _CallLink({required this.label, required this.phone, required this.onPressed});
+
+  final String label;
+
+  /// Numéro mis en forme, lu par le lecteur d'écran.
+  final String phone;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = TaraColors.of(context);
+    return Semantics(
+      link: true,
+      label: '$label, $phone',
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onPressed,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TaraIcon(TaraIcons.phone, size: 18, color: c.accentText),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  label,
+                  style: TaraText.label.copyWith(color: c.accentText, fontWeight: FontWeight.w800),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -367,54 +488,79 @@ class _SupportNewScreenState extends State<SupportNewScreen> {
     final c = TaraColors.of(context);
     return TaraScreen(
       blobs: _blobs,
-      child: ScrollWithFooter(
-        horizontal: 20,
-        top: 8,
-        content: [
-          _header(context, back: s.back, onBack: widget.onBack, title: s.newTitle),
-          if (widget.orderReference case final reference?) ...[
-            const SizedBox(height: 12),
-            InfoPill(label: s.orderLine(reference), icon: TaraIcons.package, tone: TintTone.accent),
-          ],
-          const SizedBox(height: 18),
-          Text(s.reasonLabel, style: TaraText.label.copyWith(color: c.textSecondary)),
-          const SizedBox(height: 8),
-          ChoiceChips<SupportCategory>(
-            options: [for (final category in widget.categories) ChoiceOption(category, s.category(category))],
-            selected: _category,
-            onSelected: (category) => setState(() => _category = category),
+      child: Column(
+        children: [
+          TitleBar(title: s.newTitle, subtitle: s.subtitle, backLabel: s.back, onBack: widget.onBack),
+          Expanded(
+            child: ScrollWithFooter(
+              horizontal: 20,
+              top: 14,
+              content: [
+                // Maquette : la commande liée en carte, en tête du formulaire.
+                if (widget.orderReference case final reference?) ...[
+                  GlassCard(
+                    radius: 22,
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                    child: Row(
+                      children: [
+                        TaraIcon(TaraIcons.package, size: 18, color: c.accentText),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            s.orderLine(reference),
+                            style: TaraText.label.copyWith(color: c.textPrimary, fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                Text(
+                  s.reasonLabel,
+                  style: TaraText.label.copyWith(color: c.textPrimary, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 8),
+                ChoiceChips<SupportCategory>(
+                  options: [for (final category in widget.categories) ChoiceOption(category, s.category(category))],
+                  selected: _category,
+                  onSelected: (category) => setState(() => _category = category),
+                ),
+                const SizedBox(height: 12),
+                BoxedField(
+                  label: s.subjectLabel,
+                  hint: s.subjectHint,
+                  controller: _subject,
+                  maxLength: 120,
+                  textCapitalization: TextCapitalization.sentences,
+                  textInputAction: TextInputAction.next,
+                ),
+                const SizedBox(height: 10),
+                BoxedField(
+                  label: s.messageLabel,
+                  hint: s.messageHint,
+                  controller: _message,
+                  minLines: 3,
+                  maxLines: 8,
+                  maxLength: 2000,
+                  keyboardType: TextInputType.multiline,
+                  textCapitalization: TextCapitalization.sentences,
+                  valueStyle: TaraText.body.copyWith(color: c.textPrimary, height: 1.45),
+                ),
+                if (_error case final error?) ...[
+                  const SizedBox(height: 10),
+                  Text(error, style: TaraText.label.copyWith(color: c.dangerText)),
+                ],
+              ],
+              footer: PrimaryButton(
+                label: s.send,
+                icon: TaraIcons.send,
+                loading: _sending,
+                onPressed: _ready ? () => unawaited(_send()) : null,
+              ),
+            ),
           ),
-          const SizedBox(height: 16),
-          TaraTextField(
-            label: s.subjectLabel,
-            hint: s.subjectHint,
-            controller: _subject,
-            maxLength: 120,
-            textCapitalization: TextCapitalization.sentences,
-            textInputAction: TextInputAction.next,
-          ),
-          const SizedBox(height: 14),
-          TaraTextField(
-            label: s.messageLabel,
-            hint: s.messageHint,
-            controller: _message,
-            minLines: 4,
-            maxLines: 8,
-            maxLength: 2000,
-            keyboardType: TextInputType.multiline,
-            textCapitalization: TextCapitalization.sentences,
-          ),
-          if (_error case final error?) ...[
-            const SizedBox(height: 10),
-            Text(error, style: TaraText.label.copyWith(color: c.dangerText)),
-          ],
         ],
-        footer: PrimaryButton(
-          label: s.send,
-          icon: TaraIcons.send,
-          loading: _sending,
-          onPressed: _ready ? () => unawaited(_send()) : null,
-        ),
       ),
     );
   }
@@ -503,76 +649,84 @@ class _SupportThreadScreenState extends State<SupportThreadScreen> {
   @override
   Widget build(BuildContext context) {
     final s = widget.strings;
-    final c = TaraColors.of(context);
     final ticket = _ticket;
     final waiting = ticket.status.acceptsReplies && !ticket.answered;
     return TaraScreen(
       blobs: _blobs,
-      child: ScrollWithFooter(
-        horizontal: 20,
-        top: 8,
-        content: [
-          _header(context, back: s.back, onBack: widget.onBack, title: ticket.subject),
-          const SizedBox(height: 8),
-          Text(
-            [
+      child: Column(
+        children: [
+          TitleBar(
+            title: ticket.subject,
+            subtitle: [
               ticket.reference,
               s.status(ticket.status),
               if (ticket.orderReference case final reference?) s.orderLine(reference),
             ].join(' · '),
-            style: TaraText.label.copyWith(color: c.textSecondary),
+            backLabel: s.back,
+            onBack: widget.onBack,
           ),
-          const SizedBox(height: 16),
-          for (final message in ticket.messages) ...[
-            Align(
-              alignment: message.fromTara ? Alignment.centerLeft : Alignment.centerRight,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 320),
-                child: message.fromTara
-                    ? GlassCard(
-                        radius: 18,
-                        shadow: false,
-                        padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-                        child: _Bubble(title: s.fromTara, message: message, when: s.when, accent: true),
-                      )
-                    : TintBox(
-                        radius: 18,
-                        padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-                        child: _Bubble(title: null, message: message, when: s.when, accent: false),
-                      ),
-              ),
-            ),
-            const SizedBox(height: 10),
-          ],
-          if (waiting) ...[
-            const SizedBox(height: 4),
-            Text(s.waitingNote, style: TaraText.small.copyWith(color: c.textTertiary)),
-          ],
-          if (!ticket.status.acceptsReplies) ...[
-            const SizedBox(height: 8),
-            InfoNote(text: s.closedNote, icon: TaraIcons.alertCircle),
-          ],
-          if (_error case final error?) ...[
-            const SizedBox(height: 10),
-            Text(error, style: TaraText.label.copyWith(color: c.dangerText)),
-          ],
+          Expanded(child: _thread(context, ticket, waiting)),
         ],
-        footer: ticket.status.acceptsReplies
-            ? TaraTextField(
-                hint: s.replyHint,
-                controller: _reply,
-                maxLines: 4,
-                maxLength: 2000,
-                keyboardType: TextInputType.multiline,
-                textCapitalization: TextCapitalization.sentences,
-                trailing: _SendButton(
-                  label: s.replySend,
-                  busy: _sending,
-                  onPressed: _sending || _reply.text.trim().length < _messageMin ? null : () => unawaited(_send()),
-                ),
-              )
-            : const SizedBox.shrink(),
       ),
+    );
+  }
+
+  Widget _thread(BuildContext context, SupportTicket ticket, bool waiting) {
+    final s = widget.strings;
+    final c = TaraColors.of(context);
+    return ScrollWithFooter(
+      horizontal: 20,
+      top: 14,
+      content: [
+        for (final message in ticket.messages) ...[
+          Align(
+            alignment: message.fromTara ? Alignment.centerLeft : Alignment.centerRight,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 320),
+              child: message.fromTara
+                  ? GlassCard(
+                      radius: 18,
+                      shadow: false,
+                      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+                      child: _Bubble(title: s.fromTara, message: message, when: s.when, accent: true),
+                    )
+                  : TintBox(
+                      radius: 18,
+                      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+                      child: _Bubble(title: null, message: message, when: s.when, accent: false),
+                    ),
+            ),
+          ),
+          const SizedBox(height: 10),
+        ],
+        if (waiting) ...[
+          const SizedBox(height: 4),
+          Text(s.waitingNote, style: TaraText.small.copyWith(color: c.textTertiary)),
+        ],
+        if (!ticket.status.acceptsReplies) ...[
+          const SizedBox(height: 8),
+          InfoNote(text: s.closedNote, icon: TaraIcons.alertCircle),
+        ],
+        if (_error case final error?) ...[
+          const SizedBox(height: 10),
+          Text(error, style: TaraText.label.copyWith(color: c.dangerText)),
+        ],
+      ],
+      footer: ticket.status.acceptsReplies
+          ? TaraTextField(
+              hint: s.replyHint,
+              controller: _reply,
+              maxLines: 4,
+              maxLength: 2000,
+              keyboardType: TextInputType.multiline,
+              textCapitalization: TextCapitalization.sentences,
+              trailing: _SendButton(
+                label: s.replySend,
+                busy: _sending,
+                onPressed: _sending || _reply.text.trim().length < _messageMin ? null : () => unawaited(_send()),
+              ),
+            )
+          : const SizedBox.shrink(),
     );
   }
 }

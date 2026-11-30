@@ -29,6 +29,7 @@ SupportStrings supportStrings(BuildContext context) {
     back: l.back,
     retry: l.retry,
     title: l.supportTitle,
+    subtitle: l.supportSubtitle,
     intro: l.supportIntro,
     newRequest: l.supportNewRequest,
     empty: l.supportEmpty,
@@ -62,6 +63,7 @@ SupportStrings supportStrings(BuildContext context) {
     newAnswer: l.supportNewAnswer,
     waitingNote: l.supportWaitingNote,
     when: when.format,
+    day: DateFormat('d MMM', l.localeName).format,
     errorText: (error) => errorMessage(context, error),
   );
 }

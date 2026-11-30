@@ -13,6 +13,7 @@ import 'package:tara_ui/components/pin_flow.dart';
 import 'helpers/fake_client_api.dart';
 import 'helpers/harness.dart';
 import 'screens_home_golden_test.dart' show homeNow, person, shopOwner;
+import 'screens_inbox_activity_golden_test.dart' show weekActivity;
 import 'screens_new_order_golden_test.dart' show storeWithMobileMoneyFee;
 
 WalletLine line(String id, String kind, int amount, {String? reference, int minutes = 0}) => WalletLine(
@@ -24,7 +25,7 @@ WalletLine line(String id, String kind, int amount, {String? reference, int minu
   orderReference: reference,
 );
 
-/// Boutique d'Awa : 128 500 F à recevoir, offre Pro (reversement immédiat), solde Tara 3 500 F.
+/// Boutique d'Awa : 128 500\u00a0F à recevoir, offre Pro (reversement immédiat), solde Tara 3 500\u00a0F.
 FakeClientApi walletApi({String plan = 'PRO', int shopBalance = 128500}) => FakeClientApi()
   ..wallet0 = Wallet(
     customerBalance: 3500,
@@ -35,6 +36,8 @@ FakeClientApi walletApi({String plan = 'PRO', int shopBalance = 128500}) => Fake
     plan: plan,
     payoutPhone: '+237677123456',
   )
+  // « Cette semaine » : 386 500\u00a0F encaissés, +8 % (donnée du serveur).
+  ..activity['week'] = weekActivity()
   ..lines['merchant'] = [
     line('1', 'COD_COLLECTED', 12250, reference: 'TR-48211'),
     line('2', 'COD_COLLECTED', 9800, reference: 'TR-48212', minutes: 35),
@@ -63,6 +66,7 @@ Widget wallet(
   List<(Uint8List, String)>? shared,
   MemoryKeyValueStore? store,
   bool shown = false,
+  bool back = false,
 }) => ProviderScope(
   overrides: [
     keyValueStoreProvider.overrideWithValue(store ?? MemoryKeyValueStore()),
@@ -78,8 +82,15 @@ Widget wallet(
       return visibility;
     }),
   ],
-  child: WalletScreen(me: me, onBack: () {}, now: () => homeNow),
+  // Onglet de l'app (sans retour) ; [back] : ouvert depuis « Supprimer le compte ».
+  child: WalletScreen(me: me, onBack: back ? () {} : null, now: () => homeNow),
 );
+
+/// « Recevoir » (boutique) : la feuille des ventes à recevoir.
+Future<void> openReceive(WidgetTester tester) async {
+  await tester.tap(find.text('Recevoir'));
+  await settle(tester);
+}
 
 void main() {
   setUpAll(loadAppFonts);
@@ -119,8 +130,12 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await settle(tester);
     expect(api.topUps, [(10000, '699112233', 'MTN')]);
-    expect(find.textContaining('10\u00a0000 F'), findsWidgets);
-    await expectLater(capture, matchesGoldenFile('goldens/09_portefeuille/recharge_${variant.name}.png'));
+    expect(find.textContaining('10\u00a0000\u00a0F'), findsWidgets);
+    // La feuille ouverte par « Recharger » : tout l'écran, feuille comprise.
+    await expectLater(
+      find.byType(Navigator).first,
+      matchesGoldenFile('goldens/09_portefeuille/recharge_${variant.name}.png'),
+    );
   });
 
   testWidgets('recharge validée : solde relu, son de pièce, message', (tester) async {
@@ -142,7 +157,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Recharger'));
     await settle(tester);
-    // 5 000 F crédités, 320 F de frais Mobile Money (6 %) en plus.
+    // 5 000\u00a0F crédités, 320\u00a0F de frais Mobile Money (6 %) en plus.
     expect(find.text('+ 320\u00a0F de frais Mobile Money (frais de l’opérateur).'), findsOneWidget);
     await tester.tap(find.text('Payer 5\u00a0320\u00a0F'));
     await tester.pump(const Duration(seconds: 1));
@@ -214,6 +229,7 @@ void main() {
     );
     await pumpVariant(tester, Variant.matrix.first, wallet(api));
     await settle(tester);
+    await openReceive(tester);
     expect(
       find.text(
         'Reversement et retrait gratuits dès 50\u00a0000\u00a0F ; en dessous, 2,5\u00a0% de frais Mobile Money retenus.',
@@ -236,6 +252,7 @@ void main() {
     );
     await pumpVariant(tester, Variant.matrix.first, wallet(api));
     await settle(tester);
+    await openReceive(tester);
     expect(
       find.text(
         'Reversement et retrait gratuits dès 50\u00a0000\u00a0F ; en dessous, 1,25\u00a0% de frais Mobile Money retenus.',
@@ -248,6 +265,7 @@ void main() {
     final api = walletApi(plan: 'FREE', shopBalance: 300);
     await pumpVariant(tester, Variant.matrix.first, wallet(api, shown: true));
     await settle(tester);
+    await openReceive(tester);
     await tester.tap(find.text('Recevoir 300\u00a0F maintenant'));
     await settle(tester);
     // Confirmé par le code secret.
@@ -257,7 +275,7 @@ void main() {
     expect(api.proofs.single?.pin, '2580');
   });
 
-  testWidgets('petit solde Tara : retiré en entier, même sous 500 F', (tester) async {
+  testWidgets('petit solde Tara : retiré en entier, même sous 500\u00a0F', (tester) async {
     final api = walletApi();
     api.wallet0 = const Wallet(customerBalance: 300, merchantBalance: null, payoutSchedule: null);
     await pumpVariant(tester, Variant.matrix.first, wallet(api, me: person));
@@ -288,19 +306,29 @@ void main() {
     );
     await pumpVariant(tester, Variant.matrix.first, wallet(api, shown: true), surface: const Size(390, 1400));
     await settle(tester);
-    // 1 100 F : rien n'échoue le soir, les ventes attendent d'atteindre 30 000 F.
+    // 1 100\u00a0F : rien n'échoue le soir, les ventes attendent d'atteindre 30 000\u00a0F.
+    await openReceive(tester);
     expect(find.textContaining('Mobile Money n’envoie pas moins de 30\u00a0000'), findsOneWidget);
     expect(find.textContaining('maintenant'), findsNothing);
-    // Solde Tara de 3 500 F : pas de bouton Retirer, il sert aux livraisons.
-    expect(find.text('Retirer'), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+
+    // Solde Tara de 3 500\u00a0F : « Retirer » n'ouvre pas le retrait, la feuille dit pourquoi
+    // (il sert aux livraisons), sans demander le code secret.
+    await pumpVariant(tester, Variant.matrix.first, wallet(api, me: person));
+    await settle(tester);
+    await tester.tap(find.text('Retirer'));
+    await settle(tester);
+    expect(find.text('Pour voir votre solde'), findsNothing);
     expect(find.textContaining('Retrait vers Mobile Money possible à partir de 30\u00a0000'), findsOneWidget);
+    expect(find.textContaining('Tout votre solde'), findsNothing);
   });
 
   testWidgets('reversement immédiat avec l’offre Pro', (tester) async {
     final api = walletApi();
     await pumpVariant(tester, Variant.matrix.first, wallet(api, shown: true));
     await settle(tester);
-    await tester.tap(find.text('Recevoir 128\u00a0500 F maintenant'));
+    await openReceive(tester);
+    await tester.tap(find.text('Recevoir 128\u00a0500\u00a0F maintenant'));
     await settle(tester);
     await enterPin(tester, '2580');
     await settle(tester);
@@ -311,6 +339,7 @@ void main() {
   testWidgets('offre gratuite : reversement chaque jour, pas à la demande', (tester) async {
     await pumpVariant(tester, Variant.matrix.first, wallet(walletApi(plan: 'FREE')));
     await settle(tester);
+    await openReceive(tester);
     expect(find.textContaining('maintenant'), findsNothing);
     expect(find.textContaining('Reversées chaque jour à 18 h sur le +237'), findsOneWidget);
   });
@@ -318,6 +347,7 @@ void main() {
   testWidgets('frais d’échec dus : montant en rouge, règle expliquée', (tester) async {
     await pumpVariant(tester, Variant.matrix.first, wallet(walletApi(shopBalance: -750)));
     await settle(tester);
+    await openReceive(tester);
     expect(find.textContaining('Frais d’échec à régler : 750 F.'), findsOneWidget);
     expect(find.textContaining('maintenant'), findsNothing);
   });

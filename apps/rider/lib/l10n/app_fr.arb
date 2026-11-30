@@ -1210,14 +1210,7 @@
   "supportIntro": "Un souci avec une course, vos gains ou l’app ? Écrivez-nous : l’équipe Tara vous répond ici et vous êtes prévenu de sa réponse.",
   "supportNewRequest": "Nouvelle demande",
   "supportEmpty": "Aucune demande pour l’instant.",
-  "supportCallUs": "Urgent ? Appelez le {phone}",
-  "@supportCallUs": {
-    "placeholders": {
-      "phone": {
-        "type": "String"
-      }
-    }
-  },
+  "supportCallUs": "Urgent ? Appelez le service client",
   "supportCategoryPayment": "Gains, solde ou retrait",
   "supportCategoryLostParcel": "Colis perdu",
   "supportCategoryDamagedParcel": "Colis abîmé",
@@ -1974,5 +1967,6 @@
   },
   "sendAgainShort": "Reprendre",
   "payWith": "Payer avec",
-  "docSentChecking": "Envoyée · en vérification"
+  "docSentChecking": "Envoyée · en vérification",
+  "supportSubtitle": "L’équipe Tara vous répond ici"
 }

@@ -11,6 +11,7 @@ import 'package:tara_core/api/api_exception.dart';
 import 'package:tara_test/fake_pin.dart';
 
 import 'helpers/fake_client_api.dart';
+import 'helpers/fake_config.dart';
 import 'helpers/fake_legal_api.dart';
 import 'helpers/harness.dart';
 import 'screens_home_golden_test.dart' show person;
@@ -30,6 +31,14 @@ class _Auth extends AuthController {
 }
 
 const _empty = Wallet(customerBalance: 0, merchantBalance: null, payoutSchedule: null);
+
+/// 3 500 F restants, sous le minimum d'un envoi Mobile Money (30 000 F) : maquette.
+const _small = Wallet(
+  customerBalance: 3500,
+  merchantBalance: null,
+  payoutSchedule: null,
+  customerWithdrawalMinimum: 30000,
+);
 
 /// Profil de Paul (sans boutique) : copie des données partagée dans [shared].
 Widget _account(FakeClientApi api, {_Auth? auth, List<(String, String, Object?)>? shared}) => ProviderScope(
@@ -66,6 +75,21 @@ void main() {
   }
 
   for (final brightness in Brightness.values) {
+    goldenTest('supprimer mon compte : solde restant ${brightness.name}', (tester) async {
+      final api = FakeClientApi()..wallet0 = _small;
+      await pumpVariant(
+        tester,
+        Variant(brightness, ScreenSize.regular, 1),
+        ProviderScope(
+          overrides: [...overrides(api), supportPhoneConfig],
+          child: DeleteAccountScreen(me: person, onBack: () {}),
+        ),
+      );
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+      await expectLater(capture, matchesGoldenFile('goldens/06_supprimer_compte/solde_${brightness.name}.png'));
+    });
+
     goldenTest('supprimer mon compte ${brightness.name}', (tester) async {
       final api = FakeClientApi()..wallet0 = _empty;
       // Écran rendu seul : la capture ne voit pas les pages ouvertes par-dessus le profil.
@@ -107,6 +131,45 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Ouvrir mon portefeuille'), findsOneWidget);
+    await tester.tap(find.text('Supprimer avec mon code secret'), warnIfMissed: false);
+    await settle(tester);
+    expect(find.text('Code secret'), findsNothing);
+    expect(api.deletions, isEmpty);
+  });
+
+  testWidgets('supprimer mon compte : petit solde, texte validé et appel du service client', (tester) async {
+    final api = FakeClientApi()..wallet0 = _small;
+    final calls = <Uri>[];
+    await pumpVariant(
+      tester,
+      Variant.matrix.first,
+      ProviderScope(
+        overrides: [
+          ...overrides(
+            api,
+            launcher: (uri) async {
+              calls.add(uri);
+              return true;
+            },
+          ),
+          supportPhoneConfig,
+        ],
+        child: DeleteAccountScreen(me: person, onBack: () {}),
+      ),
+    );
+    await settle(tester);
+    // Décision du 30/11 : aucune règle nouvelle, seul le texte change.
+    expect(
+      find.text(
+        'Il vous reste 3 500 F chez Tara, moins que le plus petit envoi Mobile Money (30 000 F). '
+        'Utilisez-les pour vos livraisons, ou appelez le service client pour les récupérer.',
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Appeler le service client'));
+    await settle(tester);
+    expect(calls.single, Uri(scheme: 'tel', path: '+237233420000'));
+    // La suppression reste bloquée.
     await tester.tap(find.text('Supprimer avec mon code secret'), warnIfMissed: false);
     await settle(tester);
     expect(find.text('Code secret'), findsNothing);

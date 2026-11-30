@@ -8,6 +8,7 @@ import 'package:tara_test/fake_support.dart';
 import 'package:tara_ui/components/buttons.dart';
 import 'package:tara_ui/components/support_flow.dart';
 
+import 'helpers/fake_config.dart';
 import 'helpers/fake_legal_api.dart';
 import 'helpers/fake_realtime.dart';
 import 'helpers/harness.dart';
@@ -21,6 +22,7 @@ Widget profile(FakeSupportBackend support) => ProviderScope(
     appVersionProvider.overrideWith((ref) async => '0.1.0 (1)'),
     legalApiProvider.overrideWithValue(FakeLegalApi()),
     supportBackendProvider.overrideWithValue(support),
+    supportPhoneConfig,
   ],
   child: const ProfileScreen(me: shopOwner),
 );
@@ -58,8 +60,10 @@ void main() {
       await openFromProfile(tester);
       expect(find.text('Aide et service client'), findsOneWidget);
       expect(find.textContaining('Aucune demande pour l’instant'), findsOneWidget);
+      // En bas : l'appel au service client, numéro lu par le lecteur d'écran.
+      expect(find.bySemanticsLabel(RegExp(r'^Urgent \? Appelez le service client, \+237')), findsOneWidget);
 
-      await tester.tap(find.text('Nouvelle demande'));
+      await tester.tap(find.text('Signaler un problème'));
       await settle(tester);
       await fillRequest(tester, reason: 'Colis perdu ou non reçu');
       await tester.tap(find.text('Envoyer la demande'));

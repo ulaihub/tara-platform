@@ -98,3 +98,25 @@ class FakeSupportBackend implements SupportBackend {
     return updated;
   }
 }
+
+/// Une demande d'exemple, pour les captures : [answered] ajoute une réponse de Tara.
+SupportTicket sampleTicket(
+  int number, {
+  required String subject,
+  required SupportCategory category,
+  required SupportStatus status,
+  required DateTime at,
+  bool answered = false,
+}) => SupportTicket(
+  id: 'ticket-$number',
+  reference: 'SUP-$number',
+  category: category,
+  status: status,
+  subject: subject,
+  createdAt: at,
+  updatedAt: at,
+  messages: [
+    SupportMessage(id: 'm-$number-1', fromTara: false, body: subject, at: at),
+    if (answered) SupportMessage(id: 'm-$number-2', fromTara: true, body: 'Bonjour, nous regardons.', at: at),
+  ],
+);
