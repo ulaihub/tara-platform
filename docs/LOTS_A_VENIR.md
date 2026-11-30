@@ -25,7 +25,7 @@ Déroulé commun à chaque lot :
 - Retour du colis sans dette : PR 94 (voir `docs/historique/PR-094.md`). Reste : relecture
   des conditions 2026-11.12 par l'avocat, adresse définitive du bureau (`OFFICE_ADDRESS` et
   conditions), modèles WhatsApp des messages du bureau.
-- App livreur lot C (Recharger, Retirer, Reverser, Pièces, Profil) : PR 96. Écarts gardés et
+- App livreur lot C (Recharger, Retirer, Reverser, Pièces, Profil) : PR 96 (fusionnée le 30/11). Écarts gardés et
   comparaison de Fermer le compte, Support, Gain, Noter : `INVENTAIRE.md`.
 
 Utile pour les lots suivants (appris au lot C) :
@@ -55,8 +55,10 @@ premier passage sont dans `docs/design/maquettes/INVENTAIRE.md`. Faire un lot pa
 A, B, C ; captures sous Linux (`tools/design/captures-linux.sh`).
 
 - **Fermer le compte** (`account/close_account_screen.dart`, capture `16_fermer_compte`) : 3
-  contrôles cochés puis l'encadré « pièces effacées ». Attendre la décision d'argent ci-dessous
-  (solde sous le minimum de retrait) avant d'écrire le texte.
+  contrôles cochés puis l'encadré « pièces effacées ». Solde sous le minimum de retrait : décision
+  du 30/11 (`DECISIONS.md`), aucune règle d'argent nouvelle, réglé plus tard par un autre
+  agrégateur. Seul le texte change : ne plus dire « retirez-les d'abord » quand le solde est
+  sous le minimum ; proposer « appelez le service client » (à faire valider par le porteur).
 - **Gain** (`home/course_done_screen.dart`, `17_course_livree`) : détail course + prime
   d'approche, phrase de l'objectif du jour ; textes seulement.
 - **Noter** : écran absent. Le faire seulement si le porteur le veut : les pastilles (Colis prêt
@@ -84,11 +86,10 @@ A, B, C ; captures sous Linux (`tools/design/captures-linux.sh`).
 
 ## 3. Décisions et réglages en attente (pas de code sans réponse)
 
-- **Fermer le compte avec un petit solde** (relevé au lot C) : sous le minimum de retrait
-  Mobile Money (30 000 F), le livreur ne peut pas retirer. La maquette dit « appelez le service
-  client pour les récupérer » ; l'app dit « retirez-les d'abord » (impossible). Proposé : le
-  texte de la maquette, l'équipe rend l'argent autrement (espèces au bureau). Règle d'argent :
-  accord du porteur nécessaire.
+- **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara
+  seront prêts, le porteur passera par un autre agrégateur. À ce moment : revoir le minimum de
+  retrait (30 000 F chez Sebpay) et les petits soldes (fermeture de compte d'un livreur).
+  Rien à coder avant son signal.
 
 - **Code de livraison en QR** : la maquette Scanner le suggère ; recommandé **non** (le code
   n'est jamais affiché car le lien de suivi peut circuler ; il reste envoyé par SMS).
