@@ -496,7 +496,7 @@ class _AddTile extends StatelessWidget {
             shadow: false,
             padding: const EdgeInsets.fromLTRB(6, 12, 6, 10),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 42),
+              constraints: const BoxConstraints(minHeight: 42, minWidth: double.infinity),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
