@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,6 +29,8 @@ import '../../core/api/client_models.dart';
 import '../../l10n/app_localizations.dart';
 import '../common/error_text.dart';
 import '../common/pin.dart';
+import '../common/scoped_page.dart';
+import '../home/activity_screen.dart' show ActivityScreen, merchantActivityProvider;
 import '../home/home_screen.dart' show walletProvider;
 import 'wallet_cards.dart';
 
@@ -121,8 +124,6 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
     await _loadLines(reset: true);
   }
 
-  final _shopKey = GlobalKey();
-  final _balanceKey = GlobalKey();
   final _movementsKey = GlobalKey();
   final _statementsKey = GlobalKey();
 
@@ -140,18 +141,116 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
       wallet.customerBalance >= wallet.customerWithdrawalMinimum &&
       wallet.openPayout == null;
 
-  void _open(_Panel panel) => setState(() {
-    _panel = _panel == panel ? _Panel.none : panel;
-    _error = null;
-    _notice = null;
-  });
+  /// Feuille ouverte par une action (maquette : la page reste celle des cartes, des actions
+  /// et des mouvements). Son contexte sert à la fermer quand l'argent est arrivé ou parti.
+  BuildContext? _sheetContext;
+
+  /// Relu par la feuille ouverte à chaque changement de l'écran (attente, erreur, bouton).
+  final _changes = ValueNotifier<int>(0);
+
+  @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    _changes.value++;
+  }
+
+  @override
+  void dispose() {
+    _changes.dispose();
+    super.dispose();
+  }
+
+  /// Ouvre la feuille d'argent : ventes à recevoir ([shop]) ou solde Tara (recharge,
+  /// retrait, selon [_panel]). Le contenu et les règles sont ceux des blocs d'avant.
+  Future<void> _openSheet({required bool shop}) async {
+    if (_sheetContext != null) return;
+    final l = AppLocalizations.of(context);
+    final container = ProviderScope.containerOf(context, listen: false);
+    final merchant = widget.me.merchant != null;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheet) {
+        _sheetContext = sheet;
+        return UncontrolledProviderScope(
+          container: container,
+          child: ValueListenableBuilder<int>(
+            valueListenable: _changes,
+            builder: (context, _, _) => Consumer(
+              builder: (context, ref, _) {
+                final data = ref.watch(walletProvider).value;
+                return _WalletSheet(
+                  title: shop
+                      ? l.walletReceive
+                      : switch (_panel) {
+                          _Panel.topUp => l.topUpAction,
+                          _Panel.withdraw => l.withdrawAction,
+                          _Panel.none => l.taraBalance,
+                        },
+                  error: _error,
+                  child: data == null
+                      ? const Center(child: GooLoader(compact: true))
+                      : shop
+                      ? _ShopCard(wallet: data, busy: _busy, onPayoutNow: _payoutNow, compact: true)
+                      : _BalanceCard(
+                          bare: true,
+                          compact: true,
+                          wallet: data,
+                          shop: merchant,
+                          onReserveSaved: () {
+                            ref.invalidate(walletProvider);
+                            _done(l.reserveSaved);
+                          },
+                          panel: _panel,
+                          busy: _busy,
+                          phone: widget.me.phone,
+                          onTopUp: _openTopUp,
+                          onWithdraw: () => unawaited(_openWithdraw()),
+                          onCancel: _closeSheet,
+                          onToppedUp: (amount) => _done(l.topUpDone(_f(amount))),
+                          onWithdrawConfirm: _withdraw,
+                        ),
+                );
+              },
+            ),
+          ),
+        );
+      },
+    );
+    _sheetContext = null;
+    if (mounted && _panel != _Panel.none) setState(() => _panel = _Panel.none);
+  }
+
+  void _closeSheet() {
+    final sheet = _sheetContext;
+    if (sheet != null && sheet.mounted) Navigator.of(sheet).pop();
+  }
+
+  void _openTopUp() {
+    setState(() {
+      _panel = _Panel.topUp;
+      _error = null;
+      _notice = null;
+    });
+    unawaited(_openSheet(shop: false));
+  }
+
+  /// Solde Tara seul (retrait pas encore possible) : la feuille dit pourquoi.
+  void _openBalance() {
+    setState(() {
+      _panel = _Panel.none;
+      _error = null;
+      _notice = null;
+    });
+    unawaited(_openSheet(shop: false));
+  }
 
   /// Code secret donné pour afficher le solde avant le retrait : il confirme aussi le retrait.
   PinProof? _proof;
 
   /// Retrait : le solde masqué s'affiche d'abord avec le code secret (ou l'empreinte).
   Future<void> _openWithdraw() async {
-    if (_panel == _Panel.withdraw) return _open(_Panel.withdraw);
     final visibility = ref.read(balanceVisibilityProvider);
     if (!visibility.visible) {
       final pin = ref.read(pinApiProvider);
@@ -173,7 +272,14 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
         return;
       }
     }
-    _open(_Panel.withdraw);
+    if (!mounted) return;
+    setState(() {
+      _panel = _Panel.withdraw;
+      _error = null;
+      _notice = null;
+    });
+    // Déjà ouverte (solde Tara) : la feuille passe au retrait.
+    if (_sheetContext == null) await _openSheet(shop: false);
   }
 
   /// Action d'argent confirmée par le code secret : celui déjà donné, sinon demandé ici.
@@ -193,6 +299,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
   /// Argent arrivé ou parti : soldes, mouvements et reversements relus, son de pièce.
   void _done(String notice) {
     TaraFeedback.play(context, TaraSound.cash);
+    _closeSheet();
     setState(() {
       _panel = _Panel.none;
       _notice = notice;
@@ -339,30 +446,37 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
               ),
               if (merchant) ...[const SizedBox(height: 10), WalletCardDots(salesFront: _account == 'merchant')],
               const SizedBox(height: 16),
+              // Maquette : chaque action ouvre sa feuille ; la page garde les cartes, les
+              // actions, la semaine et les mouvements.
               _WalletActions(
                 actions: merchant && _account == 'merchant'
                     ? [
-                        (TaraIcons.send, l.walletReceive, () => _reveal(_shopKey)),
-                        (TaraIcons.shield, l.walletReserve, () => _reveal(_balanceKey)),
+                        (TaraIcons.send, l.walletReceive, () => unawaited(_openSheet(shop: true))),
+                        (
+                          TaraIcons.shield,
+                          l.walletReserve,
+                          () => unawaited(
+                            _changeReserve(context, data, () {
+                              ref.invalidate(walletProvider);
+                              _done(l.reserveSaved);
+                            }),
+                          ),
+                        ),
                         (TaraIcons.document, l.walletStatement, () => _reveal(_statementsKey)),
                       ]
                     : [
-                        (
-                          TaraIcons.plus,
-                          l.topUpAction,
-                          () {
-                            _open(_Panel.topUp);
-                            _reveal(_balanceKey);
-                          },
-                        ),
+                        (TaraIcons.plus, l.topUpAction, _openTopUp),
                         (
                           TaraIcons.arrowUpRight,
                           l.withdrawAction,
                           () {
                             // Retrait de tout le solde, à partir du minimum du prestataire ;
-                            // sinon le bloc du solde explique pourquoi.
-                            if (_canWithdraw(data)) unawaited(_openWithdraw());
-                            _reveal(_balanceKey);
+                            // sinon la feuille du solde explique pourquoi.
+                            if (_canWithdraw(data)) {
+                              unawaited(_openWithdraw());
+                            } else {
+                              _openBalance();
+                            }
                           },
                         ),
                         (
@@ -372,43 +486,19 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
                         ),
                       ],
               ),
-              const SizedBox(height: 18),
-              if (merchant && _account == 'merchant') ...[
-                _ShopCard(key: _shopKey, wallet: data, busy: _busy, onPayoutNow: _payoutNow, compact: true),
-                const SizedBox(height: 12),
-              ],
-              // Boutique : son solde Tara (recharges, réserve) paie ses livraisons avant ses
-              // ventes, et n'est jamais reversé tout seul.
-              _BalanceCard(
-                key: _balanceKey,
-                compact: true,
-                wallet: data,
-                shop: merchant,
-                onReserveSaved: () {
-                  ref.invalidate(walletProvider);
-                  _done(l.reserveSaved);
-                },
-                panel: _panel,
-                busy: _busy,
-                phone: widget.me.phone,
-                onTopUp: () => _open(_Panel.topUp),
-                onWithdraw: () => unawaited(_openWithdraw()),
-                onCancel: () => _open(_panel),
-                onToppedUp: (amount) => _done(l.topUpDone(_f(amount))),
-                onWithdrawConfirm: _withdraw,
-              ),
-              if (merchant && _account != 'merchant') ...[
-                const SizedBox(height: 12),
-                _ShopCard(key: _shopKey, wallet: data, busy: _busy, onPayoutNow: _payoutNow, compact: true),
-              ],
+              if (merchant) ...[const SizedBox(height: 14), _WeekTile(shopName: widget.me.merchant?.shopName ?? '')],
               if (_error != null) ...[const SizedBox(height: 10), ErrorLine(_error!)],
             ],
-            const SizedBox(height: 24),
-            SectionHeader(
+            const SizedBox(height: 20),
+            Semantics(
               key: _movementsKey,
-              title: merchant
-                  ? '${l.movements} · ${_account == 'merchant' ? l.movementsShop : l.movementsBalance}'
-                  : l.movements,
+              header: true,
+              child: Text(
+                merchant
+                    ? '${l.movements} · ${_account == 'merchant' ? l.movementsShop : l.movementsBalance}'
+                    : l.movements,
+                style: TaraText.titlePanel.copyWith(color: c.textPrimary, fontSize: 17),
+              ),
             ),
             const SizedBox(height: 8),
             _Lines(
@@ -505,13 +595,7 @@ class _WalletActions extends StatelessWidget {
 /// Boutique : ventes encaissées à recevoir, quand et où elles arrivent ; reversement
 /// immédiat pour les offres payantes ; frais d'échec à régler si le solde est négatif.
 class _ShopCard extends ConsumerWidget {
-  const _ShopCard({
-    super.key,
-    required this.wallet,
-    required this.busy,
-    required this.onPayoutNow,
-    this.compact = false,
-  });
+  const _ShopCard({required this.wallet, required this.busy, required this.onPayoutNow, this.compact = false});
 
   /// Sous les cartes du haut : titre et montant y sont déjà, seules les règles restent.
   final bool compact;
@@ -614,8 +698,8 @@ class _ShopCard extends ConsumerWidget {
 /// Solde Tara : à quoi il sert, recharge par Mobile Money, retrait de tout le solde.
 class _BalanceCard extends ConsumerStatefulWidget {
   const _BalanceCard({
-    super.key,
     this.compact = false,
+    this.bare = false,
     required this.wallet,
     required this.shop,
     required this.onReserveSaved,
@@ -633,6 +717,9 @@ class _BalanceCard extends ConsumerStatefulWidget {
 
   /// Sous les cartes du haut : titre et montant y sont déjà.
   final bool compact;
+
+  /// Dans une feuille : sans la carte de verre autour.
+  final bool bare;
 
   /// Boutique : son solde Tara paie ses livraisons avant ses ventes ; réserve du soir.
   final bool shop;
@@ -768,156 +855,154 @@ class _BalanceCardState extends ConsumerState<_BalanceCard> {
     final minimum = widget.wallet.customerWithdrawalMinimum;
     final canWithdraw = balance > 0 && balance >= minimum && widget.wallet.openPayout == null;
     final pending = _paymentId != null;
-    return GlassCard(
-      radius: 22,
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (!widget.compact) ...[
-            Text(l.taraBalance, style: TaraText.label.copyWith(color: c.textSecondary)),
-            const SizedBox(height: 4),
-            MaskedBalance(balance, style: TaraText.amountL),
-            const SizedBox(height: 4),
-          ],
-          Text(
-            widget.shop ? l.taraBalanceShopBody : l.taraBalanceBody,
-            style: TaraText.small.copyWith(color: c.textSecondary),
-          ),
-          if (balance > 0 && balance < minimum) ...[
-            const SizedBox(height: 4),
-            Text(l.taraWithdrawFromMinimum(_f(minimum)), style: TaraText.small.copyWith(color: c.textSecondary)),
-          ],
-          if (widget.shop) ...[
-            const SizedBox(height: 10),
-            _ReserveRow(wallet: widget.wallet, onChanged: widget.onReserveSaved),
-          ],
-          const SizedBox(height: 14),
-          // Sous les cartes, « Recharger » et « Retirer » sont les ronds d'action.
-          if (widget.panel == _Panel.none && !widget.compact)
-            Row(
-              children: [
-                Expanded(
-                  child: GlassButton(
-                    label: l.topUpAction,
-                    icon: TaraIcons.wallet,
-                    color: c.accentText,
-                    onPressed: widget.onTopUp,
-                  ),
-                ),
-                if (canWithdraw) ...[
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: GlassButton(label: l.withdrawAction, icon: TaraIcons.send, onPressed: widget.onWithdraw),
-                  ),
-                ],
-              ],
-            ),
-          if (widget.panel == _Panel.topUp) ...[
-            Text(l.topUpHowMuch, style: TaraText.text.copyWith(color: c.textPrimary)),
-            if (minimum > 0) ...[
-              const SizedBox(height: 4),
-              // Dit avant de payer : ce solde sert aux livraisons, il ne se retire qu'à partir du
-              // minimum du prestataire Mobile Money.
-              Text(l.topUpWithdrawRule(_f(minimum)), style: TaraText.small.copyWith(color: c.textSecondary)),
-            ],
-            const SizedBox(height: 8),
-            ChoiceChips<int>(
-              columns: 4,
-              height: 44,
-              options: [for (final amount in _amounts) ChoiceOption(amount, formatAmount(amount))],
-              selected: _other.text.isEmpty ? _chip : null,
-              onSelected: pending
-                  ? (_) {}
-                  : (amount) => setState(() {
-                      _other.clear();
-                      _chip = amount;
-                    }),
-            ),
-            const SizedBox(height: 10),
-            IgnorePointer(
-              ignoring: pending,
-              child: TaraTextField(
-                label: l.topUpOther,
-                hint: l.topUpOtherHint,
-                controller: _other,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
-                onChanged: (_) => setState(() => _error = null),
-              ),
-            ),
-            const SizedBox(height: 10),
-            ChoiceChips<String>(
-              options: [operatorChoice('MTN', l.payMtn), operatorChoice('ORANGE', l.payOrange)],
-              selected: _operator,
-              onSelected: pending ? (_) {} : (operator) => setState(() => _operator = operator),
-            ),
-            const SizedBox(height: 10),
-            TaraTextField(
-              label: l.payerPhoneLabel,
-              hint: l.phoneHint,
-              controller: _payer,
-              keyboardType: TextInputType.phone,
-              inputFormatters: [PhoneInputFormatter()],
-              leading: PhonePrefixButton(prefix: '+237', semanticLabel: l.countryCodeLabel('+237')),
-            ),
-            if (pending) ...[
-              const SizedBox(height: 10),
-              TintBox(
-                tone: TintTone.accent,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(l.topUpPending(_f(_amount)), style: TaraText.label.copyWith(color: c.textPrimary)),
-                    ),
-                    const SizedBox(width: 8),
-                    const GooLoader(compact: true),
-                  ],
-                ),
-              ),
-            ],
-            if (_failed) ...[const SizedBox(height: 10), ErrorLine(l.topUpFailed)],
-            if (_error != null) ...[const SizedBox(height: 10), ErrorLine(_error!)],
-            const SizedBox(height: 12),
-            if (_fee > 0) ...[
-              Text(l.topUpFeeNote(_f(_fee)), style: TaraText.small.copyWith(color: c.textSecondary)),
-              const SizedBox(height: 8),
-            ],
-            if (!pending) PrimaryButton(label: l.topUpPay(_f(_amount + _fee)), loading: _paying, onPressed: _pay),
-            Center(
-              child: TaraLink(
-                label: l.cancel,
-                onPressed: () {
-                  setState(_stop);
-                  widget.onCancel();
-                },
-              ),
-            ),
-          ],
-          if (widget.panel == _Panel.withdraw) ...[
-            Text(
-              l.withdrawBody(_f(balance), displayPhone(widget.phone)),
-              style: TaraText.label.copyWith(color: c.textPrimary, height: 1.4),
-            ),
-            const SizedBox(height: 10),
-            ChoiceChips<String>(
-              options: [operatorChoice('MTN', l.payMtn), operatorChoice('ORANGE', l.payOrange)],
-              selected: _operator,
-              onSelected: (operator) => setState(() => _operator = operator),
-            ),
-            const SizedBox(height: 12),
-            PrimaryButton(
-              label: l.withdrawConfirm(_f(balance)),
-              loading: widget.busy,
-              onPressed: () => unawaited(widget.onWithdrawConfirm(_operator, balance)),
-            ),
-            Center(
-              child: TaraLink(label: l.cancel, onPressed: widget.onCancel),
-            ),
-          ],
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (!widget.compact) ...[
+          Text(l.taraBalance, style: TaraText.label.copyWith(color: c.textSecondary)),
+          const SizedBox(height: 4),
+          MaskedBalance(balance, style: TaraText.amountL),
+          const SizedBox(height: 4),
         ],
-      ),
+        Text(
+          widget.shop ? l.taraBalanceShopBody : l.taraBalanceBody,
+          style: TaraText.small.copyWith(color: c.textSecondary),
+        ),
+        if (balance > 0 && balance < minimum) ...[
+          const SizedBox(height: 4),
+          Text(l.taraWithdrawFromMinimum(_f(minimum)), style: TaraText.small.copyWith(color: c.textSecondary)),
+        ],
+        if (widget.shop) ...[
+          const SizedBox(height: 10),
+          _ReserveRow(wallet: widget.wallet, onChanged: widget.onReserveSaved),
+        ],
+        const SizedBox(height: 14),
+        // Sous les cartes, « Recharger » et « Retirer » sont les ronds d'action.
+        if (widget.panel == _Panel.none && !widget.compact)
+          Row(
+            children: [
+              Expanded(
+                child: GlassButton(
+                  label: l.topUpAction,
+                  icon: TaraIcons.wallet,
+                  color: c.accentText,
+                  onPressed: widget.onTopUp,
+                ),
+              ),
+              if (canWithdraw) ...[
+                const SizedBox(width: 10),
+                Expanded(
+                  child: GlassButton(label: l.withdrawAction, icon: TaraIcons.send, onPressed: widget.onWithdraw),
+                ),
+              ],
+            ],
+          ),
+        if (widget.panel == _Panel.topUp) ...[
+          Text(l.topUpHowMuch, style: TaraText.text.copyWith(color: c.textPrimary)),
+          if (minimum > 0) ...[
+            const SizedBox(height: 4),
+            // Dit avant de payer : ce solde sert aux livraisons, il ne se retire qu'à partir du
+            // minimum du prestataire Mobile Money.
+            Text(l.topUpWithdrawRule(_f(minimum)), style: TaraText.small.copyWith(color: c.textSecondary)),
+          ],
+          const SizedBox(height: 8),
+          ChoiceChips<int>(
+            columns: 4,
+            height: 44,
+            options: [for (final amount in _amounts) ChoiceOption(amount, formatAmount(amount))],
+            selected: _other.text.isEmpty ? _chip : null,
+            onSelected: pending
+                ? (_) {}
+                : (amount) => setState(() {
+                    _other.clear();
+                    _chip = amount;
+                  }),
+          ),
+          const SizedBox(height: 10),
+          IgnorePointer(
+            ignoring: pending,
+            child: TaraTextField(
+              label: l.topUpOther,
+              hint: l.topUpOtherHint,
+              controller: _other,
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
+              onChanged: (_) => setState(() => _error = null),
+            ),
+          ),
+          const SizedBox(height: 10),
+          ChoiceChips<String>(
+            options: [operatorChoice('MTN', l.payMtn), operatorChoice('ORANGE', l.payOrange)],
+            selected: _operator,
+            onSelected: pending ? (_) {} : (operator) => setState(() => _operator = operator),
+          ),
+          const SizedBox(height: 10),
+          TaraTextField(
+            label: l.payerPhoneLabel,
+            hint: l.phoneHint,
+            controller: _payer,
+            keyboardType: TextInputType.phone,
+            inputFormatters: [PhoneInputFormatter()],
+            leading: PhonePrefixButton(prefix: '+237', semanticLabel: l.countryCodeLabel('+237')),
+          ),
+          if (pending) ...[
+            const SizedBox(height: 10),
+            TintBox(
+              tone: TintTone.accent,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(l.topUpPending(_f(_amount)), style: TaraText.label.copyWith(color: c.textPrimary)),
+                  ),
+                  const SizedBox(width: 8),
+                  const GooLoader(compact: true),
+                ],
+              ),
+            ),
+          ],
+          if (_failed) ...[const SizedBox(height: 10), ErrorLine(l.topUpFailed)],
+          if (_error != null) ...[const SizedBox(height: 10), ErrorLine(_error!)],
+          const SizedBox(height: 12),
+          if (_fee > 0) ...[
+            Text(l.topUpFeeNote(_f(_fee)), style: TaraText.small.copyWith(color: c.textSecondary)),
+            const SizedBox(height: 8),
+          ],
+          if (!pending) PrimaryButton(label: l.topUpPay(_f(_amount + _fee)), loading: _paying, onPressed: _pay),
+          Center(
+            child: TaraLink(
+              label: l.cancel,
+              onPressed: () {
+                setState(_stop);
+                widget.onCancel();
+              },
+            ),
+          ),
+        ],
+        if (widget.panel == _Panel.withdraw) ...[
+          Text(
+            l.withdrawBody(_f(balance), displayPhone(widget.phone)),
+            style: TaraText.label.copyWith(color: c.textPrimary, height: 1.4),
+          ),
+          const SizedBox(height: 10),
+          ChoiceChips<String>(
+            options: [operatorChoice('MTN', l.payMtn), operatorChoice('ORANGE', l.payOrange)],
+            selected: _operator,
+            onSelected: (operator) => setState(() => _operator = operator),
+          ),
+          const SizedBox(height: 12),
+          PrimaryButton(
+            label: l.withdrawConfirm(_f(balance)),
+            loading: widget.busy,
+            onPressed: () => unawaited(widget.onWithdrawConfirm(_operator, balance)),
+          ),
+          Center(
+            child: TaraLink(label: l.cancel, onPressed: widget.onCancel),
+          ),
+        ],
+      ],
     );
+    if (widget.bare) return content;
+    return GlassCard(radius: 22, padding: const EdgeInsets.fromLTRB(16, 14, 16, 16), child: content);
   }
 }
 
@@ -994,11 +1079,25 @@ class _Lines extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     child: Row(
                       children: [
-                        IconTile(
-                          icon: line.amount >= 0 ? TaraIcons.arrowRight : TaraIcons.send,
-                          size: 38,
-                          radius: 12,
-                          tone: line.amount >= 0 ? TintTone.success : TintTone.accent,
+                        // Maquette : rond coloré, le colis pour ce qui porte sur une commande.
+                        Container(
+                          width: 36,
+                          height: 36,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: line.amount >= 0 ? c.successTintBg : c.textPrimary.withValues(alpha: .07),
+                          ),
+                          child: Center(
+                            child: TaraIcon(
+                              line.orderReference != null
+                                  ? TaraIcons.package
+                                  : line.amount >= 0
+                                  ? TaraIcons.arrowDownLeft
+                                  : TaraIcons.arrowUpRight,
+                              size: 18,
+                              color: line.amount >= 0 ? c.success : c.textPrimary,
+                            ),
+                          ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -1224,22 +1323,6 @@ class _ReserveRow extends ConsumerWidget {
 
   static const amounts = [0, 5000, 10000, 20000, 50000, 100000];
 
-  Future<void> _change(BuildContext context, WidgetRef ref) async {
-    final container = ProviderScope.containerOf(context, listen: false);
-    final chosen = await showModalBottomSheet<int>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (_) => UncontrolledProviderScope(
-        container: container,
-        child: _ReserveSheet(current: wallet.payoutReserve, hour: wallet.payoutHour),
-      ),
-    );
-    if (chosen == null || chosen == wallet.payoutReserve) return;
-    await container.read(clientApiProvider).setPayoutReserve(chosen);
-    onChanged();
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
@@ -1256,10 +1339,27 @@ class _ReserveRow extends ConsumerWidget {
           ),
         ),
         const SizedBox(width: 8),
-        TaraLink(label: l.reserveChange, onPressed: () => unawaited(_change(context, ref))),
+        TaraLink(label: l.reserveChange, onPressed: () => unawaited(_changeReserve(context, wallet, onChanged))),
       ],
     );
   }
+}
+
+/// Réserve du soir d'une boutique : choisie dans une feuille, enregistrée, puis [onChanged].
+Future<void> _changeReserve(BuildContext context, Wallet wallet, VoidCallback onChanged) async {
+  final container = ProviderScope.containerOf(context, listen: false);
+  final chosen = await showModalBottomSheet<int>(
+    context: context,
+    backgroundColor: Colors.transparent,
+    isScrollControlled: true,
+    builder: (_) => UncontrolledProviderScope(
+      container: container,
+      child: _ReserveSheet(current: wallet.payoutReserve, hour: wallet.payoutHour),
+    ),
+  );
+  if (chosen == null || chosen == wallet.payoutReserve) return;
+  await container.read(clientApiProvider).setPayoutReserve(chosen);
+  onChanged();
 }
 
 class _ReserveSheet extends StatefulWidget {
@@ -1310,4 +1410,161 @@ class _ReserveSheetState extends State<_ReserveSheet> {
       ),
     );
   }
+}
+
+/// Feuille d'une action du portefeuille : poignée, titre, bloc d'argent, erreur ; défile
+/// si le clavier ou le texte agrandi la rend trop haute.
+class _WalletSheet extends StatelessWidget {
+  const _WalletSheet({required this.title, required this.child, this.error});
+
+  final String title;
+  final Widget child;
+  final String? error;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = TaraColors.of(context);
+    final media = MediaQuery.of(context);
+    return Padding(
+      padding: EdgeInsets.only(bottom: media.viewInsets.bottom),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: media.size.height * .9),
+        child: GlassPanel(
+          padding: EdgeInsets.fromLTRB(20, 10, 20, 20 + media.padding.bottom),
+          child: Flexible(
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Semantics(
+                    header: true,
+                    child: Text(title, style: TaraText.cardTitle.copyWith(color: c.textPrimary)),
+                  ),
+                  const SizedBox(height: 12),
+                  child,
+                  if (error case final error?) ...[const SizedBox(height: 10), ErrorLine(error)],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// « Cette semaine » (maquette, boutique) : encaissé depuis lundi, évolution par rapport au
+/// même moment de la semaine dernière (donnée du serveur, absente la première semaine), et
+/// la courbe des jours. Ouvre l'écran Activité. Rien tant que les chiffres ne sont pas là.
+class _WeekTile extends ConsumerWidget {
+  const _WeekTile({required this.shopName});
+
+  final String shopName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final activity = ref.watch(merchantActivityProvider('week')).value;
+    if (activity == null) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    final c = TaraColors.of(context);
+    final change = activity.collectedChange;
+    final strong = TaraText.text.copyWith(color: c.textPrimary, fontWeight: FontWeight.w800, fontSize: 15);
+    void open() => unawaited(
+      Navigator.of(context).push(
+        scopedPage<void>(
+          context,
+          (route) => ActivityScreen(shopName: shopName, onBack: () => Navigator.of(route).pop()),
+        ),
+      ),
+    );
+    return Semantics(
+      button: true,
+      child: Squish(
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: open,
+          child: GlassCard(
+            radius: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: MergeSemantics(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.walletThisWeek,
+                          style: TaraText.small.copyWith(color: c.textSecondary, fontWeight: FontWeight.w600),
+                        ),
+                        Text.rich(
+                          TextSpan(
+                            text: l.walletWeekCollected(_f(activity.collected)),
+                            children: [
+                              if (change != null)
+                                TextSpan(
+                                  text: ' · ${change >= 0 ? '+' : '−'}${change.abs()}\u00a0%',
+                                  style: strong.copyWith(color: change >= 0 ? c.success : c.dangerText),
+                                ),
+                            ],
+                          ),
+                          style: strong,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  ExcludeSemantics(
+                    child: SizedBox(
+                      width: 84,
+                      height: 30,
+                      child: CustomPaint(
+                        painter: _Sparkline([for (final bucket in activity.buckets) bucket.sales], TaraBrand.orange),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  TaraIcon(TaraIcons.chevronRight, size: 18, color: c.accentText),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Petite courbe des ventes de la semaine (un point par jour).
+class _Sparkline extends CustomPainter {
+  _Sparkline(this.values, this.color);
+
+  final List<int> values;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (values.length < 2) return;
+    final top = values.reduce(max);
+    final bottom = values.reduce(min);
+    final span = top == bottom ? 1 : top - bottom;
+    final path = Path();
+    for (final (i, value) in values.indexed) {
+      final x = size.width * i / (values.length - 1);
+      final y = size.height - 2 - (size.height - 4) * (value - bottom) / span;
+      i == 0 ? path.moveTo(x, y) : path.lineTo(x, y);
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_Sparkline old) => old.color != color || !listEquals(old.values, values);
 }

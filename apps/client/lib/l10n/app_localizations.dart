@@ -3467,7 +3467,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountSmallBalance.
   ///
   /// In fr, this message translates to:
-  /// **'Il vous reste {amount} chez Tara, moins que le plus petit envoi Mobile Money ({min}). Utilisez-les pour vos livraisons, ou appelez le service client de Tara.'**
+  /// **'Il vous reste {amount} chez Tara, moins que le plus petit envoi Mobile Money ({min}). Utilisez-les pour vos livraisons, ou appelez le service client pour les récupérer.'**
   String deleteAccountSmallBalance(String amount, String min);
 
   /// No description provided for @shopPayoutDaily.
@@ -3839,7 +3839,7 @@ abstract class AppLocalizations {
   /// No description provided for @askIntro.
   ///
   /// In fr, this message translates to:
-  /// **'Envoyez un lien à votre client : il place lui-même son point et écrit un repère. Vous êtes prévenu dès que c’est fait, et la livraison se crée avec son adresse.'**
+  /// **'Envoyez un lien à votre client : il place lui-même son point et écrit un repère. Vous êtes prévenu dès que c’est fait.'**
   String get askIntro;
 
   /// No description provided for @askSendWhatsapp.
@@ -4079,13 +4079,13 @@ abstract class AppLocalizations {
   /// No description provided for @supportIntro.
   ///
   /// In fr, this message translates to:
-  /// **'Une question, un souci avec une livraison ? Écrivez-nous : l’équipe Tara vous répond ici et vous êtes prévenu de sa réponse.'**
+  /// **'Une question, un souci avec une livraison ? Écrivez-nous : l’équipe Tara vous répond ici et vous êtes prévenu.'**
   String get supportIntro;
 
   /// No description provided for @supportNewRequest.
   ///
   /// In fr, this message translates to:
-  /// **'Nouvelle demande'**
+  /// **'Signaler un problème'**
   String get supportNewRequest;
 
   /// No description provided for @supportEmpty.
@@ -4097,8 +4097,8 @@ abstract class AppLocalizations {
   /// No description provided for @supportCallUs.
   ///
   /// In fr, this message translates to:
-  /// **'Urgent ? Appelez le {phone}'**
-  String supportCallUs(String phone);
+  /// **'Urgent ? Appelez le service client'**
+  String get supportCallUs;
 
   /// No description provided for @supportCategoryLostParcel.
   ///
@@ -6067,6 +6067,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'sans adresse : lien au client'**
   String get pasteLinkSent;
+
+  /// No description provided for @supportSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’équipe Tara vous répond ici'**
+  String get supportSubtitle;
+
+  /// No description provided for @askSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au destinataire, par un lien'**
+  String get askSubtitle;
+
+  /// No description provided for @askClientName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom du client'**
+  String get askClientName;
+
+  /// No description provided for @accountDataTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon compte et mes données'**
+  String get accountDataTitle;
+
+  /// No description provided for @accountDataSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Télécharger ou supprimer'**
+  String get accountDataSubtitle;
+
+  /// No description provided for @callSupport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler le service client'**
+  String get callSupport;
+
+  /// No description provided for @walletThisWeek.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette semaine'**
+  String get walletThisWeek;
+
+  /// No description provided for @walletWeekCollected.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} encaissés'**
+  String walletWeekCollected(String amount);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

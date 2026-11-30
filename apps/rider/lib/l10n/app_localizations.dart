@@ -3089,8 +3089,8 @@ abstract class AppLocalizations {
   /// No description provided for @supportCallUs.
   ///
   /// In fr, this message translates to:
-  /// **'Urgent ? Appelez le {phone}'**
-  String supportCallUs(String phone);
+  /// **'Urgent ? Appelez le service client'**
+  String get supportCallUs;
 
   /// No description provided for @supportCategoryPayment.
   ///
@@ -4723,6 +4723,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Envoyée · en vérification'**
   String get docSentChecking;
+
+  /// No description provided for @supportSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’équipe Tara vous répond ici'**
+  String get supportSubtitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

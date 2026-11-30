@@ -15,3 +15,10 @@ l'attente, vert une fois payé), encadré vert `DoneBox`, fond `moneyBlobs`.
 
 En-tête des maquettes (`components/title_bar.dart`, PR 98) : `TitleBar`, bouton retour carré,
 titre, sous-titre et action facultative à droite (« Vider »).
+
+Ajouts de la PR 99 : bouton vert `WhatsAppButton` (`buttons.dart`, logo `TaraIcons.whatsapp`
+dessiné plein) ; `BoxedField` sur plusieurs lignes (`minLines`, `maxLines`, `maxLength`) ;
+service client (`support_flow.dart`, commun aux deux apps) refait selon les maquettes
+Client-Support et Livreur-Support : `SupportStrings` demande en plus `subtitle` et `day`, et
+`callUs` est devenu un texte simple (« Urgent ? Appelez le service client », le numéro est lu
+par le lecteur d'écran).

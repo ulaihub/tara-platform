@@ -1186,7 +1186,7 @@
       }
     }
   },
-  "deleteAccountSmallBalance": "Il vous reste {amount} chez Tara, moins que le plus petit envoi Mobile Money ({min}). Utilisez-les pour vos livraisons, ou appelez le service client de Tara.",
+  "deleteAccountSmallBalance": "Il vous reste {amount} chez Tara, moins que le plus petit envoi Mobile Money ({min}). Utilisez-les pour vos livraisons, ou appelez le service client pour les récupérer.",
   "@deleteAccountSmallBalance": {
     "placeholders": {
       "amount": {
@@ -1378,7 +1378,7 @@
     }
   },
   "askTitle": "Demander l’adresse",
-  "askIntro": "Envoyez un lien à votre client : il place lui-même son point et écrit un repère. Vous êtes prévenu dès que c’est fait, et la livraison se crée avec son adresse.",
+  "askIntro": "Envoyez un lien à votre client : il place lui-même son point et écrit un repère. Vous êtes prévenu dès que c’est fait.",
   "askSendWhatsapp": "Envoyer par WhatsApp",
   "askSendSms": "Par SMS",
   "askSent": "Lien envoyé à {name}. Vous serez prévenu dès qu’il aura placé son point.",
@@ -1475,17 +1475,10 @@
   "micDenied": "Micro refusé : autorisez-le pour Tara dans les réglages du téléphone.",
   "facadePhotoLabel": "Photo de la façade prise",
   "supportTitle": "Aide et service client",
-  "supportIntro": "Une question, un souci avec une livraison ? Écrivez-nous : l’équipe Tara vous répond ici et vous êtes prévenu de sa réponse.",
-  "supportNewRequest": "Nouvelle demande",
+  "supportIntro": "Une question, un souci avec une livraison ? Écrivez-nous : l’équipe Tara vous répond ici et vous êtes prévenu.",
+  "supportNewRequest": "Signaler un problème",
   "supportEmpty": "Aucune demande pour l’instant. Pour un souci avec une livraison, vous pouvez aussi la signaler depuis son suivi.",
-  "supportCallUs": "Urgent ? Appelez le {phone}",
-  "@supportCallUs": {
-    "placeholders": {
-      "phone": {
-        "type": "String"
-      }
-    }
-  },
+  "supportCallUs": "Urgent ? Appelez le service client",
   "supportCategoryLostParcel": "Colis perdu ou non reçu",
   "supportCategoryDamagedParcel": "Colis abîmé",
   "supportCategoryLateDelivery": "Retard",
@@ -2277,5 +2270,20 @@
       }
     }
   },
-  "pasteLinkSent": "sans adresse : lien au client"
+  "pasteLinkSent": "sans adresse : lien au client",
+  "supportSubtitle": "L’équipe Tara vous répond ici",
+  "askSubtitle": "Au destinataire, par un lien",
+  "askClientName": "Nom du client",
+  "accountDataTitle": "Mon compte et mes données",
+  "accountDataSubtitle": "Télécharger ou supprimer",
+  "callSupport": "Appeler le service client",
+  "walletThisWeek": "Cette semaine",
+  "walletWeekCollected": "{amount} encaissés",
+  "@walletWeekCollected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

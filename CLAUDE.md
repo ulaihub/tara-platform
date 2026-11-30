@@ -59,19 +59,18 @@ Rester court : ce fichier est relu à chaque message.
 
 ## État et suite (mis à jour le 30/11/2026)
 
-Fait récemment : **app expéditeur, envoi en masse** (PR 98 : Coller une liste, Contacts, Liste
-d'envoi, Vérifier et envoyer, nouvel écran « En attente d'adresse » ; règles d'argent inchangées,
-choix du porteur dans `DECISIONS.md`), app livreur lot C (PR 96), retour du colis sans dette
-(PR 94). Sous Windows, les captures de référence se font dans Docker
-(`tools/design/captures-linux.sh`).
+Fait récemment : **app expéditeur, portefeuille, demander l'adresse, supprimer le compte,
+service client** (PR 99 : feuilles d'argent, « Cette semaine », bouton WhatsApp vert, service
+client commun refait aussi chez le livreur ; textes du solde restant validés, aucune règle
+d'argent changée), envoi en masse (PR 98), app livreur lot C (PR 96). Sous Windows, les
+captures de référence se font dans Docker (`tools/design/captures-linux.sh`).
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`) :
 
-1. App expéditeur : portefeuille, demander l'adresse, supprimer le compte, service client
-   (comparés le 30/11, écarts dans `INVENTAIRE.md` ; texte du solde restant à faire valider).
-2. App livreur : Fermer le compte, Gain, Noter (écarts relevés au lot C).
-3. Repères de Douala : le téléchargement OpenStreetMap échouait depuis le cloud ; réessayer
+1. App livreur : Fermer le compte (texte du solde restant **validé**), Gain, Noter.
+2. Repères de Douala : le téléchargement OpenStreetMap échouait depuis le cloud ; réessayer
    depuis son ordinateur, ou liste « à vérifier » confirmée par les livreurs.
+3. Capture « 02 code » de l'expéditeur instable (déjà sur `main`) : figer l'animation du test.
 4. Décision en attente : scanner le code de livraison en QR (recommandé : non, SMS seulement).
    Plus tard, au signal du porteur : autre agrégateur de paiement quand les papiers
    d'entreprise de Tara seront prêts (minimum de retrait, petits soldes).

@@ -36,6 +36,22 @@ abstract final class TaraIcons {
 
   /// Bulle de discussion pleine (WhatsApp, maquette du code reçu).
   static const chatBubble = TaraIconData([_P('M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z')]);
+
+  /// Logo WhatsApp (bulle et combiné), à dessiner plein (`filled: true`) : bouton
+  /// « Envoyer par WhatsApp » (logo fourni par le porteur, redessiné en tracé).
+  static const whatsapp = TaraIconData([
+    _P(
+      'M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08'
+      '-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17'
+      '.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37'
+      '-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36'
+      '.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z'
+      'M12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26'
+      'c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 016.99 2.9 9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.88-9.88 9.88z'
+      'M20.46 3.49A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65'
+      'a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.42z',
+    ),
+  ]);
   static const message = TaraIconData([_P('M4 5h16v11H9l-5 4z'), _P('M8 9.5h8M8 12.5h5')]);
   static const mapPin = TaraIconData([_P('M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z'), _C(12, 9, 2.5)]);
   static const headset = TaraIconData([_P('M4 14v-2a8 8 0 0116 0v2'), _R(3, 14, 4, 6, 1.5), _R(17, 14, 4, 6, 1.5)]);
@@ -165,6 +181,9 @@ abstract final class TaraIcons {
 
   /// Flèche qui sort en haut à droite (retrait).
   static const arrowUpRight = TaraIconData([_P('M7 17L17 7M9 7h8v8')]);
+
+  /// Argent reçu (mouvement du portefeuille).
+  static const arrowDownLeft = TaraIconData([_P('M17 7L7 17M15 17H7V9')]);
 
   /// Colis avec traits de vitesse (plusieurs colis).
   static const parcelsFast = TaraIconData([

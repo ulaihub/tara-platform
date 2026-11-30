@@ -27,7 +27,8 @@ void main() {
     await tester.tap(row);
     await settle(tester);
     expect(find.byType(SupportHomeScreen), findsOneWidget);
-    expect(find.textContaining('Urgent ? Appelez le +237'), findsOneWidget);
+    expect(find.text('Urgent ? Appelez le service client'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp(r'service client, \+237')), findsOneWidget);
 
     await tester.tap(find.text('Nouvelle demande'));
     await settle(tester);

@@ -714,6 +714,9 @@ class BoxedField extends StatefulWidget {
     this.trailing,
     this.helper,
     this.valueStyle,
+    this.minLines,
+    this.maxLines = 1,
+    this.maxLength,
   });
 
   final String label;
@@ -737,6 +740,13 @@ class BoxedField extends StatefulWidget {
   /// Ligne sous la valeur, dans la case (« Il reçoit vos ventes encaissées »).
   final String? helper;
   final TextStyle? valueStyle;
+
+  /// Texte sur plusieurs lignes (« Expliquez-nous ») ; une seule ligne par défaut.
+  final int? minLines;
+  final int? maxLines;
+
+  /// Nombre de caractères au plus (sans compteur affiché).
+  final int? maxLength;
 
   @override
   State<BoxedField> createState() => _BoxedFieldState();
@@ -779,7 +789,12 @@ class _BoxedFieldState extends State<BoxedField> {
             keyboardType: widget.keyboardType,
             textInputAction: widget.textInputAction,
             autofillHints: widget.autofillHints,
-            inputFormatters: widget.inputFormatters,
+            inputFormatters: [
+              ...?widget.inputFormatters,
+              if (widget.maxLength case final max?) LengthLimitingTextInputFormatter(max),
+            ],
+            minLines: widget.minLines,
+            maxLines: widget.maxLines,
             onSubmitted: widget.onSubmitted,
             onChanged: widget.onChanged,
             textCapitalization: widget.textCapitalization,

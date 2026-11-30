@@ -1962,7 +1962,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String deleteAccountSmallBalance(String amount, String min) {
-    return 'Il vous reste $amount chez Tara, moins que le plus petit envoi Mobile Money ($min). Utilisez-les pour vos livraisons, ou appelez le service client de Tara.';
+    return 'Il vous reste $amount chez Tara, moins que le plus petit envoi Mobile Money ($min). Utilisez-les pour vos livraisons, ou appelez le service client pour les récupérer.';
   }
 
   @override
@@ -2193,7 +2193,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get askIntro =>
-      'Envoyez un lien à votre client : il place lui-même son point et écrit un repère. Vous êtes prévenu dès que c’est fait, et la livraison se crée avec son adresse.';
+      'Envoyez un lien à votre client : il place lui-même son point et écrit un repère. Vous êtes prévenu dès que c’est fait.';
 
   @override
   String get askSendWhatsapp => 'Envoyer par WhatsApp';
@@ -2333,19 +2333,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supportIntro =>
-      'Une question, un souci avec une livraison ? Écrivez-nous : l’équipe Tara vous répond ici et vous êtes prévenu de sa réponse.';
+      'Une question, un souci avec une livraison ? Écrivez-nous : l’équipe Tara vous répond ici et vous êtes prévenu.';
 
   @override
-  String get supportNewRequest => 'Nouvelle demande';
+  String get supportNewRequest => 'Signaler un problème';
 
   @override
   String get supportEmpty =>
       'Aucune demande pour l’instant. Pour un souci avec une livraison, vous pouvez aussi la signaler depuis son suivi.';
 
   @override
-  String supportCallUs(String phone) {
-    return 'Urgent ? Appelez le $phone';
-  }
+  String get supportCallUs => 'Urgent ? Appelez le service client';
 
   @override
   String get supportCategoryLostParcel => 'Colis perdu ou non reçu';
@@ -3613,4 +3611,30 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pasteLinkSent => 'sans adresse : lien au client';
+
+  @override
+  String get supportSubtitle => 'L’équipe Tara vous répond ici';
+
+  @override
+  String get askSubtitle => 'Au destinataire, par un lien';
+
+  @override
+  String get askClientName => 'Nom du client';
+
+  @override
+  String get accountDataTitle => 'Mon compte et mes données';
+
+  @override
+  String get accountDataSubtitle => 'Télécharger ou supprimer';
+
+  @override
+  String get callSupport => 'Appeler le service client';
+
+  @override
+  String get walletThisWeek => 'Cette semaine';
+
+  @override
+  String walletWeekCollected(String amount) {
+    return '$amount encaissés';
+  }
 }

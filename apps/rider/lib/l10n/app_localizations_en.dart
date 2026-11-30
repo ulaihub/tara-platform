@@ -1758,9 +1758,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supportEmpty => 'No requests yet.';
 
   @override
-  String supportCallUs(String phone) {
-    return 'Urgent? Call $phone';
-  }
+  String get supportCallUs => 'Urgent? Call customer service';
 
   @override
   String get supportCategoryPayment => 'Earnings, balance or withdrawal';
@@ -2723,4 +2721,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docSentChecking => 'Sent · being checked';
+
+  @override
+  String get supportSubtitle => 'The Tara team answers you here';
 }
