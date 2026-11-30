@@ -12,3 +12,6 @@ ici, jamais dans une seule app. Polices : `packages/tara_ui/Sora` et
 « Autre montant » `showAmountSheet` (le contrôle du montant reste à l'app : il suit les règles
 du serveur), bouton de demande Mobile Money `MoneyActionButton` (orange, liquide pendant
 l'attente, vert une fois payé), encadré vert `DoneBox`, fond `moneyBlobs`.
+
+En-tête des maquettes (`components/title_bar.dart`, PR 98) : `TitleBar`, bouton retour carré,
+titre, sous-titre et action facultative à droite (« Vider »).

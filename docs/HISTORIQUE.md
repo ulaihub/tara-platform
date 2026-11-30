@@ -119,3 +119,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [95](historique/PR-095.md) | 2026-11-27 | Démarrage sous Windows : chemin du back-office, étape generate dans le README             |
 | [96](historique/PR-096.md) | 2026-11-30 | Livreur lot C : Recharger, Retirer, Reverser, Pièces fidèles aux maquettes                |
 | [97](historique/PR-097.md) | 2026-11-30 | Mémoire du projet après le lot C : dates, décision sur les petits soldes (autre agrégateur) |
+| [98](historique/PR-098.md) | 2026-11-30 | Expéditeur : envoi en masse fidèle aux maquettes, écran « En attente d'adresse »           |

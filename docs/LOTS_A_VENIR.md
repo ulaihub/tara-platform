@@ -27,6 +27,10 @@ Déroulé commun à chaque lot :
   conditions), modèles WhatsApp des messages du bureau.
 - App livreur lot C (Recharger, Retirer, Reverser, Pièces, Profil) : PR 96 (fusionnée le 30/11). Écarts gardés et
   comparaison de Fermer le compte, Support, Gain, Noter : `INVENTAIRE.md`.
+- App expéditeur, envoi en masse (Coller une liste, Contacts, Liste d'envoi, Vérifier et
+  envoyer, Colis en attente) : PR 98. Choix du porteur dans `DECISIONS.md` (écran à part pour
+  les colis en attente, lien de 72 h, texte du paiement d'un colis qui attend son point, « Qui
+  paie » gardé) ; écarts gardés dans `INVENTAIRE.md`.
 
 Utile pour les lots suivants (appris au lot C) :
 
@@ -38,30 +42,40 @@ Utile pour les lots suivants (appris au lot C) :
   Windows elles diffèrent toutes un peu (flous, polices). Les produire dans Docker avec le
   script décrit dans `tools/design/README.md`, jamais avec `--update-goldens` sous Windows.
 
+Utile pour les lots suivants (appris à l'envoi en masse) :
+
+- En-tête des maquettes (retour carré, titre 18, sous-titre, action à droite) :
+  `tara_ui/components/title_bar.dart` (`TitleBar`). Champ à libellé dans la case :
+  `BoxedField` (`inputs.dart`), aussi pour un choix à toucher (« Payer avec »).
+- Le signe « ✓ » manque aux polices de l'app : mettre une icône (`TaraIcons.check`).
+- Pas de police à chasse fixe dans l'app : chiffres alignés avec `TaraText.tabular`.
+- Images des maquettes sous Windows : si Playwright ne télécharge pas Chromium, lancer
+  `photo.cjs` avec Edge (`chromium.launch({ channel: 'msedge' })`).
+
 ---
 
-## 1. App expéditeur : écrans pas encore comparés
+## 1. App expéditeur : portefeuille, demander l'adresse, supprimer le compte, service client
 
-Envoi en masse (coller une liste, contacts, liste d'envoi, vérifier et envoyer, colis en
-attente), portefeuille, demander l'adresse, supprimer le compte, service client. Les écarts du
-premier passage sont dans `docs/design/maquettes/INVENTAIRE.md`. Faire un lot par groupe
-(envoi en masse d'abord), même méthode que ci-dessus.
+Envoi en masse fait (PR 98). Les 4 écrans restants ont été **comparés le 30/11** : écarts
+détaillés dans `docs/design/maquettes/INVENTAIRE.md` (« Expéditeur, comparés le 30/11 »). Même
+méthode que l'envoi en masse ; réutiliser `TitleBar`, `BoxedField`, `components/money.dart`.
 
-**Premier lot : envoi en masse** (maquettes en thème clair par défaut, version sombre = suffixe
-`-Sombre` ; captures dans `apps/client/test/screens_bulk_golden_test.dart`) :
+| Écran              | Maquette                  | Code (`apps/client/lib/features/`)  | Capture actuelle      |
+| ------------------ | ------------------------- | ----------------------------------- | --------------------- |
+| Portefeuille       | `Portefeuille`            | `wallet/wallet_screen.dart`         | `09_portefeuille`     |
+| Demander l'adresse | `Client-Demander-Adresse` | `home/ask_address_screen.dart`      | `10_demander_adresse` |
+| Supprimer le compte | `Client-Supprimer-Compte` | `profile/delete_account_screen.dart` | `06_supprimer_compte` |
+| Service client     | `Client-Support`          | `tara_ui/components/support_flow.dart` | `17_service_client` |
 
-| Écran              | Maquette                  | Code (`apps/client/lib/features/`)        | Capture actuelle                  |
-| ------------------ | ------------------------- | ----------------------------------------- | --------------------------------- |
-| Coller une liste   | `Client-Coller-Liste`     | `bulk/paste_screen.dart` (+ `paste_parser`) | `07_coller`                       |
-| Contacts           | `Client-Contacts`         | `bulk/contacts_screen.dart`               | `07_contacts`                     |
-| Liste d'envoi      | `Client-Liste-Envoi`      | `bulk/bulk_screen.dart` (+ `line_editor`) | `07_liste_envoi`                  |
-| Vérifier et envoyer | `Client-Verifier-Envoyer` | `bulk/bulk_send_screen.dart`              | `07_envoi`, `07_envoi_parti`      |
-| Colis en attente   | `Client-Colis-Attente`    | `orders/orders_screen.dart`               | `07_commandes_en_attente`         |
-
-- Réutiliser les composants `tara_ui` (dont `components/money.dart` pour « Payer avec » et les
-  totaux) ; garder la vraie carte et les règles d'argent (frais, plafond de 100 colis, dette
-  boutique 3 000 F). Si une maquette montre un autre montant ou une autre règle : demander.
-- Captures sous Linux (`tools/design/captures-linux.sh client test/screens_bulk_golden_test.dart`).
+- **Supprimer le compte** : même question d'argent que la fermeture du compte livreur (solde
+  sous le minimum de retrait de 30 000 F). Décision du 30/11 : aucune règle nouvelle ; seul le
+  texte peut changer (« utilisez-les pour vos livraisons, ou appelez le service client »), à
+  faire valider par le porteur avant de coder.
+- **Portefeuille** : la tuile « Cette semaine » (total encaissé, évolution en %, courbe)
+  demande peut-être une donnée que l'app n'a pas : vérifier `GET /wallet` avant de promettre
+  le pourcentage ; sinon demander au porteur.
+- **Service client** : écran commun avec le livreur (`Livreur-Support`) : les faire ensemble.
+- Captures sous Linux (`tools/design/captures-linux.sh client <fichiers de test>`).
 
 ---
 
@@ -114,6 +128,10 @@ A, B, C ; captures sous Linux (`tools/design/captures-linux.sh`).
   serveur et l'adresse de notification ; premier essai réel de 100 F (`docs/DEPLOIEMENT.md`).
 - **WhatsApp (Meta)** : le porteur doit d'abord faire vérifier son compte Meta (SMS non reçu) ;
   ensuite brancher le webhook en suivant `docs/DEPLOIEMENT.md`.
+- **Capture « 02 code » instable** (relevé à la PR 98) : sous Linux, une à quatre variantes de
+  `screens_onboarding_golden_test.dart` « 02 code » diffèrent de moins de 1 % d'un lancement à
+  l'autre (déjà sur `main`). Sans doute l'animation du liquide de « Lecture automatique » : figer
+  l'animation dans le test, puis refaire les captures sous Linux.
 - **GitHub Actions** : crédit épuisé, la CI ne démarre plus ; à recharger par le porteur. En
   attendant, lancer les tests en local avant chaque fusion.
 - **Lecture automatique du SMS** (tâche ouverte) : vérifier sur un vrai téléphone, après

@@ -6,12 +6,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tara_core/phone/phone_format.dart';
 import 'package:tara_ui/components/buttons.dart';
 import 'package:tara_ui/components/glass.dart';
-import 'package:tara_ui/components/inputs.dart';
 import 'package:tara_ui/components/layout.dart';
+import 'package:tara_ui/components/title_bar.dart';
 import 'package:tara_ui/format.dart';
 import 'package:tara_ui/motion/liquid_background.dart';
 import 'package:tara_ui/tara_colors.dart';
-import 'package:tara_ui/tara_icons.dart';
 import 'package:tara_ui/tara_typography.dart';
 
 import '../../app/providers.dart';
@@ -92,48 +91,34 @@ class _PasteScreenState extends ConsumerState<PasteScreen> {
       safeBottom: false,
       child: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 20, 0),
-            child: Row(
-              children: [
-                GlassIconButton(icon: TaraIcons.close, label: l.close, onPressed: () => Navigator.of(context).pop()),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(l.pasteTitle, style: TaraText.titleForm.copyWith(color: c.textPrimary)),
-                  ),
-                ),
-              ],
-            ),
+          TitleBar(
+            title: l.pasteTitle,
+            subtitle: l.pasteSubtitle,
+            backLabel: l.back,
+            onBack: () => Navigator.of(context).pop(),
           ),
           Expanded(
             child: ScrollWithFooter(
               horizontal: 20,
-              top: 12,
+              top: 14,
               content: [
-                Text(l.pasteBody, style: TaraText.body.copyWith(color: c.textSecondary)),
-                const SizedBox(height: 14),
-                TaraTextField(
-                  label: l.pasteLabel,
-                  hint: l.pasteHint,
-                  controller: _text,
-                  keyboardType: TextInputType.multiline,
-                  minLines: 5,
-                  maxLines: 8,
-                  height: 150,
-                ),
-                const SizedBox(height: 8),
+                Text(l.pasteBody, style: TaraText.label.copyWith(color: c.textSecondary, height: 1.5)),
+                const SizedBox(height: 10),
+                _ListBox(controller: _text, label: l.pasteLabel, hint: l.pasteHint),
+                const SizedBox(height: 4),
                 Align(
                   alignment: Alignment.centerLeft,
                   child: TaraLink(label: l.pasteFromClipboard, onPressed: () => unawaited(_fromClipboard())),
                 ),
                 if (parsed.isNotEmpty) ...[
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 6),
                   Row(
                     children: [
                       Expanded(
-                        child: Text(l.pasteUnderstood, style: TaraText.cardTitle.copyWith(color: c.textPrimary)),
+                        child: Text(
+                          l.pasteUnderstood,
+                          style: TaraText.text.copyWith(color: c.textPrimary, fontWeight: FontWeight.w800),
+                        ),
                       ),
                       InfoPill(
                         label: l.pasteScore(ok, parsed.length),
@@ -142,45 +127,68 @@ class _PasteScreenState extends ConsumerState<PasteScreen> {
                     ],
                   ),
                   const SizedBox(height: 8),
-                  GlassCard(
-                    radius: 20,
-                    shadow: false,
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                    child: Column(
-                      children: [
-                        for (final (i, line) in parsed.indexed) ...[
-                          if (i > 0) Divider(height: 1, color: c.glassBorder),
-                          _ParsedRow(line: line, known: widget.known.containsKey(line.phone)),
-                        ],
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(l.pasteNote, style: TaraText.small.copyWith(color: c.textTertiary, height: 1.45)),
+                  for (final line in parsed) ...[
+                    _ParsedRow(line: line, known: widget.known.containsKey(line.phone)),
+                    const SizedBox(height: 6),
+                  ],
+                  const SizedBox(height: 4),
+                  Text(l.pastePrivacy, style: TaraText.small.copyWith(color: c.textTertiary, fontSize: 11)),
                 ],
               ],
-              footer: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    l.pastePrivacy,
-                    textAlign: TextAlign.center,
-                    style: TaraText.small.copyWith(color: c.textTertiary),
-                  ),
-                  const SizedBox(height: 8),
-                  PrimaryButton(
-                    label: l.bulkAddCount(addable.length),
-                    icon: TaraIcons.plus,
-                    onPressed: addable.isEmpty
-                        ? null
-                        : () => Navigator.of(context).pop([for (final p in addable) _toLine(p)]),
-                  ),
-                ],
+              footer: PrimaryButton(
+                label: l.bulkAddCount(addable.length),
+                height: 58,
+                strong: true,
+                onPressed: addable.isEmpty
+                    ? null
+                    : () => Navigator.of(context).pop([for (final p in addable) _toLine(p)]),
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// La liste collée, telle quelle : une carte, des chiffres alignés (la maquette écrit en
+/// police à chasse fixe ; l'app n'en embarque pas, les chiffres tabulaires en tiennent lieu).
+class _ListBox extends StatelessWidget {
+  const _ListBox({required this.controller, required this.label, required this.hint});
+
+  final TextEditingController controller;
+  final String label;
+  final String hint;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = TaraColors.of(context);
+    final style = TaraText.small.copyWith(
+      color: c.textPrimary,
+      fontWeight: FontWeight.w600,
+      height: 1.6,
+      fontFeatures: TaraText.tabular,
+    );
+    return GlassCard(
+      radius: 22,
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+      child: Semantics(
+        label: label,
+        textField: true,
+        child: TextField(
+          controller: controller,
+          keyboardType: TextInputType.multiline,
+          minLines: 5,
+          maxLines: 8,
+          cursorColor: TaraBrand.orange,
+          style: style,
+          decoration: InputDecoration(
+            isCollapsed: true,
+            border: InputBorder.none,
+            hintText: hint,
+            hintStyle: style.copyWith(color: c.placeholder, fontWeight: FontWeight.w500),
+          ),
+        ),
       ),
     );
   }
@@ -203,45 +211,49 @@ class _ParsedRow extends StatelessWidget {
       null => null,
     };
     final hint = line.neighborhood ?? line.hint;
-    final place = hint.isEmpty ? null : hint;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 9),
+    // Vert : adresse connue, le colis part tout de suite. Orange : le client recevra le lien
+    // (le quartier écrit n'est qu'une indication). Rouge orangé, fond teinté : à corriger.
+    final (place, color) = problem != null
+        ? (problem, c.warningText)
+        : known
+        ? (l.pasteKnownAddress, c.success)
+        : (hint.isEmpty ? l.pasteLinkSent : hint, c.accentText);
+    return Container(
+      constraints: const BoxConstraints(minHeight: 38),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: problem != null ? c.accentTintBg : c.glassStrong,
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Row(
         children: [
-          TaraIcon(
-            problem == null ? TaraIcons.check : TaraIcons.alertCircle,
-            size: 20,
-            strokeWidth: 2.4,
-            color: problem == null ? c.success : c.dangerText,
-          ),
-          const SizedBox(width: 10),
           Expanded(
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: line.name.isEmpty ? '—' : line.name,
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                  TextSpan(
-                    text: [
-                      '',
-                      if (line.phone != null) displayPhone(line.phone!),
-                      ?problem,
-                      if (known) l.pasteKnownAddress else ?place,
-                    ].join(' · '),
-                  ),
-                ],
-              ),
-              maxLines: 2,
+            flex: 12,
+            child: Text(
+              [line.name.isEmpty ? '—' : line.name, if (line.phone != null) displayPhone(line.phone!)].join(' · '),
+              maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TaraText.small.copyWith(color: problem == null ? c.textPrimary : c.dangerText),
+              style: TaraText.small.copyWith(color: c.textPrimary, fontWeight: FontWeight.w700),
             ),
           ),
-          const SizedBox(width: 8),
-          Text(
-            line.amount > 0 ? '${formatAmount(line.amount)} F' : '—',
-            style: TaraText.label.copyWith(color: c.textPrimary, fontWeight: FontWeight.w800),
+          const SizedBox(width: 6),
+          Expanded(
+            flex: 10,
+            child: Text(
+              place,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TaraText.small.copyWith(color: color, fontWeight: FontWeight.w600),
+            ),
+          ),
+          const SizedBox(width: 6),
+          SizedBox(
+            width: 70,
+            child: Text(
+              line.amount > 0 ? '${formatAmount(line.amount)} F' : '—',
+              textAlign: TextAlign.right,
+              style: TaraText.small.copyWith(color: c.textPrimary, fontWeight: FontWeight.w800),
+            ),
           ),
         ],
       ),

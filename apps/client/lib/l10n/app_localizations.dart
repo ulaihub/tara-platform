@@ -2498,12 +2498,6 @@ abstract class AppLocalizations {
   /// **'Reversé sur vos ventes'**
   String get codPaidToSales;
 
-  /// No description provided for @paymentLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Moyen de paiement'**
-  String get paymentLabel;
-
   /// No description provided for @payMtn.
   ///
   /// In fr, this message translates to:
@@ -4742,12 +4736,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Aucun client} =1{1 client} other{{count} clients}}'**
   String bulkCount(num count);
 
-  /// No description provided for @bulkSettings.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pour tous les colis'**
-  String get bulkSettings;
-
   /// No description provided for @bulkPickupMissing.
   ///
   /// In fr, this message translates to:
@@ -4844,12 +4832,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{Aucun client ajouté} =1{1 client ajouté} other{{count} clients ajoutés}}'**
   String bulkAdded(num count);
 
-  /// No description provided for @bulkClear.
-  ///
-  /// In fr, this message translates to:
-  /// **'Vider la liste'**
-  String get bulkClear;
-
   /// No description provided for @bulkClearConfirm.
   ///
   /// In fr, this message translates to:
@@ -4877,7 +4859,7 @@ abstract class AppLocalizations {
   /// No description provided for @pasteBody.
   ///
   /// In fr, this message translates to:
-  /// **'Copiez vos commandes du jour depuis WhatsApp ou vos notes : une ligne par client, avec son numéro.'**
+  /// **'Une ligne par client, avec son numéro. Le quartier et le montant à encaisser sont facultatifs.'**
   String get pasteBody;
 
   /// No description provided for @pasteLabel.
@@ -4909,12 +4891,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{ok} sur {total}'**
   String pasteScore(int ok, int total);
-
-  /// No description provided for @pasteNote.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les montants sont ceux à encaisser auprès du client. Sans adresse connue, Tara envoie au client le lien pour placer son point.'**
-  String get pasteNote;
 
   /// No description provided for @pastePrivacy.
   ///
@@ -5123,7 +5099,7 @@ abstract class AppLocalizations {
   /// No description provided for @bulkWaitingPaidLater.
   ///
   /// In fr, this message translates to:
-  /// **'Un colis qui attend son point est payé quand il part : par vos ventes s’il y en a assez, sinon on vous demande de payer.'**
+  /// **'Un colis qui attend son point est payé quand il part : par votre Solde Tara et vos ventes ; s’ils ne suffisent pas, on vous demande de payer.'**
   String get bulkWaitingPaidLater;
 
   /// No description provided for @bulkQuoteError.
@@ -5215,12 +5191,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Renvoyer le lien'**
   String get pendingResend;
-
-  /// No description provided for @pendingShare.
-  ///
-  /// In fr, this message translates to:
-  /// **'Envoyer le lien par WhatsApp'**
-  String get pendingShare;
 
   /// No description provided for @pendingShareText.
   ///
@@ -5953,6 +5923,150 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{reference} · bureau Tara'**
   String trackHeaderOffice(String reference);
+
+  /// No description provided for @pasteSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Depuis WhatsApp ou vos notes'**
+  String get pasteSubtitle;
+
+  /// No description provided for @contactsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cochez ceux à livrer aujourd’hui'**
+  String get contactsSubtitle;
+
+  /// No description provided for @contactsSearchLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechercher'**
+  String get contactsSearchLabel;
+
+  /// No description provided for @bulkUpTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'jusqu’à 100'**
+  String get bulkUpTo;
+
+  /// No description provided for @bulkPickupShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ'**
+  String get bulkPickupShort;
+
+  /// No description provided for @bulkWhenShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand'**
+  String get bulkWhenShort;
+
+  /// No description provided for @bulkSizeShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Taille'**
+  String get bulkSizeShort;
+
+  /// No description provided for @bulkSendSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 client dans la liste} other{{count} clients dans la liste}}'**
+  String bulkSendSubtitle(int count);
+
+  /// No description provided for @payWith.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer avec'**
+  String get payWith;
+
+  /// No description provided for @payWithChoose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment payer ?'**
+  String get payWithChoose;
+
+  /// No description provided for @pendingEntry.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 colis attend l’adresse du client} other{{count} colis attendent l’adresse du client}}'**
+  String pendingEntry(int count);
+
+  /// No description provided for @pendingScreenTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente d’adresse'**
+  String get pendingScreenTitle;
+
+  /// No description provided for @pendingScreenSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 colis attend le point du client} other{{count} colis attendent le point du client}}'**
+  String pendingScreenSubtitle(int count);
+
+  /// No description provided for @pendingIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque client a reçu un SMS avec un lien. Son colis part tout seul dès qu’il a placé son point ; vous êtes prévenu.'**
+  String get pendingIntro;
+
+  /// No description provided for @pendingGaugeNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le liquide montre le temps qui reste avant l’expiration du lien ({days, plural, =1{1 jour} other{{days} jours}}).'**
+  String pendingGaugeNote(int days);
+
+  /// No description provided for @pendingLeftDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} j'**
+  String pendingLeftDays(int count);
+
+  /// No description provided for @pendingLeftHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} h'**
+  String pendingLeftHours(int count);
+
+  /// No description provided for @pendingValidDays.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien valable encore {count, plural, =1{1 jour} other{{count} jours}}'**
+  String pendingValidDays(int count);
+
+  /// No description provided for @pendingValidHours.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lien valable encore {count, plural, =1{1 heure} other{{count} heures}}'**
+  String pendingValidHours(int count);
+
+  /// No description provided for @pendingRelaunch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Relancer par WhatsApp'**
+  String get pendingRelaunch;
+
+  /// No description provided for @pendingCancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler ce colis'**
+  String get pendingCancel;
+
+  /// No description provided for @pendingPay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer'**
+  String get pendingPay;
+
+  /// No description provided for @pendingNameNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} · n° {number}'**
+  String pendingNameNumber(String name, int number);
+
+  /// No description provided for @pasteLinkSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'sans adresse : lien au client'**
+  String get pasteLinkSent;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

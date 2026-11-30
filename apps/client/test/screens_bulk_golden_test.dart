@@ -10,6 +10,7 @@ import 'package:tara_client/features/bulk/contacts_screen.dart';
 import 'package:tara_client/features/bulk/paste_screen.dart';
 import 'package:tara_client/features/bulk/phone_contacts.dart';
 import 'package:tara_client/features/orders/orders_screen.dart';
+import 'package:tara_client/features/orders/pending_screen.dart';
 import 'package:tara_core/session/session_store.dart';
 import 'package:tara_ui/components/swipe_button.dart';
 
@@ -105,7 +106,7 @@ void main() {
       expect(find.text('5 sur 6'), findsOneWidget);
       expect(find.textContaining('numéro incomplet (69912)'), findsOneWidget);
       // Marie et Jean sont des clients connus : leur adresse est reprise.
-      expect(find.textContaining('· adresse connue'), findsNWidgets(2));
+      expect(find.text('adresse connue'), findsNWidgets(2));
       await expectLater(find.byType(PasteScreen), matchesGoldenFile('goldens/07_coller/$theme.png'));
     });
 
@@ -164,7 +165,7 @@ void main() {
       await settle(tester);
       await pasteList(tester);
       expect(tester.takeException(), isNull);
-      expect(find.text('6 clients'), findsOneWidget);
+      expect(find.text('6 clients · jusqu’à 100'), findsOneWidget);
       expect(find.text('Vérifier et envoyer · 5 colis'), findsOneWidget);
       await expectLater(capture, matchesGoldenFile('goldens/07_liste_envoi/${variant.name}.png'));
     });
@@ -188,7 +189,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await pumpVariant(tester, Variant.matrix.last, bulk(orderApi(), store: store), surface: const Size(390, 1200));
     await settle(tester);
-    expect(find.text('6 clients'), findsOneWidget);
+    expect(find.text('6 clients · jusqu’à 100'), findsOneWidget);
     expect(find.textContaining('Brice'), findsOneWidget);
     expect(find.textContaining('numéro incomplet'), findsNothing);
   });
@@ -229,7 +230,15 @@ void main() {
   for (final variant in regular) {
     goldenTest('07 colis en attente dans Commandes ${variant.brightness.name}', (tester) async {
       final opened = <String>[];
-      PendingDelivery pending(String id, int number, String name, String status, {String? reason}) => PendingDelivery(
+      PendingDelivery pending(
+        String id,
+        int number,
+        String name,
+        String status, {
+        String? reason,
+        DateTime? expires,
+        int cod = 0,
+      }) => PendingDelivery(
         id: '00000000-0000-4000-8000-00000000070$id',
         batchId: '00000000-0000-4000-8000-000000000600',
         batchNumber: number,
@@ -238,13 +247,21 @@ void main() {
         status: status,
         blockedReason: reason,
         linkUrl: 'https://tara.test/l/lien$id',
-        linkExpiresAt: DateTime(2026, 11, 7, 10),
+        linkExpiresAt: expires ?? homeNow.subtract(const Duration(hours: 1)),
         orderId: null,
-        codAmount: 0,
+        codAmount: cod,
       );
       final api = orderApi()
         ..pendingList = [
-          pending('1', 3, 'Chantal', 'WAITING'),
+          pending(
+            '1',
+            3,
+            'Chantal Eyike',
+            'WAITING',
+            expires: homeNow.add(const Duration(days: 1, hours: 20)),
+            cod: 8500,
+          ),
+          pending('4', 6, 'Hervé Ngando', 'WAITING', expires: homeNow.add(const Duration(hours: 5)), cod: 11000),
           pending('2', 5, 'Awa', 'BLOCKED', reason: 'INSUFFICIENT_BALANCE'),
           pending('3', 4, 'Samuel Etoa', 'EXPIRED'),
         ];
@@ -259,18 +276,35 @@ void main() {
       await settle(tester);
       expect(tester.takeException(), isNull);
       expect(find.text('En attente de l’adresse'), findsOneWidget);
+      expect(find.text('4 colis attendent l’adresse du client'), findsOneWidget);
       await expectLater(capture, matchesGoldenFile('goldens/07_commandes_en_attente/${variant.brightness.name}.png'));
 
+      // L'écran « En attente d'adresse » : une jauge par colis, le temps qui reste au lien.
+      await tapOn(tester, find.text('En attente de l’adresse'));
+      expect(tester.takeException(), isNull);
+      expect(find.text('Chantal Eyike · n° 3'), findsOneWidget);
+      expect(find.text('Lien valable encore 2 jours'), findsOneWidget);
+      expect(find.text('Lien valable encore 5 heures'), findsOneWidget);
+      expect(find.text('Le liquide montre le temps qui reste avant l’expiration du lien (3 jours).'), findsOneWidget);
+      await expectLater(
+        find.byType(PendingScreen),
+        matchesGoldenFile('goldens/07_colis_en_attente/${variant.brightness.name}.png'),
+      );
+
       // Départ bloqué : payer par Mobile Money crée la commande et l'ouvre sur son paiement.
-      await tapOn(tester, find.text('Awa'));
+      await tapOn(tester, find.text('Payer'));
       await tapOn(tester, find.text('Payer par Mobile Money · MTN Mobile Money'));
       expect(api.pendingActions, ['release:00000000-0000-4000-8000-000000000702:MOMO_MTN']);
       expect(opened, ['00000000-0000-4000-8000-000000000777']);
 
       // Lien expiré : un nouveau lien part.
-      await tapOn(tester, find.text('Samuel Etoa'));
       await tapOn(tester, find.text('Renvoyer le lien'));
       expect(api.pendingActions.last, 'resend:00000000-0000-4000-8000-000000000703');
+
+      // Annuler un colis : après confirmation, rien ne lui est facturé.
+      await tapOn(tester, find.text('Annuler ce colis'));
+      await tapOn(tester, find.text('Retirer de l’envoi'));
+      expect(api.pendingActions.last, 'cancel:00000000-0000-4000-8000-000000000701');
     });
   }
 }

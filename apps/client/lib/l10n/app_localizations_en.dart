@@ -1361,9 +1361,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get codPaidToSales => 'Paid out with your sales';
 
   @override
-  String get paymentLabel => 'Payment method';
-
-  @override
   String get payMtn => 'MTN Mobile Money';
 
   @override
@@ -2718,9 +2715,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bulkSettings => 'For every parcel';
-
-  @override
   String get bulkPickupMissing => 'Choose where the parcels leave from';
 
   @override
@@ -2784,9 +2778,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bulkClear => 'Clear the list';
-
-  @override
   String bulkClearConfirm(int count) {
     return 'Remove the $count customers from the list?';
   }
@@ -2810,7 +2801,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pasteTitle => 'Paste a list';
 
   @override
-  String get pasteBody => 'Copy today’s orders from WhatsApp or your notes: one line per customer, with their number.';
+  String get pasteBody =>
+      'One line per customer, with their number. The neighbourhood and the amount to collect are optional.';
 
   @override
   String get pasteLabel => 'Your list';
@@ -2828,10 +2820,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String pasteScore(int ok, int total) {
     return '$ok of $total';
   }
-
-  @override
-  String get pasteNote =>
-      'Amounts are what to collect from the customer. Without a known address, Tara texts the customer a link to drop their pin.';
 
   @override
   String get pastePrivacy => 'Read on your phone: nothing leaves before “Add”.';
@@ -2976,7 +2964,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bulkWaitingPaidLater =>
-      'A parcel waiting for its pin is paid when it leaves: from your sales if there is enough, otherwise we ask you to pay.';
+      'A parcel waiting for its pin is paid when it leaves: from your Tara balance and your sales; if they are not enough, we ask you to pay.';
 
   @override
   String bulkQuoteError(int number, String name, String error) {
@@ -3047,9 +3035,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pendingResend => 'Send the link again';
-
-  @override
-  String get pendingShare => 'Send the link on WhatsApp';
 
   @override
   String pendingShareText(String name, String url) {
@@ -3508,4 +3493,116 @@ class AppLocalizationsEn extends AppLocalizations {
   String trackHeaderOffice(String reference) {
     return '$reference · Tara office';
   }
+
+  @override
+  String get pasteSubtitle => 'From WhatsApp or your notes';
+
+  @override
+  String get contactsSubtitle => 'Tick the ones to deliver today';
+
+  @override
+  String get contactsSearchLabel => 'Search';
+
+  @override
+  String get bulkUpTo => 'up to 100';
+
+  @override
+  String get bulkPickupShort => 'From';
+
+  @override
+  String get bulkWhenShort => 'When';
+
+  @override
+  String get bulkSizeShort => 'Size';
+
+  @override
+  String bulkSendSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count customers in the list',
+      one: '1 customer in the list',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get payWith => 'Pay with';
+
+  @override
+  String get payWithChoose => 'How to pay?';
+
+  @override
+  String pendingEntry(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parcels are waiting for the customer’s address',
+      one: '1 parcel is waiting for the customer’s address',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pendingScreenTitle => 'Waiting for address';
+
+  @override
+  String pendingScreenSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count parcels are waiting for the customer’s pin',
+      one: '1 parcel is waiting for the customer’s pin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get pendingIntro =>
+      'Each customer got a text with a link. Their parcel leaves on its own as soon as they drop their pin; you are told.';
+
+  @override
+  String pendingGaugeNote(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days days', one: '1 day');
+    return 'The liquid shows the time left before the link expires ($_temp0).';
+  }
+
+  @override
+  String pendingLeftDays(int count) {
+    return '$count d';
+  }
+
+  @override
+  String pendingLeftHours(int count) {
+    return '$count h';
+  }
+
+  @override
+  String pendingValidDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count more days', one: '1 more day');
+    return 'Link valid for $_temp0';
+  }
+
+  @override
+  String pendingValidHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count more hours', one: '1 more hour');
+    return 'Link valid for $_temp0';
+  }
+
+  @override
+  String get pendingRelaunch => 'Remind on WhatsApp';
+
+  @override
+  String get pendingCancel => 'Cancel this parcel';
+
+  @override
+  String get pendingPay => 'Pay';
+
+  @override
+  String pendingNameNumber(String name, int number) {
+    return '$name · no. $number';
+  }
+
+  @override
+  String get pasteLinkSent => 'no address: link to customer';
 }

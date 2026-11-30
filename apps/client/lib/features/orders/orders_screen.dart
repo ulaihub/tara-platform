@@ -152,7 +152,8 @@ class _OrdersScreenState extends ConsumerState<OrdersScreen> {
             ],
             const SizedBox(height: 6),
             // Envoi en masse : colis qui attendent l'adresse de leur client.
-            if (_scope == 'active' && widget.onOpenOrderId != null) PendingSection(onOpenOrder: widget.onOpenOrderId!),
+            if (_scope == 'active' && widget.onOpenOrderId != null)
+              PendingSection(onOpenOrder: widget.onOpenOrderId!, now: widget.now),
             switch (orders) {
               AsyncData(:final value) when value.where(_matches).isEmpty => Padding(
                 padding: const EdgeInsets.only(top: 8),

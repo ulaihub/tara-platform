@@ -647,7 +647,6 @@
   "codToCollectFrom": "À encaisser auprès de {name}",
   "@codToCollectFrom": {"placeholders": {"name": {"type": "String"}}},
   "codPaidToSales": "Reversé sur vos ventes",
-  "paymentLabel": "Moyen de paiement",
   "payMtn": "MTN Mobile Money",
   "payOrange": "Orange Money",
   "mobileMoney": "Mobile Money",
@@ -1737,7 +1736,6 @@
   "bulkResume": "Reprendre ma liste · {count, plural, =1{1 client} other{{count} clients}}",
   "bulkTitle": "Liste d’envoi",
   "bulkCount": "{count, plural, =0{Aucun client} =1{1 client} other{{count} clients}}",
-  "bulkSettings": "Pour tous les colis",
   "bulkPickupMissing": "Choisissez d’où partent les colis",
   "bulkWhenNow": "Dès que possible",
   "bulkDefaultSize": "Taille des colis",
@@ -1754,7 +1752,6 @@
   "bulkFull": "100 clients au plus par envoi : envoyez cette liste, puis commencez-en une autre.",
   "bulkReview": "Vérifier et envoyer · {count, plural, =1{1 colis} other{{count} colis}}",
   "bulkAdded": "{count, plural, =0{Aucun client ajouté} =1{1 client ajouté} other{{count} clients ajoutés}}",
-  "bulkClear": "Vider la liste",
   "bulkClearConfirm": "Retirer les {count} clients de la liste ?",
   "@bulkClearConfirm": {
     "placeholders": {
@@ -1766,7 +1763,7 @@
   "bulkClearAction": "Vider",
   "bulkAddCount": "Ajouter {count, plural, =0{} =1{1 client} other{{count} clients}}",
   "pasteTitle": "Coller une liste",
-  "pasteBody": "Copiez vos commandes du jour depuis WhatsApp ou vos notes : une ligne par client, avec son numéro.",
+  "pasteBody": "Une ligne par client, avec son numéro. Le quartier et le montant à encaisser sont facultatifs.",
   "pasteLabel": "Votre liste",
   "pasteHint": "Marie 690 11 22 33 Bonapriso 12500",
   "pasteFromClipboard": "Coller ce que j’ai copié",
@@ -1782,7 +1779,6 @@
       }
     }
   },
-  "pasteNote": "Les montants sont ceux à encaisser auprès du client. Sans adresse connue, Tara envoie au client le lien pour placer son point.",
   "pastePrivacy": "Lu sur votre téléphone : rien ne part avant « Ajouter ».",
   "pasteKnownAddress": "adresse connue",
   "contactsTitle": "Choisir des clients",
@@ -1824,7 +1820,7 @@
   "bulkCourses": "Courses · {count, plural, =1{1 colis} other{{count} colis}}",
   "bulkCollect": "À encaisser pour vous",
   "bulkPayNow": "À payer maintenant",
-  "bulkWaitingPaidLater": "Un colis qui attend son point est payé quand il part : par vos ventes s’il y en a assez, sinon on vous demande de payer.",
+  "bulkWaitingPaidLater": "Un colis qui attend son point est payé quand il part : par votre Solde Tara et vos ventes ; s’ils ne suffisent pas, on vous demande de payer.",
   "bulkQuoteError": "Client n° {number} ({name}) : {error}",
   "@bulkQuoteError": {
     "placeholders": {
@@ -1853,7 +1849,6 @@
   "pendingBlocked": "Point reçu, colis pas encore parti",
   "pendingBlockedBalance": "Point reçu, mais vos ventes ne suffisent pas pour payer la course.",
   "pendingResend": "Renvoyer le lien",
-  "pendingShare": "Envoyer le lien par WhatsApp",
   "pendingShareText": "Bonjour {name}, pour recevoir votre colis, indiquez où vous livrer : {url}",
   "@pendingShareText": {
     "placeholders": {
@@ -2192,5 +2187,95 @@
         "type": "String"
       }
     }
-  }
+  },
+  "pasteSubtitle": "Depuis WhatsApp ou vos notes",
+  "contactsSubtitle": "Cochez ceux à livrer aujourd’hui",
+  "contactsSearchLabel": "Rechercher",
+  "bulkUpTo": "jusqu’à 100",
+  "bulkPickupShort": "Départ",
+  "bulkWhenShort": "Quand",
+  "bulkSizeShort": "Taille",
+  "bulkSendSubtitle": "{count, plural, =1{1 client dans la liste} other{{count} clients dans la liste}}",
+  "@bulkSendSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payWith": "Payer avec",
+  "payWithChoose": "Comment payer ?",
+  "pendingEntry": "{count, plural, =1{1 colis attend l’adresse du client} other{{count} colis attendent l’adresse du client}}",
+  "@pendingEntry": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingScreenTitle": "En attente d’adresse",
+  "pendingScreenSubtitle": "{count, plural, =1{1 colis attend le point du client} other{{count} colis attendent le point du client}}",
+  "@pendingScreenSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingIntro": "Chaque client a reçu un SMS avec un lien. Son colis part tout seul dès qu’il a placé son point ; vous êtes prévenu.",
+  "pendingGaugeNote": "Le liquide montre le temps qui reste avant l’expiration du lien ({days, plural, =1{1 jour} other{{days} jours}}).",
+  "@pendingGaugeNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingLeftDays": "{count} j",
+  "@pendingLeftDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingLeftHours": "{count} h",
+  "@pendingLeftHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingValidDays": "Lien valable encore {count, plural, =1{1 jour} other{{count} jours}}",
+  "@pendingValidDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingValidHours": "Lien valable encore {count, plural, =1{1 heure} other{{count} heures}}",
+  "@pendingValidHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingRelaunch": "Relancer par WhatsApp",
+  "pendingCancel": "Annuler ce colis",
+  "pendingPay": "Payer",
+  "pendingNameNumber": "{name} · n° {number}",
+  "@pendingNameNumber": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "pasteLinkSent": "sans adresse : lien au client"
 }
