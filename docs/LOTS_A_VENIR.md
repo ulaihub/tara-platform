@@ -47,6 +47,22 @@ attente), portefeuille, demander l'adresse, supprimer le compte, service client.
 premier passage sont dans `docs/design/maquettes/INVENTAIRE.md`. Faire un lot par groupe
 (envoi en masse d'abord), même méthode que ci-dessus.
 
+**Premier lot : envoi en masse** (maquettes en thème clair par défaut, version sombre = suffixe
+`-Sombre` ; captures dans `apps/client/test/screens_bulk_golden_test.dart`) :
+
+| Écran              | Maquette                  | Code (`apps/client/lib/features/`)        | Capture actuelle                  |
+| ------------------ | ------------------------- | ----------------------------------------- | --------------------------------- |
+| Coller une liste   | `Client-Coller-Liste`     | `bulk/paste_screen.dart` (+ `paste_parser`) | `07_coller`                       |
+| Contacts           | `Client-Contacts`         | `bulk/contacts_screen.dart`               | `07_contacts`                     |
+| Liste d'envoi      | `Client-Liste-Envoi`      | `bulk/bulk_screen.dart` (+ `line_editor`) | `07_liste_envoi`                  |
+| Vérifier et envoyer | `Client-Verifier-Envoyer` | `bulk/bulk_send_screen.dart`              | `07_envoi`, `07_envoi_parti`      |
+| Colis en attente   | `Client-Colis-Attente`    | `orders/orders_screen.dart`               | `07_commandes_en_attente`         |
+
+- Réutiliser les composants `tara_ui` (dont `components/money.dart` pour « Payer avec » et les
+  totaux) ; garder la vraie carte et les règles d'argent (frais, plafond de 100 colis, dette
+  boutique 3 000 F). Si une maquette montre un autre montant ou une autre règle : demander.
+- Captures sous Linux (`tools/design/captures-linux.sh client test/screens_bulk_golden_test.dart`).
+
 ---
 
 ## 1 bis. App livreur : Fermer le compte, Gain, Noter (écarts relevés au lot C)
