@@ -153,7 +153,7 @@ void main() {
 
     await tapText(tester, 'Renvoyer');
     expect(find.byType(DocumentsScreen), findsOneWidget);
-    expect(find.text('Photo floue : reprenez-la en pleine lumière.'), findsOneWidget);
+    expect(find.text('Refusée · Photo floue : reprenez-la en pleine lumière.'), findsOneWidget);
     // La pièce à renvoyer d'abord.
     final cards = tester.getTopLeft(find.text('Carte grise')).dy;
     expect(cards, lessThan(tester.getTopLeft(find.text('CNI (recto)')).dy));

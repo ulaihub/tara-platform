@@ -2668,4 +2668,82 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get statusAtOffice => 'Déposé au bureau Tara';
+
+  @override
+  String get amountOther => 'Autre';
+
+  @override
+  String get amountKeypadErase => 'Effacer';
+
+  @override
+  String get amountValidate => 'Valider';
+
+  @override
+  String get topUpSheetTitle => 'Autre montant à recharger';
+
+  @override
+  String topUpSheetAfter(String amount) {
+    return 'Votre solde passera à $amount.';
+  }
+
+  @override
+  String topUpSheetAdds(String amount) {
+    return 'Votre solde recevra $amount.';
+  }
+
+  @override
+  String topUpJustNow(String amount) {
+    return '+$amount à l’instant';
+  }
+
+  @override
+  String get topUpDoneTitle => 'Solde rechargé';
+
+  @override
+  String get topUpDoneButton => 'Rechargé';
+
+  @override
+  String get depositDoneTitle => 'Espèces reversées';
+
+  @override
+  String get depositDoneButton => 'Reversé';
+
+  @override
+  String get depositResume => 'Vous pouvez reprendre des courses.';
+
+  @override
+  String get withdrawCardSub => 'Gains et primes à retirer';
+
+  @override
+  String get withdrawSheetTitle => 'Autre montant à retirer';
+
+  @override
+  String withdrawSheetReceive(String amount) {
+    return 'Vous recevez $amount.';
+  }
+
+  @override
+  String get operatorChange => 'Changer';
+
+  @override
+  String operatorChangeLabel(String name) {
+    return 'Opérateur : $name. Changer d’opérateur';
+  }
+
+  @override
+  String get documentsSubtitle => 'Chaque pièce en photo, bien à plat et lisible';
+
+  @override
+  String docRejectedBecause(String reason) {
+    return 'Refusée · $reason';
+  }
+
+  @override
+  String get sendAgainShort => 'Reprendre';
+
+  @override
+  String get payWith => 'Payer avec';
+
+  @override
+  String get docSentChecking => 'Envoyée · en vérification';
 }

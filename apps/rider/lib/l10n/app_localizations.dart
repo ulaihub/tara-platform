@@ -4591,6 +4591,138 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Déposé au bureau Tara'**
   String get statusAtOffice;
+
+  /// No description provided for @amountOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get amountOther;
+
+  /// No description provided for @amountKeypadErase.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer'**
+  String get amountKeypadErase;
+
+  /// No description provided for @amountValidate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valider'**
+  String get amountValidate;
+
+  /// No description provided for @topUpSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre montant à recharger'**
+  String get topUpSheetTitle;
+
+  /// No description provided for @topUpSheetAfter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre solde passera à {amount}.'**
+  String topUpSheetAfter(String amount);
+
+  /// No description provided for @topUpSheetAdds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre solde recevra {amount}.'**
+  String topUpSheetAdds(String amount);
+
+  /// No description provided for @topUpJustNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'+{amount} à l’instant'**
+  String topUpJustNow(String amount);
+
+  /// No description provided for @topUpDoneTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde rechargé'**
+  String get topUpDoneTitle;
+
+  /// No description provided for @topUpDoneButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechargé'**
+  String get topUpDoneButton;
+
+  /// No description provided for @depositDoneTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espèces reversées'**
+  String get depositDoneTitle;
+
+  /// No description provided for @depositDoneButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reversé'**
+  String get depositDoneButton;
+
+  /// No description provided for @depositResume.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pouvez reprendre des courses.'**
+  String get depositResume;
+
+  /// No description provided for @withdrawCardSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gains et primes à retirer'**
+  String get withdrawCardSub;
+
+  /// No description provided for @withdrawSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre montant à retirer'**
+  String get withdrawSheetTitle;
+
+  /// No description provided for @withdrawSheetReceive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous recevez {amount}.'**
+  String withdrawSheetReceive(String amount);
+
+  /// No description provided for @operatorChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer'**
+  String get operatorChange;
+
+  /// No description provided for @operatorChangeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Opérateur : {name}. Changer d’opérateur'**
+  String operatorChangeLabel(String name);
+
+  /// No description provided for @documentsSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque pièce en photo, bien à plat et lisible'**
+  String get documentsSubtitle;
+
+  /// No description provided for @docRejectedBecause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refusée · {reason}'**
+  String docRejectedBecause(String reason);
+
+  /// No description provided for @sendAgainShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reprendre'**
+  String get sendAgainShort;
+
+  /// No description provided for @payWith.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer avec'**
+  String get payWith;
+
+  /// No description provided for @docSentChecking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyée · en vérification'**
+  String get docSentChecking;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

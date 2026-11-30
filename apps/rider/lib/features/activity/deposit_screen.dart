@@ -1,19 +1,15 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tara_core/api/api_exception.dart';
 import 'package:tara_core/phone/phone_format.dart';
 import 'package:tara_core/realtime/realtime_client.dart';
-import 'package:tara_ui/components/buttons.dart';
-import 'package:tara_ui/components/glass.dart';
 import 'package:tara_ui/components/inputs.dart';
 import 'package:tara_ui/components/layout.dart';
+import 'package:tara_ui/components/money.dart';
 import 'package:tara_ui/components/operator_logo.dart';
 import 'package:tara_ui/format.dart';
-import 'package:tara_ui/motion/effects.dart';
-import 'package:tara_ui/motion/liquid_background.dart';
 import 'package:tara_ui/tara_colors.dart';
 import 'package:tara_ui/tara_icons.dart';
 import 'package:tara_ui/tara_typography.dart';
@@ -30,7 +26,7 @@ import '../course/course_scaffold.dart' show CourseFieldLabel;
 enum _DepositState { idle, sending, waiting, done, failed }
 
 /// Montants de recharge proposés ; un autre montant peut être tapé.
-const topUpAmounts = [5000, 10000, 25000, 50000];
+const topUpAmounts = [5000, 10000, 20000];
 const topUpMin = 500;
 const topUpMax = 500000;
 
@@ -39,7 +35,7 @@ const topUpMax = 500000;
 /// dues (ancien fonctionnement).
 class DepositScreen extends ConsumerStatefulWidget {
   /// Dépôt des espèces détenues, en une fois.
-  const DepositScreen({super.key, required this.amount, required this.onBack, required this.onDone})
+  const DepositScreen({super.key, required this.amount, required this.onBack, required this.onDone, this.deadline})
     : topUp = false,
       available = 0,
       withdrawalMinimum = 0;
@@ -52,7 +48,8 @@ class DepositScreen extends ConsumerStatefulWidget {
     required this.onDone,
     this.withdrawalMinimum = 0,
   }) : topUp = true,
-       amount = 0;
+       amount = 0,
+       deadline = null;
 
   /// Espèces à déposer (dépôt).
   final int amount;
@@ -62,6 +59,9 @@ class DepositScreen extends ConsumerStatefulWidget {
 
   /// Solde disponible avant la recharge.
   final int available;
+
+  /// Échéance des espèces (« À déposer avant 18:00 »), en sous-titre.
+  final String? deadline;
 
   /// Plus petit retrait Mobile Money (minimum du prestataire), dit avant de recharger.
   final int withdrawalMinimum;
@@ -73,14 +73,14 @@ class DepositScreen extends ConsumerStatefulWidget {
 }
 
 class _DepositScreenState extends ConsumerState<DepositScreen> {
-  static const _blobs = [BlobSpec(alignment: Alignment(1.2, -1.05), size: 300, colors: BlobSpec.brand, blur: 70)];
-
   final _phone = TextEditingController();
-  final _other = TextEditingController();
   String? _operator;
 
   /// Montant choisi parmi les puces (l'autre montant tapé l'emporte).
   int _chip = topUpAmounts[1];
+
+  /// Autre montant validé au pavé : l'emporte sur les puces.
+  int? _custom;
   _DepositState _state = _DepositState.idle;
   String? _error;
   String? _paymentId;
@@ -105,11 +105,10 @@ class _DepositScreenState extends ConsumerState<DepositScreen> {
         if (guess != null && _state == _DepositState.idle) _operator = guess;
       });
     });
-    _other.addListener(() => setState(() => _error = null));
     unawaited(_prefillPhone());
   }
 
-  int get _amount => widget.topUp ? (int.tryParse(_other.text) ?? _chip) : widget.amount;
+  int get _amount => widget.topUp ? (_custom ?? _chip) : widget.amount;
   bool get _amountValid => widget.topUp ? _amount >= topUpMin && _amount <= topUpMax : _amount > 0;
 
   /// Numéro du livreur proposé par défaut (modifiable).
@@ -129,7 +128,6 @@ class _DepositScreenState extends ConsumerState<DepositScreen> {
     unawaited(_events?.cancel());
     _poll?.cancel();
     _phone.dispose();
-    _other.dispose();
     super.dispose();
   }
 
@@ -206,6 +204,30 @@ class _DepositScreenState extends ConsumerState<DepositScreen> {
     }
   }
 
+  /// « Autre » : pavé de montant ; le montant validé remplace les puces.
+  Future<void> _pickOther() async {
+    final l = AppLocalizations.of(context);
+    final visible = ref.read(balanceVisibilityProvider).visible;
+    final value = await showAmountSheet(
+      context,
+      strings: AmountSheetStrings(title: l.topUpSheetTitle, confirm: l.amountValidate, erase: l.amountKeypadErase),
+      check: (value) => value < topUpMin || value > topUpMax
+          ? AmountCheck(ok: false, hint: l.topUpRange(_f(topUpMin), _f(topUpMax)), warn: true)
+          : AmountCheck(
+              ok: true,
+              hint: visible ? l.topUpSheetAfter(_f(widget.available + value)) : l.topUpSheetAdds(_f(value)),
+            ),
+    );
+    if (value != null && mounted) {
+      setState(() {
+        _custom = value;
+        _error = null;
+      });
+    }
+  }
+
+  static String _f(int amount) => '${formatAmount(amount)} F';
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -214,11 +236,18 @@ class _DepositScreenState extends ConsumerState<DepositScreen> {
     final topUp = widget.topUp;
     final busy = _state == _DepositState.sending || _state == _DepositState.waiting;
     final done = _state == _DepositState.done;
-    final amount = '${formatAmount(done ? _sent : _amount)} F';
+    final amount = _f(done ? _sent : _amount);
+    final body = topUp
+        ? [
+            l.topUpBody(amount),
+            if (widget.withdrawalMinimum > 0) l.topUpWithdrawRule(_f(widget.withdrawalMinimum)),
+            l.topUpOffice,
+          ]
+        : [l.depositBody(amount), l.depositOffice];
 
     return TaraScreen(
       safeBottom: false,
-      blobs: _blobs,
+      blobs: moneyBlobs,
       child: ScrollWithFooter(
         horizontal: 20,
         top: 8,
@@ -226,130 +255,106 @@ class _DepositScreenState extends ConsumerState<DepositScreen> {
           CourseHeader(
             kicker: topUp ? l.prepaidTitle : l.cashToDepositKicker,
             title: topUp ? l.topUpTitle : l.depositTitle,
-            subtitle: topUp ? l.prepaidCoversMoney : l.depositSubtitle,
+            subtitle: topUp ? l.prepaidCoversMoney : widget.deadline ?? l.depositSubtitle,
             onBack: busy ? () {} : widget.onBack,
           ),
-          const SizedBox(height: 20),
-          GlassCard(
-            radius: 24,
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+          const SizedBox(height: 18),
+          MoneyCard(
+            label: topUp ? l.prepaidTitle : l.cashToDeposit,
+            amount: topUp
+                ? MaskedBalance(
+                    widget.available + (done ? _sent : 0),
+                    style: MoneyCard.amountStyle,
+                    color: Colors.white,
+                  )
+                : Text(_f(done ? 0 : widget.amount)),
+            sub: topUp ? (done ? l.topUpJustNow(_f(_sent)) : l.prepaidCovers) : l.depositSubtitle,
+          ),
+          const SizedBox(height: 16),
+          IgnorePointer(
+            ignoring: busy || done,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  topUp ? l.balanceAvailable : l.cashToDeposit,
-                  style: TaraText.label.copyWith(color: c.textSecondary),
+                if (topUp) ...[
+                  CourseFieldLabel(l.topUpAmount),
+                  const SizedBox(height: 8),
+                  ChoiceChips<int>(
+                    columns: 4,
+                    height: 46,
+                    options: [
+                      for (final value in topUpAmounts) ChoiceOption(value, formatAmount(value)),
+                      switch (_custom) {
+                        final custom? => ChoiceOption(-1, formatAmount(custom), icon: TaraIcons.edit),
+                        null => ChoiceOption(-1, l.amountOther),
+                      },
+                    ],
+                    selected: _custom == null ? _chip : -1,
+                    onSelected: (value) {
+                      if (value == -1) {
+                        unawaited(_pickOther());
+                      } else {
+                        setState(() {
+                          _custom = null;
+                          _chip = value;
+                          _error = null;
+                        });
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 14),
+                ],
+                CourseFieldLabel(l.payWith),
+                const SizedBox(height: 8),
+                ChoiceChips<String>(
+                  height: 54,
+                  options: [for (final operator in operators) operatorChoice(operator.code, operator.name)],
+                  selected: _operator,
+                  onSelected: (value) => setState(() => _operator = value),
                 ),
-                const SizedBox(height: 4),
-                if (topUp)
-                  MaskedBalance(widget.available + (done ? _sent : 0), unit: 'FCFA', style: TaraText.amountL)
-                else
-                  AmountText(widget.amount, style: TaraText.amountL),
+                const SizedBox(height: 12),
+                BoxedField(
+                  label: l.depositNumber,
+                  hint: l.phoneHint,
+                  controller: _phone,
+                  keyboardType: TextInputType.phone,
+                  inputFormatters: [PhoneInputFormatter()],
+                ),
               ],
             ),
           ),
-          const SizedBox(height: 16),
-          if (done)
-            TintBox(
-              tone: TintTone.success,
-              child: Semantics(
-                liveRegion: true,
-                child: Text(
-                  topUp ? l.topUpDone(amount) : l.depositDone(amount),
-                  style: TaraText.text.copyWith(color: c.textPrimary),
-                ),
-              ),
-            )
-          else ...[
-            if (topUp) ...[
-              CourseFieldLabel(l.topUpAmount),
-              const SizedBox(height: 8),
-              ChoiceChips<int>(
-                options: [for (final value in topUpAmounts) ChoiceOption(value, '${formatAmount(value)} F')],
-                selected: _other.text.isEmpty ? _chip : null,
-                onSelected: (value) {
-                  if (busy) return;
-                  _other.clear();
-                  setState(() => _chip = value);
-                },
-                height: 50,
-              ),
-              const SizedBox(height: 10),
-              IgnorePointer(
-                ignoring: busy,
-                child: TaraTextField(
-                  label: l.topUpOther,
-                  hint: l.topUpOtherHint,
-                  controller: _other,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(6)],
-                ),
-              ),
-              const SizedBox(height: 16),
-            ],
-            CourseFieldLabel(l.depositOperator),
-            const SizedBox(height: 8),
-            ChoiceChips<String>(
-              options: [for (final operator in operators) operatorChoice(operator.code, operator.name)],
-              selected: _operator,
-              onSelected: (value) {
-                if (!busy) setState(() => _operator = value);
-              },
-            ),
-            const SizedBox(height: 14),
-            TaraTextField(
-              label: l.depositNumber,
-              hint: l.phoneHint,
-              controller: _phone,
-              keyboardType: TextInputType.phone,
-              inputFormatters: [PhoneInputFormatter()],
-              leading: PhonePrefixButton(prefix: '+237', semanticLabel: l.countryCodeLabel('+237')),
-            ),
+          const SizedBox(height: 12),
+          Text(body.join(' '), style: TaraText.small.copyWith(color: c.textSecondary, height: 1.5)),
+          if (done) ...[
             const SizedBox(height: 12),
-            TintBox(
-              child: Row(
-                children: [
-                  if (busy) ...[const SizedBox(width: 44, child: GooLoader(compact: true)), const SizedBox(width: 10)],
-                  Expanded(
-                    child: Semantics(
-                      liveRegion: true,
-                      child: Text(
-                        busy
-                            ? l.depositWaiting
-                            : topUp
-                            ? l.topUpBody(amount)
-                            : l.depositBody(amount),
-                        style: TaraText.label.copyWith(color: c.textSecondary, height: 1.4),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            DoneBox(
+              title: topUp ? l.topUpDoneTitle : l.depositDoneTitle,
+              body: topUp ? l.topUpDone(amount) : '${l.depositDone(amount)} ${l.depositResume}',
             ),
-            const SizedBox(height: 10),
-            Text(topUp ? l.topUpOffice : l.depositOffice, style: TaraText.small.copyWith(color: c.textTertiary)),
-            if (topUp && widget.withdrawalMinimum > 0) ...[
-              const SizedBox(height: 6),
-              Text(
-                l.topUpWithdrawRule('${formatAmount(widget.withdrawalMinimum)}\u00a0F'),
-                style: TaraText.small.copyWith(color: c.textTertiary),
-              ),
-            ],
-            if (_state == _DepositState.failed) ...[
-              const SizedBox(height: 12),
-              ErrorLine(topUp ? l.topUpFailed : l.depositFailed),
-            ],
+          ],
+          if (_state == _DepositState.failed) ...[
+            const SizedBox(height: 12),
+            ErrorLine(topUp ? l.topUpFailed : l.depositFailed),
           ],
           if (_error != null) ...[const SizedBox(height: 12), ErrorLine(_error!)],
         ],
-        footer: done
-            ? PrimaryButton(label: l.close, icon: TaraIcons.check, onPressed: widget.onDone)
-            : PrimaryButton(
-                label: l.depositSend,
-                icon: TaraIcons.arrowRight,
-                loading: busy,
-                onPressed: _operator == null || _amount <= 0 ? null : _send,
-              ),
+        footer: MoneyActionButton(
+          state: done
+              ? MoneyActionState.done
+              : busy
+              ? MoneyActionState.waiting
+              : MoneyActionState.idle,
+          label: done
+              ? (topUp ? l.topUpDoneButton : l.depositDoneButton)
+              : busy
+              ? l.depositWaiting
+              : l.depositSend,
+          onPressed: done
+              ? widget.onDone
+              : _operator == null || _amount <= 0
+              ? null
+              : _send,
+        ),
       ),
     );
   }

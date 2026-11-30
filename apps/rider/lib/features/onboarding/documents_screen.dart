@@ -3,9 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'package:tara_ui/components/buttons.dart';
-import 'package:tara_ui/components/dashed.dart';
-import 'package:tara_ui/components/glass.dart';
-import 'package:tara_ui/components/inputs.dart';
 import 'package:tara_ui/components/layout.dart';
 import 'package:tara_ui/motion/effects.dart';
 import 'package:tara_ui/motion/liquid_background.dart';
@@ -95,7 +92,7 @@ class DocumentsScreen extends ConsumerWidget {
             CourseHeader(
               kicker: l.myDocuments,
               title: l.documentsTitle,
-              subtitle: l.progressCount(done, total),
+              subtitle: l.documentsSubtitle,
               onBack: onBack ?? onDone,
             )
           else ...[
@@ -105,16 +102,15 @@ class DocumentsScreen extends ConsumerWidget {
               name: l.stepDocuments,
               progress: total == 0 ? 0 : done / total,
               title: l.documentsTitle,
-              subtitle: l.progressCount(done, total),
+              subtitle: l.documentsSubtitle,
               onBack: onBack,
             ),
           ],
-          const SizedBox(height: 8),
-          Text(
-            fromProfile ? l.myDocumentsBody : l.documentsBody,
-            style: TaraText.body.copyWith(color: c.textSecondary),
-          ),
-          const SizedBox(height: 18),
+          if (fromProfile) ...[
+            const SizedBox(height: 8),
+            Text(l.myDocumentsBody, style: TaraText.label.copyWith(color: c.textSecondary)),
+          ],
+          const SizedBox(height: 14),
           if (data == null && state.hasError) ...[
             ErrorLine(errorMessage(context, state.error!)),
             const SizedBox(height: 12),
@@ -130,7 +126,7 @@ class DocumentsScreen extends ConsumerWidget {
               const SizedBox(height: 10),
             ],
           const SizedBox(height: 8),
-          InfoNote(text: l.documentsNote),
+          Text(l.documentsNote, style: TaraText.small.copyWith(color: c.textSecondary, height: 1.5)),
         ],
         footer: fromProfile
             ? PrimaryButton(label: l.close, icon: TaraIcons.check, onPressed: onDone)
@@ -166,6 +162,9 @@ class _DocumentRow extends StatelessWidget {
     _ => TaraIcons.idCard,
   };
 
+  /// Orange de la maquette pour une pièce refusée ou expirée (lisible sur fond sombre).
+  static const _refused = Color(0xFFFF8A3D);
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -174,117 +173,159 @@ class _DocumentRow extends StatelessWidget {
     final options = item.requirement.options;
     final main = item.main;
     final status = item.status;
+    final reason = item.rejectionReason;
+    final refusedInk = c.isDark ? _refused : c.dangerText;
     final (statusText, statusColor) = switch (status) {
-      DocumentStatus.toDo => (l.docToDo, c.textTertiary),
+      DocumentStatus.toDo => (l.docToDo, c.textSecondary),
       DocumentStatus.uploading => (l.docUploading((item.progress * 100).round()), c.accentText),
-      DocumentStatus.sent => (l.docSent, c.success),
+      DocumentStatus.sent => (l.docSentChecking, c.accentText),
       DocumentStatus.approved => (l.docApproved, c.success),
-      DocumentStatus.rejected => (l.docRejected, c.dangerText),
-      DocumentStatus.expired => (l.docExpired, c.dangerText),
+      DocumentStatus.rejected => (reason == null ? l.docRejected : l.docRejectedBecause(reason), refusedInk),
+      DocumentStatus.expired => (l.docExpired, refusedInk),
+    };
+    final (background, border) = switch (status) {
+      DocumentStatus.approved => (c.success.withValues(alpha: .08), c.success.withValues(alpha: .30)),
+      DocumentStatus.rejected ||
+      DocumentStatus.expired => (_refused.withValues(alpha: .08), _refused.withValues(alpha: .45)),
+      DocumentStatus.uploading => (const Color.fromRGBO(255, 177, 92, .08), const Color.fromRGBO(255, 177, 92, .35)),
+      _ => (c.textPrimary.withValues(alpha: .05), c.textPrimary.withValues(alpha: .12)),
+    };
+    final iconInk = switch (status) {
+      DocumentStatus.approved => c.success,
+      DocumentStatus.rejected || DocumentStatus.expired => refusedInk,
+      _ => c.accentText,
     };
     final needsAction =
         status == DocumentStatus.toDo || status == DocumentStatus.rejected || status == DocumentStatus.expired;
-    final row = Padding(
-      padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              IconTile(
-                icon: _icon(main.type),
-                tone: switch (status) {
-                  DocumentStatus.sent || DocumentStatus.approved => TintTone.success,
-                  DocumentStatus.rejected || DocumentStatus.expired => TintTone.danger,
-                  _ => TintTone.accent,
-                },
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      main.label(language),
-                      style: TaraText.text.copyWith(color: c.textPrimary, fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      statusText,
-                      style: TaraText.small.copyWith(color: statusColor, fontWeight: FontWeight.w600),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              if (needsAction)
-                ConstrainedBox(
-                  constraints: const BoxConstraints(minWidth: 104, maxWidth: 148),
-                  child: GlassButton(
-                    label: status == DocumentStatus.toDo ? l.takePhoto : l.sendAgain,
-                    icon: TaraIcons.camera,
-                    color: c.accentText,
-                    onPressed: () => onTake(main.type, main.asksExpiry),
-                  ),
-                )
-              else if (item.done)
-                TaraIcon(TaraIcons.check, size: 22, color: c.success, semanticLabel: statusText),
-            ],
-          ),
-          if (status == DocumentStatus.rejected && item.rejectionReason != null) ...[
-            const SizedBox(height: 10),
-            Text(item.rejectionReason!, style: TaraText.label.copyWith(color: c.dangerTextStrong)),
-          ],
-          if (needsAction && options.length > 1) ...[
-            const SizedBox(height: 6),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TaraLink(
-                label: l.docAlternative(options[1].label(language)),
-                onPressed: () => onTake(options[1].type, options[1].asksExpiry),
-              ),
-            ),
-          ],
-          if (item.error != null) ...[const SizedBox(height: 8), ErrorLine(item.error!)],
-        ],
-      ),
-    );
     return Semantics(
       container: true,
-      child: switch (status) {
-        DocumentStatus.toDo => CustomPaint(
-          painter: DashedBorderPainter(color: c.accentTintBorder, radius: 22),
-          child: row,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+        decoration: BoxDecoration(
+          color: background,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: border),
         ),
-        DocumentStatus.rejected || DocumentStatus.expired => DecoratedBox(
-          decoration: BoxDecoration(
-            color: c.dangerTint,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: c.dangerText.withValues(alpha: .35)),
-          ),
-          child: row,
-        ),
-        DocumentStatus.uploading => ClipRRect(
-          borderRadius: BorderRadius.circular(22),
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: LiquidFill(
-                  level: item.progress,
-                  horizontal: true,
-                  levelDuration: const Duration(milliseconds: 400),
-                  front: LinearGradient(
-                    colors: [TaraBrand.amber.withValues(alpha: .42), TaraBrand.orange.withValues(alpha: .32)],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: c.textPrimary.withValues(alpha: .07),
+                    borderRadius: BorderRadius.circular(12),
                   ),
-                  back: TaraBrand.orange.withValues(alpha: .12),
+                  clipBehavior: Clip.antiAlias,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      // Pièce en cours d'envoi : le liquide monte dans la case.
+                      if (status == DocumentStatus.uploading)
+                        Positioned.fill(
+                          child: LiquidFill(
+                            level: item.progress,
+                            amplitude: 3,
+                            levelDuration: const Duration(milliseconds: 400),
+                            front: TaraLiquid.front,
+                            back: TaraLiquid.back(dark: c.isDark),
+                          ),
+                        ),
+                      TaraIcon(
+                        _icon(main.type),
+                        size: 22,
+                        color: status == DocumentStatus.uploading ? TaraBrand.onBrand : iconInk,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        main.label(language),
+                        style: TaraText.text.copyWith(color: c.textPrimary, fontWeight: FontWeight.w800),
+                      ),
+                      const SizedBox(height: 2),
+                      Text.rich(
+                        TextSpan(
+                          text: statusText,
+                          children: [
+                            // Coche en icône : le glyphe « ✓ » manque aux polices de l'app.
+                            if (status == DocumentStatus.approved)
+                              WidgetSpan(
+                                alignment: PlaceholderAlignment.middle,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 4),
+                                  child: TaraIcon(TaraIcons.check, size: 13, strokeWidth: 2.4, color: statusColor),
+                                ),
+                              ),
+                          ],
+                        ),
+                        style: TaraText.small.copyWith(color: statusColor, fontWeight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
+                ),
+                if (needsAction) ...[
+                  const SizedBox(width: 8),
+                  _SmallAction(
+                    label: status == DocumentStatus.toDo ? l.takePhoto : l.sendAgainShort,
+                    onPressed: () => onTake(main.type, main.asksExpiry),
+                  ),
+                ],
+              ],
+            ),
+            if (needsAction && options.length > 1) ...[
+              const SizedBox(height: 4),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TaraLink(
+                  label: l.docAlternative(options[1].label(language)),
+                  onPressed: () => onTake(options[1].type, options[1].asksExpiry),
                 ),
               ),
-              GlassCard(radius: 22, padding: EdgeInsets.zero, shadow: false, fill: Colors.transparent, child: row),
             ],
+            if (item.error != null) ...[const SizedBox(height: 8), ErrorLine(item.error!)],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Petit bouton orange de la maquette (« Prendre », « Reprendre ») : 40 de haut, coins 12.
+class _SmallAction extends StatelessWidget {
+  const _SmallAction({required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      excludeSemantics: true,
+      label: label,
+      child: Squish(
+        child: GestureDetector(
+          onTap: onPressed,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 40, minWidth: 48),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(gradient: TaraBrand.gradient, borderRadius: BorderRadius.circular(12)),
+            child: Text(
+              label,
+              style: TaraText.smallStrong.copyWith(color: TaraBrand.onBrand, fontWeight: FontWeight.w800),
+            ),
           ),
         ),
-        _ => GlassCard(radius: 22, padding: EdgeInsets.zero, shadow: false, child: row),
-      },
+      ),
     );
   }
 }

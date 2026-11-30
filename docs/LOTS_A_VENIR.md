@@ -25,33 +25,22 @@ Déroulé commun à chaque lot :
 - Retour du colis sans dette : PR 94 (voir `docs/historique/PR-094.md`). Reste : relecture
   des conditions 2026-11.12 par l'avocat, adresse définitive du bureau (`OFFICE_ADDRESS` et
   conditions), modèles WhatsApp des messages du bureau.
+- App livreur lot C (Recharger, Retirer, Reverser, Pièces, Profil) : PR 96. Écarts gardés et
+  comparaison de Fermer le compte, Support, Gain, Noter : `INVENTAIRE.md`.
+
+Utile pour les lots suivants (appris au lot C) :
+
+- Composants communs des écrans d'argent dans `tara_ui/components/money.dart` : carte de solde
+  inclinée (`MoneyCard`), pavé « Autre montant » (`showAmountSheet`), bouton qui se remplit
+  puis passe au vert (`MoneyActionButton`), encadré vert (`DoneBox`), fond (`moneyBlobs`).
+  À réutiliser pour les écrans Recharger et Retirer de l'expéditeur.
+- Sous Windows : les captures de référence sont faites sous **Linux** (comme la CI) ; sous
+  Windows elles diffèrent toutes un peu (flous, polices). Les produire dans Docker avec le
+  script décrit dans `tools/design/README.md`, jamais avec `--update-goldens` sous Windows.
 
 ---
 
-## 1. App livreur, lot C : fidèle aux maquettes
-
-Écrans et maquettes (clair = suffixe `-Clair`) :
-
-| Écran                | Maquette            | Code                                                    | Capture actuelle                |
-| -------------------- | ------------------- | ------------------------------------------------------- | ------------------------------- |
-| Recharger le solde   | `Livreur-Recharger` | `apps/rider/lib/features/activity/` (recherche `topUp`) | `13_recharger`                  |
-| Retirer              | `Livreur-Retirer`   | `activity/withdraw_screen.dart`                         | `13_retirer`                    |
-| Reverser les espèces | `Livreur-Reverser`  | `activity/deposit_screen.dart`                          | `13_reverser`                   |
-| Pièces               | `Livreur-Pieces`    | `onboarding/documents_screen.dart`                      | `04_pieces`, `16_pieces_profil` |
-| Profil               | `Livreur-Profil`    | `account/account_screen.dart`                           | `16_profil`                     |
-
-- Même méthode que les lots A et B (PR 89, 90) ; l'écran Retour n'a plus d'étape « frais » et
-  l'écran « Déposer au bureau Tara » (PR 94) n'a pas de maquette : composants `tara_ui` existants (`SwipeButton`,
-  `ChoiceChips`, `BoxedField`, `PhotoCard`…), pages poussées avec `scopedPage(...)`.
-- Garder : la barre d'onglets en pilule et la vraie carte (décisions du porteur).
-- Ne change aucune règle d'argent : seulement l'apparence et les textes. Si une maquette montre
-  une règle différente (montant minimum, frais), demander avant.
-- Vérifier aussi `Livreur-Fermer-Compte`, `Livreur-Support`, `Livreur-Gain`, `Livreur-Noter` s'il
-  reste du temps, et noter les écarts dans `INVENTAIRE.md`.
-
----
-
-## 2. App expéditeur : écrans pas encore comparés
+## 1. App expéditeur : écrans pas encore comparés
 
 Envoi en masse (coller une liste, contacts, liste d'envoi, vérifier et envoyer, colis en
 attente), portefeuille, demander l'adresse, supprimer le compte, service client. Les écarts du
@@ -60,7 +49,24 @@ premier passage sont dans `docs/design/maquettes/INVENTAIRE.md`. Faire un lot pa
 
 ---
 
-## 3. Repères de Douala (carrefours, ronds-points, marchés…)
+## 1 bis. App livreur : Fermer le compte, Gain, Noter (écarts relevés au lot C)
+
+Écarts détaillés dans `INVENTAIRE.md` (section « comparés au lot C »). Même méthode que les lots
+A, B, C ; captures sous Linux (`tools/design/captures-linux.sh`).
+
+- **Fermer le compte** (`account/close_account_screen.dart`, capture `16_fermer_compte`) : 3
+  contrôles cochés puis l'encadré « pièces effacées ». Attendre la décision d'argent ci-dessous
+  (solde sous le minimum de retrait) avant d'écrire le texte.
+- **Gain** (`home/course_done_screen.dart`, `17_course_livree`) : détail course + prime
+  d'approche, phrase de l'objectif du jour ; textes seulement.
+- **Noter** : écran absent. Le faire seulement si le porteur le veut : les pastilles (Colis prêt
+  à temps…) demandent d'étendre `POST /rider/orders/:id/rating` (aujourd'hui `{score}` seul),
+  donc `docs/API.md` et `openapi.json`.
+- **Support** : à faire avec l'expéditeur (écran commun `tara_ui`).
+
+---
+
+## 2. Repères de Douala (carrefours, ronds-points, marchés…)
 
 - Déjà fait (PR 83) : table des repères, `GET /map/landmarks`, ajout et retrait par l'équipe dans
   le back-office (onglet « Repères »), repères en gras sur les cartes, « Près de … » sous
@@ -76,7 +82,13 @@ premier passage sont dans `docs/design/maquettes/INVENTAIRE.md`. Faire un lot pa
 
 ---
 
-## 4. Décisions et réglages en attente (pas de code sans réponse)
+## 3. Décisions et réglages en attente (pas de code sans réponse)
+
+- **Fermer le compte avec un petit solde** (relevé au lot C) : sous le minimum de retrait
+  Mobile Money (30 000 F), le livreur ne peut pas retirer. La maquette dit « appelez le service
+  client pour les récupérer » ; l'app dit « retirez-les d'abord » (impossible). Proposé : le
+  texte de la maquette, l'équipe rend l'argent autrement (espèces au bureau). Règle d'argent :
+  accord du porteur nécessaire.
 
 - **Code de livraison en QR** : la maquette Scanner le suggère ; recommandé **non** (le code
   n'est jamais affiché car le lien de suivi peut circuler ; il reste envoyé par SMS).
@@ -92,7 +104,7 @@ premier passage sont dans `docs/design/maquettes/INVENTAIRE.md`. Faire un lot pa
 
 ---
 
-## 5. Plus tard (après le pilote, sur demande du porteur)
+## 4. Plus tard (après le pilote, sur demande du porteur)
 
 - Espace boutique sur ordinateur (envoi en masse depuis un navigateur).
 - Carte en 3D dans les apps (MapLibre incliné, immeubles en relief).

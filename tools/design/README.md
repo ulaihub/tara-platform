@@ -20,6 +20,18 @@ cd apps/client   # ou apps/rider
 flutter test --update-goldens
 ```
 
+Les captures de référence se font **sous Linux**, comme la CI : sous Windows ou macOS, les
+flous et les polices sortent un peu autrement et toutes les captures « échouent ». Sur un
+ordinateur Windows, les produire dans Docker (Flutter 3.47.9 téléchargé une fois dans le
+volume `tara-flutter`), puis relancer `flutter pub get` dans l'app :
+
+```bash
+docker run --rm -v tara-flutter:/opt -v "$PWD":/repo ubuntu:24.04 \
+  bash /repo/tools/design/captures-linux.sh rider test/screens_activity_golden_test.dart
+```
+
+Sans fichier de test après le nom de l'app : lance seulement tous les tests sous Linux.
+
 ## 3. Mettre maquette et app côte à côte
 
 ```bash
