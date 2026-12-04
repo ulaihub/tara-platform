@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:clock/clock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tara_core/api/api_exception.dart';
@@ -50,7 +51,7 @@ class CodeScreen extends ConsumerStatefulWidget {
 class _CodeScreenState extends ConsumerState<CodeScreen> {
   final _code = TextEditingController();
   late OtpChallenge _challenge = widget.challenge;
-  late DateTime _resendAt = DateTime.now().add(Duration(seconds: widget.challenge.resendAfterSeconds));
+  late DateTime _resendAt = clock.now().add(Duration(seconds: widget.challenge.resendAfterSeconds));
   Timer? _ticker;
   late final SmsCodeReader _reader;
   bool _verifying = false;
@@ -63,7 +64,7 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
   ];
 
   Duration get _remaining {
-    final left = _resendAt.difference(DateTime.now());
+    final left = _resendAt.difference(clock.now());
     return left.isNegative ? Duration.zero : left;
   }
 
@@ -137,7 +138,7 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
       if (!mounted) return;
       setState(() {
         _challenge = challenge;
-        _resendAt = DateTime.now().add(Duration(seconds: challenge.resendAfterSeconds));
+        _resendAt = clock.now().add(Duration(seconds: challenge.resendAfterSeconds));
         _code.clear();
       });
       unawaited(_listen());

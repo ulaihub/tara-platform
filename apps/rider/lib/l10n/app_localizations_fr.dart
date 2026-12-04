@@ -1585,11 +1585,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Nouvelle course, colis livré, argent encaissé… Le mode silencieux du téléphone est respecté.';
 
   @override
-  String milestoneTitle(int count) {
-    return '$count courses aujourd’hui !';
-  }
-
-  @override
   String get milestoneBody => 'Bravo, continuez comme ça.';
 
   @override
@@ -1948,21 +1943,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vos pièces d’identité, votre garant et votre contact d’urgence sont alors effacés. Vos courses passées restent, sans votre nom, pour la comptabilité.';
 
   @override
-  String closeAccountSmallBalance(String amount, String min) {
-    return 'Il vous reste $amount, moins que le plus petit retrait Mobile Money ($min) : appelez le service client de Tara pour les récupérer avant de fermer votre compte.';
-  }
-
-  @override
-  String closeAccountBalance(String amount) {
-    return 'Il vous reste $amount : retirez-les d’abord vers votre Mobile Money (onglet Activité).';
-  }
-
-  @override
-  String closeAccountDebt(String amount) {
-    return 'Vous devez $amount à Tara : rechargez d’abord votre solde (onglet Activité).';
-  }
-
-  @override
   String get closeAccountPayout => 'Un retrait vers votre Mobile Money est en cours : attendez qu’il arrive.';
 
   @override
@@ -1970,9 +1950,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get closeAccountSend => 'Demander la fermeture';
-
-  @override
-  String get closeAccountSent => 'Demande envoyée. L’équipe Tara vous répond dans « Écrire au service client ».';
 
   @override
   String get closeAccountTicketSubject => 'Fermeture de mon compte livreur';
@@ -2747,4 +2724,138 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supportSubtitle => 'L’équipe Tara vous répond ici';
+
+  @override
+  String get closeAccountCourseOk => 'Aucune course en cours';
+
+  @override
+  String get closeAccountCourseOkSub => 'Votre dernière course est terminée.';
+
+  @override
+  String get closeAccountCourseBusy => 'Course en cours';
+
+  @override
+  String get closeAccountCashOk => 'Rien à reverser à Tara';
+
+  @override
+  String get closeAccountCashOkSub => 'Aucune espèce en attente.';
+
+  @override
+  String closeAccountOwed(String amount) {
+    return 'Vous devez $amount à Tara';
+  }
+
+  @override
+  String get closeAccountOwedSub => 'Rechargez d’abord votre solde (onglet Activité).';
+
+  @override
+  String get closeAccountBalanceEmpty => 'Solde à 0 F';
+
+  @override
+  String get closeAccountBalanceNothing => 'Rien à récupérer';
+
+  @override
+  String get closeAccountBalanceEmptySub => 'Plus d’argent sur votre solde.';
+
+  @override
+  String closeAccountBalanceLeft(String amount) {
+    return 'Il vous reste $amount';
+  }
+
+  @override
+  String get closeAccountBalanceLeftSub => 'Retirez-les d’abord vers votre Mobile Money (onglet Activité).';
+
+  @override
+  String closeAccountSmallBalanceSub(String min) {
+    return 'Moins que le plus petit retrait Mobile Money ($min) : appelez le service client de Tara pour les récupérer avant de fermer votre compte.';
+  }
+
+  @override
+  String get closeAccountPayoutTitle => 'Retrait en cours';
+
+  @override
+  String get closeAccountCallSupport => 'Appeler le service client';
+
+  @override
+  String get closeAccountSentTitle => 'Demande envoyée';
+
+  @override
+  String get closeAccountSentBody => 'L’équipe Tara vous répond dans « Écrire au service client ».';
+
+  @override
+  String earningPartRide(String amount) {
+    return '$amount de course';
+  }
+
+  @override
+  String earningPartApproach(String amount) {
+    return '$amount de prime d’approche';
+  }
+
+  @override
+  String earningPartBoost(String amount) {
+    return '$amount de prime de renfort';
+  }
+
+  @override
+  String earningDetailAdded(String detail) {
+    return '$detail · ajoutés à vos gains';
+  }
+
+  @override
+  String get rateKicker => 'Après la course';
+
+  @override
+  String get ratePickStar => 'Touchez une étoile';
+
+  @override
+  String get rateMood1 => 'Très difficile';
+
+  @override
+  String get rateMood2 => 'Difficile';
+
+  @override
+  String get rateMood3 => 'Correct';
+
+  @override
+  String get rateMood4 => 'Bien';
+
+  @override
+  String get rateMood5 => 'Excellent';
+
+  @override
+  String get rateTagOnTime => 'Colis prêt à temps';
+
+  @override
+  String get rateTagWellPacked => 'Bien emballé';
+
+  @override
+  String get rateTagFriendly => 'Accueil aimable';
+
+  @override
+  String get rateTagPreciseAddress => 'Adresse précise';
+
+  @override
+  String get rateTagLongWait => 'Attente longue';
+
+  @override
+  String get rateTagBadPacking => 'Colis mal emballé';
+
+  @override
+  String get rateTagUnreachable => 'Injoignable';
+
+  @override
+  String get rateTagVagueAddress => 'Adresse imprécise';
+
+  @override
+  String get rateSend => 'Envoyer ma note';
+
+  @override
+  String get rateLater => 'Plus tard';
+
+  @override
+  String get rateThanksTitle => 'Merci !';
+
+  @override
+  String get rateThanksBody => 'Votre note aide Tara à bien choisir ses clients.';
 }

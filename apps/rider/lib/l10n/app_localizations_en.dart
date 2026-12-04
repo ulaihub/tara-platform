@@ -1577,11 +1577,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get soundsHint => 'New job, parcel delivered, cash collected… Your phone’s silent mode is respected.';
 
   @override
-  String milestoneTitle(int count) {
-    return '$count deliveries today!';
-  }
-
-  @override
   String get milestoneBody => 'Great work, keep it up.';
 
   @override
@@ -1940,21 +1935,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your ID documents, guarantor and emergency contact are then erased. Your past jobs remain, without your name, for the accounts.';
 
   @override
-  String closeAccountSmallBalance(String amount, String min) {
-    return 'You still have $amount, less than the smallest Mobile Money withdrawal ($min): call Tara customer service to get it back before closing your account.';
-  }
-
-  @override
-  String closeAccountBalance(String amount) {
-    return 'You still have $amount: withdraw it to your Mobile Money first (Activity tab).';
-  }
-
-  @override
-  String closeAccountDebt(String amount) {
-    return 'You owe Tara $amount: top up your balance first (Activity tab).';
-  }
-
-  @override
   String get closeAccountPayout => 'A withdrawal to your Mobile Money is in progress: wait for it to arrive.';
 
   @override
@@ -1962,9 +1942,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get closeAccountSend => 'Ask to close my account';
-
-  @override
-  String get closeAccountSent => 'Request sent. The Tara team answers in “Write to customer service”.';
 
   @override
   String get closeAccountTicketSubject => 'Closing my rider account';
@@ -2724,4 +2701,138 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportSubtitle => 'The Tara team answers you here';
+
+  @override
+  String get closeAccountCourseOk => 'No job in progress';
+
+  @override
+  String get closeAccountCourseOkSub => 'Your last job is finished.';
+
+  @override
+  String get closeAccountCourseBusy => 'Job in progress';
+
+  @override
+  String get closeAccountCashOk => 'Nothing to pay back to Tara';
+
+  @override
+  String get closeAccountCashOkSub => 'No cash waiting.';
+
+  @override
+  String closeAccountOwed(String amount) {
+    return 'You owe Tara $amount';
+  }
+
+  @override
+  String get closeAccountOwedSub => 'Top up your balance first (Activity tab).';
+
+  @override
+  String get closeAccountBalanceEmpty => 'Balance at 0 F';
+
+  @override
+  String get closeAccountBalanceNothing => 'Nothing to get back';
+
+  @override
+  String get closeAccountBalanceEmptySub => 'No money left on your balance.';
+
+  @override
+  String closeAccountBalanceLeft(String amount) {
+    return 'You have $amount left';
+  }
+
+  @override
+  String get closeAccountBalanceLeftSub => 'Withdraw it to your Mobile Money first (Activity tab).';
+
+  @override
+  String closeAccountSmallBalanceSub(String min) {
+    return 'Less than the smallest Mobile Money withdrawal ($min): call Tara customer service to get it back before closing your account.';
+  }
+
+  @override
+  String get closeAccountPayoutTitle => 'Withdrawal in progress';
+
+  @override
+  String get closeAccountCallSupport => 'Call customer service';
+
+  @override
+  String get closeAccountSentTitle => 'Request sent';
+
+  @override
+  String get closeAccountSentBody => 'The Tara team will reply in “Write to customer service”.';
+
+  @override
+  String earningPartRide(String amount) {
+    return '$amount for the job';
+  }
+
+  @override
+  String earningPartApproach(String amount) {
+    return '$amount approach bonus';
+  }
+
+  @override
+  String earningPartBoost(String amount) {
+    return '$amount boost bonus';
+  }
+
+  @override
+  String earningDetailAdded(String detail) {
+    return '$detail · added to your earnings';
+  }
+
+  @override
+  String get rateKicker => 'After the job';
+
+  @override
+  String get ratePickStar => 'Tap a star';
+
+  @override
+  String get rateMood1 => 'Very difficult';
+
+  @override
+  String get rateMood2 => 'Difficult';
+
+  @override
+  String get rateMood3 => 'OK';
+
+  @override
+  String get rateMood4 => 'Good';
+
+  @override
+  String get rateMood5 => 'Excellent';
+
+  @override
+  String get rateTagOnTime => 'Parcel ready on time';
+
+  @override
+  String get rateTagWellPacked => 'Well packed';
+
+  @override
+  String get rateTagFriendly => 'Friendly welcome';
+
+  @override
+  String get rateTagPreciseAddress => 'Precise address';
+
+  @override
+  String get rateTagLongWait => 'Long wait';
+
+  @override
+  String get rateTagBadPacking => 'Poorly packed';
+
+  @override
+  String get rateTagUnreachable => 'Unreachable';
+
+  @override
+  String get rateTagVagueAddress => 'Vague address';
+
+  @override
+  String get rateSend => 'Send my rating';
+
+  @override
+  String get rateLater => 'Later';
+
+  @override
+  String get rateThanksTitle => 'Thank you!';
+
+  @override
+  String get rateThanksBody => 'Your rating helps Tara pick its customers well.';
 }

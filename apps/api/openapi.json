@@ -18435,6 +18435,12 @@
           "riderEarning": {
             "type": "integer"
           },
+          "approachBonus": {
+            "type": "integer"
+          },
+          "boostBonus": {
+            "type": "integer"
+          },
           "collectAtPickup": {
             "type": "integer"
           },
@@ -18580,6 +18586,8 @@
           "sender",
           "recipient",
           "riderEarning",
+          "approachBonus",
+          "boostBonus",
           "collectAtPickup",
           "collectAtDelivery",
           "navigation",

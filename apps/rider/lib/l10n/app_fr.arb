@@ -1069,15 +1069,7 @@
   "slideToAccept": "Glisser pour accepter",
   "soundsLabel": "Sons",
   "soundsHint": "Nouvelle course, colis livré, argent encaissé… Le mode silencieux du téléphone est respecté.",
-  "milestoneTitle": "{count} courses aujourd’hui !",
   "milestoneBody": "Bravo, continuez comme ça.",
-  "@milestoneTitle": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "rateSenderTitle": "Notez {name}",
   "rateSenderBody": "Expéditeur de votre dernière course",
   "rateSenderThanks": "Merci ! Votre note aide Tara à bien choisir ses clients.",
@@ -1352,37 +1344,9 @@
   "closeAccountTitle": "Fermer mon compte",
   "closeAccountBody": "L’équipe Tara ferme le compte après vérification : aucune course en cours, rien à reverser à Tara et plus d’argent sur votre solde.",
   "closeAccountErased": "Vos pièces d’identité, votre garant et votre contact d’urgence sont alors effacés. Vos courses passées restent, sans votre nom, pour la comptabilité.",
-  "closeAccountSmallBalance": "Il vous reste {amount}, moins que le plus petit retrait Mobile Money ({min}) : appelez le service client de Tara pour les récupérer avant de fermer votre compte.",
-  "@closeAccountSmallBalance": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      },
-      "min": {
-        "type": "String"
-      }
-    }
-  },
-  "closeAccountBalance": "Il vous reste {amount} : retirez-les d’abord vers votre Mobile Money (onglet Activité).",
-  "@closeAccountBalance": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "closeAccountDebt": "Vous devez {amount} à Tara : rechargez d’abord votre solde (onglet Activité).",
-  "@closeAccountDebt": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "closeAccountPayout": "Un retrait vers votre Mobile Money est en cours : attendez qu’il arrive.",
   "closeAccountCourse": "Terminez votre course avant de demander la fermeture.",
   "closeAccountSend": "Demander la fermeture",
-  "closeAccountSent": "Demande envoyée. L’équipe Tara vous répond dans « Écrire au service client ».",
   "closeAccountTicketSubject": "Fermeture de mon compte livreur",
   "closeAccountTicketMessage": "Je souhaite fermer mon compte livreur Tara et effacer mes données.",
   "reasonDamaged": "Colis abîmé, refusé",
@@ -1968,5 +1932,94 @@
   "sendAgainShort": "Reprendre",
   "payWith": "Payer avec",
   "docSentChecking": "Envoyée · en vérification",
-  "supportSubtitle": "L’équipe Tara vous répond ici"
+  "supportSubtitle": "L’équipe Tara vous répond ici",
+  "closeAccountCourseOk": "Aucune course en cours",
+  "closeAccountCourseOkSub": "Votre dernière course est terminée.",
+  "closeAccountCourseBusy": "Course en cours",
+  "closeAccountCashOk": "Rien à reverser à Tara",
+  "closeAccountCashOkSub": "Aucune espèce en attente.",
+  "closeAccountOwed": "Vous devez {amount} à Tara",
+  "@closeAccountOwed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "closeAccountOwedSub": "Rechargez d’abord votre solde (onglet Activité).",
+  "closeAccountBalanceEmpty": "Solde à 0 F",
+  "closeAccountBalanceNothing": "Rien à récupérer",
+  "closeAccountBalanceEmptySub": "Plus d’argent sur votre solde.",
+  "closeAccountBalanceLeft": "Il vous reste {amount}",
+  "@closeAccountBalanceLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "closeAccountBalanceLeftSub": "Retirez-les d’abord vers votre Mobile Money (onglet Activité).",
+  "closeAccountSmallBalanceSub": "Moins que le plus petit retrait Mobile Money ({min}) : appelez le service client de Tara pour les récupérer avant de fermer votre compte.",
+  "@closeAccountSmallBalanceSub": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "closeAccountPayoutTitle": "Retrait en cours",
+  "closeAccountCallSupport": "Appeler le service client",
+  "closeAccountSentTitle": "Demande envoyée",
+  "closeAccountSentBody": "L’équipe Tara vous répond dans « Écrire au service client ».",
+  "earningPartRide": "{amount} de course",
+  "@earningPartRide": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earningPartApproach": "{amount} de prime d’approche",
+  "@earningPartApproach": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earningPartBoost": "{amount} de prime de renfort",
+  "@earningPartBoost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "earningDetailAdded": "{detail} · ajoutés à vos gains",
+  "@earningDetailAdded": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "rateKicker": "Après la course",
+  "ratePickStar": "Touchez une étoile",
+  "rateMood1": "Très difficile",
+  "rateMood2": "Difficile",
+  "rateMood3": "Correct",
+  "rateMood4": "Bien",
+  "rateMood5": "Excellent",
+  "rateTagOnTime": "Colis prêt à temps",
+  "rateTagWellPacked": "Bien emballé",
+  "rateTagFriendly": "Accueil aimable",
+  "rateTagPreciseAddress": "Adresse précise",
+  "rateTagLongWait": "Attente longue",
+  "rateTagBadPacking": "Colis mal emballé",
+  "rateTagUnreachable": "Injoignable",
+  "rateTagVagueAddress": "Adresse imprécise",
+  "rateSend": "Envoyer ma note",
+  "rateLater": "Plus tard",
+  "rateThanksTitle": "Merci !",
+  "rateThanksBody": "Votre note aide Tara à bien choisir ses clients."
 }

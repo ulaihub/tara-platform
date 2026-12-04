@@ -208,7 +208,11 @@ export const RiderOrderDto = z
     dropoff: AddressDto,
     sender: Party,
     recipient: Party,
+    /** Gain total du livreur : sa part plus les primes payées par Tara, figées à l'acceptation. */
     riderEarning: z.int(),
+    /** Dont prime d'approche (vendeur éloigné) et prime de renfort (pluie, heures de pointe). */
+    approachBonus: z.int(),
+    boostBonus: z.int(),
     /** Espèces à encaisser à l'enlèvement (frais payés par l'expéditeur en espèces). */
     collectAtPickup: z.int(),
     /** Espèces ou Mobile Money à encaisser à la livraison (frais du destinataire + COD). */

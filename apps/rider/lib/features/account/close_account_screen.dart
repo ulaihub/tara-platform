@@ -6,6 +6,7 @@ import 'package:tara_core/api/support_api.dart';
 import 'package:tara_ui/components/buttons.dart';
 import 'package:tara_ui/components/glass.dart';
 import 'package:tara_ui/components/layout.dart';
+import 'package:tara_ui/components/money.dart';
 import 'package:tara_ui/format.dart';
 import 'package:tara_ui/motion/effects.dart';
 import 'package:tara_ui/motion/liquid_background.dart';
@@ -39,20 +40,37 @@ class _CloseAccountScreenState extends ConsumerState<CloseAccountScreen> {
   bool _sent = false;
   String? _error;
 
-  /// Ce qui empêche la fermeture, dans l'ordre où le livreur peut le régler.
-  String? _blocker(AppLocalizations l, RiderWallet wallet, bool onCourse) {
+  /// Les 3 contrôles de la maquette, dans l'ordre où le livreur peut les régler : course,
+  /// argent dû à Tara, solde (ou retrait en cours). Sous le minimum du prestataire, le solde
+  /// ne peut pas être retiré : le service client aide à le récupérer (décision du 30/11,
+  /// texte seulement, aucune règle d'argent nouvelle).
+  List<_Check> _checks(AppLocalizations l, RiderWallet wallet, bool onCourse) {
     String f(int amount) => '${formatAmount(amount)} F';
-    if (onCourse) return l.closeAccountCourse;
     final debt = (wallet.earnings < 0 ? -wallet.earnings : 0) + wallet.cashHeld;
-    if (debt > 0) return l.closeAccountDebt(f(debt));
-    if (wallet.openPayout != null) return l.closeAccountPayout;
-    if (wallet.earnings > 0) {
-      // Sous le minimum du prestataire, le retrait est impossible : le service client règle.
-      return wallet.earnings < wallet.withdrawalMinimum
-          ? l.closeAccountSmallBalance(f(wallet.earnings), f(wallet.withdrawalMinimum))
-          : l.closeAccountBalance(f(wallet.earnings));
-    }
-    return null;
+    final left = wallet.earnings;
+    return [
+      if (onCourse)
+        _Check.warn(l.closeAccountCourseBusy, l.closeAccountCourse)
+      else
+        _Check.ok(l.closeAccountCourseOk, l.closeAccountCourseOkSub),
+      if (debt > 0)
+        _Check.warn(l.closeAccountOwed(f(debt)), l.closeAccountOwedSub)
+      else
+        _Check.ok(l.closeAccountCashOk, l.closeAccountCashOkSub),
+      if (wallet.openPayout != null)
+        _Check.warn(l.closeAccountPayoutTitle, l.closeAccountPayout)
+      else if (left > 0 && left < wallet.withdrawalMinimum)
+        _Check.warn(
+          l.closeAccountBalanceLeft(f(left)),
+          l.closeAccountSmallBalanceSub(f(wallet.withdrawalMinimum)),
+          callSupport: true,
+        )
+      else if (left > 0)
+        _Check.warn(l.closeAccountBalanceLeft(f(left)), l.closeAccountBalanceLeftSub)
+      else
+        // Solde négatif : la dette est dite au-dessus, il n'y a rien à récupérer.
+        _Check.ok(left == 0 ? l.closeAccountBalanceEmpty : l.closeAccountBalanceNothing, l.closeAccountBalanceEmptySub),
+    ];
   }
 
   Future<void> _send() async {
@@ -83,6 +101,8 @@ class _CloseAccountScreenState extends ConsumerState<CloseAccountScreen> {
     final c = TaraColors.of(context);
     final activeOrder = ref.watch(activeOrderProvider);
 
+    final supportPhone = ref.watch(riderConfigProvider).value?.supportPhone;
+
     return TaraScreen(
       safeBottom: false,
       blobs: _blobs,
@@ -93,7 +113,8 @@ class _CloseAccountScreenState extends ConsumerState<CloseAccountScreen> {
           return ListenableBuilder(
             listenable: activeOrder,
             builder: (context, _) {
-              final blocker = wallet == null ? null : _blocker(l, wallet, activeOrder.order != null);
+              final checks = wallet == null ? const <_Check>[] : _checks(l, wallet, activeOrder.order != null);
+              final blocked = wallet == null || checks.any((check) => !check.ok);
               return ScrollWithFooter(
                 horizontal: 20,
                 top: 8,
@@ -105,28 +126,12 @@ class _CloseAccountScreenState extends ConsumerState<CloseAccountScreen> {
                     onBack: _sending ? () {} : widget.onBack,
                   ),
                   const SizedBox(height: 20),
-                  GlassCard(
-                    radius: 24,
-                    padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(l.closeAccountBody, style: TaraText.text.copyWith(color: c.textPrimary)),
-                        const SizedBox(height: 10),
-                        Text(l.closeAccountErased, style: TaraText.label.copyWith(color: c.textSecondary)),
-                      ],
-                    ),
+                  Text(
+                    l.closeAccountBody,
+                    style: TaraText.text.copyWith(color: c.textPrimary.withValues(alpha: .82), height: 1.5),
                   ),
-                  const SizedBox(height: 16),
-                  if (_sent)
-                    TintBox(
-                      tone: TintTone.success,
-                      child: Semantics(
-                        liveRegion: true,
-                        child: Text(l.closeAccountSent, style: TaraText.text.copyWith(color: c.textPrimary)),
-                      ),
-                    )
-                  else if (snapshot.hasError)
+                  const SizedBox(height: 12),
+                  if (snapshot.hasError) ...[
                     Row(
                       children: [
                         Expanded(child: ErrorLine(errorMessage(context, snapshot.error!))),
@@ -135,20 +140,43 @@ class _CloseAccountScreenState extends ConsumerState<CloseAccountScreen> {
                           onPressed: () => setState(() => _wallet = ref.read(riderApiProvider).riderWallet()),
                         ),
                       ],
-                    )
-                  else if (wallet == null)
+                    ),
+                    const SizedBox(height: 12),
+                  ] else if (wallet == null)
                     const Padding(
                       padding: EdgeInsets.symmetric(vertical: 16),
                       child: Center(child: GooLoader(compact: true)),
                     )
-                  else if (blocker != null)
-                    TintBox(
-                      tone: TintTone.danger,
-                      child: Semantics(
-                        liveRegion: true,
-                        child: Text(blocker, style: TaraText.text.copyWith(color: c.textPrimary)),
+                  else
+                    for (final check in checks) ...[
+                      _CheckRow(check),
+                      if (check.callSupport && supportPhone != null)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: TaraLink(
+                            label: l.closeAccountCallSupport,
+                            onPressed: () =>
+                                unawaited(ref.read(launcherProvider)(Uri(scheme: 'tel', path: supportPhone))),
+                          ),
+                        ),
+                      const SizedBox(height: 12),
+                    ],
+                  GlassCard(
+                    radius: 22,
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    child: Text(
+                      l.closeAccountErased,
+                      style: TaraText.small.copyWith(
+                        fontSize: 12,
+                        height: 1.5,
+                        color: c.textPrimary.withValues(alpha: .75),
                       ),
                     ),
+                  ),
+                  if (_sent) ...[
+                    const SizedBox(height: 12),
+                    DoneBox(title: l.closeAccountSentTitle, body: l.closeAccountSentBody),
+                  ],
                   if (_error != null) ...[const SizedBox(height: 12), ErrorLine(_error!)],
                 ],
                 footer: _sent
@@ -157,12 +185,94 @@ class _CloseAccountScreenState extends ConsumerState<CloseAccountScreen> {
                         label: l.closeAccountSend,
                         icon: TaraIcons.arrowRight,
                         loading: _sending,
-                        onPressed: wallet == null || blocker != null ? null : () => unawaited(_send()),
+                        onPressed: blocked ? null : () => unawaited(_send()),
                       ),
               );
             },
           );
         },
+      ),
+    );
+  }
+}
+
+/// Un contrôle de la maquette : coche verte quand c'est réglé, « ! » orange sinon.
+@immutable
+class _Check {
+  const _Check.ok(this.title, this.detail) : ok = true, callSupport = false;
+  const _Check.warn(this.title, this.detail, {this.callSupport = false}) : ok = false;
+
+  final String title;
+  final String detail;
+  final bool ok;
+
+  /// Solde trop petit pour un retrait : lien « Appeler le service client » dessous.
+  final bool callSupport;
+}
+
+class _CheckRow extends StatelessWidget {
+  const _CheckRow(this.check);
+
+  final _Check check;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = TaraColors.of(context);
+    final ok = check.ok;
+    return MergeSemantics(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(
+          color: ok ? const Color.fromRGBO(74, 222, 155, .06) : const Color.fromRGBO(255, 138, 61, .08),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: ok ? const Color.fromRGBO(74, 222, 155, .30) : const Color.fromRGBO(255, 138, 61, .45),
+          ),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 26,
+              height: 26,
+              decoration: BoxDecoration(
+                color: ok ? const Color(0xFF10A06E) : const Color(0xFFE5732A),
+                shape: BoxShape.circle,
+              ),
+              alignment: Alignment.center,
+              child: ok
+                  ? const TaraIcon(TaraIcons.check, size: 15, strokeWidth: 2.6, color: Color(0xFFFFFFFF))
+                  : ExcludeSemantics(
+                      child: Text(
+                        '!',
+                        style: TaraText.small.copyWith(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: const Color(0xFFFFFFFF),
+                        ),
+                      ),
+                    ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(check.title, style: TaraText.bodyStrong.copyWith(fontSize: 14, color: c.textPrimary)),
+                  const SizedBox(height: 3),
+                  Text(
+                    check.detail,
+                    style: TaraText.small.copyWith(
+                      fontSize: 12,
+                      height: 1.45,
+                      color: c.textPrimary.withValues(alpha: .72),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

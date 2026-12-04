@@ -686,6 +686,8 @@ class RiderOrder {
     required this.collectAtDelivery,
     required this.awaitingSupportValidation,
     this.loadingHelp = false,
+    this.approachBonus = 0,
+    this.boostBonus = 0,
     this.batchNumber,
     this.packageDescription,
     this.instructions,
@@ -719,6 +721,9 @@ class RiderOrder {
       sender: OrderParty.fromJson(_field(json, 'sender')),
       recipient: OrderParty.fromJson(_field(json, 'recipient')),
       riderEarning: _field<num>(json, 'riderEarning').toInt(),
+      // Serveur d'avant : pas de détail des primes.
+      approachBonus: (json['approachBonus'] as num?)?.toInt() ?? 0,
+      boostBonus: (json['boostBonus'] as num?)?.toInt() ?? 0,
       collectAtPickup: _field<num>(json, 'collectAtPickup').toInt(),
       collectAtDelivery: _field<num>(json, 'collectAtDelivery').toInt(),
       googleMapsUrl: navigation?['googleMaps'] as String?,
@@ -748,6 +753,8 @@ class RiderOrder {
     'sender',
     'recipient',
     'riderEarning',
+    'approachBonus',
+    'boostBonus',
     'collectAtPickup',
     'collectAtDelivery',
     'navigation',
@@ -796,7 +803,13 @@ class RiderOrder {
   final OrderAddress dropoff;
   final OrderParty sender;
   final OrderParty recipient;
+
+  /// Gain total : part du livreur plus les primes payées par Tara.
   final int riderEarning;
+
+  /// Dont prime d'approche et prime de renfort (écran de gain : « 950 F de course + … »).
+  final int approachBonus;
+  final int boostBonus;
 
   /// Espèces à encaisser auprès de l'expéditeur à l'enlèvement (frais payés en espèces).
   final int collectAtPickup;

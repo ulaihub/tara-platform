@@ -108,8 +108,82 @@ class AccountHarness {
   );
 }
 
+/// Solde sous le minimum de retrait du prestataire (décision du 30/11).
+const smallBalance = RiderWallet(
+  earnings: 1200,
+  available: 1200,
+  cashHeld: 0,
+  cashLimit: 25000,
+  withdrawalMinimum: 30000,
+);
+
+/// Profil, puis « Fermer mon compte ».
+Future<void> openCloseAccount(WidgetTester tester, Brightness brightness, AccountHarness harness) async {
+  await pumpVariant(tester, Variant(brightness, ScreenSize.regular, 1), harness.screen());
+  await settle(tester);
+  await tester.scrollUntilVisible(find.text('Fermer mon compte'), 120, scrollable: find.byType(Scrollable).first);
+  await settle(tester);
+  await tester.tap(find.text('Fermer mon compte'));
+  await settle(tester);
+  expect(tester.takeException(), isNull);
+  expect(find.byType(CloseAccountScreen), findsOneWidget);
+}
+
 void main() {
   setUpAll(loadAppFonts);
+
+  testWidgets('fermer le compte : chaque blocage dit quoi faire, le petit solde mène au service client', (
+    tester,
+  ) async {
+    final calls = <Uri>[];
+    final harness = AccountHarness()..api.wallet0 = smallBalance;
+    await pumpVariant(
+      tester,
+      Variant.matrix.first,
+      harness.screen(
+        extra: [
+          launcherProvider.overrideWithValue((uri) async {
+            calls.add(uri);
+            return true;
+          }),
+        ],
+      ),
+    );
+    await settle(tester);
+    await tester.scrollUntilVisible(find.text('Fermer mon compte'), 120, scrollable: find.byType(Scrollable).first);
+    await settle(tester);
+    await tester.tap(find.text('Fermer mon compte'));
+    await settle(tester);
+    expect(find.text('Aucune course en cours'), findsOneWidget);
+    expect(find.text('Rien à reverser à Tara'), findsOneWidget);
+    expect(
+      find.text(
+        'Moins que le plus petit retrait Mobile Money (30 000 F) : appelez le service client de Tara '
+        'pour les récupérer avant de fermer votre compte.',
+      ),
+      findsOneWidget,
+    );
+    // Plus de « retirez-les d'abord » sous le minimum.
+    expect(find.textContaining('Retirez-les'), findsNothing);
+    await tester.tap(find.text('Appeler le service client'));
+    expect(calls, [Uri(scheme: 'tel', path: '+237233420000')]);
+  });
+
+  testWidgets('fermer le compte : solde retirable, dette', (tester) async {
+    final harness = AccountHarness()
+      ..api.wallet0 = const RiderWallet(
+        earnings: 45000,
+        available: 45000,
+        cashHeld: 3000,
+        cashLimit: 25000,
+        withdrawalMinimum: 30000,
+      );
+    await openCloseAccount(tester, Brightness.light, harness);
+    expect(find.text('Vous devez 3 000 F à Tara'), findsOneWidget);
+    expect(find.text('Il vous reste 45 000 F'), findsOneWidget);
+    expect(find.text('Retirez-les d’abord vers votre Mobile Money (onglet Activité).'), findsOneWidget);
+    expect(find.text('Appeler le service client'), findsNothing);
+  });
 
   for (final variant in Variant.matrix) {
     goldenTest('16 profil ${variant.name}', (tester) async {
@@ -149,17 +223,27 @@ void main() {
 
   for (final brightness in Brightness.values) {
     goldenTest('16 fermer mon compte ${brightness.name}', (tester) async {
-      final harness = AccountHarness()
-        ..api.wallet0 = const RiderWallet(earnings: 2000, available: 2000, cashHeld: 0, cashLimit: 25000);
-      await pumpVariant(tester, Variant(brightness, ScreenSize.regular, 1), harness.screen());
-      await settle(tester);
-      await tester.scrollUntilVisible(find.text('Fermer mon compte'), 120, scrollable: find.byType(Scrollable).first);
-      await settle(tester);
-      await tester.tap(find.text('Fermer mon compte'));
-      await settle(tester);
-      expect(tester.takeException(), isNull);
-      expect(find.byType(CloseAccountScreen), findsOneWidget);
+      // Maquette : 1 200 F restent, moins que le plus petit retrait (30 000 F).
+      final harness = AccountHarness()..api.wallet0 = smallBalance;
+      await openCloseAccount(tester, brightness, harness);
+      expect(find.text('Il vous reste 1 200 F'), findsOneWidget);
+      expect(find.text('Appeler le service client'), findsOneWidget);
       await expectLater(capture, matchesGoldenFile('goldens/16_fermer_compte/${brightness.name}.png'));
+    });
+
+    goldenTest('16 fermer mon compte, solde à 0 F ${brightness.name}', (tester) async {
+      final harness = AccountHarness()
+        ..api.wallet0 = const RiderWallet(
+          earnings: 0,
+          available: 0,
+          cashHeld: 0,
+          cashLimit: 25000,
+          withdrawalMinimum: 30000,
+        );
+      await openCloseAccount(tester, brightness, harness);
+      expect(find.text('Solde à 0 F'), findsOneWidget);
+      expect(find.text('Appeler le service client'), findsNothing);
+      await expectLater(capture, matchesGoldenFile('goldens/16_fermer_compte/vide_${brightness.name}.png'));
     });
 
     goldenTest('16 profil complet ${brightness.name}', (tester) async {

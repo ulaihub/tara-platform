@@ -15,3 +15,9 @@ dépôt, action gardée hors réseau comme les autres).
 -Pieces) : composants communs de `tara_ui/components/money.dart`. Les montants et les frais
 restent ceux du serveur (`docs/DECISIONS.md`). Captures de référence produites sous Linux
 (`tools/design/captures-linux.sh`).
+
+**Fermer le compte, Gain, Noter** (PR 100, maquettes Livreur-Fermer-Compte, -Gain, -Noter) :
+contrôles cochés avant la fermeture (solde sous le minimum de retrait : appeler le service
+client) ; détail du gain lu dans `approachBonus` et `boostBonus` de la course ; écran Noter
+ouvert depuis le gain, pastilles envoyées dans le mot pour l'équipe (`comment` de
+`POST /rider/orders/{id}/rating`, en français).

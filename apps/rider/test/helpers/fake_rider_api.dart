@@ -57,11 +57,11 @@ class FakeRiderApi extends RiderApi {
     );
   }
 
-  /// Notes données aux expéditeurs : (course, étoiles).
-  final ratings = <(String, int)>[];
+  /// Notes données aux expéditeurs : (course, étoiles, pastilles).
+  final ratings = <(String, int, String?)>[];
 
   @override
-  Future<void> rateSender(String orderId, int score) async => ratings.add((orderId, score));
+  Future<void> rateSender(String orderId, int score, {String? comment}) async => ratings.add((orderId, score, comment));
 
   /// Propositions acceptées ; erreur renvoyée à la prochaine acceptation.
   final accepted = <String>[];

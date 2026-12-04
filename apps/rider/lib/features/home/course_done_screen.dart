@@ -15,17 +15,20 @@ import 'package:tara_ui/tara_typography.dart';
 
 import '../../l10n/app_localizations.dart';
 import 'home_summary.dart';
-import 'home_widgets.dart';
+import 'rate_sender_screen.dart';
 
 /// Course livrée (maquette Livreur-Gain) : colis 3D qui flotte avec le gain, rang de la
-/// course dans la journée, gain en grand, objectif de la prochaine célébration (5 puis
-/// toutes les 10 courses), note à l'expéditeur d'un geste, puis « Continuer ».
+/// course dans la journée, gain en grand et son détail (course + primes), objectif de la
+/// prochaine célébration (5 puis toutes les 10 courses), carte « Notez … » qui ouvre l'écran
+/// Noter (maquette Livreur-Noter), puis « Continuer ».
 class CourseDoneScreen extends ConsumerStatefulWidget {
   const CourseDoneScreen({
     super.key,
     required this.reference,
     required this.deliveredAt,
     required this.earning,
+    this.approachBonus = 0,
+    this.boostBonus = 0,
     required this.deliveredToday,
     required this.senderName,
     required this.onRate,
@@ -34,14 +37,18 @@ class CourseDoneScreen extends ConsumerStatefulWidget {
 
   final String reference;
   final DateTime deliveredAt;
+
+  /// Gain total, primes comprises ; [approachBonus] et [boostBonus] en sont le détail.
   final int earning;
+  final int approachBonus;
+  final int boostBonus;
 
   /// Courses livrées aujourd'hui, celle-ci comprise.
   final int deliveredToday;
   final String senderName;
 
-  /// Envoi de la note (1 à 5) ; un échec réseau n'est pas montré, la note est facultative.
-  final ValueChanged<int> onRate;
+  /// Envoi de la note (1 à 5) et des pastilles choisies (mot pour l'équipe).
+  final Future<void> Function(int stars, String? comment) onRate;
   final VoidCallback onDone;
 
   /// Célébration : la 5e course, puis chaque dizaine.
@@ -55,7 +62,11 @@ class CourseDoneScreen extends ConsumerStatefulWidget {
 }
 
 class _CourseDoneScreenState extends ConsumerState<CourseDoneScreen> {
+  /// Note envoyée (0 : pas encore).
   int _stars = 0;
+
+  /// Écran Noter ouvert, avec les étoiles touchées sur la carte (0 : aucune).
+  int? _rating;
   late final bool _milestone = CourseDoneScreen.isMilestone(widget.deliveredToday);
 
   static const _blobs = [
@@ -71,9 +82,19 @@ class _CourseDoneScreenState extends ConsumerState<CourseDoneScreen> {
     });
   }
 
-  void _rate(int stars) {
-    setState(() => _stars = stars);
-    widget.onRate(stars);
+  /// Détail sous le gain (maquette) : « 950 F de course + 100 F de prime d'approche · ajoutés à
+  /// vos gains » ; sans prime, la phrase courte.
+  String _detail(AppLocalizations l) {
+    String f(int amount) => '${formatAmount(amount)}\u00a0F';
+    final bonuses = widget.approachBonus + widget.boostBonus;
+    if (bonuses <= 0 || bonuses > widget.earning) return l.addedToEarnings;
+    return l.earningDetailAdded(
+      [
+        l.earningPartRide(f(widget.earning - bonuses)),
+        if (widget.approachBonus > 0) l.earningPartApproach(f(widget.approachBonus)),
+        if (widget.boostBonus > 0) l.earningPartBoost(f(widget.boostBonus)),
+      ].join(' + '),
+    );
   }
 
   @override
@@ -83,7 +104,8 @@ class _CourseDoneScreenState extends ConsumerState<CourseDoneScreen> {
     final summary = ref.watch(homeSummaryProvider).value;
     final first = (summary?.fullName ?? '').trim().split(RegExp(r'\s+')).first;
     final n = widget.deliveredToday;
-    final goal = _milestone ? n : CourseDoneScreen.nextMilestone(n);
+    // Maquette : même à une célébration, l'objectif annoncé est le suivant (5 → 10).
+    final goal = CourseDoneScreen.nextMilestone(n);
     final amount = '${formatAmount(widget.earning)} F';
     final at = widget.deliveredAt;
     final time = '${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
@@ -106,25 +128,42 @@ class _CourseDoneScreenState extends ConsumerState<CourseDoneScreen> {
             horizontal: 20,
             top: 18,
             content: [
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 8,
-                runSpacing: 8,
+              // Maquette : les deux pastilles sur une ligne, gains du jour en vert.
+              Row(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(999),
-                      color: c.textPrimary.withValues(alpha: .08),
-                    ),
-                    child: Text(
-                      l.deliveredAtLabel(widget.reference, time),
-                      style: TaraText.small.copyWith(fontSize: 12, fontWeight: FontWeight.w800, color: c.textPrimary),
+                  Flexible(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(999),
+                        color: c.textPrimary.withValues(alpha: .08),
+                      ),
+                      child: Text(
+                        l.deliveredAtLabel(widget.reference, time),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TaraText.small.copyWith(fontSize: 12, fontWeight: FontWeight.w800, color: c.textPrimary),
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 8),
                   if (summary != null)
-                    StatusPill(online: true, label: l.todayEarningsPill('${formatAmount(summary.earnings)}\u00a0F')),
+                    Flexible(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(999),
+                          color: const Color.fromRGBO(74, 222, 155, .14),
+                          border: Border.all(color: const Color.fromRGBO(74, 222, 155, .4)),
+                        ),
+                        child: Text(
+                          l.todayEarningsPill('${formatAmount(summary.earnings)}\u00a0F'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TaraText.small.copyWith(fontSize: 12, fontWeight: FontWeight.w800, color: ok),
+                        ),
+                      ),
+                    ),
                 ],
               ),
               const SizedBox(height: 10),
@@ -188,7 +227,7 @@ class _CourseDoneScreenState extends ConsumerState<CourseDoneScreen> {
               ),
               const SizedBox(height: 6),
               Text(
-                l.addedToEarnings,
+                _detail(l),
                 textAlign: TextAlign.center,
                 style: TaraText.text.copyWith(fontSize: 13, color: muted),
               ),
@@ -220,35 +259,46 @@ class _CourseDoneScreenState extends ConsumerState<CourseDoneScreen> {
                     LiquidProgressBar(value: goal == 0 ? 0 : n / goal, semanticLabel: '$n / $goal'),
                     const SizedBox(height: 8),
                     Text(
-                      _milestone ? l.milestoneTitle(n) : l.ridesToNextCelebration(goal - n),
+                      l.ridesToNextCelebration(goal - n),
                       style: TaraText.small.copyWith(fontSize: 12, color: muted),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 10),
-              card(
-                Row(
-                  children: [
-                    Expanded(
-                      child: Semantics(
-                        liveRegion: true,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              _stars > 0 ? l.rateSenderThanks : l.rateSenderTitle(widget.senderName),
-                              style: TaraText.bodyStrong.copyWith(fontSize: 14, color: c.textPrimary),
-                            ),
-                            if (_stars == 0)
-                              Text(l.rateSenderBody, style: TaraText.small.copyWith(fontSize: 12, color: muted)),
-                          ],
+              // Carte « Notez … » : elle ouvre l'écran Noter ; une étoile touchée y est déjà choisie.
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _stars > 0 ? null : () => setState(() => _rating = 0),
+                child: card(
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Semantics(
+                          liveRegion: true,
+                          button: _stars == 0,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                _stars > 0 ? l.rateSenderThanks : l.rateSenderTitle(widget.senderName),
+                                style: TaraText.bodyStrong.copyWith(fontSize: 14, color: c.textPrimary),
+                              ),
+                              if (_stars == 0)
+                                Text(l.rateSenderBody, style: TaraText.small.copyWith(fontSize: 12, color: muted)),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    StarRating(value: _stars, onChanged: _stars > 0 ? null : _rate, labelOf: l.starsLabel, size: 24),
-                  ],
+                      const SizedBox(width: 8),
+                      StarRating(
+                        value: _stars,
+                        onChanged: _stars > 0 ? null : (stars) => setState(() => _rating = stars),
+                        labelOf: l.starsLabel,
+                        size: 24,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -256,6 +306,20 @@ class _CourseDoneScreenState extends ConsumerState<CourseDoneScreen> {
           ),
         ),
         if (_milestone) const Positioned.fill(child: IgnorePointer(child: Confetti())),
+        if (_rating case final initial?)
+          Positioned.fill(
+            child: RateSenderScreen(
+              senderName: widget.senderName,
+              initialStars: initial,
+              onSend: (stars, comment) async {
+                await widget.onRate(stars, comment);
+                if (mounted) setState(() => _stars = stars);
+              },
+              onBack: () => setState(() => _rating = null),
+              onLater: widget.onDone,
+              onDone: widget.onDone,
+            ),
+          ),
       ],
     );
   }

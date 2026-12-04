@@ -281,10 +281,8 @@ void main() {
     await show(tester, 'Fermer mon compte');
     await tapText(tester, 'Fermer mon compte');
     expect(find.byType(CloseAccountScreen), findsOneWidget);
-    expect(
-      find.text('Il vous reste 2\u00a0000\u00a0F : retirez-les d’abord vers votre Mobile Money (onglet Activité).'),
-      findsOneWidget,
-    );
+    expect(find.text('Il vous reste 2 000 F'), findsOneWidget);
+    expect(find.text('Retirez-les d’abord vers votre Mobile Money (onglet Activité).'), findsOneWidget);
     await tester.tap(find.text('Demander la fermeture'), warnIfMissed: false);
     await settle(tester);
     expect(support.opened, isEmpty);
@@ -297,7 +295,8 @@ void main() {
     await tapText(tester, 'Demander la fermeture');
     expect(support.opened.single.category, SupportCategory.other);
     expect(support.opened.single.subject, 'Fermeture de mon compte livreur');
-    expect(find.text('Demande envoyée. L’équipe Tara vous répond dans « Écrire au service client ».'), findsOneWidget);
+    expect(find.text('Demande envoyée'), findsOneWidget);
+    expect(find.text('L’équipe Tara vous répond dans « Écrire au service client ».'), findsOneWidget);
     await tapText(tester, 'Fermer');
     expect(find.byType(CloseAccountScreen), findsNothing);
   });

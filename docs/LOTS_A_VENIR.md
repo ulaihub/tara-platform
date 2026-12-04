@@ -34,6 +34,10 @@ Déroulé commun à chaque lot :
 - App expéditeur, portefeuille, demander l'adresse, supprimer le compte, service client (commun
   avec le livreur) : PR 99. Choix du porteur et textes validés du solde restant dans
   `DECISIONS.md` ; écarts gardés dans `INVENTAIRE.md`.
+- App livreur, Fermer le compte, Gain, Noter : PR 100. Choix du porteur dans `DECISIONS.md`
+  (lien « Appeler le service client », primes de la course données par le serveur, pastilles
+  envoyées dans le mot pour l'équipe) ; écarts gardés dans `INVENTAIRE.md`. Capture « 02 code »
+  stabilisée dans les deux apps (`clock.now()` au lieu de `DateTime.now()`).
 
 Utile pour les lots suivants (appris au lot C) :
 
@@ -66,31 +70,25 @@ Utile pour les lots suivants (appris à la PR 99) :
 - Montants : l'espace avant « F » est insécable (` `) ; une espace normale fait échouer
   les tests qui cherchent le texte exact.
 
----
+Utile pour les lots suivants (appris à la PR 100) :
 
-## 1. App livreur : Fermer le compte, Gain, Noter (écarts relevés au lot C)
-
-Écarts détaillés dans `INVENTAIRE.md` (section « comparés au lot C »). Même méthode que les lots
-A, B, C et que la PR 99 ; captures sous Linux (`tools/design/captures-linux.sh`).
-
-- **Fermer le compte** (`account/close_account_screen.dart`, capture `16_fermer_compte`) : 3
-  contrôles cochés puis l'encadré « pièces effacées ». Solde sous le minimum de retrait : décision
-  du 30/11 (`DECISIONS.md`), aucune règle d'argent nouvelle, réglé plus tard par un autre
-  agrégateur. **Texte validé par le porteur le 30/11** : quand le solde est sous le minimum, ne
-  plus dire « retirez-les d'abord » mais « appelez le service client pour les récupérer ».
-  Modèle : l'écran Supprimer le compte de l'expéditeur (PR 99, `deleteAccountSmallBalance` et
-  le lien « Appeler le service client » sous l'encadré, numéro tiré de la configuration).
-- **Gain** (`home/course_done_screen.dart`, `17_course_livree`) : détail course + prime
-  d'approche, phrase de l'objectif du jour ; textes seulement.
-- **Noter** : écran absent. Le faire seulement si le porteur le veut : les pastilles (Colis prêt
-  à temps…) demandent d'étendre `POST /rider/orders/:id/rating` (aujourd'hui `{score}` seul),
-  donc `docs/API.md` et `openapi.json`.
-- **Support** : fait à la PR 99 avec l'expéditeur (écran commun `tara_ui`, capture
-  `18_service_client`).
+- Heure dans un écran : `clock.now()` (paquet `clock`), jamais `DateTime.now()` : les tests
+  Flutter font avancer le temps simulé, et une capture qui montre une heure reste stable.
+- Sous Windows, `pnpm --filter @tara/api test` a un échec qui ne vient pas du code :
+  « Textes juridiques … copie exacte de docs/juridique ». Git y met les `.md` en fins de ligne
+  Windows (`core.autocrlf`), la copie du serveur ne l'est pas. Sous Linux (CI), il passe.
+- Faux portefeuille d'un test livreur : donner `withdrawalMinimum: 30000` (le vrai serveur
+  l'envoie), sinon l'écran prend le cas « sans minimum ».
+- Sous Windows, Flutter se lance depuis PowerShell (dans Git Bash, la commande de puro ne se
+  trouve pas).
+- Sous Windows, si les tests du serveur avec base échouent tous avec « Authentication
+  failed » : un PostgreSQL installé sur Windows (service démarré avec l'ordinateur) écoute sur
+  le même port 5432 que la base Docker de Tara et prend les connexions. L'arrêter (Services
+  Windows) avant `pnpm --filter @tara/api test:db`.
 
 ---
 
-## 2. Repères de Douala (carrefours, ronds-points, marchés…)
+## 1. Repères de Douala (carrefours, ronds-points, marchés…)
 
 - Déjà fait (PR 83) : table des repères, `GET /map/landmarks`, ajout et retrait par l'équipe dans
   le back-office (onglet « Repères »), repères en gras sur les cartes, « Près de … » sous
@@ -106,7 +104,7 @@ A, B, C et que la PR 99 ; captures sous Linux (`tools/design/captures-linux.sh`)
 
 ---
 
-## 3. Décisions et réglages en attente (pas de code sans réponse)
+## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara
   seront prêts, le porteur passera par un autre agrégateur. À ce moment : revoir le minimum de
@@ -120,19 +118,6 @@ A, B, C et que la PR 99 ; captures sous Linux (`tools/design/captures-linux.sh`)
   serveur et l'adresse de notification ; premier essai réel de 100 F (`docs/DEPLOIEMENT.md`).
 - **WhatsApp (Meta)** : le porteur doit d'abord faire vérifier son compte Meta (SMS non reçu) ;
   ensuite brancher le webhook en suivant `docs/DEPLOIEMENT.md`.
-- **Capture « 02 code » instable** (relevé à la PR 98, cause trouvée à la PR 99) : sous Linux,
-  une à quatre variantes de `screens_onboarding_golden_test.dart` « 02 code » diffèrent de moins
-  de 1 % d'un lancement à l'autre (déjà sur `main`). Cause : dans
-  `apps/client/lib/features/auth/code_screen.dart`, le compte à rebours « Renvoyer dans 0:41 »
-  se calcule avec `DateTime.now()` (heure réelle de la machine) alors que le test avance un
-  temps simulé : la capture montre 0:42, 0:41 ou 0:40 selon la vitesse de la machine.
-  **Aucun effet pour les utilisateurs** (sur un téléphone, le temps réel est le bon) ; seul
-  inconvénient : un faux échec à chaque lancement des tests, qui peut cacher un vrai problème
-  sur cet écran. Correction (petite, sans changer l'écran) : remplacer `DateTime.now()` par
-  `clock.now()` (paquet `clock`, déjà dans `pubspec.lock`, à déclarer dans `pubspec.yaml`),
-  que les tests Flutter font avancer avec le temps simulé ; puis refaire les captures
-  `02_code` sous Linux (elles montreront 0:39) et vérifier deux lancements de suite. Même
-  vérification dans l'app livreur (`apps/rider/lib/features/auth/code_screen.dart`).
 - **GitHub Actions** : crédit épuisé, la CI ne démarre plus ; à recharger par le porteur. En
   attendant, lancer les tests en local avant chaque fusion.
 - **Lecture automatique du SMS** (tâche ouverte) : vérifier sur un vrai téléphone, après
@@ -140,7 +125,7 @@ A, B, C et que la PR 99 ; captures sous Linux (`tools/design/captures-linux.sh`)
 
 ---
 
-## 4. Plus tard (après le pilote, sur demande du porteur)
+## 3. Plus tard (après le pilote, sur demande du porteur)
 
 - Espace boutique sur ordinateur (envoi en masse depuis un navigateur).
 - Carte en 3D dans les apps (MapLibre incliné, immeubles en relief).
