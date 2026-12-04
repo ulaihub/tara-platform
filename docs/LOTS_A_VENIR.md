@@ -85,6 +85,9 @@ Utile pour les lots suivants (appris à la PR 100) :
   failed » : un PostgreSQL installé sur Windows (service démarré avec l'ordinateur) écoute sur
   le même port 5432 que la base Docker de Tara et prend les connexions. L'arrêter (Services
   Windows) avant `pnpm --filter @tara/api test:db`.
+  Ensuite, 2 échecs restent propres à Windows (déjà sur `main` au 04/12) :
+  `finance-reports` (accents du relevé PDF) et `tracking` (droits de la base locale) ; à
+  vérifier sous Linux quand la CI sera rechargée.
 
 ---
 
