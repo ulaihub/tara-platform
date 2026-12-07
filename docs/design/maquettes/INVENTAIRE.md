@@ -39,25 +39,26 @@ Décisions à garder (prises par l'utilisateur, différentes des maquettes) :
     pas la note du livreur à l'app) ; lignes en plus gardées (Ma moto, Support Tara, Code
     secret, Langue et sons).
 
-- Livreur, comparés au lot C (27/11) mais **pas encore refaits** :
-  - Fermer le compte (`16_fermer_compte`) : la maquette montre 3 contrôles cochés (aucune
-    course en cours, rien à reverser, solde restant en orange) puis l'encadré « pièces
-    effacées » ; l'app : un seul encadré et une ligne rouge. Point d'argent (décision du 30/11 :
-    réglé plus tard par un autre agrégateur, `DECISIONS.md`) :
-    pour un solde **sous le minimum de retrait (30 000 F)**, la maquette dit « appelez le
-    service client pour les récupérer » ; l'app dit « retirez-les d'abord vers votre Mobile
-    Money », ce qui est impossible sous le minimum. Texte de la maquette **validé le 30/11**
-    (`DECISIONS.md`), à mettre au prochain lot livreur.
-  - Support (`Livreur-Support`) : **refait à la PR 99** avec l'expéditeur (écran commun
-    `tara_ui`, capture `18_service_client`, voir plus bas).
-  - Gain (`17_course_livree`) : proche. Maquette : détail « 950 F de course + 100 F de prime
-    d'approche · ajoutés à vos gains » (l'app : « Ajoutés à vos gains du jour ») et « Encore
-    5 courses pour la prochaine célébration » ; pas de « +1 050 F » au-dessus du colis.
-  - Noter (`Livreur-Noter`) : **écran absent** de l'app (la note se donne avec les étoiles de
-    l'écran Gain, envoyée tout de suite). La maquette : écran à part, étoiles, mot (« Bien »),
-    pastilles (Colis prêt à temps, Bien emballé, Accueil aimable, Adresse précise), « Envoyer
-    ma note », « Plus tard ». Les pastilles demandent un changement du serveur (la note
-    n'envoie qu'un chiffre).
+- Livreur, PR 103 (01/12) : Fermer le compte, Gain, Noter (Support refait à la PR 99, écran
+  commun `tara_ui`, capture `18_service_client`). Choix du porteur (`DECISIONS.md`) et écarts
+  gardés :
+  - Fermer le compte (`16_fermer_compte`, nouvelle capture `vide_…`) : phrase d'intro, 3
+    contrôles (coche verte ou « ! » orange), encadré « pièces effacées », encadré vert
+    « Demande envoyée ». Solde sous 30 000 F : texte validé, lien « Appeler le service client »
+    sous le contrôle orange (absent de la maquette, demandé par le porteur). L'ancienne capture
+    montrait « retirez-les d'abord » parce que le faux portefeuille du test n'avait pas de
+    minimum : l'app disait déjà « appelez le service client » depuis le 19/11. Gardés : bouton
+    « Fermer » une fois la demande envoyée (maquette : bouton grisé) ; une dette, un retrait en
+    cours ou un solde retirable s'affichent dans le même contrôle orange.
+  - Gain (`17_course_livree`) : pastilles sur une ligne (gains du jour en vert), détail « 950 F
+    de course + 100 F de prime d'approche · ajoutés à vos gains » (primes données par le
+    serveur), objectif suivant même à une célébration (« Objectif du jour : 10 courses · 5 / 10 »).
+    Gardés : « 5e » au lieu de « 5ᵉ » (petit « e » surélevé absent des polices) ; la carte
+    « Notez … » garde ses étoiles, une étoile touchée est déjà choisie dans Noter.
+  - Noter (`17_noter`, nouvelle capture) : écran de la maquette (« Après la course », étoiles,
+    mot, pastilles, « Envoyer ma note », « Plus tard »). Pastilles envoyées dans le mot pour
+    l'équipe. Une fois la note envoyée : encadré « Merci ! » et bouton « Continuer · rester en
+    ligne » (maquette : bouton grisé « Note envoyée »).
 
 - Expéditeur, envoi en masse : PR 98 (30/11). Coller une liste, Contacts, Liste d'envoi,
   Vérifier et envoyer, Colis en attente. Choix du porteur (`DECISIONS.md`) et écarts gardés :

@@ -73,7 +73,8 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
   bool _pending = false;
 
   /// Livraison qui vient d'aboutir : gain qui s'envole, palier du jour éventuel.
-  ({String id, String reference, DateTime at, int earning, int deliveredToday})? _reward;
+  ({String id, String reference, DateTime at, int earning, int approachBonus, int boostBonus, int deliveredToday})?
+  _reward;
 
   /// Course à noter après la récompense (F4) : l'expéditeur, d'un geste.
   ({String id, String name})? _rate;
@@ -172,13 +173,6 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
   void _closeOffer(String? message) {
     setState(() => _offer = null);
     if (message != null) _showNotice(message);
-  }
-
-  /// Note facultative : sans réseau, elle est simplement perdue.
-  Future<void> _rateSender(String orderId, int stars) async {
-    try {
-      await ref.read(riderApiProvider).rateSender(orderId, stars);
-    } catch (_) {}
   }
 
   void _showNotice(String message) {
@@ -358,6 +352,8 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
           reference: order.reference,
           at: DateTime.now(),
           earning: order.riderEarning,
+          approachBonus: order.approachBonus,
+          boostBonus: order.boostBonus,
           deliveredToday: before + 1,
         );
         _rate = (id: order.id, name: order.sender.name ?? l.senderFallback);
@@ -510,9 +506,12 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
                     reference: reward.reference,
                     deliveredAt: reward.at,
                     earning: reward.earning,
+                    approachBonus: reward.approachBonus,
+                    boostBonus: reward.boostBonus,
                     deliveredToday: reward.deliveredToday,
                     senderName: _rate?.name ?? l.senderFallback,
-                    onRate: (stars) => unawaited(_rateSender(reward.id, stars)),
+                    onRate: (stars, comment) =>
+                        ref.read(riderApiProvider).rateSender(reward.id, stars, comment: comment),
                     onDone: () => setState(() {
                       _reward = null;
                       _rate = null;

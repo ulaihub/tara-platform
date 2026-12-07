@@ -60,8 +60,9 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
     envoi Mobile Money (30 000 F). Utilisez-les pour vos livraisons, ou appelez le service
     client pour les récupérer. » Un lien « Appeler le service client » suit l'encadré. La
     suppression reste bloquée tant qu'un solde existe.
-  - Fermer le compte (livreur, lot 1 bis) : sous le minimum, ne plus dire « retirez-les
-    d'abord » mais « appelez le service client pour les récupérer ».
+  - Fermer le compte (livreur, PR 103) : sous le minimum, ne plus dire « retirez-les
+    d'abord » mais « appelez le service client pour les récupérer », avec le lien « Appeler le
+    service client ».
 
 ## Soldes et dettes
 
@@ -128,6 +129,22 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
     logo WhatsApp fourni par le porteur ;
   - service client : écran commun aux deux apps, « Signaler un problème » chez l'expéditeur,
     « Nouvelle demande » chez le livreur (comme leurs maquettes).
+- Fermer le compte, Gain, Noter de l'app livreur (01/12, PR 103) : apparence des maquettes,
+  **aucune règle d'argent ne change**. Choix du porteur :
+  - Fermer le compte : texte validé le 30/11 (solde sous 30 000 F : « appelez le service
+    client de Tara pour les récupérer », lien « Appeler le service client ») ; à partir de
+    30 000 F, « Retirez-les d'abord vers votre Mobile Money » reste (le retrait est possible) ;
+    une fois la demande envoyée, le bouton « Fermer » reste (maquette : bouton grisé
+    « Demande envoyée »), comme Retirer au lot C ;
+  - Gain : le détail « 950 F de course + 100 F de prime d'approche · ajoutés à vos gains » vient
+    du serveur (`approachBonus`, `boostBonus` ajoutés à la course du livreur, montants déjà
+    figés à l'acceptation, lecture seule) ; sans prime, « Ajoutés à vos gains du jour » ; à une
+    célébration, l'objectif annoncé est le suivant (5 → 10) ; les deux pastilles du haut sur une
+    ligne ;
+  - Noter : écran à part, **sans changement du serveur** : les pastilles choisies partent dans le
+    « mot pour l'équipe » de la note, en français (« Colis prêt à temps, Bien emballé »), lu dans
+    la fiche d'une demande au service client. Pour compter les pastilles plus tard, il faudra une
+    vraie liste côté serveur (option écartée pour l'instant).
 
 ## Façon de travailler
 

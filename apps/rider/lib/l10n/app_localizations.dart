@@ -2780,12 +2780,6 @@ abstract class AppLocalizations {
   /// **'Nouvelle course, colis livré, argent encaissé… Le mode silencieux du téléphone est respecté.'**
   String get soundsHint;
 
-  /// No description provided for @milestoneTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'{count} courses aujourd’hui !'**
-  String milestoneTitle(int count);
-
   /// No description provided for @milestoneBody.
   ///
   /// In fr, this message translates to:
@@ -3398,24 +3392,6 @@ abstract class AppLocalizations {
   /// **'Vos pièces d’identité, votre garant et votre contact d’urgence sont alors effacés. Vos courses passées restent, sans votre nom, pour la comptabilité.'**
   String get closeAccountErased;
 
-  /// No description provided for @closeAccountSmallBalance.
-  ///
-  /// In fr, this message translates to:
-  /// **'Il vous reste {amount}, moins que le plus petit retrait Mobile Money ({min}) : appelez le service client de Tara pour les récupérer avant de fermer votre compte.'**
-  String closeAccountSmallBalance(String amount, String min);
-
-  /// No description provided for @closeAccountBalance.
-  ///
-  /// In fr, this message translates to:
-  /// **'Il vous reste {amount} : retirez-les d’abord vers votre Mobile Money (onglet Activité).'**
-  String closeAccountBalance(String amount);
-
-  /// No description provided for @closeAccountDebt.
-  ///
-  /// In fr, this message translates to:
-  /// **'Vous devez {amount} à Tara : rechargez d’abord votre solde (onglet Activité).'**
-  String closeAccountDebt(String amount);
-
   /// No description provided for @closeAccountPayout.
   ///
   /// In fr, this message translates to:
@@ -3433,12 +3409,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Demander la fermeture'**
   String get closeAccountSend;
-
-  /// No description provided for @closeAccountSent.
-  ///
-  /// In fr, this message translates to:
-  /// **'Demande envoyée. L’équipe Tara vous répond dans « Écrire au service client ».'**
-  String get closeAccountSent;
 
   /// No description provided for @closeAccountTicketSubject.
   ///
@@ -4729,6 +4699,246 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'L’équipe Tara vous répond ici'**
   String get supportSubtitle;
+
+  /// No description provided for @closeAccountCourseOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune course en cours'**
+  String get closeAccountCourseOk;
+
+  /// No description provided for @closeAccountCourseOkSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre dernière course est terminée.'**
+  String get closeAccountCourseOkSub;
+
+  /// No description provided for @closeAccountCourseBusy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Course en cours'**
+  String get closeAccountCourseBusy;
+
+  /// No description provided for @closeAccountCashOk.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à reverser à Tara'**
+  String get closeAccountCashOk;
+
+  /// No description provided for @closeAccountCashOkSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune espèce en attente.'**
+  String get closeAccountCashOkSub;
+
+  /// No description provided for @closeAccountOwed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous devez {amount} à Tara'**
+  String closeAccountOwed(String amount);
+
+  /// No description provided for @closeAccountOwedSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rechargez d’abord votre solde (onglet Activité).'**
+  String get closeAccountOwedSub;
+
+  /// No description provided for @closeAccountBalanceEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde à 0 F'**
+  String get closeAccountBalanceEmpty;
+
+  /// No description provided for @closeAccountBalanceNothing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien à récupérer'**
+  String get closeAccountBalanceNothing;
+
+  /// No description provided for @closeAccountBalanceEmptySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus d’argent sur votre solde.'**
+  String get closeAccountBalanceEmptySub;
+
+  /// No description provided for @closeAccountBalanceLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il vous reste {amount}'**
+  String closeAccountBalanceLeft(String amount);
+
+  /// No description provided for @closeAccountBalanceLeftSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirez-les d’abord vers votre Mobile Money (onglet Activité).'**
+  String get closeAccountBalanceLeftSub;
+
+  /// No description provided for @closeAccountSmallBalanceSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins que le plus petit retrait Mobile Money ({min}) : appelez le service client de Tara pour les récupérer avant de fermer votre compte.'**
+  String closeAccountSmallBalanceSub(String min);
+
+  /// No description provided for @closeAccountPayoutTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retrait en cours'**
+  String get closeAccountPayoutTitle;
+
+  /// No description provided for @closeAccountCallSupport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler le service client'**
+  String get closeAccountCallSupport;
+
+  /// No description provided for @closeAccountSentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande envoyée'**
+  String get closeAccountSentTitle;
+
+  /// No description provided for @closeAccountSentBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’équipe Tara vous répond dans « Écrire au service client ».'**
+  String get closeAccountSentBody;
+
+  /// No description provided for @earningPartRide.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} de course'**
+  String earningPartRide(String amount);
+
+  /// No description provided for @earningPartApproach.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} de prime d’approche'**
+  String earningPartApproach(String amount);
+
+  /// No description provided for @earningPartBoost.
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} de prime de renfort'**
+  String earningPartBoost(String amount);
+
+  /// No description provided for @earningDetailAdded.
+  ///
+  /// In fr, this message translates to:
+  /// **'{detail} · ajoutés à vos gains'**
+  String earningDetailAdded(String detail);
+
+  /// No description provided for @rateKicker.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après la course'**
+  String get rateKicker;
+
+  /// No description provided for @ratePickStar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez une étoile'**
+  String get ratePickStar;
+
+  /// No description provided for @rateMood1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Très difficile'**
+  String get rateMood1;
+
+  /// No description provided for @rateMood2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Difficile'**
+  String get rateMood2;
+
+  /// No description provided for @rateMood3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Correct'**
+  String get rateMood3;
+
+  /// No description provided for @rateMood4.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bien'**
+  String get rateMood4;
+
+  /// No description provided for @rateMood5.
+  ///
+  /// In fr, this message translates to:
+  /// **'Excellent'**
+  String get rateMood5;
+
+  /// No description provided for @rateTagOnTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis prêt à temps'**
+  String get rateTagOnTime;
+
+  /// No description provided for @rateTagWellPacked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bien emballé'**
+  String get rateTagWellPacked;
+
+  /// No description provided for @rateTagFriendly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueil aimable'**
+  String get rateTagFriendly;
+
+  /// No description provided for @rateTagPreciseAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse précise'**
+  String get rateTagPreciseAddress;
+
+  /// No description provided for @rateTagLongWait.
+  ///
+  /// In fr, this message translates to:
+  /// **'Attente longue'**
+  String get rateTagLongWait;
+
+  /// No description provided for @rateTagBadPacking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis mal emballé'**
+  String get rateTagBadPacking;
+
+  /// No description provided for @rateTagUnreachable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Injoignable'**
+  String get rateTagUnreachable;
+
+  /// No description provided for @rateTagVagueAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse imprécise'**
+  String get rateTagVagueAddress;
+
+  /// No description provided for @rateSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer ma note'**
+  String get rateSend;
+
+  /// No description provided for @rateLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get rateLater;
+
+  /// No description provided for @rateThanksTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci !'**
+  String get rateThanksTitle;
+
+  /// No description provided for @rateThanksBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre note aide Tara à bien choisir ses clients.'**
+  String get rateThanksBody;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

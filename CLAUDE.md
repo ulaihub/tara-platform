@@ -57,25 +57,25 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 30/11/2026)
+## État et suite (mis à jour le 07/12/2026)
 
-Fait récemment : **app expéditeur, portefeuille, demander l'adresse, supprimer le compte,
-service client** (PR 99 : feuilles d'argent, « Cette semaine », bouton WhatsApp vert, service
-client commun refait aussi chez le livreur ; textes du solde restant validés, aucune règle
-d'argent changée), envoi en masse (PR 98), app livreur lot C (PR 96). Sous Windows, les
-captures de référence se font dans Docker (`tools/design/captures-linux.sh`).
+Fait récemment : **app livreur, Fermer le compte, Gain, Noter** (PR 103 : lien « Appeler le
+service client » sous 30 000 F, détail des primes donné par le serveur, écran Noter dont les
+pastilles partent dans le mot pour l'équipe ; capture « 02 code » stabilisée dans les deux
+apps ; aucune règle d'argent changée), app expéditeur portefeuille et compte (PR 99), envoi en
+masse (PR 98). La refonte des deux apps est finie. Sous Windows, les captures de référence se
+font dans Docker (`tools/design/captures-linux.sh`), Flutter se lance depuis PowerShell.
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`) :
 
-1. App livreur : Fermer le compte (texte du solde restant **validé**), Gain, Noter.
-2. Repères de Douala : le téléchargement OpenStreetMap échouait depuis le cloud ; réessayer
+1. Repères de Douala : le téléchargement OpenStreetMap échouait depuis le cloud ; réessayer
    depuis son ordinateur, ou liste « à vérifier » confirmée par les livreurs.
-3. Capture « 02 code » de l'expéditeur instable (déjà sur `main`) : figer l'animation du test.
-4. Décision en attente : scanner le code de livraison en QR (recommandé : non, SMS seulement).
+2. Décision en attente : scanner le code de livraison en QR (recommandé : non, SMS seulement).
    Plus tard, au signal du porteur : autre agrégateur de paiement quand les papiers
    d'entreprise de Tara seront prêts (minimum de retrait, petits soldes).
 
 À lui rappeler : faire relire par l'avocat les conditions 2026-11.12 (bureau, colis non
 réclamé) et donner l'adresse définitive du bureau ; recharger GitHub Actions (la CI ne démarre
 plus), vérifier le compte Meta puis brancher le webhook WhatsApp, lancer `tara update` et
-`tara apk` après les fusions.
+`tara apk` après les fusions. Trois mises à jour automatiques de paquets (PR 100 à 102, Dependabot)
+sont ouvertes : à examiner dans un lot à part, pas fusionnées sans tests.
