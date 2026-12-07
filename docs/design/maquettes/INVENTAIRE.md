@@ -39,7 +39,7 @@ Décisions à garder (prises par l'utilisateur, différentes des maquettes) :
     pas la note du livreur à l'app) ; lignes en plus gardées (Ma moto, Support Tara, Code
     secret, Langue et sons).
 
-- Livreur, PR 100 (01/12) : Fermer le compte, Gain, Noter (Support refait à la PR 99, écran
+- Livreur, PR 103 (01/12) : Fermer le compte, Gain, Noter (Support refait à la PR 99, écran
   commun `tara_ui`, capture `18_service_client`). Choix du porteur (`DECISIONS.md`) et écarts
   gardés :
   - Fermer le compte (`16_fermer_compte`, nouvelle capture `vide_…`) : phrase d'intro, 3

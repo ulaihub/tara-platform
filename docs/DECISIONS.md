@@ -60,7 +60,7 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
     envoi Mobile Money (30 000 F). Utilisez-les pour vos livraisons, ou appelez le service
     client pour les récupérer. » Un lien « Appeler le service client » suit l'encadré. La
     suppression reste bloquée tant qu'un solde existe.
-  - Fermer le compte (livreur, PR 100) : sous le minimum, ne plus dire « retirez-les
+  - Fermer le compte (livreur, PR 103) : sous le minimum, ne plus dire « retirez-les
     d'abord » mais « appelez le service client pour les récupérer », avec le lien « Appeler le
     service client ».
 
@@ -129,7 +129,7 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
     logo WhatsApp fourni par le porteur ;
   - service client : écran commun aux deux apps, « Signaler un problème » chez l'expéditeur,
     « Nouvelle demande » chez le livreur (comme leurs maquettes).
-- Fermer le compte, Gain, Noter de l'app livreur (01/12, PR 100) : apparence des maquettes,
+- Fermer le compte, Gain, Noter de l'app livreur (01/12, PR 103) : apparence des maquettes,
   **aucune règle d'argent ne change**. Choix du porteur :
   - Fermer le compte : texte validé le 30/11 (solde sous 30 000 F : « appelez le service
     client de Tara pour les récupérer », lien « Appeler le service client ») ; à partir de

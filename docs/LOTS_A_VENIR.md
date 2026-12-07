@@ -34,7 +34,7 @@ Déroulé commun à chaque lot :
 - App expéditeur, portefeuille, demander l'adresse, supprimer le compte, service client (commun
   avec le livreur) : PR 99. Choix du porteur et textes validés du solde restant dans
   `DECISIONS.md` ; écarts gardés dans `INVENTAIRE.md`.
-- App livreur, Fermer le compte, Gain, Noter : PR 100. Choix du porteur dans `DECISIONS.md`
+- App livreur, Fermer le compte, Gain, Noter : PR 103. Choix du porteur dans `DECISIONS.md`
   (lien « Appeler le service client », primes de la course données par le serveur, pastilles
   envoyées dans le mot pour l'équipe) ; écarts gardés dans `INVENTAIRE.md`. Capture « 02 code »
   stabilisée dans les deux apps (`clock.now()` au lieu de `DateTime.now()`).
@@ -70,7 +70,7 @@ Utile pour les lots suivants (appris à la PR 99) :
 - Montants : l'espace avant « F » est insécable (` `) ; une espace normale fait échouer
   les tests qui cherchent le texte exact.
 
-Utile pour les lots suivants (appris à la PR 100) :
+Utile pour les lots suivants (appris à la PR 103) :
 
 - Heure dans un écran : `clock.now()` (paquet `clock`), jamais `DateTime.now()` : les tests
   Flutter font avancer le temps simulé, et une capture qui montre une heure reste stable.
