@@ -351,6 +351,24 @@ ligne 454).
 compte simple, solde masqué et visible) et voit la feuille ; essai sur un vrai téléphone après
 `tara apk`. Aucune règle d'argent ne change.
 
+### R6 · App expéditeur, présentation : deux étiquettes se chevauchent
+
+**Constat** (app expéditeur, premier écran de présentation « Livraison à la demande · Douala »,
+téléphone Android du porteur) : l'étiquette « 1 minute pour commander » passe sous la carte
+« Marie · Collège des Nations · livrée en 38 min ». Les captures de test (390×844 et 360×640)
+ne le montraient sans doute pas : le téléphone a une autre largeur ou une taille de texte plus
+grande.
+
+**Où :** `apps/client/lib/features/onboarding/intro_art.dart` (étiquette vers la ligne 127,
+`introSendChip`) ; maquette `Presentation-*.dc.html` (présentation, PR 77).
+
+**À faire :** placer les deux éléments selon la place disponible (positions relatives à la
+largeur, ou l'étiquette sous la carte quand elles se toucheraient) ; ajouter des captures à
+d'autres largeurs (ex. 360, 393, 412) et à texte agrandi (130 %) pour attraper ce genre de
+chevauchement ; vérifier les autres écrans de présentation des deux apps de la même façon.
+
+**Vérifier :** captures `flutter test --update-goldens` sous Linux, planche avec la maquette.
+
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara
