@@ -23,7 +23,6 @@ import 'package:tara_rider/features/course/scan_code_screen.dart';
 import 'package:tara_rider/features/map/tara_map.dart';
 import 'package:tara_ui/components/buttons.dart';
 import 'package:tara_ui/components/swipe_button.dart';
-import 'package:tara_ui/feedback/tara_feedback.dart';
 
 import 'helpers/fake_rider_api.dart';
 import 'helpers/fonts.dart';
