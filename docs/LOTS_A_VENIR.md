@@ -554,12 +554,11 @@ back-office, onglet Tarifs). « Ma moto » et couleurs / marques (R11) sont pens
    colis fragiles ou nombreux : voiture possible ; « Gros objet » (taille existante) →
    tricycle ou utilitaire. Pas de nouvelle taille de colis.
 4. **Prix** : une grille par véhicule (voiture, utilitaire), créées **inactives** comme la grille
-   tricycle, activées par l'équipe. **Montants : propositions ci-dessous, à faire valider par
-   le porteur avant de coder** ; `docs/juridique/` si les conditions parlent des prix.
+   tricycle, activées par l'équipe. **Montants validés par le porteur (08/12)**, ci-dessous ; `docs/juridique/` si les conditions parlent des prix.
 5. Affichage : suivi expéditeur et page web (« camionnette blanche Toyota · LT 456 CC »),
    back-office (carte, livreurs, commandes), icônes par type.
 
-**Propositions de Claude (08/12), à valider par le porteur :**
+**Prix et pièces validés par le porteur (08/12, dans `DECISIONS.md`) :**
 
 - Prix de départ (à confirmer auprès de transporteurs de Douala) : voiture 2 000 F jusqu'à
   5 km, 3 000 F jusqu'à 10 km, puis +200 F/km, 70 % au livreur ; utilitaire 5 000 F / 7 500 F
