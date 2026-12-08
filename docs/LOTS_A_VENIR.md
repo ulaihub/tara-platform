@@ -278,6 +278,38 @@ du client, comme l'enlèvement.** On supprime la « livraison sans code » valid
 captures de l'écran de remise dans l'app livreur, `INVENTAIRE.md` (écart avec la maquette si
 elle montre « Le client n'a pas de code »). Règle d'argent : celle de R2 (rien d'autre).
 
+### R4 · Écrans de l'app livreur pas encore retouchés (à vérifier un par un)
+
+**Constat** : le porteur trouve que plusieurs écrans de l'app livreur n'ont pas le style de la
+refonte. Exemple montré : **Profil › Contact d'urgence** (`account/emergency_contact_screen.dart`) :
+titre, encadré et deux champs sur un grand fond vide, bouton en bas ; aucune maquette ne le
+dessine. Il en a vu d'autres sans les nommer.
+
+**Écrans de l'app livreur sans maquette** (pistes, `apps/rider/lib/features/`) : Contact
+d'urgence, Ma moto (`account/vehicle_screen.dart`), Code secret (`common/pin.dart`), Langue et
+sons, Catalogue (`catalog/catalog_screen.dart`), discussion d'une course (`course/order_chat.dart`),
+écrans d'attente et d'état (`common/splash_screen.dart`, `common/status_screen.dart`), aide à
+l'adresse (`course/address_help.dart`), Refuser le colis (`course/refuse_parcel_screen.dart`),
+dépôt au bureau (`11_depot_bureau`, PR 94). Les écrans avec maquette sont listés dans
+`docs/design/maquettes/INVENTAIRE.md` (lots A, B, C, PR 103).
+
+**À faire :**
+
+1. **Faire la liste exacte** : ouvrir chaque écran de l'app (captures `flutter test` sous Linux,
+   dossiers `apps/rider/test/goldens/`), relever ceux qui n'ont pas de capture ou dont le style
+   détonne (en-tête `TitleBar`, champs `BoxedField`, cartes en verre, fond `moneyBlobs`, voir
+   « Utile pour les lots suivants » plus haut). Faire **une planche** de tous ces écrans et la
+   montrer au porteur : il coche ceux à refaire.
+2. **Refaire dans le style de la refonte**, sans maquette, comme « Proposer un repère » (PR 105)
+   et le retour sans dette (PR 94) : en-tête de maquette, champs à libellé dans la case, cartes
+   en verre, fond décoré ; Contact d'urgence : expliquer à quoi il sert (texte actuel gardé),
+   choisir le contact dans le répertoire du téléphone si possible, rappel du contact enregistré.
+3. Captures (`flutter test --update-goldens` sous Linux), `INVENTAIRE.md` (écrans « sans
+   maquette » refaits), aucun changement du serveur ni de règle d'argent.
+
+**Question au porteur avant de coder :** quels autres écrans a-t-il remarqués ? (sinon, la
+planche du point 1 sert à choisir.)
+
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara
