@@ -3,16 +3,8 @@ name: App expéditeur
 # Tests, analyse et captures de l'app expéditeur, seulement quand elle ou un paquet partagé
 # change. Chaque exécution consomme des minutes GitHub Actions (quota mensuel du compte).
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'apps/client/**'
-      - 'packages/tara_core/**'
-      - 'packages/tara_ui/**'
-      - 'packages/tara_map/**'
-      - 'packages/tara_test/**'
-      - 'apps/rider/tool/apk_report.py'
-      - '.github/workflows/client.yml'
+  # Vérifié une seule fois, sur la demande de fusion : plus de second passage sur main après
+  # la fusion (même travail, minutes GitHub économisées). Bouton « Run workflow » pour main.
   pull_request:
     paths:
       - 'apps/client/**'
@@ -87,9 +79,10 @@ jobs:
           path: apps/client/test/**/failures/
           retention-days: 7
 
-      # Fichiers d'installation : construits seulement à la fusion sur main ou sur demande
-      # (bouton « Run workflow »), pas à chaque modification d'une PR. C'est la partie la
-      # plus longue (environ 12 minutes par app) et les APK remplissent vite le stockage.
+      # Fichiers d'installation : construits seulement sur demande (bouton « Run workflow »,
+      # par exemple avant une publication, avec le contrôle du poids), pas à chaque PR. C'est
+      # la partie la plus longue (environ 12 minutes par app) ; le serveur construit déjà les
+      # apps installées par les testeurs (`tara apk`).
       #
       # Code Dart obscurci ; les symboles gardés à part servent à lire les plantages.
       # Signature par la clé d'envoi si les secrets du dépôt existent, sinon clé de test.

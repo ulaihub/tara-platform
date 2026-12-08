@@ -5,24 +5,15 @@ name: CI
 # modification ne touche que les apps Flutter, qui ont leurs propres workflows (rider.yml,
 # client.yml). Les styles de carte restent surveillés : le back-office les importe.
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'apps/rider/**'
-      - 'apps/client/**'
-      - 'packages/tara_core/**'
-      - 'packages/tara_ui/**'
-      - 'packages/tara_test/**'
-      - 'packages/tara_map/*'
-      - 'packages/tara_map/lib/**'
-      - 'packages/tara_map/tool/**'
-      - '.github/workflows/rider.yml'
-      - '.github/workflows/client.yml'
-      - '.github/workflows/map-preview.yml'
-      - '.github/workflows/secrets.yml'
-      - '.github/dependabot.yml'
+  # Vérifié une seule fois, sur la demande de fusion : plus de second passage sur main après
+  # la fusion (même travail, minutes GitHub économisées). Bouton « Run workflow » pour main.
   pull_request:
     paths-ignore:
+      # Notes seules : rien à tester (les conditions de docs/juridique, copiées dans l'API et
+      # vérifiées par un test, restent testées).
+      - 'docs/**'
+      - '**.md'
+      - '!docs/juridique/**'
       - 'apps/rider/**'
       - 'apps/client/**'
       - 'packages/tara_core/**'

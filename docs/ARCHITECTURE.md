@@ -261,8 +261,13 @@ tara-platform/
     aperçus de la carte quand un style change (`map-preview.yml`) ; la recherche de secrets
     (`secrets.yml`) tourne à chaque fois. Dans une PR, les apps sont testées (format,
     analyse, tests, captures) sans construire les APK : ceux-ci, leur poids et leurs symboles
-    sont produits à la fusion sur `main` ou sur demande (« Run workflow »), gardés 14 jours.
+    sont produits seulement sur demande (« Run workflow », par exemple avant une
+    publication), gardés 14 jours ; les apps des testeurs viennent du serveur (`tara apk`).
     Une modification du seul back-office coûte environ 7 minutes au lieu d'environ 42.
+    Depuis la PR 115 : contrôles **une seule fois, sur la PR** (plus de second passage sur
+    `main` après la fusion ; « Run workflow » pour relancer sur `main`), et `ci.yml` ne tourne
+    pas pour des notes seules (`docs/**`, `*.md`, sauf `docs/juridique/**`, copié dans l'API).
+    Les tests complets passent d'abord en local, avant d'ouvrir la PR.
 
 ## Cycle de vie d'une commande
 

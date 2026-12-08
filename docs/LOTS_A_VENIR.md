@@ -46,7 +46,10 @@ Déroulé commun à chaque lot :
   `pnpm-workspace.yaml` et exceptions dans `.gitleaks.toml`. À la prochaine alerte d'audit :
   même méthode (version corrigée dans la même version majeure), puis tests complets. Les
   contrôles GitHub tournent de nouveau (minutes du mois remises à zéro) ; s'ils s'arrêtent
-  faute de minutes, le dire au porteur.
+  faute de minutes, le dire au porteur. Pour économiser (décision du 08/12) : contrôles sur la
+  PR seulement, pas de second passage sur `main`, APK et contrôle de leur poids (25 Mo / 32 Mo)
+  sur demande seulement (« Run workflow » de `rider.yml` / `client.yml`) : **le lancer avant
+  une publication sur Google Play**.
 
 ### Mises à jour de paquets (à refaire à chaque vague de Dependabot)
 

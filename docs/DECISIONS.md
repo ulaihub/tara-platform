@@ -232,6 +232,14 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - **Code pays avec le drapeau** (case « Pays » de la connexion expéditeur) partout où l'on
   tape un numéro, un seul composant réutilisé. Mise en œuvre : `LOTS_A_VENIR.md`, R8.
 
+## Minutes GitHub (décision du 08/12)
+
+- Économiser les minutes GitHub Actions (forfait gratuit, dépôt privé) : contrôles une seule
+  fois, sur la demande de fusion ; plus de second passage après la fusion, ni de construction
+  des APK sur GitHub (le serveur les construit avec `tara apk`) ; pas de tests du serveur pour
+  un lot de notes seules. Tests complets toujours lancés en local avant. Écartés : rendre le
+  dépôt public, faire tourner les contrôles sur le serveur de production (PR 115).
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures

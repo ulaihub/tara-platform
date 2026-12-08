@@ -59,8 +59,8 @@ Rester court : ce fichier est relu à chaque message.
 
 ## État et suite (mis à jour le 08/12/2026, PR 115)
 
-Fait récemment : **contrôles GitHub au vert** (PR 115 : failles de paquets corrigées, deux
-fausses alertes de secrets), **argent et courses bloquées** (PR 114 : R1 « solde insuffisant »
+Fait récemment : **contrôles GitHub au vert et économes** (PR 115 : failles de paquets
+corrigées, fausses alertes de secrets ; contrôles sur la PR seulement, APK sur demande), **argent et courses bloquées** (PR 114 : R1 « solde insuffisant »
 ou « refusé par l'opérateur », R2 argent mis de côté rendu, R3 remise toujours avec le code ;
 conditions livreurs et destinataires 2026-12.1), **remarques des essais sur téléphone** notées
 (PR 110 à 113 : R4 à R12 dans `docs/LOTS_A_VENIR.md`). Sous Windows, captures de référence
