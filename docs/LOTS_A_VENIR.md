@@ -369,6 +369,36 @@ chevauchement ; vérifier les autres écrans de présentation des deux apps de l
 
 **Vérifier :** captures `flutter test --update-goldens` sous Linux, planche avec la maquette.
 
+### R7 · Un seul bouton « retour », rond, partout
+
+**Constat** : le bouton retour n'a pas la même forme partout. Exemple : app expéditeur,
+« Nouvelle livraison » (rond) et « Liste d'envoi » (carré aux coins arrondis, `TitleBar` :
+`GlassIconButton(... size: 44, radius: 14)` dans
+`packages/tara_ui/lib/components/title_bar.dart`).
+
+**Décision du porteur (08/12, dans `DECISIONS.md`) :** bouton retour **rond** sur tous les
+écrans des deux apps (écart volontaire avec les maquettes, qui le dessinent carré).
+
+**À faire :**
+
+1. Créer un composant unique dans `packages/tara_ui/lib/components/` (ex. `BackButtonRound`
+   ou un paramètre de `GlassIconButton` : rond, 44 px, verre, icône `TaraIcons.back`, libellé
+   d'accessibilité « Retour ») et l'utiliser dans `TitleBar`.
+2. Remplacer tous les retours faits à la main. Fichiers qui dessinent une flèche de retour
+   (relevé du 08/12) : expéditeur `auth/code_screen.dart`, `profile/profile_screen.dart`,
+   `bulk/line_editor.dart`, `order/address_editor.dart`, `order/order_placed.dart`,
+   `order/new_order_flow.dart`, `wallet/wallet_screen.dart`, `home/activity_screen.dart`,
+   `home/notifications_screen.dart`, `tracking/tracking_screen.dart`,
+   `onboarding/intro_art.dart` ; livreur `catalog/catalog_screen.dart`, `auth/code_screen.dart`,
+   `account/account_screen.dart`, `course/scan_code_screen.dart`, `course/course_page.dart`,
+   `course/course_header.dart` ; `tara_ui` `intro.dart`, `terms_flow.dart`, `order_chat.dart`.
+   Chercher aussi `TaraIcons.back`, `chevronLeft`, `arrowLeft` et les `GlassIconButton` qui
+   servent de retour.
+3. Ajouter un test qui vérifie que `TitleBar` utilise le composant rond.
+
+**Vérifier :** `flutter test` dans les deux apps et `tara_ui`, captures refaites sous Linux
+(beaucoup d'écrans changent un peu), `INVENTAIRE.md` (nouvel écart gardé : retour rond).
+
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara

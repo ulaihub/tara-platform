@@ -183,6 +183,11 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
   client », puis « Livraison impossible » seulement après 10 minutes d'attente sur place ; plus
   tard, code aussi par WhatsApp.
 
+## Apparence (décision du 08/12)
+
+- **Bouton retour rond** sur tous les écrans des deux apps, un seul composant réutilisé
+  (les maquettes le dessinent carré : écart voulu). Mise en œuvre : `LOTS_A_VENIR.md`, R7.
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures
