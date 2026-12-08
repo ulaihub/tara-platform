@@ -90,7 +90,8 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
 
 - Envoi de plusieurs colis (numérotés) et envoi en masse jusqu'à 100 colis, clients qui placent
   leur point eux-mêmes (PR 43, 44) ; tournée : plusieurs colis, un livreur (PR 49).
-- 134 quartiers de Douala ; repères gérés par l'équipe (PR 30, 83).
+- 133 quartiers de Douala (Babylone rattaché à New Bell le 08/12/2026, PR 106) ; repères gérés par l'équipe (PR 30, 83). Les autres corrections viennent des livreurs (« Proposer un repère »).
+- Fond de carte (08/12/2026, PR 106) : on cache seulement les points sans nom et les noms vagues seuls (« École », « Centre Médical ») ; ne jamais retirer un lieu au nom clair. Lieux manquants : jamais copiés de Google Maps.
 - Repères pré-remplis avec OpenStreetMap (décision du 08/12, PR 104) : **tout est publié**,
   893 lieux nommés de la zone desservie (481 écoles, petites écoles de quartier comprises,
   127 lieux de santé, 93 stations, 77 églises, 73 pharmacies, 22 marchés, 16 carrefours et
