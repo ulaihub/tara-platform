@@ -129,3 +129,5 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [108](historique/PR-108.md) | 2026-12-08 | Mises à jour de paquets (remplace les PR 100 à 102 de Dependabot) |
 | [109](historique/PR-109.md) | 2026-12-08 | App livreur : retour à la carte 0.28.0 (débloque tara apk) |
 | [110](historique/PR-110.md) | 2026-12-08 | Mémoire : remarques R1 à R11 des essais sur téléphone, décisions du porteur |
+| [111](historique/PR-111.md) | 2026-12-08 | Mémoire : R12 nouveaux véhicules (première version) |
+| [112](historique/PR-112.md) | 2026-12-08 | Mémoire : R12 voiture et utilitaire ; camion et déménagement en V2 |

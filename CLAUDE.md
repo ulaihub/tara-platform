@@ -72,7 +72,8 @@ de référence dans Docker (`tools/design/captures-linux.sh`), Flutter depuis Po
    code), R1 (message « solde insuffisant »). Serveur d'abord, puis les deux apps.
 2. **Portefeuille de l'app expéditeur** : R5 (Recharger, Retirer, Recevoir sans effet).
 3. **Livreur** : R11 (Ma moto) et R10 (photo du profil).
-   Puis R12 (voiture, fourgon, camionnette, cargo : questions et prix à faire valider).
+   Puis R12 (voiture et utilitaire ; prix et pièces à faire valider ; camion et
+   déménagement en V2).
 4. **Finitions d'apparence** : R7 (retour rond), R8 (code pays avec drapeau), R9 et R4
    (boutons, écrans pas retouchés : planche à montrer au porteur), R6 (chevauchement).
 5. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
