@@ -44,4 +44,5 @@ export type AuditEntry = Schemas['AuditEntry'];
 export type AuditPage = Schemas['AuditPage'];
 export type AdminZonesMap = Schemas['AdminZonesMap'];
 export type LandmarkList = Schemas['LandmarkList'];
+export type PendingLandmarkList = Schemas['PendingLandmarkList'];
 export type MetricsToday = Schemas['MetricsToday'];

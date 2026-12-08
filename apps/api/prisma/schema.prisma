@@ -1854,6 +1854,8 @@ model Landmark {
   active      Boolean  @default(true)
   /// Identifiant OpenStreetMap (« node/123 ») des repères importés ; null pour ceux de l'équipe.
   osmId       String?  @unique @map("osm_id")
+  /// Proposé par un livreur, en attente de l'équipe (inactif tant qu'il n'est pas validé).
+  pending     Boolean  @default(false)
   createdById String?  @map("created_by_id") @db.Uuid
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)

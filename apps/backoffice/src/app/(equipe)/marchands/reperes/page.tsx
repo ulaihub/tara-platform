@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { requireStaff, staffApi } from '@/lib/dal';
 import { LANDMARK_ROLES } from '@/lib/merchants';
-import type { LandmarkList } from '@/lib/schemas';
+import type { LandmarkList, PendingLandmarkList } from '@/lib/schemas';
 import { MerchantsHeader } from '../tabs';
 import { LandmarkMap } from './landmark-map';
 
@@ -13,14 +13,17 @@ export const metadata: Metadata = { title: 'Repères de la carte' };
  */
 export default async function LandmarksPage() {
   await requireStaff(LANDMARK_ROLES);
-  const landmarks = await staffApi<LandmarkList>('/admin/landmarks');
+  const [landmarks, pending] = await Promise.all([
+    staffApi<LandmarkList>('/admin/landmarks'),
+    staffApi<PendingLandmarkList>('/admin/landmarks/pending'),
+  ]);
   return (
     <div className="mx-auto max-w-[1280px]">
       <MerchantsHeader
         current="/marchands/reperes"
         aside="Carrefours et lieux connus, visibles dans les apps expéditeur et livreur."
       />
-      <LandmarkMap landmarks={landmarks} />
+      <LandmarkMap landmarks={landmarks} pending={pending} />
     </div>
   );
 }

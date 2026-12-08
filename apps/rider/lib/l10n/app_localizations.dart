@@ -4939,6 +4939,60 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Votre note aide Tara à bien choisir ses clients.'**
   String get rateThanksBody;
+
+  /// No description provided for @proposeLandmark.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposer un repère'**
+  String get proposeLandmark;
+
+  /// No description provided for @proposeLandmarkHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un lieu que tout le monde connaît mais absent de la carte. Il sera placé là où vous êtes ; l\'équipe Tara le vérifie avant de l\'afficher.'**
+  String get proposeLandmarkHelp;
+
+  /// No description provided for @proposeLandmarkHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. : Carrefour Excellence'**
+  String get proposeLandmarkHint;
+
+  /// No description provided for @proposeLandmarkSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get proposeLandmarkSend;
+
+  /// No description provided for @landmarkNameTooShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez le nom du lieu (3 lettres au moins).'**
+  String get landmarkNameTooShort;
+
+  /// No description provided for @landmarkNoPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Position introuvable. Activez la localisation puis réessayez.'**
+  String get landmarkNoPosition;
+
+  /// No description provided for @landmarkSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci ! L\'équipe Tara va vérifier ce repère.'**
+  String get landmarkSent;
+
+  /// No description provided for @landmarkAlreadyKnown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce repère est déjà connu ici. Merci !'**
+  String get landmarkAlreadyKnown;
+
+  /// No description provided for @landmarkOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de réseau. Réessayez dans un instant.'**
+  String get landmarkOffline;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
