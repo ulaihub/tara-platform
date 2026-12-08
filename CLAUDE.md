@@ -67,8 +67,7 @@ référence se font dans Docker (`tools/design/captures-linux.sh`), Flutter depu
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`) :
 
-1. Décision en attente : scanner le code de livraison en QR (recommandé : non, SMS seulement).
-   Plus tard, au signal du porteur : autre agrégateur de paiement quand les papiers
+1. Rien en cours. Plus tard, au signal du porteur : autre agrégateur de paiement quand les papiers
    d'entreprise de Tara seront prêts (minimum de retrait, petits soldes).
 
 À lui rappeler : faire relire par l'avocat les conditions 2026-11.12 (bureau, colis non
