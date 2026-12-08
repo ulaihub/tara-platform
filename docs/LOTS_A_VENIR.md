@@ -105,8 +105,6 @@ Utile pour les lots suivants (appris à la PR 103) :
   retrait (30 000 F chez Sebpay) et les petits soldes (fermeture de compte d'un livreur).
   Rien à coder avant son signal.
 
-- **Code de livraison en QR** : la maquette Scanner le suggère ; recommandé **non** (le code
-  n'est jamais affiché car le lien de suivi peut circuler ; il reste envoyé par SMS).
 - **Sebpay** (paiements, en cours) : nouvelles clés `pk_live`/`sk_live` à générer par le porteur
   (les anciennes ont été exposées), à saisir sur le serveur avec `tara config` ; déclarer l'IP du
   serveur et l'adresse de notification ; premier essai réel de 100 F (`docs/DEPLOIEMENT.md`).

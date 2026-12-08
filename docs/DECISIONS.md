@@ -81,6 +81,8 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
 - Colis abîmé : refus motivé, ticket automatique, délai de 24 h, destinataire averti (PR 36).
 - Conservation 90 jours des photos, du support clos et des pièces des livreurs partis (PR 26).
 - **Code d'enlèvement** : montré à l'expéditeur (chiffres + QR, scanné par le livreur, PR 89).
+- **Code de livraison** : jamais en QR, envoyé par SMS seulement (décision du 08/12/2026 ;
+  le lien de suivi peut circuler). La maquette « Scanner » ne sert qu'au code d'enlèvement.
 - **Code de livraison** : **jamais affiché**, ni dans l'app ni sur la page web (le lien peut
   circuler) ; envoyé par SMS au destinataire, renvoi possible 3 fois, 2 min d'écart (PR 88).
 - Connexion : code par WhatsApp avec repli SMS en 45 s, code secret à 4 chiffres, empreinte,
