@@ -474,6 +474,34 @@ le cas de **plusieurs** boutons et écrans.
 **Question au porteur :** quels écrans et boutons a-t-il remarqués ? (sinon, la planche sert à
 choisir.)
 
+### R10 · Profil du livreur : sa vraie photo à la place des initiales
+
+**Constat** (app livreur, onglet Profil) : l'en-tête montre les initiales (« RK ») dans l'anneau
+dégradé. Le porteur veut **la photo du livreur**, en gardant exactement le même design
+(anneau dégradé qui tourne, nom, véhicule, « Compte actif »).
+
+**Où :**
+
+- La photo existe déjà : pièce **« Photo du visage »** (`KycDocumentType.SELFIE`) du dossier du
+  livreur. Le serveur la sert déjà à l'expéditeur quand elle est validée (`APPROVED`) :
+  `apps/api/src/orders/orders.service.ts`, `riderPhoto` (vers la ligne 462), lue par
+  `this.media.read(photo.storageKey)`.
+- Ajouter une route pour le livreur lui-même (ex. `GET /rider-app/me/photo`, dans
+  `apps/api/src/rider-app/`) qui renvoie sa dernière photo du visage validée (sinon 404) ;
+  `docs/API.md`, `pnpm --filter @tara/api openapi`, test dans `route-guards.db-spec.ts`
+  (route protégée, pas publique).
+- App : `RiderAvatar` (`apps/rider/lib/features/home/home_widgets.dart` vers la ligne 14),
+  utilisé dans `account/account_screen.dart` vers la ligne 484 (et ailleurs : accueil ?) :
+  afficher la photo (ronde, recadrée au centre) dans le même anneau ; **garder les initiales**
+  si pas de photo validée ou hors ligne ; mettre la photo en cache.
+- Données personnelles : la photo est déjà traitée (pièces du livreur) ; vérifier
+  `docs/SECURITE.md` et `docs/juridique/registre-des-traitements.md` (nouvel usage : affichage
+  au livreur lui-même, rien de plus).
+
+**Vérifier :** test du serveur (photo validée → image ; sans photo → 404 ; un autre livreur ne
+peut pas la lire), test de l'écran (photo ou initiales), captures sous Linux. Aucun
+changement de règle d'argent.
+
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara
