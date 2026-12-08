@@ -409,7 +409,8 @@ livraison › destinataire » : bouton « +237 ⌄ » (`PhonePrefixButton`,
 de l'écran de connexion, partout. D'après le code, c'est la connexion de **l'app expéditeur**
 (`apps/client/lib/features/auth/sign_in_screen.dart` vers la ligne 140 : case « Pays » de 92 px,
 `BoxedField` avec `CameroonFlag` et « +237 ») ; la connexion du livreur utilise
-`PhonePrefixButton` sans drapeau. À confirmer d'une capture avec le porteur avant de coder.
+`PhonePrefixButton` sans drapeau. **Confirmé par le porteur (08/12)** : c'est bien la case
+« Pays » de la connexion expéditeur.
 
 **À faire :**
 
