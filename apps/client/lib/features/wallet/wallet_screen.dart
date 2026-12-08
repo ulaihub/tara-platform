@@ -142,8 +142,11 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
       wallet.openPayout == null;
 
   /// Feuille ouverte par une action (maquette : la page reste celle des cartes, des actions
-  /// et des mouvements). Son contexte sert à la fermer quand l'argent est arrivé ou parti.
-  BuildContext? _sheetContext;
+  /// et des mouvements). Sa route sert à la fermer quand l'argent est arrivé ou parti.
+  /// R5 : posée une seule fois à l'ouverture et toujours vidée à la fermeture (avant, le
+  /// contexte était repris à chaque dessin de la feuille, y compris pendant l'animation de
+  /// fermeture : il restait rempli et les actions suivantes ne s'ouvraient plus).
+  ModalBottomSheetRoute<void>? _sheet;
 
   /// Relu par la feuille ouverte à chaque changement de l'écran (attente, erreur, bouton).
   final _changes = ValueNotifier<int>(0);
@@ -163,16 +166,17 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
   /// Ouvre la feuille d'argent : ventes à recevoir ([shop]) ou solde Tara (recharge,
   /// retrait, selon [_panel]). Le contenu et les règles sont ceux des blocs d'avant.
   Future<void> _openSheet({required bool shop}) async {
-    if (_sheetContext != null) return;
+    if (_sheet != null) return;
     final l = AppLocalizations.of(context);
     final container = ProviderScope.containerOf(context, listen: false);
     final merchant = widget.me.merchant != null;
-    await showModalBottomSheet<void>(
-      context: context,
+    final navigator = Navigator.of(context, rootNavigator: true);
+    final route = ModalBottomSheetRoute<void>(
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      capturedThemes: InheritedTheme.capture(from: context, to: navigator.context),
+      barrierLabel: MaterialLocalizations.of(context).scrimLabel,
       builder: (sheet) {
-        _sheetContext = sheet;
         return UncontrolledProviderScope(
           container: container,
           child: ValueListenableBuilder<int>(
@@ -218,13 +222,20 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
         );
       },
     );
-    _sheetContext = null;
+    _sheet = route;
+    try {
+      await navigator.push(route);
+    } finally {
+      if (identical(_sheet, route)) _sheet = null;
+    }
     if (mounted && _panel != _Panel.none) setState(() => _panel = _Panel.none);
   }
 
   void _closeSheet() {
-    final sheet = _sheetContext;
-    if (sheet != null && sheet.mounted) Navigator.of(sheet).pop();
+    final route = _sheet;
+    if (route == null || !route.isActive) return;
+    // Fermée avec son animation ; sous une autre fenêtre (code secret), retirée seule.
+    route.isCurrent ? route.navigator?.pop() : route.navigator?.removeRoute(route);
   }
 
   void _openTopUp() {
@@ -279,7 +290,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
       _notice = null;
     });
     // Déjà ouverte (solde Tara) : la feuille passe au retrait.
-    if (_sheetContext == null) await _openSheet(shop: false);
+    if (_sheet == null) await _openSheet(shop: false);
   }
 
   /// Action d'argent confirmée par le code secret : celui déjà donné, sinon demandé ici.

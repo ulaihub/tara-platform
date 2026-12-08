@@ -57,9 +57,11 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 08/12/2026, PR 115)
+## État et suite (mis à jour le 08/12/2026, PR 116)
 
-Fait récemment : **contrôles GitHub au vert et économes** (PR 115 : failles de paquets
+Fait récemment : **portefeuille de l'app expéditeur** (PR 116, R5 : Recharger, Retirer
+et Recevoir s'ouvrent de nouveau après une feuille fermée ; à revérifier sur téléphone),
+**contrôles GitHub au vert et économes** (PR 115 : failles de paquets
 corrigées, fausses alertes de secrets ; contrôles sur la PR seulement, APK sur demande), **argent et courses bloquées** (PR 114 : R1 « solde insuffisant »
 ou « refusé par l'opérateur », R2 argent mis de côté rendu, R3 remise toujours avec le code ;
 conditions livreurs et destinataires 2026-12.1), **remarques des essais sur téléphone** notées
@@ -68,13 +70,12 @@ dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`, section 1) :
 
-1. **Portefeuille de l'app expéditeur** : R5 (Recharger, Retirer, Recevoir sans effet).
-2. **Livreur** : R11 (Ma moto) et R10 (photo du profil).
+1. **Livreur** : R11 (Ma moto) et R10 (photo du profil).
    Puis R12 (voiture et utilitaire ; prix et pièces validés le 08/12 ; camion et
    déménagement en V2).
-3. **Finitions d'apparence** : R7 (retour rond), R8 (code pays avec drapeau), R9 et R4
+2. **Finitions d'apparence** : R7 (retour rond), R8 (code pays avec drapeau), R9 et R4
    (boutons, écrans pas retouchés : planche à montrer au porteur), R6 (chevauchement).
-4. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
+3. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
    soldes) ; code de livraison aussi par WhatsApp.
 
 À lui rappeler : faire relire par l'avocat les conditions 2026-11.12 (expéditeurs) et 2026-12.1

@@ -221,7 +221,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
 
     // Sans minimum chez le prestataire : rien à dire.
-    await pumpVariant(tester, Variant.matrix.first, wallet(walletApi(), me: person));
+    await pumpVariant(tester, Variant.matrix.first, wallet(walletApi(), me: person, shown: true));
     await settle(tester);
     await tester.tap(find.text('Recharger'));
     await settle(tester);
@@ -462,5 +462,72 @@ void main() {
     await settle(tester);
     expect(api.statements, ['2026-10']);
     expect(shared.single.$2, 'releve-tara-2026-10.pdf');
+  });
+
+  // R5 : une feuille fermée (fond touché, retour Android) ne doit jamais bloquer les suivantes.
+  for (final shown in [false, true]) {
+    testWidgets('actions rouvertes après fermeture (solde ${shown ? 'visible' : 'masqué'})', (tester) async {
+      final api = walletApi();
+      await pumpVariant(tester, Variant.matrix.first, wallet(api, me: person, shown: shown));
+      await settle(tester);
+      for (final label in ['Recharger', 'Retirer', 'Recharger', 'Retirer']) {
+        await tester.tap(find.text(label));
+        await settle(tester);
+        if (!shown && label == 'Retirer') {
+          // Solde masqué : le code secret d'abord (fermé ici sans le donner), pas de feuille.
+          expect(find.text('Pour voir votre solde'), findsOneWidget);
+          await tester.binding.handlePopRoute();
+          await settle(tester);
+          continue;
+        }
+        expect(find.byType(BottomSheet), findsOneWidget, reason: label);
+        // Fermée une fois par le fond, une fois par le retour Android.
+        if (label == 'Recharger') {
+          await tester.tapAt(const Offset(195, 40));
+        } else {
+          await tester.binding.handlePopRoute();
+        }
+        await settle(tester);
+        expect(find.byType(BottomSheet), findsNothing, reason: label);
+      }
+    });
+  }
+
+  testWidgets('boutique : Recevoir puis Recharger rouverts après fermeture', (tester) async {
+    final api = walletApi();
+    await pumpVariant(tester, Variant.matrix.first, wallet(api, shown: true), surface: const Size(390, 1400));
+    await settle(tester);
+    for (var i = 0; i < 2; i++) {
+      await openReceive(tester);
+      expect(find.byType(BottomSheet), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+      expect(find.byType(BottomSheet), findsNothing);
+    }
+  });
+
+  // R5 : l'écran redessiné pendant que la feuille se ferme (clavier qui se replie, retour
+  // depuis Mobile Money) ne doit pas bloquer les ouvertures suivantes.
+  testWidgets('feuille rouverte après une fermeture pendant que le clavier se replie', (tester) async {
+    await pumpVariant(tester, Variant.matrix.first, wallet(walletApi(), me: person, shown: true));
+    await settle(tester);
+    await tester.tap(find.text('Recharger'));
+    await settle(tester);
+    expect(find.byType(BottomSheet), findsOneWidget);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 600);
+    await tester.pump();
+    await tester.binding.handlePopRoute();
+    await tester.pump(const Duration(milliseconds: 50));
+    tester.view.resetViewInsets();
+    await tester.pump(const Duration(milliseconds: 50));
+    await settle(tester);
+    expect(find.byType(BottomSheet), findsNothing);
+    for (final label in ['Recharger', 'Retirer']) {
+      await tester.tap(find.text(label));
+      await settle(tester);
+      expect(find.byType(BottomSheet), findsOneWidget, reason: label);
+      await tester.binding.handlePopRoute();
+      await settle(tester);
+    }
   });
 }
