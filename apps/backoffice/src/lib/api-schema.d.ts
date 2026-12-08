@@ -660,6 +660,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/public/landmarks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['PublicLandmarks_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/location-links': {
     parameters: {
       query?: never;
@@ -5077,6 +5093,8 @@ export interface components {
         phone: string | null;
       };
       riderEarning: number;
+      approachBonus: number;
+      boostBonus: number;
       collectAtPickup: number;
       collectAtDelivery: number;
       navigation: {
@@ -6643,6 +6661,26 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  PublicLandmarks_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LandmarkList'];
+        };
       };
     };
   };

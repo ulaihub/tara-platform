@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { PublicLandmark } from './api.js';
 
 /**
  * Vraie carte des pages (rues de Douala) : MapLibre et son worker, servis par la page
@@ -17,6 +18,21 @@ export const GLYPHS_URL =
 
 /** Origine des tuiles, autorisée par la politique de sécurité des pages. */
 export const TILES_ORIGIN = new URL(TILES_URL).origin;
+
+/** Repères gardés en mémoire par la page avant de redemander l'API. */
+export const LANDMARKS_TTL_MS = 10 * 60_000;
+
+/** Repères au format GeoJSON de la source `tara-landmarks` du style (comme les apps). */
+export function landmarksGeoJson(items: PublicLandmark[]): object {
+  return {
+    type: 'FeatureCollection',
+    features: items.map((item) => ({
+      type: 'Feature',
+      properties: { id: item.id, name: item.name },
+      geometry: { type: 'Point', coordinates: [item.longitude, item.latitude] },
+    })),
+  };
+}
 
 export interface MapAsset {
   type: string;

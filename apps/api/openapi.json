@@ -2047,6 +2047,27 @@
         ]
       }
     },
+    "/v1/public/landmarks": {
+      "get": {
+        "operationId": "PublicLandmarks_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LandmarkList"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Adresses"
+        ]
+      }
+    },
     "/v1/location-links": {
       "post": {
         "operationId": "LocationLinks_create",

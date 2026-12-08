@@ -91,6 +91,16 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
 - Envoi de plusieurs colis (numérotés) et envoi en masse jusqu'à 100 colis, clients qui placent
   leur point eux-mêmes (PR 43, 44) ; tournée : plusieurs colis, un livreur (PR 49).
 - 134 quartiers de Douala ; repères gérés par l'équipe (PR 30, 83).
+- Repères pré-remplis avec OpenStreetMap (décision du 08/12, PR 104) : **tout est publié**,
+  893 lieux nommés de la zone desservie (481 écoles, petites écoles de quartier comprises,
+  127 lieux de santé, 93 stations, 77 églises, 73 pharmacies, 22 marchés, 16 carrefours et
+  ronds-points, 4 mosquées). Retirés : noms vagues seuls (« École maternelle », « Total »),
+  doublons, lieux mal classés ; une station au nom de marque seul prend son quartier
+  (« Gulfin – Bonanjo »). L'import ne touche jamais les repères de l'équipe ni un repère
+  qu'elle a retiré. Mention « © contributeurs OpenStreetMap » sur les cartes et dans l'onglet
+  « Repères ». Les repères de quartier absents d'OpenStreetMap (« Carrefour Excellence »,
+  « Entrée Linda ») : ajoutés à la main par l'équipe, puis lot « Proposer un repère ».
+  La page web (suivi, « placez votre point ») affiche aussi les repères.
 - Messages expéditeur ↔ livreur et support en direct ; photo du livreur et de sa moto (PR 76).
 
 ## Apparence (refonte)

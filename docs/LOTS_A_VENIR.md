@@ -22,6 +22,12 @@ Déroulé commun à chaque lot :
 
 ## Fait
 
+- Repères de Douala tirés d'OpenStreetMap : PR 104 (893 lieux, aussi sur la page web). Pour
+  retélécharger plus tard : le serveur de secours `maps.mail.ru/osm/tools/overpass` répond
+  depuis le cloud (overpass-api.de et Geofabrik coupent la connexion) ; une requête par
+  catégorie, en rectangle plutôt qu'en contour si elle dépasse le temps, puis les mêmes règles
+  de nettoyage (voir `docs/historique/PR-104.md`) ; le fichier remplace
+  `apps/api/prisma/data/douala-reperes-osm.json` et `tara update` ajoute les nouveaux lieux.
 - Retour du colis sans dette : PR 94 (voir `docs/historique/PR-094.md`). Reste : relecture
   des conditions 2026-11.12 par l'avocat, adresse définitive du bureau (`OFFICE_ADDRESS` et
   conditions), modèles WhatsApp des messages du bureau.
@@ -91,19 +97,19 @@ Utile pour les lots suivants (appris à la PR 103) :
 
 ---
 
-## 1. Repères de Douala (carrefours, ronds-points, marchés…)
+## 1. Proposer un repère (demande du porteur du 08/12)
 
-- Déjà fait (PR 83) : table des repères, `GET /map/landmarks`, ajout et retrait par l'équipe dans
-  le back-office (onglet « Repères »), repères en gras sur les cartes, « Près de … » sous
-  l'épingle.
-- Reste : **pré-remplir** la table avec les lieux connus de Douala tirés d'OpenStreetMap
-  (carrefours nommés, ronds-points, marchés, églises, écoles, stations-service, pharmacies).
-  Depuis le cloud, Overpass et Geofabrik coupaient la connexion : **le faire depuis l'ordinateur
-  du porteur**.
-- Méthode : requête Overpass sur la zone de service (tout Douala), garder les lieux nommés, écrire
-  un script d'import idempotent (par identifiant OSM) qui alimente la même table ; attribution
-  « © contributeurs OpenStreetMap » ; jamais de données personnelles.
-- Option du porteur si OSM est trop pauvre : liste « à vérifier » confirmée par les livreurs.
+- Pourquoi : OpenStreetMap ne connaît pas les repères de quartier que tout le monde utilise
+  (« Carrefour Excellence », « Entrée Linda », « Fin goudron »…). Les livreurs les connaissent.
+- App livreur (et peut-être app expéditeur) : bouton « Proposer un repère » sur la carte ;
+  la personne place l'épingle, tape le nom (3 à 80 caractères), envoie.
+- Serveur : la proposition arrive **inactive**, avec son auteur ; nouvelle route pour proposer
+  (limitée, par exemple 10 par jour et par compte), refus hors zone desservie.
+- Back-office, onglet « Repères » : liste « À vérifier » ; l'équipe active, corrige le nom ou
+  refuse en un clic (action tracée dans le journal).
+- Option à décider avec le porteur : petite prime au livreur pour un repère validé
+  (**règle d'argent : son accord obligatoire**).
+- En attendant : l'équipe ajoute ces repères à la main dans l'onglet « Repères ».
 
 ---
 

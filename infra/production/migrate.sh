@@ -22,3 +22,5 @@ echo "Migrations"
 pnpm exec prisma migrate deploy
 echo "Données de départ (zone de Douala, grilles de prix, offre de bienvenue, administrateur)"
 DATABASE_URL="$MIGRATION_DATABASE_URL" pnpm exec tsx prisma/seed.ts
+echo "Repères de Douala tirés d'OpenStreetMap (relançable, repères de l'équipe jamais touchés)"
+DATABASE_URL="$MIGRATION_DATABASE_URL" pnpm exec tsx prisma/import-landmarks.ts

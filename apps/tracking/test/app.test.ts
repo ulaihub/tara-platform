@@ -312,6 +312,32 @@ describe('vraie carte et code de livraison', () => {
     expect(etat.p).toEqual([4.0405, 9.695]);
   });
 
+  it('repères de la ville sur la carte : gardés 10 minutes, liste vide si l’API est en panne', async () => {
+    const down = setup();
+    down.api.down = true;
+    const empty = await down.app.request('/carte/reperes.json');
+    expect(empty.status).toBe(200);
+    expect(((await empty.json()) as { features: unknown[] }).features).toEqual([]);
+
+    const { app, api } = setup();
+    const res = await app.request('/carte/reperes.json');
+    expect(res.headers.get('cache-control')).toContain('max-age=600');
+    const geo = (await res.json()) as {
+      features: { properties: { name: string }; geometry: { coordinates: number[] } }[];
+    };
+    expect(geo.features[0]).toMatchObject({
+      properties: { name: 'Carrefour Ndokoti' },
+      geometry: { coordinates: [9.7381, 4.0455] },
+    });
+    await app.request('/carte/reperes.json');
+    expect(api.landmarkCalls).toBe(1);
+    // La page les charge avec la carte ; le style nomme bien OpenStreetMap en français.
+    const { html } = await page(app);
+    expect(html).toContain('fetch("/carte/reperes.json")');
+    const style = await (await app.request('/carte/style-clair.json')).text();
+    expect(style).toContain('© contributeurs OpenStreetMap');
+  });
+
   it('code de livraison : où et quand il est parti, jamais le code ; renvoi en un geste', async () => {
     const { app, api } = setup();
     const { html } = await page(app);

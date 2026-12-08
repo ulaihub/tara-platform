@@ -5,6 +5,7 @@ import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl';
 import { useActionState, useEffect, useRef, useState } from 'react';
 import { cx } from '@/components/ui';
 import { DOUALA, taraStyle } from '@/lib/map-data';
+import { filterLandmarks, LIST_LIMIT } from '@/lib/landmarks';
 import type { LandmarkList } from '@/lib/schemas';
 import { type ActionState, createLandmark, removeLandmark } from '../actions';
 
@@ -46,6 +47,8 @@ export function LandmarkMap({ landmarks }: { landmarks: LandmarkList }) {
   const [point, setPoint] = useState<[number, number] | null>(null);
   const [state, save, saving] = useActionState(createLandmark, IDLE);
   const [removed, remove, removing] = useActionState(removeLandmark, IDLE);
+  const [query, setQuery] = useState('');
+  const found = filterLandmarks(landmarks.items, query);
 
   useEffect(() => {
     let disposed = false;
@@ -171,13 +174,23 @@ export function LandmarkMap({ landmarks }: { landmarks: LandmarkList }) {
           <span className="text-[14px] font-semibold text-muted">({landmarks.items.length})</span>
         </h2>
         <p className="mb-3 text-[13px] text-muted">
-          Ce que la carte ne nomme pas : carrefours, ronds-points, lieux que tout le monde connaît.
+          Carrefours, ronds-points, marchés, écoles, lieux que tout le monde connaît.
         </p>
-        {landmarks.items.length === 0 ? (
-          <p className="text-[13px] text-muted">Aucun repère pour l’instant.</p>
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Chercher un repère"
+          aria-label="Chercher un repère"
+          className={cx(INPUT, 'mb-2')}
+        />
+        {found.length === 0 ? (
+          <p className="text-[13px] text-muted">
+            {landmarks.items.length === 0 ? 'Aucun repère pour l’instant.' : 'Aucun repère trouvé.'}
+          </p>
         ) : (
-          <ul className="divide-y divide-line">
-            {landmarks.items.map((item) => (
+          <ul className="max-h-[520px] divide-y divide-line overflow-y-auto">
+            {found.slice(0, LIST_LIMIT).map((item) => (
               <li key={item.id} className="flex items-center gap-3 py-2">
                 <button
                   type="button"
@@ -202,6 +215,14 @@ export function LandmarkMap({ landmarks }: { landmarks: LandmarkList }) {
             ))}
           </ul>
         )}
+        {found.length > LIST_LIMIT ? (
+          <p className="mt-2 text-[12px] text-muted">
+            {LIST_LIMIT} premiers sur {found.length} : affinez la recherche.
+          </p>
+        ) : null}
+        <p className="mt-3 text-[12px] text-muted">
+          Lieux importés : © contributeurs OpenStreetMap (licence ODbL).
+        </p>
         {removed.error ? (
           <p role="alert" className="mt-2 text-[13px] font-bold text-danger">
             {removed.error}

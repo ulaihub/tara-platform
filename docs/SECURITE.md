@@ -35,6 +35,7 @@ Principes : défense en profondeur (chaque risque est couvert par au moins deux 
 - Recherche de secrets dans tout l'historique Git (gitleaks).
 - Tests de sécurité (`apps/api/test/security.db-spec.ts`, `privacy.db-spec.ts`, `db-guards.db-spec.ts`), exécutés avec le compte restreint de la base.
 - Garde de toutes les routes (`route-guards.db-spec.ts`) : chaque route `/admin` est réservée à des rôles de l'équipe, et seules les routes publiques revues une à une s'ouvrent sans connexion.
+- Repères de la carte sans connexion (`GET /v1/public/landmarks`, PR 104) : noms de lieux publics (OpenStreetMap, équipe) et leur position, **aucune donnée personnelle** (ni auteur ni date) ; limité à 60 lectures par minute ; la page web les garde 10 minutes en mémoire.
 - Lint strict, typage, contrat OpenAPI à jour.
 
 Dépendance de développement signalée et acceptée : `minimatch` (gravité modérée), utilisée seulement par l'outil de build NestJS, absente de l'API en production.
@@ -103,7 +104,7 @@ La clé d'API Firebase de `apps/rider/lib/firebase_options.dart` n'est pas un se
 Périmètre : back-office (H1 à H8) et routes `/admin`, modèle de prix (tarif pro, primes), routes publiques, dépendances, chiffrement du stockage. **Aucun défaut critique ni majeur.**
 
 - **Droits** : les 73 routes `/admin` (sur 176) exigent un rôle de l'équipe (et donc le second facteur) ; vérifié par un test sur toutes les routes. Un administrateur ne peut ni se retirer ses propres droits ni supprimer le dernier administrateur.
-- **Routes sans connexion** : 15, revues une à une (santé, textes légaux, configuration publique, connexion par SMS, pages par jeton aléatoire, avis signés des prestataires). Liste figée dans le test.
+- **Routes sans connexion** : 15 (16 avec les repères de la carte, PR 104), revues une à une (santé, textes légaux, configuration publique, connexion par SMS, pages par jeton aléatoire, avis signés des prestataires). Liste figée dans le test.
 - **Traçabilité** : chaque action du back-office qui modifie quelque chose (tarifs, promotions, primes, zones, commandes, équipe, finance, support, livreurs) est inscrite au journal d'audit.
 - **Entrées** : formes des zones validées par PostGIS, export comptable protégé contre les formules de tableur, requêtes SQL paramétrées, aucun HTML injecté dans les pages.
 - **Back-office** : session chiffrée dans un cookie `httpOnly`, `SameSite=Strict` ; politique de contenu stricte avec nonce, pas d'affichage dans un cadre.

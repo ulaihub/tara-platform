@@ -10,11 +10,12 @@ import {
   Req,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import type { Request } from 'express';
 import type { z } from 'zod';
 import { AuditService } from '../audit/audit.service.js';
 import type { AuthUser } from '../auth/auth.types.js';
-import { CurrentUser, Roles } from '../auth/decorators.js';
+import { CurrentUser, Public, Roles } from '../auth/decorators.js';
 import { AppError } from '../common/errors/app-error.js';
 import { ApiZodBody, ApiZodResponse, ValidBody } from '../common/validation/zod.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -27,7 +28,14 @@ const CITY = 'Douala';
 async function activeLandmarks(prisma: PrismaService): Promise<z.output<typeof LandmarkListDto>> {
   const rows = await prisma.landmark.findMany({
     where: { city: CITY },
-    select: { id: true, name: true, latitude: true, longitude: true, active: true, updatedAt: true },
+    select: {
+      id: true,
+      name: true,
+      latitude: true,
+      longitude: true,
+      active: true,
+      updatedAt: true,
+    },
     orderBy: { name: 'asc' },
   });
   const latest = rows.reduce((max, row) => Math.max(max, row.updatedAt.getTime()), 0);
@@ -44,6 +52,25 @@ async function activeLandmarks(prisma: PrismaService): Promise<z.output<typeof L
 @ApiBearerAuth()
 @Controller('map/landmarks')
 export class LandmarksController {
+  constructor(private readonly prisma: PrismaService) {}
+
+  @Get()
+  @ApiZodResponse(LandmarkListDto)
+  list(): Promise<z.output<typeof LandmarkListDto>> {
+    return activeLandmarks(this.prisma);
+  }
+}
+
+/**
+ * Les mêmes repères pour la page web (suivi, « placez votre point ») : des noms de lieux publics
+ * (dont ceux d'OpenStreetMap), aucune donnée personnelle. Lus par le serveur de la page, qui
+ * les garde quelques minutes.
+ */
+@ApiTags('Adresses')
+@Public()
+@Throttle({ default: { limit: 60, ttl: 60_000 } })
+@Controller('public/landmarks')
+export class PublicLandmarksController {
   constructor(private readonly prisma: PrismaService) {}
 
   @Get()

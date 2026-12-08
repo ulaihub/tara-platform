@@ -53,6 +53,12 @@ Fonds de carte : style Tara des apps (`packages/tara_map`), tuiles OpenFreeMap e
 les nôtres. Le fichier de calcul de la carte est copié dans `public/` avant `dev` et `build`
 (`scripts/copy-map-worker.mjs`).
 
+## Repères (Marchands › Repères)
+
+Clic sur la carte, nom, « Ajouter le repère » ; « Retirer » le cache des apps. Plus de 890
+lieux viennent d'OpenStreetMap (PR 104) : la liste se cherche par nom (sans accents) et en
+montre 150 à la fois.
+
 ## Bureau Tara (retour non payé)
 
 Page « Bureau Tara » (dispatch, support, administrateurs) : colis gardés au bureau, la fin de

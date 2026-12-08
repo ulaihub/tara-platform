@@ -9,12 +9,17 @@ import {
 import { LocationLinksService } from './location-links.service.js';
 import { ZonesRepository } from './zones.repository.js';
 
-import { AdminLandmarksController, LandmarksController } from './landmarks.controller.js';
+import {
+  AdminLandmarksController,
+  LandmarksController,
+  PublicLandmarksController,
+} from './landmarks.controller.js';
 @Module({
   controllers: [
     AddressesController,
     LandmarksController,
     AdminLandmarksController,
+    PublicLandmarksController,
     LocationLinksController,
     PublicLocationLinksController,
     AdminZonesController,
