@@ -556,14 +556,34 @@ tricycle + manutention » (`DECISIONS.md`). L'écran « Ma moto » et les couleu
 5. Affichage : suivi expéditeur et page web (« camionnette blanche Toyota · LT 456 CC »),
    back-office (carte, livreurs, commandes), icônes par type.
 
-**Questions au porteur avant de coder :**
+**Réponses du porteur (08/12) :** « cargo » = **petit camion** (le tricycle existe déjà) ;
+**une nouvelle taille de colis** est nécessaire ; **une grille de prix par véhicule** ; pour les
+montants et les pièces, il a demandé l'avis de Claude (propositions ci-dessous, **à valider par
+lui avant de coder**).
 
-- « Cargo » : un tricycle cargo, ou un petit camion ?
-- Quels colis pour chaque véhicule (tailles actuelles et « Gros objet ») ? Faut-il de nouvelles
-  tailles (meuble, électroménager, déménagement) ?
-- Prix : même grille pour tous, ou une grille par véhicule (montants) ? Même partage 70 % /
-  30 % ?
-- Pièces à exiger pour chaque véhicule.
+**Propositions (à valider) :**
+
+- Types : `CAR` voiture ; `VAN` utilitaire (fourgon et camionnette, même usage, jusqu'à
+  3,5 t) ; `TRUCK` petit camion (plus de 3,5 t). Garder `MOTORBIKE` et `TRICYCLE`.
+- Nouvelle taille `FREIGHT` « Fret / déménagement » (plus de 300 kg ou plus de 2 m³ : meubles
+  de toute une pièce, stock de boutique). Qui prend quoi : S à XL → moto (puis voiture si
+  aucune moto) ; « Gros objet » → tricycle ou utilitaire ; « Fret » → petit camion seulement.
+  La voiture sert aussi aux colis fragiles ou nombreux.
+- Prix de départ (à confirmer auprès de transporteurs de Douala ; grilles réglables dans le
+  back-office, onglet Tarifs, comme la grille tricycle déjà prête et inactive) :
+  - voiture : 2 000 F jusqu'à 5 km, 3 000 F jusqu'à 10 km, puis +200 F/km ;
+  - utilitaire : 5 000 F / 7 500 F / 10 000 F (5 / 10 / 15 km), puis +400 F/km, manutention
+    2 500 F ;
+  - petit camion : 15 000 F / 20 000 F / 25 000 F, puis +800 F/km, manutention 5 000 F
+    (par aide) ;
+  - partage : 70 % livreur pour la voiture (comme la moto) ; **75 %** pour l'utilitaire et le
+    camion (carburant et entretien plus chers ; la part de Tara reste plus forte en francs).
+- Pièces : pour tous, comme aujourd'hui (CNI recto-verso, photo du visage, casier judiciaire,
+  garant) ; véhicule : carte grise (ou contrat de location) et assurance pour tous ; **permis A**
+  moto et tricycle, **permis B** voiture et utilitaire, **permis C** petit camion ; **visite
+  technique** à jour pour voiture, utilitaire, camion ; pour le camion, **autorisation de
+  transport** si la loi l'exige (à vérifier par l'avocat) ; assurance des marchandises
+  transportées conseillée pour utilitaire et camion.
 
 **Vérifier :** tests du serveur (`test:db` : attribution et prix par véhicule), tests et captures
 de l'inscription et de « Mon véhicule », back-office.
