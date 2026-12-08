@@ -45,10 +45,7 @@ export class SilentRiderService {
   }
 
   /** `only` : limiter à certaines commandes (tests). */
-  async scan(
-    now = new Date(),
-    only?: string[],
-  ): Promise<{ withdrawn: number; warned: number }> {
+  async scan(now = new Date(), only?: string[]): Promise<{ withdrawn: number; warned: number }> {
     const limitMs = this.env.RIDER_SILENT_WITHDRAW_SECONDS * 1000;
     const before = new Date(now.getTime() - limitMs);
     const orders = await this.prisma.order.findMany({
@@ -153,7 +150,13 @@ export class SilentRiderService {
   /** Colis à bord, livreur muet : l'expéditeur est prévenu une seule fois par coupure. */
   private async warnSender(orderId: string, riderId: string): Promise<boolean> {
     // Une fois par livreur et par commande dans l'heure : pas de rafale si le signal va et vient.
-    const first = await this.redis.set(`silent-warned:${orderId}:${riderId}`, '1', 'EX', 3600, 'NX');
+    const first = await this.redis.set(
+      `silent-warned:${orderId}:${riderId}`,
+      '1',
+      'EX',
+      3600,
+      'NX',
+    );
     if (first !== 'OK') return false;
     const order = await this.prisma.order.findUniqueOrThrow({
       where: { id: orderId },

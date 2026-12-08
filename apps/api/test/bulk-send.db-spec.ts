@@ -2,13 +2,7 @@ import request from 'supertest';
 import { hashCode } from '../src/common/crypto.js';
 import { merchantPayable, PLATFORM_ACCOUNTS } from '../src/finance/ledger.accounts.js';
 import { LedgerService } from '../src/finance/ledger.service.js';
-import {
-  createTestApp,
-  randomPhone,
-  signIn,
-  staffUser,
-  type TestContext,
-} from './helpers/app.js';
+import { createTestApp, randomPhone, signIn, staffUser, type TestContext } from './helpers/app.js';
 import { createAddress, PLACES } from './helpers/geo.js';
 import { merchant, setupDouala, type TestMerchant } from './helpers/orders.js';
 
@@ -100,7 +94,11 @@ describe('Envoi en masse (C4) : 100 colis, clients qui placent eux-mêmes leur p
     const tooMany = await request(ctx.http)
       .post('/v1/orders/batch')
       .set(shop.auth)
-      .send({ pickupAddressId: shop.pickupId, feePaymentMethod: 'CASH', items: [...items, items[0]] })
+      .send({
+        pickupAddressId: shop.pickupId,
+        feePaymentMethod: 'CASH',
+        items: [...items, items[0]],
+      })
       .expect(400);
     expect(tooMany.body.error.code).toBe('VALIDATION_FAILED');
   });
@@ -140,7 +138,12 @@ describe('Envoi en masse (C4) : 100 colis, clients qui placent eux-mêmes leur p
         feePaymentMethod: 'WALLET',
         items: [
           parcel(1, { dropoffAddressId: shop.dropoffId }),
-          parcel(2, { recipientName: 'Awa Bali', recipientPhone: awa, askAddress: true, codAmount: 15_000 }),
+          parcel(2, {
+            recipientName: 'Awa Bali',
+            recipientPhone: awa,
+            askAddress: true,
+            codAmount: 15_000,
+          }),
           parcel(3, { dropoffAddressId: shop.dropoffId }),
         ],
       })
@@ -221,7 +224,11 @@ describe('Envoi en masse (C4) : 100 colis, clients qui placent eux-mêmes leur p
       where: { id: retried.body.orderId as string },
     });
     // Commande créée, en attente du paiement Mobile Money de l'expéditeur.
-    expect(order).toMatchObject({ status: 'CREATED', feePaymentMethod: 'MOMO_MTN', feePaidAt: null });
+    expect(order).toMatchObject({
+      status: 'CREATED',
+      feePaymentMethod: 'MOMO_MTN',
+      feePaidAt: null,
+    });
   });
 
   it('retirer, renvoyer le lien, garde-fous', async () => {
@@ -247,7 +254,10 @@ describe('Envoi en masse (C4) : 100 colis, clients qui placent eux-mêmes leur p
     const link = await ctx.prisma.pendingDelivery.findUniqueOrThrow({ where: { id: first?.id } });
     await ctx.prisma.locationLink.update({
       where: { id: link.locationLinkId },
-      data: { expiresAt: new Date(Date.now() - 1000), createdAt: new Date(Date.now() - 4 * 86_400_000) },
+      data: {
+        expiresAt: new Date(Date.now() - 1000),
+        createdAt: new Date(Date.now() - 4 * 86_400_000),
+      },
     });
     const expired = await request(ctx.http).get('/v1/orders/pending').set(shop.auth).expect(200);
     expect((expired.body as PendingBody[]).find((p) => p.id === first?.id)?.status).toBe('EXPIRED');
@@ -259,17 +269,26 @@ describe('Envoi en masse (C4) : 100 colis, clients qui placent eux-mêmes leur p
     expect(resent.body.linkUrl).not.toBe(first?.linkUrl);
 
     // Retiré : le lien ne marche plus, le colis ne compte plus dans l'envoi.
-    await request(ctx.http).post(`/v1/orders/pending/${second?.id}/cancel`).set(shop.auth).expect(200);
+    await request(ctx.http)
+      .post(`/v1/orders/pending/${second?.id}/cancel`)
+      .set(shop.auth)
+      .expect(200);
     const token = (second?.linkUrl ?? '').split('/l/')[1];
     await request(ctx.http)
       .post(`/v1/public/location-links/${token}`)
       .send({ ...PLACES.bonapriso, landmark: 'Trop tard' })
       .expect(410);
-    await request(ctx.http).post(`/v1/orders/pending/${second?.id}/cancel`).set(shop.auth).expect(409);
+    await request(ctx.http)
+      .post(`/v1/orders/pending/${second?.id}/cancel`)
+      .set(shop.auth)
+      .expect(409);
 
     // Un autre compte ne voit ni ne touche ces colis.
     const other = await signIn(ctx);
-    await request(ctx.http).post(`/v1/orders/pending/${first?.id}/cancel`).set(other.auth).expect(404);
+    await request(ctx.http)
+      .post(`/v1/orders/pending/${first?.id}/cancel`)
+      .set(other.auth)
+      .expect(404);
 
     // Une adresse connue ET une demande d'adresse : refusé.
     await request(ctx.http)
