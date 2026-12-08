@@ -864,5 +864,14 @@
   "rateSend": "Send my rating",
   "rateLater": "Later",
   "rateThanksTitle": "Thank you!",
-  "rateThanksBody": "Your rating helps Tara pick its customers well."
+  "rateThanksBody": "Your rating helps Tara pick its customers well.",
+  "proposeLandmark": "Suggest a landmark",
+  "proposeLandmarkHelp": "A place everyone knows that is missing from the map. It will be placed where you are; the Tara team checks it before showing it.",
+  "proposeLandmarkHint": "E.g. Carrefour Excellence",
+  "proposeLandmarkSend": "Send",
+  "landmarkNameTooShort": "Give the name of the place (at least 3 letters).",
+  "landmarkNoPosition": "Location not found. Turn on location, then try again.",
+  "landmarkSent": "Thank you! The Tara team will check this landmark.",
+  "landmarkAlreadyKnown": "This landmark is already known here. Thank you!",
+  "landmarkOffline": "No network. Try again in a moment."
 }

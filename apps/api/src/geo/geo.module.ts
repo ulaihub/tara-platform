@@ -13,6 +13,7 @@ import {
   AdminLandmarksController,
   LandmarksController,
   PublicLandmarksController,
+  RiderLandmarksController,
 } from './landmarks.controller.js';
 @Module({
   controllers: [
@@ -20,6 +21,7 @@ import {
     LandmarksController,
     AdminLandmarksController,
     PublicLandmarksController,
+    RiderLandmarksController,
     LocationLinksController,
     PublicLocationLinksController,
     AdminZonesController,

@@ -22,6 +22,7 @@ Déroulé commun à chaque lot :
 
 ## Fait
 
+- Proposer un repère (livreurs, l'équipe valide) : PR 105, sans prime (décision du 08/12).
 - Repères de Douala tirés d'OpenStreetMap : PR 104 (893 lieux, aussi sur la page web). Pour
   retélécharger plus tard : le serveur de secours `maps.mail.ru/osm/tools/overpass` répond
   depuis le cloud (overpass-api.de et Geofabrik coupent la connexion) ; une requête par
@@ -97,19 +98,18 @@ Utile pour les lots suivants (appris à la PR 103) :
 
 ---
 
-## 1. Proposer un repère (demande du porteur du 08/12)
+## 1. Carte : points sans nom et quartiers (branche `carte/points-et-quartiers`, en cours)
 
-- Pourquoi : OpenStreetMap ne connaît pas les repères de quartier que tout le monde utilise
-  (« Carrefour Excellence », « Entrée Linda », « Fin goudron »…). Les livreurs les connaissent.
-- App livreur (et peut-être app expéditeur) : bouton « Proposer un repère » sur la carte ;
-  la personne place l'épingle, tape le nom (3 à 80 caractères), envoie.
-- Serveur : la proposition arrive **inactive**, avec son auteur ; nouvelle route pour proposer
-  (limitée, par exemple 10 par jour et par compte), refus hors zone desservie.
-- Back-office, onglet « Repères » : liste « À vérifier » ; l'équipe active, corrige le nom ou
-  refuse en un clic (action tracée dans le journal).
-- Option à décider avec le porteur : petite prime au livreur pour un repère validé
-  (**règle d'argent : son accord obligatoire**).
-- En attendant : l'équipe ajoute ces repères à la main dans l'onglet « Repères ».
+- Fait sur la branche (non fusionné) : le fond de carte n'affiche plus les points sans nom ni
+  les noms vagues seuls (« École », « Centre Médical ») ; tout lieu au nom clair reste, avec
+  son point (vérifié : 6 quartiers comptés avant/après). Demande du porteur du 08/12 : **ne
+  rien retirer de ce qui était déjà clair**.
+- Reste : le porteur relit la liste des 134 quartiers (`apps/api/prisma/data/douala-quartiers.json`)
+  et dit lesquels rattacher à un autre (« Babylone → New Bell ») ; puis fusionner ces quartiers
+  et écrire sur la carte nos noms de quartier à la place de ceux du fond de carte.
+- Lieux connus absents d'OpenStreetMap (Collège des Nations, Flexi Market, Shell New Bell) :
+  ajout par l'équipe dans l'onglet « Repères » ou par les livreurs (« Proposer un repère »).
+  **Jamais copiés depuis Google Maps** (conditions de Google), ni depuis des captures.
 
 ---
 

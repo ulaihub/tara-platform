@@ -36,6 +36,10 @@ Principes : défense en profondeur (chaque risque est couvert par au moins deux 
 - Tests de sécurité (`apps/api/test/security.db-spec.ts`, `privacy.db-spec.ts`, `db-guards.db-spec.ts`), exécutés avec le compte restreint de la base.
 - Garde de toutes les routes (`route-guards.db-spec.ts`) : chaque route `/admin` est réservée à des rôles de l'équipe, et seules les routes publiques revues une à une s'ouvrent sans connexion.
 - Repères de la carte sans connexion (`GET /v1/public/landmarks`, PR 104) : noms de lieux publics (OpenStreetMap, équipe) et leur position, **aucune donnée personnelle** (ni auteur ni date) ; limité à 60 lectures par minute ; la page web les garde 10 minutes en mémoire.
+- Repères proposés par les livreurs (PR 105) : au plus 10 par livreur et par 24 h, refus hors
+  zone, inactifs jusqu'à la décision de l'équipe (validation tracée au journal). Donnée
+  personnelle : l'auteur d'une proposition (l'équipe ne voit que prénom et initiale) ; le
+  point est celui du lieu, la position du livreur n'est pas gardée à part.
 - Lint strict, typage, contrat OpenAPI à jour.
 
 Dépendance de développement signalée et acceptée : `minimatch` (gravité modérée), utilisée seulement par l'outil de build NestJS, absente de l'API en production.

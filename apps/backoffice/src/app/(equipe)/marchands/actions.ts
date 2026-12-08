@@ -381,3 +381,35 @@ export async function removeLandmark(_: ActionState, form: FormData): Promise<Ac
   revalidatePath('/marchands/reperes');
   return { error: null, done: true };
 }
+
+/** Repère proposé par un livreur : validé (nom corrigé au besoin), il s'affiche dans les apps. */
+export async function approveLandmark(_: ActionState, form: FormData): Promise<ActionState> {
+  await requireStaff(LANDMARK_ROLES);
+  const id = field(form, 'id');
+  const name = field(form, 'name');
+  if (name.length < 3)
+    return { error: 'Donnez le nom du repère (3 lettres au moins).', done: false };
+  try {
+    await staffApi(`/admin/landmarks/${encodeURIComponent(id)}/approve`, {
+      method: 'POST',
+      body: { name },
+    });
+  } catch (error) {
+    return failure(error);
+  }
+  revalidatePath('/marchands/reperes');
+  return { error: null, done: true };
+}
+
+/** Repère proposé faux, en double ou inutile : refusé, il ne s'affiche pas. */
+export async function rejectLandmark(_: ActionState, form: FormData): Promise<ActionState> {
+  await requireStaff(LANDMARK_ROLES);
+  const id = field(form, 'id');
+  try {
+    await staffApi(`/admin/landmarks/${encodeURIComponent(id)}/reject`, { method: 'POST' });
+  } catch (error) {
+    return failure(error);
+  }
+  revalidatePath('/marchands/reperes');
+  return { error: null, done: true };
+}

@@ -2858,4 +2858,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get rateThanksBody => 'Votre note aide Tara à bien choisir ses clients.';
+
+  @override
+  String get proposeLandmark => 'Proposer un repère';
+
+  @override
+  String get proposeLandmarkHelp =>
+      'Un lieu que tout le monde connaît mais absent de la carte. Il sera placé là où vous êtes ; l\'équipe Tara le vérifie avant de l\'afficher.';
+
+  @override
+  String get proposeLandmarkHint => 'Ex. : Carrefour Excellence';
+
+  @override
+  String get proposeLandmarkSend => 'Envoyer';
+
+  @override
+  String get landmarkNameTooShort => 'Donnez le nom du lieu (3 lettres au moins).';
+
+  @override
+  String get landmarkNoPosition => 'Position introuvable. Activez la localisation puis réessayez.';
+
+  @override
+  String get landmarkSent => 'Merci ! L\'équipe Tara va vérifier ce repère.';
+
+  @override
+  String get landmarkAlreadyKnown => 'Ce repère est déjà connu ici. Merci !';
+
+  @override
+  String get landmarkOffline => 'Pas de réseau. Réessayez dans un instant.';
 }

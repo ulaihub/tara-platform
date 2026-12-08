@@ -180,6 +180,14 @@ export const ERROR_MESSAGES = {
     fr: 'Cette adresse est hors de notre zone de livraison.',
     en: 'This address is outside our delivery area.',
   },
+  LANDMARK_PROPOSAL_LIMIT: {
+    fr: 'Vous avez déjà proposé {max} repères aujourd’hui. Merci ! Réessayez demain.',
+    en: 'You have already suggested {max} landmarks today. Thank you! Try again tomorrow.',
+  },
+  LANDMARK_NOT_PENDING: {
+    fr: 'Ce repère a déjà été traité.',
+    en: 'This landmark has already been handled.',
+  },
   ZONE_GEOMETRY_INVALID: {
     fr: 'Géométrie de zone invalide.',
     en: 'Invalid zone geometry.',

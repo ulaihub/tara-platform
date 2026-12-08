@@ -59,6 +59,10 @@ Clic sur la carte, nom, « Ajouter le repère » ; « Retirer » le cache des ap
 lieux viennent d'OpenStreetMap (PR 104) : la liste se cherche par nom (sans accents) et en
 montre 150 à la fois.
 
+**À vérifier** (PR 105) : repères proposés par les livreurs, en violet sur la carte, avec
+l'auteur (prénom, initiale) et la date ; nom corrigeable, « Valider » (affiché dans les apps)
+ou « Refuser ».
+
 ## Bureau Tara (retour non payé)
 
 Page « Bureau Tara » (dispatch, support, administrateurs) : colis gardés au bureau, la fin de

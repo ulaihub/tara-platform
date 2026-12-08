@@ -14,6 +14,7 @@ import 'package:tara_ui/tara_typography.dart';
 
 import '../../app/providers.dart';
 import '../../l10n/app_localizations.dart';
+import '../map/propose_landmark_sheet.dart';
 import '../map/tara_map.dart';
 import 'home_summary.dart';
 import 'home_widgets.dart';
@@ -173,6 +174,19 @@ class _HomeOnlineScreenState extends ConsumerState<HomeOnlineScreen> {
                     ),
                   ),
                   const Spacer(),
+                  // Proposer un repère : seulement sans course en cours (jamais en route).
+                  if (widget.courseBanner == null) ...[
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: GlassIconButton(
+                        icon: TaraIcons.mapPin,
+                        label: l.proposeLandmark,
+                        size: 48,
+                        onPressed: () => showProposeLandmarkSheet(context),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                  ],
                   Align(
                     alignment: Alignment.centerRight,
                     child: GlassIconButton(

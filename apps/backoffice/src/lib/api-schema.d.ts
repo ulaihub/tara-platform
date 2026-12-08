@@ -644,6 +644,54 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/admin/landmarks/pending': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminLandmarks_pending'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/landmarks/{id}/approve': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminLandmarks_approve'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/landmarks/{id}/reject': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminLandmarks_reject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/admin/landmarks/{id}': {
     parameters: {
       query?: never;
@@ -670,6 +718,22 @@ export interface paths {
     get: operations['PublicLandmarks_list'];
     put?: never;
     post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/rider/landmarks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['RiderLandmarks_propose'];
     delete?: never;
     options?: never;
     head?: never;
@@ -3893,6 +3957,8 @@ export interface components {
           | 'MEDIA_TOO_LARGE'
           | 'MEDIA_NOT_FOUND'
           | 'OUT_OF_SERVICE_AREA'
+          | 'LANDMARK_PROPOSAL_LIMIT'
+          | 'LANDMARK_NOT_PENDING'
           | 'ZONE_GEOMETRY_INVALID'
           | 'ADDRESS_NOT_FOUND'
           | 'LOCATION_LINK_NOT_FOUND'
@@ -4092,6 +4158,10 @@ export interface components {
     LandmarkList: {
       version: string;
       items: components['schemas']['Landmark'][];
+    };
+    LandmarkProposalResult: {
+      /** @enum {string} */
+      status: 'SENT' | 'ALREADY_KNOWN';
     };
     LegalDocument: {
       /** @enum {string} */
@@ -4746,6 +4816,19 @@ export interface components {
     };
     /** @enum {string} */
     PendingDeliveryStatus: 'WAITING' | 'EXPIRED' | 'RELEASED' | 'BLOCKED' | 'CANCELLED';
+    PendingLandmark: {
+      /** Format: uuid */
+      id: string;
+      name: string;
+      latitude: number;
+      longitude: number;
+      proposedBy: string | null;
+      /** Format: date-time */
+      proposedAt: string;
+    };
+    PendingLandmarkList: {
+      items: components['schemas']['PendingLandmark'][];
+    };
     PickupCode: {
       pickupCode: string;
     };
@@ -6645,6 +6728,73 @@ export interface operations {
       };
     };
   };
+  AdminLandmarks_pending: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PendingLandmarkList'];
+        };
+      };
+    };
+  };
+  AdminLandmarks_approve: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          name?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Landmark'];
+        };
+      };
+    };
+  };
+  AdminLandmarks_reject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
   AdminLandmarks_remove: {
     parameters: {
       query?: never;
@@ -6680,6 +6830,34 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['LandmarkList'];
+        };
+      };
+    };
+  };
+  RiderLandmarks_propose: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          name: string;
+          latitude: number;
+          longitude: number;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['LandmarkProposalResult'];
         };
       };
     };

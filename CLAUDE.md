@@ -59,18 +59,17 @@ Rester court : ce fichier est relu à chaque message.
 
 ## État et suite (mis à jour le 08/12/2026)
 
-Fait récemment : **repères de Douala tirés d'OpenStreetMap** (PR 104 : 893 lieux nommés
-publiés, petites écoles comprises, import relançable par `tara update` sans toucher aux
-repères de l'équipe, repères aussi sur la page web, mention « © contributeurs
-OpenStreetMap »), app livreur Fermer le compte, Gain, Noter (PR 103). La refonte des deux apps
-est finie. Sous Windows, les captures de référence se font dans Docker
-(`tools/design/captures-linux.sh`), Flutter se lance depuis PowerShell.
+Fait récemment : **« Proposer un repère »** (PR 105 : bouton dans l'app livreur, hors course,
+10 par jour au plus, l'équipe valide ou refuse dans l'onglet « Repères », sans prime),
+**repères de Douala tirés d'OpenStreetMap** (PR 104 : 893 lieux, aussi sur la page web,
+import par `tara update`). La refonte des deux apps est finie. Sous Windows, les captures de
+référence se font dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`) :
 
-1. Proposer un repère (livreurs, puis l'équipe valide) : les repères de quartier absents
-   d'OpenStreetMap (« Carrefour Excellence », « Entrée Linda »). En attendant : ajout à la
-   main dans l'onglet « Repères ».
+1. Carte : points sans nom et quartiers (branche `carte/points-et-quartiers`, non fusionnée) :
+   le porteur relit les 134 quartiers (« Babylone → New Bell ») ; ne rien retirer de ce qui
+   est déjà clair. Lieux manquants : jamais copiés de Google Maps.
 2. Décision en attente : scanner le code de livraison en QR (recommandé : non, SMS seulement).
    Plus tard, au signal du porteur : autre agrégateur de paiement quand les papiers
    d'entreprise de Tara seront prêts (minimum de retrait, petits soldes).
@@ -78,6 +77,7 @@ est finie. Sous Windows, les captures de référence se font dans Docker
 À lui rappeler : faire relire par l'avocat les conditions 2026-11.12 (bureau, colis non
 réclamé) et donner l'adresse définitive du bureau ; recharger GitHub Actions (la CI ne démarre
 plus), vérifier le compte Meta puis brancher le webhook WhatsApp, lancer `tara update` et
-`tara apk` après les fusions (et regarder les repères sur un vrai téléphone). Trois mises à
-jour automatiques de paquets (PR 100 à 102, Dependabot) sont ouvertes : à examiner dans un lot
-à part, pas fusionnées sans tests.
+`tara apk` après les fusions (et regarder les repères sur un vrai téléphone) ; ajouter dans
+l'onglet « Repères » les lieux qu'il connaît (Collège des Nations, Flexi Market…). Trois mises
+à jour automatiques de paquets (PR 100 à 102, Dependabot) sont ouvertes : à examiner dans un
+lot à part, pas fusionnées sans tests.
