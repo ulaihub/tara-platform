@@ -59,7 +59,7 @@ Rester court : ce fichier est relu à chaque message.
 
 ## État et suite (mis à jour le 08/12/2026, PR 108)
 
-Fait récemment : **mises à jour de paquets** (PR 108 : les trois demandes de Dependabot 100 à 102 reprises et testées ensemble, sans changement de version majeure ; à refaire de même à chaque vague, méthode dans `docs/LOTS_A_VENIR.md`), **carte plus claire** (PR 106 : plus de points sans nom ni de noms vagues seuls, tout lieu au nom clair reste ; Babylone rattaché à New Bell, 133 quartiers ; la suite des lieux par les livreurs), **« Proposer un repère »** (PR 105 : bouton dans l'app livreur, hors course,
+Fait récemment : **mises à jour de paquets** (PR 108 : les trois demandes de Dependabot 100 à 102 reprises et testées ensemble, sans changement de version majeure ; la carte 0.28.1 de l'app livreur a été retirée ensuite, car elle bloquait `tara apk` ; à refaire de même à chaque vague, méthode dans `docs/LOTS_A_VENIR.md`), **carte plus claire** (PR 106 : plus de points sans nom ni de noms vagues seuls, tout lieu au nom clair reste ; Babylone rattaché à New Bell, 133 quartiers ; la suite des lieux par les livreurs), **« Proposer un repère »** (PR 105 : bouton dans l'app livreur, hors course,
 10 par jour au plus, l'équipe valide ou refuse dans l'onglet « Repères », sans prime),
 **repères de Douala tirés d'OpenStreetMap** (PR 104 : 893 lieux, aussi sur la page web,
 import par `tara update`). La refonte des deux apps est finie. Sous Windows, les captures de
@@ -74,5 +74,4 @@ référence se font dans Docker (`tools/design/captures-linux.sh`), Flutter depu
 réclamé) et donner l'adresse définitive du bureau ; recharger GitHub Actions (la CI ne démarre
 plus), vérifier le compte Meta puis brancher le webhook WhatsApp, lancer `tara update` et
 `tara apk` après les fusions (et regarder les repères sur un vrai téléphone) ; ajouter dans
-l'onglet « Repères » les lieux qu'il connaît (Collège des Nations, Flexi Market…) ; lancer
-`flutter test` dans `apps/rider` avant `tara apk` (carte 0.28.1, non testée dans la PR 108).
+l'onglet « Repères » les lieux qu'il connaît (Collège des Nations, Flexi Market…).
