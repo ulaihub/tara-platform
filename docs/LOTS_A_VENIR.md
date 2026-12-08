@@ -528,6 +528,46 @@ avant de passer en ligne (écran court, une seule fois). Plaque déjà demandée
 **Vérifier :** tests du serveur (marque libre acceptée seulement avec « Autre »), tests et
 captures de Ma moto et de l'inscription, suivi côté expéditeur.
 
+### R12 · Livreurs en voiture, fourgon, camionnette, cargo
+
+**Demande du porteur (08/12)** : un livreur doit pouvoir travailler avec une **voiture**, un
+**fourgon**, une **camionnette** ou un **cargo**, en plus de la moto et du tricycle.
+
+**Aujourd'hui :** `VehicleType` = `MOTORBIKE`, `TRICYCLE`, `CAR` (`apps/api/prisma/schema.prisma`
+vers la ligne 118 ; `riders.schemas.ts` ligne 23 et listes recopiées dans `users.schemas.ts`,
+`orders.schemas.ts`, `dispatch.schemas.ts`, `dispatch/rider-scoring.ts`). Le prix ne connaît que
+moto et tricycle : `pricing/pricing.engine.ts` vers la ligne 186 (`vehicleForParcel` : « Gros
+objet » → tricycle, sinon moto) ; décision « Gros objets : attribution par véhicule, grille
+tricycle + manutention » (`DECISIONS.md`). L'écran « Ma moto » et les couleurs et marques
+(R11) sont pensés pour la moto.
+
+**À faire (après les réponses du porteur) :**
+
+1. Ajouter les types (ex. `VAN` fourgon, `PICKUP` camionnette, `CARGO`) : enum Prisma +
+   migration, une seule liste côté serveur réutilisée partout, `docs/API.md`, openapi.
+2. Inscription et « Ma moto » → **« Mon véhicule »** : choix du type, puis marque (liste par
+   type + « Autre » avec saisie, R11), couleur, plaque ; pièces demandées selon le type
+   (permis B pour voiture et plus, carte grise, assurance…) : `riders.schemas.ts` vers la
+   ligne 70 (pièces par type).
+3. **Attribution** (`dispatch/`) : quelles tailles de colis chaque véhicule peut prendre, et
+   ordre de préférence (ex. petit colis → moto d'abord).
+4. **Prix** (`pricing/`) : grille par type de véhicule. **Règle d'argent : rien sans l'accord
+   du porteur** ; `docs/juridique/` (conditions) si les prix changent.
+5. Affichage : suivi expéditeur et page web (« camionnette blanche Toyota · LT 456 CC »),
+   back-office (carte, livreurs, commandes), icônes par type.
+
+**Questions au porteur avant de coder :**
+
+- « Cargo » : un tricycle cargo, ou un petit camion ?
+- Quels colis pour chaque véhicule (tailles actuelles et « Gros objet ») ? Faut-il de nouvelles
+  tailles (meuble, électroménager, déménagement) ?
+- Prix : même grille pour tous, ou une grille par véhicule (montants) ? Même partage 70 % /
+  30 % ?
+- Pièces à exiger pour chaque véhicule.
+
+**Vérifier :** tests du serveur (`test:db` : attribution et prix par véhicule), tests et captures
+de l'inscription et de « Mon véhicule », back-office.
+
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara
