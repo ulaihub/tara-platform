@@ -136,6 +136,43 @@ Utile pour les lots suivants (appris à la PR 103) :
 
 ---
 
+## 1. Remarques du porteur (essais sur téléphone, 08/12)
+
+Remarques notées une par une pendant ses essais des apps installées par `tara apk`.
+
+### R1 · Dire clairement « solde Mobile Money insuffisant » quand un paiement échoue pour ça
+
+**Constat** (app livreur, écran Recharger, recharge de 20 000 F) : le paiement a échoué parce
+que le compte Mobile Money du livreur n'avait pas assez d'argent, mais l'app affiche seulement
+« Paiement non abouti. Réessayez ou rechargez au bureau Tara. » (`topUpFailed`). Le porteur veut,
+**dans toutes les apps**, un message clair quand la cause est un solde insuffisant.
+
+**Où :**
+
+- Serveur : `apps/api/src/payments/` . À l'échec, `payments.service.ts` (`applyStatus`) garde
+  `failureReason` en texte libre (« Refusé par le payeur » par défaut, « Délai de validation
+  dépassé », ou le texte d'une erreur). La notification de Sebpay (`sebpay.provider.ts`,
+  `parseWebhook`) ne porte que le statut ; la relecture de la transaction (`confirmEvent`, GET
+  `/collections/{id}`) peut porter une raison : **vérifier dans la documentation Sebpay** quel
+  champ (et quels codes) dit « solde insuffisant » pour Orange Money et MTN MoMo. Le faux
+  prestataire (`payment.provider.ts`, `decliningPhones`) écrit déjà « Solde insuffisant ».
+- Ajouter une **raison codée** stable (ex. `INSUFFICIENT_FUNDS`, `DECLINED`, `EXPIRED`,
+  `UNKNOWN`) au paiement (colonne Prisma + migration), remplie depuis Sebpay, et l'envoyer
+  aux apps là où elles lisent le statut d'un paiement (recharge et dépôt du livreur,
+  `momoFailed` à l'encaissement, paiement de l'expéditeur `trackPayFailed`, portefeuille de
+  l'expéditeur ; page web de suivi si elle affiche un échec de paiement). `docs/API.md` et
+  `pnpm --filter @tara/api openapi`.
+- Apps : textes `topUpFailed`, `depositFailed`, `momoFailed` (`apps/rider/lib/l10n/app_fr.arb`),
+  `trackPayFailed` et autres échecs de paiement (`apps/client/lib/l10n/app_fr.arb`) : un texte
+  par raison, ajoutés avec `tools/arb_ins.py` puis `flutter gen-l10n`.
+  Proposition de texte : « Solde Mobile Money insuffisant. Rechargez votre compte Orange Money
+  ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara). » **À faire valider par le porteur.**
+- Garder le message actuel quand la raison est inconnue.
+
+**Vérifier :** tests du serveur (faux prestataire qui refuse pour solde insuffisant → raison
+`INSUFFICIENT_FUNDS` dans la réponse), test de chaque écran d'échec dans les deux apps, captures.
+**Aucune règle d'argent ne change** (seul le message change).
+
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara
