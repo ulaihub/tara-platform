@@ -209,12 +209,52 @@ cas trouvé, puis corriger la remise à disposition. Prévoir aussi une **répar
 montants déjà bloqués (script ou migration qui rend l'argent des courses terminées) et, dans le
 back-office, peut-être un moyen pour l'équipe de voir l'argent mis de côté d'un livreur.
 
-**Règle d'argent :** rendre l'argent d'une course terminée suit la règle existante (rien de
-nouveau). Mais pour `HELD_AT_OFFICE` / `UNCLAIMED` (le livreur a-t-il encore des espèces à
-reverser ?), **demander au porteur** avant de choisir quand l'argent est rendu.
+**Règle du porteur (08/12, dans `DECISIONS.md`) :** l'argent mis de côté est **rendu au
+livreur** dès que la course n'est plus à lui : annulée, retirée parce qu'il est resté hors
+ligne trop longtemps, rendue, ou non terminée pour toute autre raison. Il n'est retenu que si
+le livreur a **officiellement terminé** la course (remise au client validée). Appliquer cette
+règle à tous les états de la piste 2. Cas à trancher avec lui au moment du code : colis déjà
+pris en main (`PICKED_UP`, `IN_DELIVERY`) puis retiré au livreur ; colis gardé au bureau.
+
+**Lien probable avec R3 :** la course TR-7C3335, restée « livraison déclarée » sans validation
+depuis plusieurs jours, est sans doute celle qui garde les 1 000 F.
 
 **Vérifier :** `test:db` (nouveau test), puis sur le serveur le solde de ce livreur redevient
 1 000 F disponibles.
+
+### R3 · Course « Livraison déclarée » restée bloquée des jours, sans issue pour le livreur
+
+**Constat** (app livreur, accueil) : « Course TR-7C3335 en cours · Vers le client » avec
+« Reprendre ». Le livreur était resté hors ligne plusieurs jours ; la course n'a jamais été
+officiellement terminée. « Reprendre » ouvre l'écran « Livraison déclarée · Le support appelle
+le client pour confirmer la remise. Vous serez prévenu dès la validation. » avec seulement
+« Retour à l'accueil ». Le livreur est coincé : ni validée, ni refusée, ni retirée.
+
+**Comment ça marche :** quand le livreur déclare la remise sans le code du client, une preuve
+`DeliveryProof` (`kind: DELIVERY`, `codeVerified: false`, `supportValidatorId: null`) attend
+l'équipe ; la course reste `IN_DELIVERY` (`awaitingSupportValidation` dans
+`rider-orders.service.ts`, écran dans `apps/rider/lib/features/home/home_flow.dart` vers la
+ligne 277). L'équipe valide dans le back-office (`order-support.service.ts`, liste filtrée dans
+`ops/admin-orders.service.ts` vers la ligne 185, carte `ops/live-map.service.ts`).
+`dispatch/silent-rider.service.ts` retire une course au livreur silencieux, mais sans doute pas
+une course qui attend la validation (à vérifier).
+
+**À faire (proposition, à valider par le porteur) :**
+
+1. **Ne jamais laisser une validation attendre sans fin** : rappel à l'équipe (alerte dans le
+   back-office, comme `RIDER_SILENT`) au-delà d'un délai (ex. 30 min), puis, après un délai plus
+   long (ex. 24 h) sans réponse, **décision par défaut à choisir par le porteur** : remise refusée
+   (le colis repart en retour, R2 : argent rendu) ou course signalée au responsable.
+2. **Écran du livreur** : ajouter « Appeler le service client » (comme ailleurs dans l'app) et
+   dire depuis quand la demande attend.
+3. **Back-office** : vérifier que la course apparaît bien dans « à valider » et que l'équipe
+   peut **refuser** la remise (pas seulement valider) ; sinon l'ajouter.
+4. Réparer la course TR-7C3335 sur le serveur (valider ou refuser depuis le back-office une
+   fois le point 3 vérifié).
+
+**Vérifier :** tests du serveur (`test:db` : validation qui attend au-delà du délai → alerte,
+puis décision par défaut ; argent mis de côté rendu si refusée), test de l'écran du livreur et
+captures. Règle d'argent : celle de R2, rien d'autre.
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 

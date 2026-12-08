@@ -168,6 +168,16 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
     la fiche d'une demande au service client. Pour compter les pastilles plus tard, il faudra une
     vraie liste côté serveur (option écartée pour l'instant).
 
+## Argent mis de côté du livreur (décision du 08/12)
+
+- L'argent mis de côté sur le solde du livreur pour une course lui est **rendu** dès que la
+  course n'est plus à lui : annulée, retirée (hors ligne trop longtemps), rendue, ou non
+  terminée pour toute autre raison. Il n'est retenu que si le livreur a **officiellement
+  terminé** la course (remise au client validée). Mise en œuvre : `LOTS_A_VENIR.md`, R2.
+- Message d'échec de paiement pour solde insuffisant (toutes les apps) : « Solde Mobile Money
+  insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au
+  bureau Tara). » (R1).
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures
