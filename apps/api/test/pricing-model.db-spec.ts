@@ -190,7 +190,10 @@ describe('Modèle de prix (H4) : tarif pro et primes des livreurs', () => {
     const assigned = await ctx.prisma.order.findUniqueOrThrow({ where: { id: placed.id } });
     expect(assigned).toMatchObject({ approachBonus: 200, boostBonus: 300 });
     // L'app livreur reçoit le détail pour l'écran de gain (« 950 F de course + … »).
-    const course = await request(ctx.http).get(`/v1/rider/orders/${placed.id}`).set(rider.auth).expect(200);
+    const course = await request(ctx.http)
+      .get(`/v1/rider/orders/${placed.id}`)
+      .set(rider.auth)
+      .expect(200);
     expect(course.body).toMatchObject({
       riderEarning: stored.riderEarning + 500,
       approachBonus: 200,

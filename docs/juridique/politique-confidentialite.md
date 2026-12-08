@@ -15,13 +15,13 @@ données à caractère personnel (APDP) et lui demande les autorisations nécess
 
 ## Ce que nous collectons et pourquoi
 
-| Qui           | Données                                                                                                          | Pourquoi                                              |
-| ------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Expéditeurs   | numéro, nom, adresses, commandes, paiements, notes données ; photo du colis s'ils en prennent une                | faire et suivre les livraisons, encaisser             |
-| Boutiques     | nom de la boutique, numéro de reversement, ventes encaissées                                                     | encaisser pour elles et leur reverser                 |
+| Qui           | Données                                                                                                          | Pourquoi                                               |
+| ------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Expéditeurs   | numéro, nom, adresses, commandes, paiements, notes données ; photo du colis s'ils en prennent une                | faire et suivre les livraisons, encaisser              |
+| Boutiques     | nom de la boutique, numéro de reversement, ventes encaissées                                                     | encaisser pour elles et leur reverser                  |
 | Destinataires | nom, numéro, adresse ou point placé, réponse « serez-vous là ? »                                                 | livrer le colis ; s'il le faut, lui demander son point |
-| Livreurs      | pièces d'identité et du véhicule, garant, contact d'urgence, positions pendant les courses, encaissements, gains | sécurité, attribution des courses, paiement des gains |
-| Tous          | appareil, adresse IP, journaux techniques                                                                        | sécurité, prévention de la fraude                     |
+| Livreurs      | pièces d'identité et du véhicule, garant, contact d'urgence, positions pendant les courses, encaissements, gains | sécurité, attribution des courses, paiement des gains  |
+| Tous          | appareil, adresse IP, journaux techniques                                                                        | sécurité, prévention de la fraude                      |
 
 Ces traitements reposent sur votre accord, donné en acceptant les conditions et cette politique
 (case à cocher, et code SMS à la création du compte), sur l'exécution du service que vous demandez et, pour les

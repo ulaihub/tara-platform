@@ -98,38 +98,39 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 
 ## Fidélité aux maquettes, outils et mémoire du projet
 
-| PR                         | Fusion     | Sujet                                                                                     |
-| -------------------------- | ---------- | ----------------------------------------------------------------------------------------- |
-| [77](historique/PR-077.md) | 2026-11-26 | Présentation expéditeur et livreur refaite d'après les maquettes                          |
-| [78](historique/PR-078.md) | 2026-11-26 | Fidélité lot 1 : connexion, code, conditions, bienvenue ; WhatsApp avec repli SMS en 45 s |
-| [79](historique/PR-079.md) | 2026-11-26 | Finesse : boutons et champs en pilule, barre d'onglets pilule dans l'app expéditeur       |
-| [80](historique/PR-080.md) | 2026-11-26 | Fidélité lot 2 : accueil, commandes et nouvelle livraison                                 |
-| [81](historique/PR-081.md) | 2026-11-26 | Cloche des notifications et « Mon activité » de la boutique                               |
-| [82](historique/PR-082.md) | 2026-11-26 | Paiement en attente, suivi « livreur trouvé » ; logos Orange Money / MTN lisibles         |
-| [83](historique/PR-083.md) | 2026-11-26 | Carte : repères de Douala pour placer le point précisément                                |
-| [84](historique/PR-084.md) | 2026-11-26 | Mises à jour des dépendances (API, back-office, apps)                                     |
-| [87](historique/PR-087.md) | 2026-11-26 | Lot 3 · Suivi (livré, échec, retour) et profil fidèles aux maquettes                      |
-| [88](historique/PR-088.md) | 2026-11-26 | Pages web : vraie carte et code de livraison avec renvoi                                  |
-| [89](historique/PR-089.md) | 2026-11-27 | Livreur lot A : scan du code d'enlèvement et écran En route fidèles aux maquettes         |
-| [90](historique/PR-090.md) | 2026-11-27 | Livreur lot B : Livraison impossible et Retour du colis fidèles aux maquettes             |
-| [91](historique/PR-091.md) | 2026-11-27 | Maquettes de la refonte et outils de comparaison dans le projet                           |
-| [92](historique/PR-092.md) | 2026-11-27 | CLAUDE.md : consignes et état du projet, fichiers à tenir à jour                          |
-| [93](historique/PR-093.md) | 2026-11-27 | Mémoire du projet : décisions, historique complet, lots à venir                           |
-| [94](historique/PR-094.md) | 2026-11-27 | Retour du colis sans dette : payé d'avance, sinon gardé au bureau Tara                    |
-| [95](historique/PR-095.md) | 2026-11-27 | Démarrage sous Windows : chemin du back-office, étape generate dans le README             |
-| [96](historique/PR-096.md) | 2026-11-30 | Livreur lot C : Recharger, Retirer, Reverser, Pièces fidèles aux maquettes                |
-| [97](historique/PR-097.md) | 2026-11-30 | Mémoire du projet après le lot C : dates, décision sur les petits soldes (autre agrégateur) |
-| [98](historique/PR-098.md) | 2026-11-30 | Expéditeur : envoi en masse fidèle aux maquettes, écran « En attente d'adresse »           |
-| [99](historique/PR-099.md) | 2026-11-30 | Expéditeur : portefeuille, demander l'adresse, supprimer le compte, service client fidèles aux maquettes |
-| [103](historique/PR-103.md) | 2026-12-07 | Livreur : Fermer le compte, Gain, Noter fidèles aux maquettes ; capture « 02 code » stable |
-| [104](historique/PR-104.md) | 2026-12-08 | Repères de Douala tirés d'OpenStreetMap (893 lieux), aussi sur la page web |
-| [105](historique/PR-105.md) | 2026-12-08 | Livreurs : « Proposer un repère », l'équipe valide dans l'onglet « Repères » |
-| [106](historique/PR-106.md) | 2026-12-08 | Carte plus claire : sans points muets ni noms vagues ; Babylone rattaché à New Bell |
-| [107](historique/PR-107.md) | 2026-12-08 | Décision : code de livraison par SMS seulement, jamais en QR |
-| [108](historique/PR-108.md) | 2026-12-08 | Mises à jour de paquets (remplace les PR 100 à 102 de Dependabot) |
-| [109](historique/PR-109.md) | 2026-12-08 | App livreur : retour à la carte 0.28.0 (débloque tara apk) |
-| [110](historique/PR-110.md) | 2026-12-08 | Mémoire : remarques R1 à R11 des essais sur téléphone, décisions du porteur |
-| [111](historique/PR-111.md) | 2026-12-08 | Mémoire : R12 nouveaux véhicules (première version) |
-| [112](historique/PR-112.md) | 2026-12-08 | Mémoire : R12 voiture et utilitaire ; camion et déménagement en V2 |
-| [113](historique/PR-113.md) | 2026-12-08 | Décision : prix et pièces de la voiture et de l'utilitaire (R12) |
-| [114](historique/PR-114.md) | 2026-12-08 | Argent et courses bloquées : remise toujours avec le code, argent mis de côté rendu, « solde insuffisant » (R1 à R3) |
+| PR                          | Fusion     | Sujet                                                                                                                          |
+| --------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| [77](historique/PR-077.md)  | 2026-11-26 | Présentation expéditeur et livreur refaite d'après les maquettes                                                               |
+| [78](historique/PR-078.md)  | 2026-11-26 | Fidélité lot 1 : connexion, code, conditions, bienvenue ; WhatsApp avec repli SMS en 45 s                                      |
+| [79](historique/PR-079.md)  | 2026-11-26 | Finesse : boutons et champs en pilule, barre d'onglets pilule dans l'app expéditeur                                            |
+| [80](historique/PR-080.md)  | 2026-11-26 | Fidélité lot 2 : accueil, commandes et nouvelle livraison                                                                      |
+| [81](historique/PR-081.md)  | 2026-11-26 | Cloche des notifications et « Mon activité » de la boutique                                                                    |
+| [82](historique/PR-082.md)  | 2026-11-26 | Paiement en attente, suivi « livreur trouvé » ; logos Orange Money / MTN lisibles                                              |
+| [83](historique/PR-083.md)  | 2026-11-26 | Carte : repères de Douala pour placer le point précisément                                                                     |
+| [84](historique/PR-084.md)  | 2026-11-26 | Mises à jour des dépendances (API, back-office, apps)                                                                          |
+| [87](historique/PR-087.md)  | 2026-11-26 | Lot 3 · Suivi (livré, échec, retour) et profil fidèles aux maquettes                                                           |
+| [88](historique/PR-088.md)  | 2026-11-26 | Pages web : vraie carte et code de livraison avec renvoi                                                                       |
+| [89](historique/PR-089.md)  | 2026-11-27 | Livreur lot A : scan du code d'enlèvement et écran En route fidèles aux maquettes                                              |
+| [90](historique/PR-090.md)  | 2026-11-27 | Livreur lot B : Livraison impossible et Retour du colis fidèles aux maquettes                                                  |
+| [91](historique/PR-091.md)  | 2026-11-27 | Maquettes de la refonte et outils de comparaison dans le projet                                                                |
+| [92](historique/PR-092.md)  | 2026-11-27 | CLAUDE.md : consignes et état du projet, fichiers à tenir à jour                                                               |
+| [93](historique/PR-093.md)  | 2026-11-27 | Mémoire du projet : décisions, historique complet, lots à venir                                                                |
+| [94](historique/PR-094.md)  | 2026-11-27 | Retour du colis sans dette : payé d'avance, sinon gardé au bureau Tara                                                         |
+| [95](historique/PR-095.md)  | 2026-11-27 | Démarrage sous Windows : chemin du back-office, étape generate dans le README                                                  |
+| [96](historique/PR-096.md)  | 2026-11-30 | Livreur lot C : Recharger, Retirer, Reverser, Pièces fidèles aux maquettes                                                     |
+| [97](historique/PR-097.md)  | 2026-11-30 | Mémoire du projet après le lot C : dates, décision sur les petits soldes (autre agrégateur)                                    |
+| [98](historique/PR-098.md)  | 2026-11-30 | Expéditeur : envoi en masse fidèle aux maquettes, écran « En attente d'adresse »                                               |
+| [99](historique/PR-099.md)  | 2026-11-30 | Expéditeur : portefeuille, demander l'adresse, supprimer le compte, service client fidèles aux maquettes                       |
+| [103](historique/PR-103.md) | 2026-12-07 | Livreur : Fermer le compte, Gain, Noter fidèles aux maquettes ; capture « 02 code » stable                                     |
+| [104](historique/PR-104.md) | 2026-12-08 | Repères de Douala tirés d'OpenStreetMap (893 lieux), aussi sur la page web                                                     |
+| [105](historique/PR-105.md) | 2026-12-08 | Livreurs : « Proposer un repère », l'équipe valide dans l'onglet « Repères »                                                   |
+| [106](historique/PR-106.md) | 2026-12-08 | Carte plus claire : sans points muets ni noms vagues ; Babylone rattaché à New Bell                                            |
+| [107](historique/PR-107.md) | 2026-12-08 | Décision : code de livraison par SMS seulement, jamais en QR                                                                   |
+| [108](historique/PR-108.md) | 2026-12-08 | Mises à jour de paquets (remplace les PR 100 à 102 de Dependabot)                                                              |
+| [109](historique/PR-109.md) | 2026-12-08 | App livreur : retour à la carte 0.28.0 (débloque tara apk)                                                                     |
+| [110](historique/PR-110.md) | 2026-12-08 | Mémoire : remarques R1 à R11 des essais sur téléphone, décisions du porteur                                                    |
+| [111](historique/PR-111.md) | 2026-12-08 | Mémoire : R12 nouveaux véhicules (première version)                                                                            |
+| [112](historique/PR-112.md) | 2026-12-08 | Mémoire : R12 voiture et utilitaire ; camion et déménagement en V2                                                             |
+| [113](historique/PR-113.md) | 2026-12-08 | Décision : prix et pièces de la voiture et de l'utilitaire (R12)                                                               |
+| [114](historique/PR-114.md) | 2026-12-08 | Argent et courses bloquées : remise toujours avec le code, argent mis de côté rendu, « solde insuffisant » (R1 à R3)           |
+| [115](historique/PR-115.md) | 2026-12-08 | Contrôles GitHub au vert et économes : failles de paquets corrigées, fausses alertes de secrets, contrôles sur la PR seulement |

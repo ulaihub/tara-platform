@@ -439,13 +439,20 @@ describe('Attribution des courses (D1 à D4)', () => {
     const rider = await onlineRider(0.001);
     const order = await placeOrder(ctx, shop);
     const [offer] = await pendingOffers(order.id);
-    await request(ctx.http).post(`/v1/rider/offers/${offer?.id}/accept`).set(rider.auth).expect(200);
+    await request(ctx.http)
+      .post(`/v1/rider/offers/${offer?.id}/accept`)
+      .set(rider.auth)
+      .expect(200);
     await ctx.prisma.order.update({
       where: { id: order.id },
       data: { assignedAt: new Date(Date.now() - 10 * 60_000) },
     });
     // Signe de vie à l'instant : course gardée, même acceptée il y a 10 min.
-    await request(ctx.http).post('/v1/rider/location').set(rider.auth).send(nearAkwa(0.001)).expect(204);
+    await request(ctx.http)
+      .post('/v1/rider/location')
+      .set(rider.auth)
+      .send(nearAkwa(0.001))
+      .expect(204);
     await ctx.app.get(SilentRiderService).scan(new Date(Date.now() + 60_000), [order.id]);
     const stored = await ctx.prisma.order.findUniqueOrThrow({ where: { id: order.id } });
     expect(stored.status).toBe('ASSIGNED');

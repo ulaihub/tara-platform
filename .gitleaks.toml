@@ -21,4 +21,8 @@ paths = [
   # Clé d'API Firebase de l'app livreur : identifiant public du projet, présent dans tout
   # APK publié (documentation Firebase) ; sa protection passe par les restrictions de clé.
   '''apps/rider/lib/firebase_options\.dart''',
+  # Même chose pour l'app expéditeur (cm.tara.app).
+  '''apps/client/lib/firebase_options\.dart''',
+  # Faux serveur du code secret pour les tests des apps : clé d'empreinte inventée.
+  '''packages/tara_test/lib/fake_pin\.dart''',
 ]

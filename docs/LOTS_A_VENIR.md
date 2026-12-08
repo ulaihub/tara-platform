@@ -40,6 +40,16 @@ Déroulé commun à chaque lot :
     `onFailureDecision`) ; une migration a réparé une seule fois les montants restés bloqués ;
   - plus tard, une fois WhatsApp branché : envoyer aussi le code de livraison par WhatsApp
     (repli SMS comme pour le code de connexion, PR 78).
+- **Contrôles GitHub au vert** (PR 115) : `pnpm audit` passait au rouge (failles de `engine.io`,
+  `ws`, `cross-spawn`, dépendances indirectes) et gitleaks signalait deux fausses alertes (clé
+  Firebase publique de l'app expéditeur, faux code des tests). Corrigé par `overrides` dans
+  `pnpm-workspace.yaml` et exceptions dans `.gitleaks.toml`. À la prochaine alerte d'audit :
+  même méthode (version corrigée dans la même version majeure), puis tests complets. Les
+  contrôles GitHub tournent de nouveau (minutes du mois remises à zéro) ; s'ils s'arrêtent
+  faute de minutes, le dire au porteur. Pour économiser (décision du 08/12) : contrôles sur la
+  PR seulement, pas de second passage sur `main`, APK et contrôle de leur poids (25 Mo / 32 Mo)
+  sur demande seulement (« Run workflow » de `rider.yml` / `client.yml`) : **le lancer avant
+  une publication sur Google Play**.
 
 ### Mises à jour de paquets (à refaire à chaque vague de Dependabot)
 
@@ -57,7 +67,7 @@ montrerait le retrait du travail fusionné depuis).
    `pnpm install` qui refait `pnpm-lock.yaml`. Côté Flutter, appliquer le seul commit de
    Dependabot (`git diff <commit>~1 <commit> -- apps/rider | git apply`) ou `flutter pub upgrade`.
 4. Vérifier : `pnpm infra:up`, `pnpm db:deploy` (base vide sinon), `pnpm --filter @tara/api
-   generate`, tests du serveur, `test:db`, back-office, page web, `pnpm lint`, `pnpm typecheck`,
+generate`, tests du serveur, `test:db`, back-office, page web, `pnpm lint`, `pnpm typecheck`,
    `pnpm build`, `pnpm --filter @tara/api openapi` ; `flutter test` des apps touchées.
    **Flutter : ne jamais reprendre le `pubspec.lock` de Dependabot** (il est fait avec un autre
    Flutter et monte des paquets que le SDK impose, comme `test_api`) ; refaire le fichier avec
@@ -65,8 +75,8 @@ montrerait le retrait du travail fusionné depuis).
    `flutter pub get --enforce-lockfile` comme `tara apk`. Sans
    Flutter sur la machine, sur le serveur après `tara update` :
    `sudo docker build -t tara-flutter /opt/tara/src/infra/production/apk && sudo docker run --rm
-   -v /opt/tara/src:/src:ro -v tara_flutter_cache:/cache tara-flutter bash -c 'mkdir -p /tmp/t &&
-   cp -r /src/apps /src/packages /tmp/t/ && cd /tmp/t/apps/rider && flutter pub get --enforce-lockfile && flutter test'`.
+-v /opt/tara/src:/src:ro -v tara_flutter_cache:/cache tara-flutter bash -c 'mkdir -p /tmp/t &&
+cp -r /src/apps /src/packages /tmp/t/ && cd /tmp/t/apps/rider && flutter pub get --enforce-lockfile && flutter test'`.
 5. Une mise à jour qui casse ou demande de gros changements : la retirer et la garder pour plus
    tard (dire pourquoi au porteur). Ne jamais changer une règle d'argent pour faire passer un test.
 6. Après « ouvre et fusionne » : fermer les demandes de Dependabot remplacées, avec un court
@@ -338,11 +348,11 @@ le cas de **plusieurs** boutons et écrans.
    - « Continuer » de Nouvelle livraison (`order/new_order_flow.dart:625`) est à 50 px : s'il
      paraît gros, c'est sans doute **le cadre clair autour** (bord de verre du pied de page) qui
      l'épaissit ; le comparer à la maquette.
-   **Proposition (à valider par le porteur sur une planche) :** principal **52 px** partout
-   (`PrimaryButton` et `MoneyActionButton`, retirer les `height:` locaux), secondaire **44 px**,
-   petit bouton dans une carte **36 px** ; même arrondi (pilule) ; pas de cadre autour du bouton
-   du pied de page si la maquette n'en a pas. Vérifier la valeur de la maquette
-   (`python3 tools/design/body.py <Maquette>`) avant de fixer 52.
+     **Proposition (à valider par le porteur sur une planche) :** principal **52 px** partout
+     (`PrimaryButton` et `MoneyActionButton`, retirer les `height:` locaux), secondaire **44 px**,
+     petit bouton dans une carte **36 px** ; même arrondi (pilule) ; pas de cadre autour du bouton
+     du pied de page si la maquette n'en a pas. Vérifier la valeur de la maquette
+     (`python3 tools/design/body.py <Maquette>`) avant de fixer 52.
 2. **Écrans de l'app expéditeur pas retouchés** : même méthode que R4 (planche de tous les
    écrans, le porteur coche ceux à refaire). Pour « Où récupérer le colis ? » : comparer avec la
    maquette de Nouvelle livraison (PR 80) ; meubler l'écran (ex. adresses récentes, carte en

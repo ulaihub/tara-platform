@@ -361,7 +361,10 @@ export class DispatchService implements OnModuleInit {
     }
     const preferred = eligible.filter((rider) => !silent.has(rider.riderId));
     const pool = preferred.length > 0 ? preferred : eligible;
-    const ranked = await this.byRoad(pool.sort((a, b) => a.score - b.score), order.pickupAddress);
+    const ranked = await this.byRoad(
+      pool.sort((a, b) => a.score - b.score),
+      order.pickupAddress,
+    );
     return ranked.slice(0, size);
   }
 

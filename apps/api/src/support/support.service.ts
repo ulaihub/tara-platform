@@ -372,7 +372,8 @@ export class SupportService {
     ]);
     if (!body.internal) {
       // L'expéditeur ou le livreur voit la réponse dans la demande ouverte, en direct.
-      if (ticket.requesterId) this.realtime.toUser(ticket.requesterId, 'support.message', { ticketId: id });
+      if (ticket.requesterId)
+        this.realtime.toUser(ticket.requesterId, 'support.message', { ticketId: id });
       await this.notifyReply(ticket.requesterId, ticket.contactPhone, ticket.number, body.body);
     }
     this.realtime.toOps('ops.support-message', { ticketId: id });
