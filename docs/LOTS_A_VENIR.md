@@ -428,6 +428,29 @@ de l'écran de connexion, partout. D'après le code, c'est la connexion de **l'a
 **Vérifier :** `flutter test` (deux apps, `tara_ui`), captures refaites sous Linux,
 `INVENTAIRE.md` (écart gardé si une maquette dessine « +237 ⌄ »).
 
+### R9 · Boutons trop gros par endroits ; écrans de l'app expéditeur aussi à retoucher
+
+**Constat** (app expéditeur, « Nouvelle livraison › Où récupérer le colis ? ») : le bouton
+« Continuer » en bas paraît trop gros, et l'écran (une carte « Boutique », « Nouvelle adresse
+sur la carte », puis un grand vide) semble ne pas avoir été retouché. Le porteur dit que c'est
+le cas de **plusieurs** boutons et écrans.
+
+**À faire (avec R4, en un même lot « finitions ») :**
+
+1. **Tailles de boutons** : relever les boutons principaux des deux apps (composants de
+   `packages/tara_ui/lib/components/`, bouton dégradé du bas, `GlassButton`, `MoneyActionButton`)
+   et leurs hauteurs ; fixer **une** hauteur pour le bouton principal et une pour le secondaire,
+   d'après les maquettes (`python3 tools/design/body.py <Maquette>`), puis les appliquer
+   partout. Montrer au porteur une planche avant/après pour qu'il choisisse.
+2. **Écrans de l'app expéditeur pas retouchés** : même méthode que R4 (planche de tous les
+   écrans, le porteur coche ceux à refaire). Pour « Où récupérer le colis ? » : comparer avec la
+   maquette de Nouvelle livraison (PR 80) ; meubler l'écran (ex. adresses récentes, carte en
+   aperçu du point choisi) **seulement si le porteur le valide**.
+3. Captures sous Linux, `INVENTAIRE.md`.
+
+**Question au porteur :** quels écrans et boutons a-t-il remarqués ? (sinon, la planche sert à
+choisir.)
+
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara
