@@ -126,3 +126,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [105](historique/PR-105.md) | 2026-12-08 | Livreurs : « Proposer un repère », l'équipe valide dans l'onglet « Repères » |
 | [106](historique/PR-106.md) | 2026-12-08 | Carte plus claire : sans points muets ni noms vagues ; Babylone rattaché à New Bell |
 | [107](historique/PR-107.md) | 2026-12-08 | Décision : code de livraison par SMS seulement, jamais en QR |
+| [108](historique/PR-108.md) | 2026-12-08 | Mises à jour de paquets (remplace les PR 100 à 102 de Dependabot) |
