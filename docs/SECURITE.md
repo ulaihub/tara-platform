@@ -32,6 +32,8 @@ Principes : défense en profondeur (chaque risque est couvert par au moins deux 
 ## Contrôles automatiques à chaque pull request
 
 - Audit des dépendances de production : la CI échoue sur une vulnérabilité élevée ou critique.
+  Les failles des dépendances indirectes se corrigent par `overrides` dans `pnpm-workspace.yaml`
+  (PR 115 : `engine.io` 6.6.13 et `ws` 8.23 du temps réel, `cross-spawn` 7.1.1 de Prisma).
 - Recherche de secrets dans tout l'historique Git (gitleaks).
 - Tests de sécurité (`apps/api/test/security.db-spec.ts`, `privacy.db-spec.ts`, `db-guards.db-spec.ts`), exécutés avec le compte restreint de la base.
 - Garde de toutes les routes (`route-guards.db-spec.ts`) : chaque route `/admin` est réservée à des rôles de l'équipe, et seules les routes publiques revues une à une s'ouvrent sans connexion.
@@ -48,7 +50,7 @@ Dépendance de développement signalée et acceptée : `minimatch` (gravité mod
 
 Les secrets vivent sur le serveur, jamais dans le dépôt : tirés au hasard par `tara install` dans `/opt/tara/compose.env` (mots de passe internes) et `/opt/tara/api.env` (secrets de l'API et clés des prestataires saisies par `tara config`), lisibles par root seulement (voir [`DEPLOIEMENT.md`](DEPLOIEMENT.md)). Les valeurs de `apps/api/.env.example` sont factices.
 
-La clé d'API Firebase de `apps/rider/lib/firebase_options.dart` n'est pas un secret : elle identifie le projet et figure dans tout APK publié. Avant le pilote : la restreindre à l'app `cm.tara.rider` et à son empreinte de signature dans la console Google Cloud, et vérifier que Firestore et Storage, inutilisés, ne sont pas ouverts.
+Les clés d'API Firebase de `apps/rider/lib/firebase_options.dart` et `apps/client/lib/firebase_options.dart` ne sont pas des secrets : elles identifient le projet et figurent dans tout APK publié (exceptions de gitleaks, `.gitleaks.toml`, comme le faux serveur du code secret des tests `packages/tara_test/lib/fake_pin.dart`, PR 115). Avant le pilote : les restreindre aux apps `cm.tara.rider` et `cm.tara.app` et à leur empreinte de signature dans la console Google Cloud, et vérifier que Firestore et Storage, inutilisés, ne sont pas ouverts.
 
 | Secret                       | Rôle                                                                  | Rotation                                                                                                                                                                                                                                                                                                                                  |
 | ---------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

@@ -40,6 +40,13 @@ Déroulé commun à chaque lot :
     `onFailureDecision`) ; une migration a réparé une seule fois les montants restés bloqués ;
   - plus tard, une fois WhatsApp branché : envoyer aussi le code de livraison par WhatsApp
     (repli SMS comme pour le code de connexion, PR 78).
+- **Contrôles GitHub au vert** (PR 115) : `pnpm audit` passait au rouge (failles de `engine.io`,
+  `ws`, `cross-spawn`, dépendances indirectes) et gitleaks signalait deux fausses alertes (clé
+  Firebase publique de l'app expéditeur, faux code des tests). Corrigé par `overrides` dans
+  `pnpm-workspace.yaml` et exceptions dans `.gitleaks.toml`. À la prochaine alerte d'audit :
+  même méthode (version corrigée dans la même version majeure), puis tests complets. Les
+  contrôles GitHub tournent de nouveau (minutes du mois remises à zéro) ; s'ils s'arrêtent
+  faute de minutes, le dire au porteur.
 
 ### Mises à jour de paquets (à refaire à chaque vague de Dependabot)
 

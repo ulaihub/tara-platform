@@ -57,15 +57,14 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 08/12/2026, PR 114)
+## État et suite (mis à jour le 08/12/2026, PR 115)
 
-Fait récemment : **argent et courses bloquées** (PR 114 : R1 message « solde insuffisant »
-partout, R2 argent mis de côté rendu dès que la course finit sans remise, R3 remise toujours
-avec le code, renvoi par SMS 3 fois, « Livraison impossible » après 10 min sur place ;
-conditions livreurs et destinataires en version 2026-12.1), **remarques des essais sur
-téléphone** notées (PR 110 à 113 : R4 à R12 dans `docs/LOTS_A_VENIR.md`), **mises à jour de
-paquets** (PR 108). Sous Windows, captures de référence dans Docker
-(`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
+Fait récemment : **contrôles GitHub au vert** (PR 115 : failles de paquets corrigées, deux
+fausses alertes de secrets), **argent et courses bloquées** (PR 114 : R1 « solde insuffisant »
+ou « refusé par l'opérateur », R2 argent mis de côté rendu, R3 remise toujours avec le code ;
+conditions livreurs et destinataires 2026-12.1), **remarques des essais sur téléphone** notées
+(PR 110 à 113 : R4 à R12 dans `docs/LOTS_A_VENIR.md`). Sous Windows, captures de référence
+dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`, section 1) :
 
@@ -79,9 +78,10 @@ paquets** (PR 108). Sous Windows, captures de référence dans Docker
    soldes) ; code de livraison aussi par WhatsApp.
 
 À lui rappeler : faire relire par l'avocat les conditions 2026-11.12 (expéditeurs) et 2026-12.1
-(livreurs et destinataires : remise avec code, argent mis de côté) et donner l'adresse
-définitive du bureau ; au prochain refus Sebpay réel, regarder dans le journal du serveur où arrive la raison
-(`LOTS_A_VENIR.md`, « Fait ») ; recharger GitHub Actions ; vérifier le compte Meta puis brancher le webhook WhatsApp ;
-`tara update` et `tara apk` après les fusions (les livreurs acceptent de nouveau leurs
-conditions) ; ajouter ses lieux dans l'onglet « Repères » ; régler la course d'essai TR-7C3335
-(« Valider la remise » du back-office, ou le livreur saisit le code).
+(livreurs et destinataires) et donner l'adresse définitive du bureau ; restreindre les deux
+clés Firebase dans la console Google Cloud (`docs/SECURITE.md`, « Secrets et clés ») ; au
+prochain refus Sebpay réel, regarder dans le journal du serveur où arrive la raison ; vérifier
+le compte Meta puis brancher le webhook WhatsApp ; `tara update` et `tara apk` après les
+fusions (les livreurs acceptent de nouveau leurs conditions) ; ajouter ses lieux dans l'onglet
+« Repères » ; régler la course d'essai TR-7C3335 (« Valider la remise » du back-office, ou le
+livreur saisit le code).
