@@ -249,7 +249,7 @@ du client, comme l'enlèvement.** On supprime la « livraison sans code » valid
    `noCodeBody`) et l'écran « Livraison déclarée » (`awaitingSupportTitle`,
    `home_flow.dart` vers la ligne 277). À la place, si le client n'a pas le code : bouton
    **« Renvoyer le code au client par SMS »** (le renvoi existe déjà pour la page web, PR 88 :
-   réutiliser la même route ou en ajouter une pour le livreur, avec une limite de renvois),
+   réutiliser la même route ou en ajouter une pour le livreur, 3 renvois au plus),
    puis, en dernier recours, « Livraison impossible » (retour du colis, PR 90 / PR 94).
    Garder l'envoi hors ligne (`pending_actions_screen.dart`) seulement avec le code.
 2. **Serveur** (`apps/api/src/rider-app/`) : rendre `deliveryCode` **obligatoire** pour la
@@ -263,6 +263,16 @@ du client, comme l'enlèvement.** On supprime la « livraison sans code » valid
    en « Vers le client » pour que le livreur tape le code.
 4. **Textes** : conditions et aide qui parlent de la livraison sans code (`docs/juridique/`,
    service client) : à mettre à jour, puis relecture par l'avocat.
+
+**Précisions validées par le porteur (08/12) :**
+
+- « Renvoyer le code par SMS » : **3 renvois au plus par course** (compter côté serveur).
+- « Appeler le client » sur le même écran (appel normal du téléphone).
+- « Livraison impossible » : visible seulement **après 10 minutes d'attente sur place**
+  (compter depuis l'arrivée chez le client, position GPS proche du point de livraison) ; retour
+  du colis selon les règles existantes, argent mis de côté rendu (R2).
+- Plus tard, une fois WhatsApp branché : envoyer aussi le code par WhatsApp (repli SMS déjà
+  prévu pour le code de connexion, PR 78).
 
 **Vérifier :** tests du serveur (remise sans code refusée ; renvoi du code limité), tests et
 captures de l'écran de remise dans l'app livreur, `INVENTAIRE.md` (écart avec la maquette si

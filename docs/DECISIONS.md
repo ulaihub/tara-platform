@@ -179,6 +179,9 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
   bureau Tara). » (R1).
 - **Remise au client toujours avec le code**, comme l'enlèvement : plus de « livraison sans
   code » validée par le support (décision du 08/12 ; mise en œuvre : `LOTS_A_VENIR.md`, R3).
+  Si le client n'a pas le code : « Renvoyer le code par SMS » (3 fois au plus), « Appeler le
+  client », puis « Livraison impossible » seulement après 10 minutes d'attente sur place ; plus
+  tard, code aussi par WhatsApp.
 
 ## Façon de travailler
 
