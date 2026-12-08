@@ -310,7 +310,7 @@ dépôt au bureau (`11_depot_bureau`, PR 94). Les écrans avec maquette sont lis
 **Question au porteur avant de coder :** quels autres écrans a-t-il remarqués ? (sinon, la
 planche du point 1 sert à choisir.)
 
-### R5 · App expéditeur : « Recharger » et « Retirer » du portefeuille semblent ne rien faire
+### R5 · App expéditeur : « Recharger », « Retirer » et « Recevoir » du portefeuille semblent ne rien faire
 
 **Constat** (app expéditeur, onglet Portefeuille, compte boutique : cartes « Ventes à recevoir »
 et « Solde Tara », solde masqué) : un appui sur les ronds « Recharger » et « Retirer » ne semble
@@ -323,8 +323,20 @@ pas encore possible, solde sous 30 370 F) ; tout passe par une feuille du bas (`
 `showModalBottomSheet` avec `UncontrolledProviderScope` et un `ValueNotifier`, PR 99). Retirer
 demande d'abord le code secret si le solde est masqué (`balanceVisibilityProvider`).
 
+**Ajout du porteur :** vérifier aussi **« Recevoir »** (carte « Ventes à recevoir ») et ce qui
+suit (verser maintenant, etc.). « Réserve » marche (« Réserve enregistrée » s'affiche) : elle
+ouvre sa propre feuille (`_changeReserve`, vers la ligne 1351), pas `_openSheet`. Les trois
+boutons en panne passent tous par `_openSheet` (« Recevoir » : `_openSheet(shop: true)` vers la
+ligne 454).
+
 **Pistes :**
 
+0. **Piste la plus probable** : `_openSheet` commence par `if (_sheetContext != null) return;`.
+   Si `_sheetContext` reste rempli (feuille fermée autrement que prévu, changement d'onglet
+   pendant qu'elle est ouverte, erreur avant `_sheetContext = null`), **toutes** les ouvertures
+   suivantes sont ignorées sans rien dire. Écrire un test qui reproduit (ouvrir, fermer par
+   glissement ou retour Android, changer d'onglet, rouvrir) puis remettre `_sheetContext` à
+   `null` dans un `finally` et à la fermeture de la feuille (`whenComplete`).
 1. La feuille s'ouvre derrière la barre d'onglets en pilule ou hors de l'écran (feuille dans
    le `Navigator` de l'onglet et non de l'app : essayer `useRootNavigator: true`).
 2. Erreur pendant la construction de la feuille (portefeuille encore en chargement, valeur
