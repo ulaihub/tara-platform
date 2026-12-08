@@ -193,7 +193,13 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
 
 - Tara ajoute la **voiture** et l'**utilitaire** (fourgon, camionnette). Le **petit camion**,
   le **fret** et le **déménagement** vont dans la **V2**, par des transporteurs partenaires.
-  Prix et pièces : propositions dans `LOTS_A_VENIR.md`, R12, à valider.
+- **Prix validés** (grilles créées inactives, activées par l'équipe) : voiture 2 000 F jusqu'à
+  5 km, 3 000 F jusqu'à 10 km, puis +200 F/km, **70 %** au livreur ; utilitaire 5 000 F /
+  7 500 F / 10 000 F (5 / 10 / 15 km), puis +400 F/km, manutention 2 500 F, **75 %** au livreur.
+- **Pièces validées** : pour tous, CNI recto-verso, photo du visage, casier judiciaire, garant,
+  carte grise ou contrat de location, assurance ; permis A moto et tricycle, permis B voiture et
+  utilitaire ; visite technique à jour pour voiture et utilitaire ; assurance des marchandises
+  conseillée pour l'utilitaire. Mise en œuvre : `LOTS_A_VENIR.md`, R12.
 
 ## Apparence (décision du 08/12)
 
