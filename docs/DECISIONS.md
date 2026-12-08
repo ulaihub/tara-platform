@@ -183,6 +183,12 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
   client », puis « Livraison impossible » seulement après 10 minutes d'attente sur place ; plus
   tard, code aussi par WhatsApp.
 
+## Moto du livreur (décision du 08/12)
+
+- **Couleur et marque obligatoires** (« Autre » ouvre une saisie libre de la marque), à
+  l'inscription et dans Ma moto ; les livreurs déjà inscrits les remplissent une fois avant de
+  passer en ligne. Mise en œuvre : `LOTS_A_VENIR.md`, R11.
+
 ## Apparence (décision du 08/12)
 
 - **Bouton retour rond** sur tous les écrans des deux apps, un seul composant réutilisé

@@ -520,7 +520,7 @@ changement de règle d'argent.
    « moto rouge Haojue · LT 456 CC » au suivi. Aujourd'hui elles sont **facultatives** : sans
    elles, on ne montre que la plaque.
 
-**Décision à prendre par le porteur (point 3).** Recommandation : couleur et marque
+**Décision du porteur (08/12, dans `DECISIONS.md`) :** couleur et marque
 **obligatoires** (avec « Autre » + saisie) à l'inscription (`onboarding/profile_screen.dart`)
 et dans Ma moto ; les livreurs déjà inscrits sans ces informations sont invités à les remplir
 avant de passer en ligne (écran court, une seule fois). Plaque déjà demandée.
