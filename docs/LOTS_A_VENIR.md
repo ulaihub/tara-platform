@@ -399,6 +399,35 @@ chevauchement ; vérifier les autres écrans de présentation des deux apps de l
 **Vérifier :** `flutter test` dans les deux apps et `tara_ui`, captures refaites sous Linux
 (beaucoup d'écrans changent un peu), `INVENTAIRE.md` (nouvel écart gardé : retour rond).
 
+### R8 · Un seul champ « code pays + numéro », avec le drapeau, partout
+
+**Constat** : le code pays n'a pas la même forme partout. Exemple : app expéditeur, « Nouvelle
+livraison › destinataire » : bouton « +237 ⌄ » (`PhonePrefixButton`,
+`packages/tara_ui/lib/components/inputs.dart` vers la ligne 151), sans drapeau.
+
+**Décision du porteur (08/12, dans `DECISIONS.md`) :** garder **le code pays avec le drapeau**
+de l'écran de connexion, partout. D'après le code, c'est la connexion de **l'app expéditeur**
+(`apps/client/lib/features/auth/sign_in_screen.dart` vers la ligne 140 : case « Pays » de 92 px,
+`BoxedField` avec `CameroonFlag` et « +237 ») ; la connexion du livreur utilise
+`PhonePrefixButton` sans drapeau. À confirmer d'une capture avec le porteur avant de coder.
+
+**À faire :**
+
+1. Créer dans `tara_ui` un composant unique « téléphone » (case pays avec drapeau + champ du
+   numéro, même hauteur, même style, libellé d'accessibilité « Indicatif du Cameroun +237 »),
+   en partant de celui de la connexion expéditeur.
+2. L'utiliser partout à la place de `PhonePrefixButton` et des préfixes faits à la main :
+   livreur `auth/sign_in_screen.dart`, `account/emergency_contact_screen.dart`,
+   `onboarding/profile_screen.dart`, `course/collection_screen.dart`, `catalog/catalog_screen.dart`,
+   `activity/deposit_screen.dart` ; expéditeur `order/recipient_step.dart`, `bulk/line_editor.dart`,
+   `bulk/bulk_send_screen.dart`, `wallet/wallet_screen.dart`, `tracking/tracking_screen.dart`,
+   `home/ask_address_screen.dart`, `onboarding/welcome_screen.dart`, `auth/sign_in_screen.dart`
+   (chercher `+237`, `PhonePrefixButton`, `dialCode`). Retirer `PhonePrefixButton` à la fin.
+3. Le numéro reste tapé sans l'indicatif ; aucun changement du serveur.
+
+**Vérifier :** `flutter test` (deux apps, `tara_ui`), captures refaites sous Linux,
+`INVENTAIRE.md` (écart gardé si une maquette dessine « +237 ⌄ »).
+
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara

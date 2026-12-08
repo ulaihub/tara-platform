@@ -187,6 +187,8 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
 
 - **Bouton retour rond** sur tous les écrans des deux apps, un seul composant réutilisé
   (les maquettes le dessinent carré : écart voulu). Mise en œuvre : `LOTS_A_VENIR.md`, R7.
+- **Code pays avec le drapeau** (case « Pays » de la connexion expéditeur) partout où l'on
+  tape un numéro, un seul composant réutilisé. Mise en œuvre : `LOTS_A_VENIR.md`, R8.
 
 ## Façon de travailler
 
