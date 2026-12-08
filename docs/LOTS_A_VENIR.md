@@ -188,10 +188,11 @@ espèces dues.
 **Pistes, à vérifier dans cet ordre :**
 
 1. **Regarder la base du serveur** (le porteur lance, données réelles, ne rien copier dans le
-   dépôt) : `cd /opt/tara && docker compose exec -T postgres psql -U tara -d tara -c "select
-   h.created_at, h.amount, o.reference, o.status from rider_balance_holds h join orders o on
-   o.id = h.order_id where h.released_at is null order by h.created_at"` (vérifier les noms de
-   colonnes dans `schema.prisma` et la commande `dc` de `infra/production/tara`). Cela dit
+   dépôt) : `docker compose --project-directory /opt/tara/src/infra/production --env-file
+   /opt/tara/compose.env -f /opt/tara/src/infra/production/docker-compose.yml exec -T postgres
+   psql -U tara -d tara -c "select h.created_at, h.amount, o.reference, o.status from
+   rider_balance_holds h join orders o on o.id = h.order_id where h.released_at is null"`.
+   Cela dit
    quelle course garde l'argent et dans quel état elle est restée.
 2. **États qui ne rendent pas l'argent** : `HELD_AT_OFFICE` et `UNCLAIMED` (colis gardé au
    bureau, PR 94), `DELIVERY_FAILED`, et le retour à `SEARCHING_RIDER` depuis `PICKED_UP` ou
