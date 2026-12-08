@@ -239,22 +239,34 @@ ligne 277). L'équipe valide dans le back-office (`order-support.service.ts`, li
 `dispatch/silent-rider.service.ts` retire une course au livreur silencieux, mais sans doute pas
 une course qui attend la validation (à vérifier).
 
-**À faire (proposition, à valider par le porteur) :**
+**Décision du porteur (08/12, dans `DECISIONS.md`) : la remise se fait toujours avec le code
+du client, comme l'enlèvement.** On supprime la « livraison sans code » validée par le support.
 
-1. **Ne jamais laisser une validation attendre sans fin** : rappel à l'équipe (alerte dans le
-   back-office, comme `RIDER_SILENT`) au-delà d'un délai (ex. 30 min), puis, après un délai plus
-   long (ex. 24 h) sans réponse, **décision par défaut à choisir par le porteur** : remise refusée
-   (le colis repart en retour, R2 : argent rendu) ou course signalée au responsable.
-2. **Écran du livreur** : ajouter « Appeler le service client » (comme ailleurs dans l'app) et
-   dire depuis quand la demande attend.
-3. **Back-office** : vérifier que la course apparaît bien dans « à valider » et que l'équipe
-   peut **refuser** la remise (pas seulement valider) ; sinon l'ajouter.
-4. Réparer la course TR-7C3335 sur le serveur (valider ou refuser depuis le back-office une
-   fois le point 3 vérifié).
+**À faire :**
 
-**Vérifier :** tests du serveur (`test:db` : validation qui attend au-delà du délai → alerte,
-puis décision par défaut ; argent mis de côté rendu si refusée), test de l'écran du livreur et
-captures. Règle d'argent : celle de R2, rien d'autre.
+1. **App livreur** (`apps/rider/lib/features/course/delivery_screen.dart`) : retirer le lien
+   « Le client n'a pas de code » (`noCodeLink`), le mode « Livraison sans code » (`noCodeTitle`,
+   `noCodeBody`) et l'écran « Livraison déclarée » (`awaitingSupportTitle`,
+   `home_flow.dart` vers la ligne 277). À la place, si le client n'a pas le code : bouton
+   **« Renvoyer le code au client par SMS »** (le renvoi existe déjà pour la page web, PR 88 :
+   réutiliser la même route ou en ajouter une pour le livreur, avec une limite de renvois),
+   puis, en dernier recours, « Livraison impossible » (retour du colis, PR 90 / PR 94).
+   Garder l'envoi hors ligne (`pending_actions_screen.dart`) seulement avec le code.
+2. **Serveur** (`apps/api/src/rider-app/`) : rendre `deliveryCode` **obligatoire** pour la
+   remise (`rider-app.schemas.ts`, `Code4.optional()` vers la ligne 65) ; refuser une remise sans
+   code. Retirer ou garder en lecture seule la validation par le support
+   (`order-support.service.ts`, `awaitingValidation`, `SUPPORT_VALIDATION_LIMIT`) et sa liste au
+   back-office (`ops/admin-orders.service.ts` vers la ligne 185, `ops/live-map.service.ts`).
+   `docs/API.md`, `pnpm --filter @tara/api openapi`, `docs/SECURITE.md` si besoin.
+3. **Courses déjà en attente** (dont TR-7C3335) : l'équipe les règle une dernière fois dans le
+   back-office (valider ou refuser) avant la mise en ligne ; sinon prévoir qu'elles repassent
+   en « Vers le client » pour que le livreur tape le code.
+4. **Textes** : conditions et aide qui parlent de la livraison sans code (`docs/juridique/`,
+   service client) : à mettre à jour, puis relecture par l'avocat.
+
+**Vérifier :** tests du serveur (remise sans code refusée ; renvoi du code limité), tests et
+captures de l'écran de remise dans l'app livreur, `INVENTAIRE.md` (écart avec la maquette si
+elle montre « Le client n'a pas de code »). Règle d'argent : celle de R2 (rien d'autre).
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 

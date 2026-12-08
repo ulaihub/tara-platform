@@ -177,6 +177,8 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
 - Message d'échec de paiement pour solde insuffisant (toutes les apps) : « Solde Mobile Money
   insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au
   bureau Tara). » (R1).
+- **Remise au client toujours avec le code**, comme l'enlèvement : plus de « livraison sans
+  code » validée par le support (décision du 08/12 ; mise en œuvre : `LOTS_A_VENIR.md`, R3).
 
 ## Façon de travailler
 
