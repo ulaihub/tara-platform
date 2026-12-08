@@ -59,6 +59,9 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
   /// Écran d'échec (10) ouvert depuis la livraison : identifiant de la course.
   String? _failing;
 
+  /// Échec ouvert depuis « Le client refuse » : motifs de refus seulement (R3).
+  bool _refusalOnly = false;
+
   /// Refus du colis (non conforme) ouvert depuis l'enlèvement : identifiant de la course.
   String? _refusing;
 
@@ -274,14 +277,6 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
         onAction: minimize,
       );
     }
-    if (order.awaitingSupportValidation && !refusedDelivery) {
-      return StatusScreen(
-        title: l.awaitingSupportTitle,
-        body: l.awaitingSupportBody,
-        actionLabel: l.backHome,
-        onAction: minimize,
-      );
-    }
     void onFailed(ActionOutcome outcome) {
       setState(() => _failing = null);
       if (outcome == ActionOutcome.queued) _showNotice(l.actionSavedOffline);
@@ -372,7 +367,14 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
             onBack: minimize,
             onSos: sos,
             onCollect: (draft) => setState(() => _collecting = (orderId: order.id, draft: draft)),
-            onFailure: () => setState(() => _failing = order.id),
+            onFailure: () => setState(() {
+              _failing = order.id;
+              _refusalOnly = false;
+            }),
+            onRefusal: () => setState(() {
+              _failing = order.id;
+              _refusalOnly = true;
+            }),
             onDelivered: onDone,
             tourProgress: tour.length > 1
                 ? (
@@ -388,8 +390,9 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
         if (_failing == order.id)
           Positioned.fill(
             child: FailureScreen(
-              key: ValueKey('failure-${order.id}'),
+              key: ValueKey('failure-${order.id}-$_refusalOnly'),
               order: order,
+              refusalsOnly: _refusalOnly,
               onBack: () => setState(() => _failing = null),
               onDone: onFailed,
             ),

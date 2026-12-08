@@ -27,3 +27,10 @@ mouvements.
 solde, reste à payer) ; le reste se paie par Mobile Money dans l'app. Non payé à temps : le
 colis part au bureau Tara ; l'écran « Colis gardé au bureau Tara » montre l'adresse, les
 horaires, les jours restants et le paiement, puis le code de retrait.
+
+**Paiement refusé faute de solde** (PR 114, R1) : commande, recharge du portefeuille et
+paiements du suivi disent « Solde Mobile Money insuffisant. Rechargez votre compte Orange Money
+ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara). » quand le serveur renvoie
+`failureCode: INSUFFICIENT_FUNDS`, et « Paiement refusé par l'opérateur : solde insuffisant, code
+secret incorrect ou demande refusée… » pour `OPERATOR_REFUSED` (refus de Sebpay sans cause
+précise).

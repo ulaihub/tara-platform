@@ -140,6 +140,11 @@ class RiderApi {
         await _api.post('/rider/orders/$orderId/arrived', body: {'latitude': latitude, 'longitude': longitude}) as Json,
       );
 
+  /// Le client n'a pas son code (R3) : un nouveau code part par SMS au seul destinataire
+  /// (3 renvois au plus par course). Le code n'est jamais renvoyé au livreur.
+  Future<RiderOrder> resendDeliveryCode(String orderId) async =>
+      RiderOrder.fromJson(await _api.post('/rider/orders/$orderId/resend-delivery-code') as Json);
+
   /// Courses terminées (livrées, rendues, annulées), la plus récente d'abord (E9).
   Future<List<RiderOrder>> history() async => [
     for (final json in await orders(scope: 'history')) RiderOrder.fromJson(json),

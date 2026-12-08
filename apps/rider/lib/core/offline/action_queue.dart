@@ -240,9 +240,11 @@ class ActionQueue extends ChangeNotifier {
     await flush();
   }
 
-  /// Refus qui veut dire « déjà fait » : encaissement alors que tout est déjà payé.
+  /// Refus qui veut dire « déjà fait » : encaissement alors que tout est déjà payé. Arrivée
+  /// chez le client refusée (trop loin, course changée) : retirée, sans bloquer la suite ; le
+  /// livreur la signale de nouveau une fois sur place (R3).
   static bool _alreadySettled(QueuedAction action, ApiException error) =>
-      action.kind == 'collect' && error.code == 'COLLECTION_NOT_EXPECTED';
+      (action.kind == 'collect' && error.code == 'COLLECTION_NOT_EXPECTED') || action.kind == 'arrived-dropoff';
 
   void _replace(QueuedAction action) => _items = [for (final item in _items) item.id == action.id ? action : item];
 

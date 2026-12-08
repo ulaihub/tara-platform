@@ -758,6 +758,7 @@ class _BalanceCardState extends ConsumerState<_BalanceCard> {
   bool _paying = false;
   String? _paymentId;
   bool _failed = false;
+  String? _failureCode;
   String? _error;
   Timer? _poll;
 
@@ -842,6 +843,7 @@ class _BalanceCardState extends ConsumerState<_BalanceCard> {
         setState(() {
           _paymentId = null;
           _failed = true;
+          _failureCode = payment.failureCode;
         });
     }
   }
@@ -960,7 +962,7 @@ class _BalanceCardState extends ConsumerState<_BalanceCard> {
               ),
             ),
           ],
-          if (_failed) ...[const SizedBox(height: 10), ErrorLine(l.topUpFailed)],
+          if (_failed) ...[const SizedBox(height: 10), ErrorLine(paymentFailureText(l, _failureCode, l.topUpFailed))],
           if (_error != null) ...[const SizedBox(height: 10), ErrorLine(_error!)],
           const SizedBox(height: 12),
           if (_fee > 0) ...[

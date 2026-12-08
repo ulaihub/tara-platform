@@ -345,7 +345,7 @@ async function runRider(rider: LoadAccounts['riders'][number], delayMs: number):
       {
         token,
         json: {
-          ...(code ? { deliveryCode: code } : { receivedBy: 'Gardien' }),
+          deliveryCode: code ?? '0000',
           photoKey: deliveryPhoto,
           ...fixed(position),
           clientEventId: randomUUID(),

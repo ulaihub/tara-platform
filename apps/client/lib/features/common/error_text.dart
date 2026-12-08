@@ -17,6 +17,14 @@ String errorMessage(BuildContext context, Object error) {
   return l.genericError;
 }
 
+/// Paiement Mobile Money refusé (R1) : « solde insuffisant », refus de l'opérateur (solde,
+/// code secret ou demande refusée, sans savoir laquelle), sinon le message de l'écran.
+String paymentFailureText(AppLocalizations l, String? failureCode, String fallback) => switch (failureCode) {
+  'INSUFFICIENT_FUNDS' => l.paymentInsufficientFunds,
+  'OPERATOR_REFUSED' => l.paymentOperatorRefused,
+  _ => fallback,
+};
+
 /// Ligne d'erreur sous un formulaire, annoncée par le lecteur d'écran.
 class ErrorLine extends StatelessWidget {
   const ErrorLine(this.message, {super.key});

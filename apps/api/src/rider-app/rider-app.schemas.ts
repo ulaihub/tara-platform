@@ -61,10 +61,8 @@ export const PickupBody = z.object({
 export const PositionActionBody = z.object({ ...ActionContext });
 
 export const DeliverBody = z.object({
-  /** Code donné par le destinataire. Sans code, la livraison attend la validation du support. */
-  deliveryCode: Code4.optional(),
-  /** Sans code : nom de la personne qui reçoit (sa sœur, le gardien…), pour le support. */
-  receivedBy: z.string().trim().min(2).max(80).optional(),
+  /** Code donné par le destinataire : obligatoire, il n'y a pas de remise sans code (R3). */
+  deliveryCode: Code4,
   photoKey: MediaKey,
   ...ActionContext,
 });
@@ -227,8 +225,20 @@ export const RiderOrderDto = z
     failureDecisionDueAt: z.iso.datetime().nullable(),
     /** Retour non payé (OFFICE) : déposer le colis à ce bureau, pas chez l'expéditeur. */
     office: OfficeDto.nullable(),
-    /** Livraison sans code déclarée, en attente de la validation du support (E4). */
+    /**
+     * Ancienne remise sans code déclarée avant la R3, en attente de la validation du support.
+     * Plus aucune n'est créée ; l'app livreur propose la remise avec le code à la place.
+     */
     awaitingSupportValidation: z.boolean(),
+    /** Arrivée signalée chez le destinataire pour cette tentative (R3), null sinon. */
+    arrivedDropoffAt: z.iso.datetime().nullable(),
+    /**
+     * Heure à partir de laquelle « Livraison impossible » (client absent ou injoignable,
+     * adresse introuvable, autre motif) est permis : arrivée + 10 minutes (R3).
+     */
+    failureAllowedAt: z.iso.datetime().nullable(),
+    /** Renvois du code au destinataire encore possibles (3 par course, page de suivi comprise). */
+    deliveryCodeResendsLeft: z.int(),
     assignedAt: z.iso.datetime().nullable(),
     /** Arrivée signalée au point d'enlèvement : l'attente payante compte depuis là (D). */
     arrivedPickupAt: z.iso.datetime().nullable(),

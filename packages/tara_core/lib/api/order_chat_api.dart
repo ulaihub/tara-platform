@@ -40,9 +40,7 @@ class OrderChat {
   const OrderChat({required this.open, required this.messages});
   factory OrderChat.fromJson(Json json) => OrderChat(
     open: json['open']! as bool,
-    messages: [
-      for (final item in json['messages']! as List<Object?>) OrderChatMessage.fromJson(item! as Json),
-    ],
+    messages: [for (final item in json['messages']! as List<Object?>) OrderChatMessage.fromJson(item! as Json)],
   );
 
   final bool open;

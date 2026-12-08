@@ -484,6 +484,21 @@ export const PublicTrackingDto = z
     mobileMoneyFee: z.int(),
     /** Demande Mobile Money envoyée par le livreur, à valider sur le téléphone (frais compris). */
     paymentPending: z.object({ amount: z.int() }).nullable(),
+    /**
+     * Dernière demande Mobile Money refusée (30 dernières minutes), sans autre en cours :
+     * raison codée pour un message clair (R1, « solde insuffisant »).
+     */
+    paymentFailed: z
+      .object({
+        failureCode: z.enum([
+          'INSUFFICIENT_FUNDS',
+          'OPERATOR_REFUSED',
+          'DECLINED',
+          'EXPIRED',
+          'UNKNOWN',
+        ]),
+      })
+      .nullable(),
     /** Après un échec : nouvelle tentative ou retour à l'expéditeur, si c'est décidé. */
     failureDecision: FailureDecisionEnum.nullable(),
   })

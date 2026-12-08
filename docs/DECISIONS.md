@@ -173,15 +173,39 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
 - L'argent mis de côté sur le solde du livreur pour une course lui est **rendu** dès que la
   course n'est plus à lui : annulée, retirée (hors ligne trop longtemps), rendue, ou non
   terminée pour toute autre raison. Il n'est retenu que si le livreur a **officiellement
-  terminé** la course (remise au client validée). Mise en œuvre : `LOTS_A_VENIR.md`, R2.
+  terminé** la course (remise au client validée). Fait (PR 114, R2).
 - Message d'échec de paiement pour solde insuffisant (toutes les apps) : « Solde Mobile Money
   insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au
-  bureau Tara). » (R1).
+  bureau Tara). » (R1, fait PR 114). Variantes validées avec le lot : pour le livreur qui
+  encaisse, « Solde Mobile Money du client insuffisant. Il recharge son compte Orange Money ou
+  MTN MoMo, puis renvoyez la demande, ou encaissez en espèces. » ; sur la page de suivi du
+  destinataire, « … puis demandez au livreur de renvoyer la demande (ou payez en espèces). »
+- **Refus « opérateur » de Sebpay** (décision du 08/12) : Sebpay donne une seule raison pour
+  trois causes (« Refusée par l'opérateur (solde insuffisant, code incorrect ou validation
+  refusée) »). L'app ne dit donc pas « solde insuffisant » à coup sûr, mais : « Paiement refusé
+  par l'opérateur : solde insuffisant, code secret incorrect ou demande refusée. Vérifiez votre
+  solde Orange Money ou MTN MoMo et votre code, puis réessayez (ou rechargez au bureau Tara). »
+  Même adaptation que ci-dessus pour le livreur qui encaisse et pour la page de suivi.
 - **Remise au client toujours avec le code**, comme l'enlèvement : plus de « livraison sans
-  code » validée par le support (décision du 08/12 ; mise en œuvre : `LOTS_A_VENIR.md`, R3).
+  code » validée par le support (décision du 08/12 ; fait PR 114, R3).
   Si le client n'a pas le code : « Renvoyer le code par SMS » (3 fois au plus), « Appeler le
   client », puis « Livraison impossible » seulement après 10 minutes d'attente sur place ; plus
   tard, code aussi par WhatsApp.
+
+Précisions validées le 08/12 avant le lot (PR 114) :
+
+- **Échec en attente de la décision de l'expéditeur** : l'argent reste mis de côté tant
+  qu'une nouvelle tentative est possible ; il est rendu dès que l'expéditeur choisit le retour
+  ou le bureau, et remis de côté s'il choisit une nouvelle tentative.
+- **Attente de 10 minutes** seulement pour client absent, injoignable, adresse introuvable (et
+  « autre ») ; refus du colis, refus de payer et colis abîmé se déclarent tout de suite.
+- **3 renvois du code en tout par course**, partagés entre le livreur et la page de suivi.
+- **Règle d'argent corrigée** : les frais payés en espèces par l'expéditeur à l'enlèvement sont
+  pris sur le solde du livreur à l'enlèvement et ne restent plus mis de côté en plus (ils
+  étaient comptés deux fois).
+- **Anciennes déclarations « remise sans code »** (comme la course d'essai TR-7C3335) : réglées
+  par l'équipe (« Valider la remise » du back-office, gardé pour elles) ou par le livreur qui
+  saisit le code.
 
 ## Moto du livreur (décision du 08/12)
 

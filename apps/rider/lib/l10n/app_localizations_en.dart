@@ -728,25 +728,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deliveryCodeHint => 'received by SMS';
 
   @override
-  String get noCodeLink => 'The customer has no code';
-
-  @override
-  String get hasCodeLink => 'The customer has a code';
-
-  @override
-  String get noCodeTitle => 'Delivery without a code';
-
-  @override
-  String get noCodeBody =>
-      'The handover photo is required. Support calls the customer to confirm before closing the job.';
-
-  @override
-  String get receivedByLabel => 'Name of the person receiving';
-
-  @override
-  String get receivedByHint => 'E.g. their sister, the guard…';
-
-  @override
   String get photoHandover => 'Photograph the handover';
 
   @override
@@ -765,13 +746,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deliveryQueuedBody => 'No network: the delivery is sent automatically as soon as it is back.';
-
-  @override
-  String get awaitingSupportTitle => 'Delivery declared';
-
-  @override
-  String get awaitingSupportBody =>
-      'Support calls the customer to confirm the handover. You will be notified once it is validated.';
 
   @override
   String get orderDeliveredNotice => 'Job delivered. Thank you!';
@@ -2863,4 +2837,61 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get landmarkOffline => 'No network. Try again in a moment.';
+
+  @override
+  String get noCodeHelpTitle => 'The customer doesn’t have the code?';
+
+  @override
+  String get noCodeHelpBody => 'Resend it by SMS to their number, or call them. The code is never shown here.';
+
+  @override
+  String resendCodeAction(int count) {
+    return 'Resend the code by SMS ($count left)';
+  }
+
+  @override
+  String get resendCodeOneLeft => 'Resend the code by SMS (last one)';
+
+  @override
+  String get resendCodeNoneLeft => 'Code already resent 3 times: call the customer.';
+
+  @override
+  String get resendCodeSent => 'New code sent to the customer by SMS. The old one no longer works.';
+
+  @override
+  String get resendCodeNeedsNetwork => 'Can’t resend the code without network: call the customer.';
+
+  @override
+  String get callCustomerAction => 'Call the customer';
+
+  @override
+  String deliveryWaitHint(String time) {
+    return 'Customer not there? Wait on site: “Delivery impossible” will appear at $time.';
+  }
+
+  @override
+  String get deliveryWaitNotArrived =>
+      'Customer not there? Tap “I have arrived” once at their door, then wait 10 minutes.';
+
+  @override
+  String get customerRefusesLink => 'The customer refuses the parcel or to pay';
+
+  @override
+  String get paymentInsufficientFunds =>
+      'Insufficient Mobile Money balance. Top up your Orange Money or MTN MoMo account, then try again (or top up at the Tara office).';
+
+  @override
+  String get momoInsufficientFunds =>
+      'The customer’s Mobile Money balance is too low. They top up their Orange Money or MTN MoMo account, then resend the request, or collect cash.';
+
+  @override
+  String get customerRefusalTitle => 'Customer refusal';
+
+  @override
+  String get paymentOperatorRefused =>
+      'Payment refused by the operator: insufficient balance, wrong PIN or request declined. Check your Orange Money or MTN MoMo balance and PIN, then try again (or top up at the Tara office).';
+
+  @override
+  String get momoOperatorRefused =>
+      'Payment refused by the customer’s operator: insufficient balance, wrong PIN or request declined. They check their balance and PIN, then send the request again, or collect cash.';
 }

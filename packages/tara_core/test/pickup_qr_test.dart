@@ -1,5 +1,5 @@
-import 'package:tara_core/codes/pickup_qr.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tara_core/codes/pickup_qr.dart';
 
 void main() {
   test('le QR porte la référence et le code, lu seulement pour la bonne course', () {

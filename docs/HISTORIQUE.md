@@ -132,3 +132,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [111](historique/PR-111.md) | 2026-12-08 | Mémoire : R12 nouveaux véhicules (première version) |
 | [112](historique/PR-112.md) | 2026-12-08 | Mémoire : R12 voiture et utilitaire ; camion et déménagement en V2 |
 | [113](historique/PR-113.md) | 2026-12-08 | Décision : prix et pièces de la voiture et de l'utilitaire (R12) |
+| [114](historique/PR-114.md) | 2026-12-08 | Argent et courses bloquées : remise toujours avec le code, argent mis de côté rendu, « solde insuffisant » (R1 à R3) |

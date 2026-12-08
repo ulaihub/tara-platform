@@ -153,22 +153,42 @@ void main() {
       expect(result.outcome, ActionOutcome.sent);
       expect(sent.single.$1, endsWith('/deliver'));
       expect(sent.single.$2, containsPair('deliveryCode', '4821'));
-      expect(sent.single.$2.containsKey('receivedBy'), isFalse);
       expect(active.order, isNull);
     });
 
-    test('sans code : nom de la personne qui reçoit, attente de la validation du support', () async {
+    test('arrivée chez le client : envoyée une fois, l’attente de 10 min compte de là (R3)', () async {
+      final at = DateTime.utc(2026, 12, 9, 10);
+      await actions.arrivedAtDropoff(
+        order(status: 'IN_DELIVERY'),
+        at: here,
+        now: at,
+      );
+      expect(sent.single.$1, endsWith('/arrived-dropoff'));
+      expect(sent.single.$2, containsPair('occurredAt', isoUtc(at)));
+      expect(active.order?.arrivedDropoffAt, at.toLocal());
+      expect(active.order?.failureAllowedAt, at.add(const Duration(minutes: 10)).toLocal());
+      // Déjà notée : rien ne repart.
+      await actions.arrivedAtDropoff(active.order!, at: here, now: at);
+      expect(sent, hasLength(1));
+    });
+
+    test('arrivée refusée (trop loin) : retirée de la file, sans bloquer la livraison', () async {
+      server = (path, body) async {
+        if (path.endsWith('/arrived-dropoff')) {
+          throw const ApiException(code: 'NOT_AT_DROPOFF', message: 'Trop loin', status: 422);
+        }
+        return null;
+      };
+      await actions.arrivedAtDropoff(order(status: 'IN_DELIVERY'), at: here);
+      await queue.flush();
+      expect(queue.items, isEmpty);
       final result = await actions.deliver(
         order(status: 'IN_DELIVERY'),
-        receivedBy: 'Sa sœur, Brigitte',
+        code: '4821',
         photoPath: 'remise.jpg',
         at: here,
       );
       expect(result.outcome, ActionOutcome.sent);
-      expect(sent.single.$2, containsPair('receivedBy', 'Sa sœur, Brigitte'));
-      expect(sent.single.$2.containsKey('deliveryCode'), isFalse);
-      expect(active.order?.awaitingSupportValidation, isTrue);
-      expect(active.order?.status, 'IN_DELIVERY');
     });
 
     test('sans réseau : livraison gardée, la course l’indique en attendant l’envoi', () async {
@@ -184,7 +204,7 @@ void main() {
       expect(queue.items.single.kind, 'deliver');
     });
 
-    test('code faux puis passage sans code : l’action refusée est remplacée', () async {
+    test('code faux puis code corrigé : l’action refusée repart avec le bon code', () async {
       var attempts = 0;
       server = (path, body) async {
         if (attempts++ == 0) {
@@ -207,13 +227,13 @@ void main() {
 
       final fixed = await actions.deliver(
         order(status: 'IN_DELIVERY'),
-        receivedBy: 'Le gardien',
+        code: '4821',
         photoPath: 'remise.jpg',
         at: here,
         retryActionId: refused.actionId,
       );
       expect(fixed.outcome, ActionOutcome.sent);
-      expect(sent.single.$2.containsKey('deliveryCode'), isFalse);
+      expect(sent.single.$2, containsPair('deliveryCode', '4821'));
       // La photo de remise, gardée, n'est pas renvoyée : elle était déjà sur le serveur.
       expect(uploads, ['remise.jpg']);
       expect(sent.single.$2, containsPair('photoKey', 'proofs/remise.jpg'));

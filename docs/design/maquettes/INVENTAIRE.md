@@ -109,6 +109,17 @@ Décisions à garder (prises par l'utilisateur, différentes des maquettes) :
     liée en carte, champs à libellé dans la case. Pas de lien « Mes demandes » sous le bouton
     d'envoi (le retour y mène) ; pas d'étiquette « AIDE » au-dessus du titre chez le livreur.
 
+- Livreur, remise toujours avec le code (PR 114, R3) : écran de livraison sur place
+  (`09_livraison`, `09_client_sans_code` remplace `09_livraison_sans_code`). Écarts voulus :
+  la maquette n'a pas de mode « remise sans code » ni de carte d'aide ; ajoutés sans maquette,
+  dans le style des cartes en verre : carte « Le client n'a pas le code ? » (« Renvoyer le code
+  par SMS (n restants) », « Appeler le client », message du renvoi), lien « Le client refuse le
+  colis ou de payer » (ouvre l'écran d'échec avec les seuls refus), et « Livraison impossible »
+  remplacé, pendant les 10 premières minutes sur place, par l'heure à laquelle il apparaîtra.
+  Écran en route (`09_en_route`) : plus de « Livraison impossible ». Messages « solde
+  insuffisant » (R1) en ligne d'erreur, sans capture nouvelle (Recharger, encaissement, apps
+  expéditeur et page de suivi).
+
 ## Reste à comparer
 - Expéditeur : tous les écrans du premier passage sont refaits ou comparés (voir ci-dessus).
 

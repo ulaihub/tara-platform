@@ -1,6 +1,6 @@
 # Conditions des livreurs partenaires de Tara
 
-Version 2026-11.12 · Rédigé au regard du droit camerounais et du droit OHADA (sources et points
+Version 2026-12.1 · Rédigé au regard du droit camerounais et du droit OHADA (sources et points
 à faire confirmer par un avocat : `docs/juridique/README.md`). Les informations marquées
 **[À COMPLÉTER]** sont à renseigner avant la publication.
 
@@ -52,8 +52,11 @@ remplacer sur votre téléphone. Ne le donnez à personne : Tara ne vous le dema
   l'application avec une photo, **avant** de saisir le code d'enlèvement : la course est
   annulée et votre déplacement vous est payé. Un refus sans raison valable est signalé à
   l'équipe.
-- Vous remettez le colis contre le **code de livraison** que le destinataire a reçu par SMS, et
-  vous photographiez la remise.
+- Vous remettez le colis **toujours** contre le **code de livraison** que le destinataire a
+  reçu par SMS, et vous photographiez la remise. **Sans le code, pas de remise.** Le code n'est
+  jamais affiché dans l'application. Si le destinataire ne l'a pas, renvoyez-le par SMS depuis
+  l'application (**3 renvois au plus** par course, en comptant ceux demandés par le
+  destinataire ; le nouveau code remplace l'ancien) ou appelez-le depuis l'application.
 - **Colis abîmé** : si le destinataire refuse un colis abîmé, choisissez « Colis abîmé,
   refusé » dans « Livraison impossible », photographiez le dommage et ramenez le colis comme un
   retour. L'équipe Tara ouvre une réclamation pour l'expéditeur.
@@ -101,6 +104,12 @@ remplacer sur votre téléphone. Ne le donnez à personne : Tara ne vous le dema
   **vous gardez les espèces** et le même montant est pris sur votre solde.
   L'argent à encaisser pour une course est mis de côté sur votre solde dès que vous
   l'acceptez : votre solde ne peut jamais devenir négatif, et vous ne devez jamais rien à Tara.
+  Cet argent n'est pris que si le colis est **remis avec le code**. Il vous est **rendu** dès
+  que la course se termine sans remise (course annulée ou retirée, colis rendu à l'expéditeur,
+  gardé au bureau Tara ou non réclamé) et dès que l'expéditeur choisit le retour ou le dépôt au
+  bureau après un échec. S'il choisit une nouvelle tentative, l'argent reste ou est de nouveau
+  mis de côté. Les frais de livraison que l'expéditeur vous a payés en espèces à l'enlèvement
+  sont pris sur votre solde à ce moment-là et ne restent pas mis de côté en plus.
 - Vous pouvez retirer la partie disponible de votre solde sur votre numéro Mobile Money
   (bouton « Retirer », écran Activité), à partir du **minimum d'envoi** de notre prestataire de
   paiement (affiché dans l'application ; 30 000 FCFA aujourd'hui). En dessous, votre solde reste
@@ -124,7 +133,10 @@ remplacer sur votre téléphone. Ne le donnez à personne : Tara ne vous le dema
 
 Avant de déclarer un échec (destinataire absent, injoignable ou adresse introuvable), appelez le
 destinataire au moins **deux fois, à cinq minutes d'écart au moins**, depuis l'application, et
-photographiez le lieu. L'expéditeur choisit ensuite la nouvelle tentative ou le retour ; vous
+photographiez le lieu. Dans ces cas, « Livraison impossible » n'apparaît qu'après **10 minutes
+d'attente sur place**, comptées depuis votre arrivée près de l'adresse (« Je suis arrivé », à
+300 mètres au plus). Un refus du colis, un refus de payer ou un colis abîmé se déclarent tout de
+suite. L'expéditeur choisit ensuite la nouvelle tentative ou le retour ; vous
 suivez son choix. Un échec déclaré sans ces appels ou loin de l'adresse est signalé à l'équipe.
 
 ## 7. Votre sécurité

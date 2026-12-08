@@ -410,6 +410,7 @@ class _NewOrderFlowState extends ConsumerState<NewOrderFlow> {
         amount: placed.total,
         phone: _draft.payerPhone,
         failed: payment != null && payment.status != 'PENDING' || (payment == null && _payError != null),
+        failureCode: payment?.failureCode,
         busy: _paying,
         error: _payError,
         onRetry: () => unawaited(_requestPayment()),

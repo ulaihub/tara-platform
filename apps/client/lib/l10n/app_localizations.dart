@@ -6115,6 +6115,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{amount} encaissés'**
   String walletWeekCollected(String amount);
+
+  /// No description provided for @paymentInsufficientFunds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde Mobile Money insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara).'**
+  String get paymentInsufficientFunds;
+
+  /// No description provided for @paymentOperatorRefused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect ou demande refusée. Vérifiez votre solde Orange Money ou MTN MoMo et votre code, puis réessayez (ou rechargez au bureau Tara).'**
+  String get paymentOperatorRefused;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -7625,6 +7625,110 @@
         ]
       }
     },
+    "/v1/rider/orders/{id}/arrived-dropoff": {
+      "post": {
+        "operationId": "RiderApp_arrivedDropoff",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "latitude": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "longitude": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  "occurredAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "clientEventId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{8,100}$"
+                  }
+                },
+                "required": [
+                  "latitude",
+                  "longitude"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiderOrder"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Livreur"
+        ]
+      }
+    },
+    "/v1/rider/orders/{id}/resend-delivery-code": {
+      "post": {
+        "operationId": "RiderApp_resendDeliveryCode",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RiderOrder"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Livreur"
+        ]
+      }
+    },
     "/v1/rider/orders/{id}/sender-absent": {
       "post": {
         "operationId": "RiderApp_senderAbsent",
@@ -7991,11 +8095,6 @@
                     "type": "string",
                     "pattern": "^\\d{4}$"
                   },
-                  "receivedBy": {
-                    "type": "string",
-                    "minLength": 2,
-                    "maxLength": 80
-                  },
                   "photoKey": {
                     "type": "string",
                     "minLength": 1,
@@ -8021,6 +8120,7 @@
                   }
                 },
                 "required": [
+                  "deliveryCode",
                   "photoKey",
                   "latitude",
                   "longitude"
@@ -13488,6 +13588,14 @@
               "total"
             ],
             "additionalProperties": false
+          },
+          "lastFailureCode": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentFailureCode"
+              }
+            ]
           }
         },
         "required": [
@@ -13495,7 +13603,8 @@
           "mobileMoneyFee",
           "reason",
           "complete",
-          "payment"
+          "payment",
+          "lastFailureCode"
         ],
         "additionalProperties": false
       },
@@ -14405,6 +14514,10 @@
                   "SENDER_ABSENT_TOO_EARLY",
                   "SENDER_CALLS_REQUIRED",
                   "ARRIVAL_NOT_EXPECTED",
+                  "NOT_AT_DROPOFF",
+                  "DROPOFF_ARRIVAL_NOT_EXPECTED",
+                  "ARRIVAL_AT_DROPOFF_REQUIRED",
+                  "DELIVERY_WAIT_REQUIRED",
                   "CONVERSATION_CLOSED"
                 ]
               },
@@ -17092,6 +17205,14 @@
             "nullable": true,
             "type": "string"
           },
+          "failureCode": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentFailureCode"
+              }
+            ]
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
@@ -17112,10 +17233,21 @@
           "orderId",
           "batchId",
           "failureReason",
+          "failureCode",
           "createdAt",
           "confirmedAt"
         ],
         "additionalProperties": false
+      },
+      "PaymentFailureCode": {
+        "type": "string",
+        "enum": [
+          "INSUFFICIENT_FUNDS",
+          "OPERATOR_REFUSED",
+          "DECLINED",
+          "EXPIRED",
+          "UNKNOWN"
+        ]
       },
       "PaymentMethod": {
         "type": "string",
@@ -17987,6 +18119,26 @@
             ],
             "additionalProperties": false
           },
+          "paymentFailed": {
+            "nullable": true,
+            "type": "object",
+            "properties": {
+              "failureCode": {
+                "type": "string",
+                "enum": [
+                  "INSUFFICIENT_FUNDS",
+                  "OPERATOR_REFUSED",
+                  "DECLINED",
+                  "EXPIRED",
+                  "UNKNOWN"
+                ]
+              }
+            },
+            "required": [
+              "failureCode"
+            ],
+            "additionalProperties": false
+          },
           "failureDecision": {
             "nullable": true,
             "allOf": [
@@ -18015,6 +18167,7 @@
           "due",
           "mobileMoneyFee",
           "paymentPending",
+          "paymentFailed",
           "failureDecision"
         ],
         "additionalProperties": false
@@ -18756,6 +18909,19 @@
           "awaitingSupportValidation": {
             "type": "boolean"
           },
+          "arrivedDropoffAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "failureAllowedAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "deliveryCodeResendsLeft": {
+            "type": "integer"
+          },
           "assignedAt": {
             "nullable": true,
             "type": "string",
@@ -18850,6 +19016,9 @@
           "failureDecisionDueAt",
           "office",
           "awaitingSupportValidation",
+          "arrivedDropoffAt",
+          "failureAllowedAt",
+          "deliveryCodeResendsLeft",
           "assignedAt",
           "arrivedPickupAt",
           "tourId",

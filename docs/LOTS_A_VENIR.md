@@ -24,6 +24,22 @@ Déroulé commun à chaque lot :
 
 - Mises à jour de paquets (Dependabot, PR 100 à 102) : reprises dans la PR 108 ; méthode pour
   les prochaines vagues ci-dessous.
+- **R1, R2, R3 « Argent et courses bloquées »** (PR 114) : remise toujours avec le code (renvoi
+  par SMS 3 fois au plus, « Livraison impossible » après 10 min sur place pour absent,
+  injoignable, adresse introuvable), argent mis de côté rendu dès que la course finit sans
+  remise, message « solde insuffisant » partout. Bon à savoir pour la suite :
+  - la raison d'un paiement refusé est rangée dans `payments.failure_code` (`INSUFFICIENT_FUNDS`,
+    `OPERATOR_REFUSED`, `DECLINED`, `EXPIRED`, `UNKNOWN`) ; pour Sebpay, elle est déduite du
+    texte renvoyé (`failureCodeOf`, `payments.service.ts`). Texte vu sur le tableau de bord
+    Sebpay : « Refusée par l'opérateur (solde insuffisant, code incorrect ou validation
+    refusée) » → `OPERATOR_REFUSED`. **À vérifier au prochain refus réel** : le journal du
+    serveur (`Sebpay … Opération refusée : raison … ; champs reçus : …`) dit dans quel champ
+    Sebpay envoie cette raison ; si la raison est « absente », ajouter ce champ à `reasonOf`
+    (`sebpay.provider.ts`) ;
+  - l'argent mis de côté suit les étapes dans `rider-balance.service.ts` (`onTransition`,
+    `onFailureDecision`) ; une migration a réparé une seule fois les montants restés bloqués ;
+  - plus tard, une fois WhatsApp branché : envoyer aussi le code de livraison par WhatsApp
+    (repli SMS comme pour le code de connexion, PR 78).
 
 ### Mises à jour de paquets (à refaire à chaque vague de Dependabot)
 
@@ -140,144 +156,6 @@ Utile pour les lots suivants (appris à la PR 103) :
 
 Remarques notées une par une pendant ses essais des apps installées par `tara apk`.
 
-### R1 · Dire clairement « solde Mobile Money insuffisant » quand un paiement échoue pour ça
-
-**Constat** (app livreur, écran Recharger, recharge de 20 000 F) : le paiement a échoué parce
-que le compte Mobile Money du livreur n'avait pas assez d'argent, mais l'app affiche seulement
-« Paiement non abouti. Réessayez ou rechargez au bureau Tara. » (`topUpFailed`). Le porteur veut,
-**dans toutes les apps**, un message clair quand la cause est un solde insuffisant.
-
-**Où :**
-
-- Serveur : `apps/api/src/payments/` . À l'échec, `payments.service.ts` (`applyStatus`) garde
-  `failureReason` en texte libre (« Refusé par le payeur » par défaut, « Délai de validation
-  dépassé », ou le texte d'une erreur). La notification de Sebpay (`sebpay.provider.ts`,
-  `parseWebhook`) ne porte que le statut ; la relecture de la transaction (`confirmEvent`, GET
-  `/collections/{id}`) peut porter une raison : **vérifier dans la documentation Sebpay** quel
-  champ (et quels codes) dit « solde insuffisant » pour Orange Money et MTN MoMo. Le faux
-  prestataire (`payment.provider.ts`, `decliningPhones`) écrit déjà « Solde insuffisant ».
-- Ajouter une **raison codée** stable (ex. `INSUFFICIENT_FUNDS`, `DECLINED`, `EXPIRED`,
-  `UNKNOWN`) au paiement (colonne Prisma + migration), remplie depuis Sebpay, et l'envoyer
-  aux apps là où elles lisent le statut d'un paiement (recharge et dépôt du livreur,
-  `momoFailed` à l'encaissement, paiement de l'expéditeur `trackPayFailed`, portefeuille de
-  l'expéditeur ; page web de suivi si elle affiche un échec de paiement). `docs/API.md` et
-  `pnpm --filter @tara/api openapi`.
-- Apps : textes `topUpFailed`, `depositFailed`, `momoFailed` (`apps/rider/lib/l10n/app_fr.arb`),
-  `trackPayFailed` et autres échecs de paiement (`apps/client/lib/l10n/app_fr.arb`) : un texte
-  par raison, ajoutés avec `tools/arb_ins.py` puis `flutter gen-l10n`.
-  Texte **validé par le porteur (08/12)** : « Solde Mobile Money insuffisant. Rechargez votre
-  compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara). »
-- Garder le message actuel quand la raison est inconnue.
-
-**Vérifier :** tests du serveur (faux prestataire qui refuse pour solde insuffisant → raison
-`INSUFFICIENT_FUNDS` dans la réponse), test de chaque écran d'échec dans les deux apps, captures.
-**Aucune règle d'argent ne change** (seul le message change).
-
-### R2 · Solde du livreur bloqué « mis de côté » sans course en cours
-
-**Constat** (app livreur, onglet Gains) : le livreur a rechargé 1 000 F. L'app affiche « Solde
-disponible 0 F » et « 1 000 F mis de côté pour vos courses en cours », alors qu'il n'a aucune
-course en cours (dernière course : Babylone → Akwa, 23/11, annulée).
-
-**Comment ça marche :** `apps/api/src/finance/rider-balance.service.ts`. Quand une course est
-attribuée (`ASSIGNED`), l'argent à encaisser est mis de côté (table `rider_balance_holds`) ;
-il est rendu (`releasedAt`) quand la course passe à `DELIVERED`, `RETURNED`, `CANCELLED`, ou
-revient à `SEARCHING_RIDER` depuis `ASSIGNED`. Disponible = solde − mis de côté − anciennes
-espèces dues.
-
-**Pistes, à vérifier dans cet ordre :**
-
-1. **Regarder la base du serveur** (le porteur lance, données réelles, ne rien copier dans le
-   dépôt) : `docker compose --project-directory /opt/tara/src/infra/production --env-file
-   /opt/tara/compose.env -f /opt/tara/src/infra/production/docker-compose.yml exec -T postgres
-   psql -U tara -d tara -c "select h.created_at, h.amount, o.reference, o.status from
-   rider_balance_holds h join orders o on o.id = h.order_id where h.released_at is null"`.
-   Cela dit
-   quelle course garde l'argent et dans quel état elle est restée.
-2. **États qui ne rendent pas l'argent** : `HELD_AT_OFFICE` et `UNCLAIMED` (colis gardé au
-   bureau, PR 94), `DELIVERY_FAILED`, et le retour à `SEARCHING_RIDER` depuis `PICKED_UP` ou
-   `IN_DELIVERY` (seul le retour depuis `ASSIGNED` rend l'argent). Une course restée dans un de
-   ces états garde l'argent pour toujours.
-3. **Course annulée par une autre voie** (back-office, annulation automatique, expiration) qui
-   ne passerait pas par les « hooks » de transition (`TransitionHookContext`) : chercher les
-   `order.update`/`updateMany` qui changent `status` sans passer par la machine d'états.
-4. **Course de test « coincée »** dans un état en cours (`ASSIGNED`, `PICKED_UP`…) jamais
-   terminée : l'app ne la montre peut-être pas dans « Dernières courses ».
-
-**À faire :** écrire d'abord un test de base (`apps/api/test/*.db-spec.ts`) qui reproduit le
-cas trouvé, puis corriger la remise à disposition. Prévoir aussi une **réparation** des
-montants déjà bloqués (script ou migration qui rend l'argent des courses terminées) et, dans le
-back-office, peut-être un moyen pour l'équipe de voir l'argent mis de côté d'un livreur.
-
-**Règle du porteur (08/12, dans `DECISIONS.md`) :** l'argent mis de côté est **rendu au
-livreur** dès que la course n'est plus à lui : annulée, retirée parce qu'il est resté hors
-ligne trop longtemps, rendue, ou non terminée pour toute autre raison. Il n'est retenu que si
-le livreur a **officiellement terminé** la course (remise au client validée). Appliquer cette
-règle à tous les états de la piste 2. Cas à trancher avec lui au moment du code : colis déjà
-pris en main (`PICKED_UP`, `IN_DELIVERY`) puis retiré au livreur ; colis gardé au bureau.
-
-**Lien probable avec R3 :** la course TR-7C3335, restée « livraison déclarée » sans validation
-depuis plusieurs jours, est sans doute celle qui garde les 1 000 F.
-
-**Vérifier :** `test:db` (nouveau test), puis sur le serveur le solde de ce livreur redevient
-1 000 F disponibles.
-
-### R3 · Course « Livraison déclarée » restée bloquée des jours, sans issue pour le livreur
-
-**Constat** (app livreur, accueil) : « Course TR-7C3335 en cours · Vers le client » avec
-« Reprendre ». Le livreur était resté hors ligne plusieurs jours ; la course n'a jamais été
-officiellement terminée. « Reprendre » ouvre l'écran « Livraison déclarée · Le support appelle
-le client pour confirmer la remise. Vous serez prévenu dès la validation. » avec seulement
-« Retour à l'accueil ». Le livreur est coincé : ni validée, ni refusée, ni retirée.
-
-**Comment ça marche :** quand le livreur déclare la remise sans le code du client, une preuve
-`DeliveryProof` (`kind: DELIVERY`, `codeVerified: false`, `supportValidatorId: null`) attend
-l'équipe ; la course reste `IN_DELIVERY` (`awaitingSupportValidation` dans
-`rider-orders.service.ts`, écran dans `apps/rider/lib/features/home/home_flow.dart` vers la
-ligne 277). L'équipe valide dans le back-office (`order-support.service.ts`, liste filtrée dans
-`ops/admin-orders.service.ts` vers la ligne 185, carte `ops/live-map.service.ts`).
-`dispatch/silent-rider.service.ts` retire une course au livreur silencieux, mais sans doute pas
-une course qui attend la validation (à vérifier).
-
-**Décision du porteur (08/12, dans `DECISIONS.md`) : la remise se fait toujours avec le code
-du client, comme l'enlèvement.** On supprime la « livraison sans code » validée par le support.
-
-**À faire :**
-
-1. **App livreur** (`apps/rider/lib/features/course/delivery_screen.dart`) : retirer le lien
-   « Le client n'a pas de code » (`noCodeLink`), le mode « Livraison sans code » (`noCodeTitle`,
-   `noCodeBody`) et l'écran « Livraison déclarée » (`awaitingSupportTitle`,
-   `home_flow.dart` vers la ligne 277). À la place, si le client n'a pas le code : bouton
-   **« Renvoyer le code au client par SMS »** (le renvoi existe déjà pour la page web, PR 88 :
-   réutiliser la même route ou en ajouter une pour le livreur, 3 renvois au plus),
-   puis, en dernier recours, « Livraison impossible » (retour du colis, PR 90 / PR 94).
-   Garder l'envoi hors ligne (`pending_actions_screen.dart`) seulement avec le code.
-2. **Serveur** (`apps/api/src/rider-app/`) : rendre `deliveryCode` **obligatoire** pour la
-   remise (`rider-app.schemas.ts`, `Code4.optional()` vers la ligne 65) ; refuser une remise sans
-   code. Retirer ou garder en lecture seule la validation par le support
-   (`order-support.service.ts`, `awaitingValidation`, `SUPPORT_VALIDATION_LIMIT`) et sa liste au
-   back-office (`ops/admin-orders.service.ts` vers la ligne 185, `ops/live-map.service.ts`).
-   `docs/API.md`, `pnpm --filter @tara/api openapi`, `docs/SECURITE.md` si besoin.
-3. **Courses déjà en attente** (dont TR-7C3335) : l'équipe les règle une dernière fois dans le
-   back-office (valider ou refuser) avant la mise en ligne ; sinon prévoir qu'elles repassent
-   en « Vers le client » pour que le livreur tape le code.
-4. **Textes** : conditions et aide qui parlent de la livraison sans code (`docs/juridique/`,
-   service client) : à mettre à jour, puis relecture par l'avocat.
-
-**Précisions validées par le porteur (08/12) :**
-
-- « Renvoyer le code par SMS » : **3 renvois au plus par course** (compter côté serveur).
-- « Appeler le client » sur le même écran (appel normal du téléphone).
-- « Livraison impossible » : visible seulement **après 10 minutes d'attente sur place**
-  (compter depuis l'arrivée chez le client, position GPS proche du point de livraison) ; retour
-  du colis selon les règles existantes, argent mis de côté rendu (R2).
-- Plus tard, une fois WhatsApp branché : envoyer aussi le code par WhatsApp (repli SMS déjà
-  prévu pour le code de connexion, PR 78).
-
-**Vérifier :** tests du serveur (remise sans code refusée ; renvoi du code limité), tests et
-captures de l'écran de remise dans l'app livreur, `INVENTAIRE.md` (écart avec la maquette si
-elle montre « Le client n'a pas de code »). Règle d'argent : celle de R2 (rien d'autre).
-
 ### R4 · Écrans de l'app livreur pas encore retouchés (à vérifier un par un)
 
 **Constat** : le porteur trouve que plusieurs écrans de l'app livreur n'ont pas le style de la
@@ -345,7 +223,7 @@ ligne 454).
 3. Le test des captures (PR 99) ouvre la feuille avec `find.byType(Navigator).first` : vérifier
    qu'un test **touche vraiment** les ronds de l'écran Portefeuille d'un compte boutique et
    attend la feuille ; sinon en écrire un qui échoue d'abord.
-4. Vérifier aussi dans l'app livreur que « Recharger » ouvre bien son écran (R1 : il s'ouvre).
+4. Vérifier aussi dans l'app livreur que « Recharger » ouvre bien son écran (il s'ouvre).
 
 **Vérifier :** test d'écran qui touche « Recharger » puis « Retirer » (compte boutique et
 compte simple, solde masqué et visible) et voit la feuille ; essai sur un vrai téléphone après

@@ -150,7 +150,8 @@ export default async function OrderPage({
             Le livreur a déclaré la remise le {dateTime(declared.at)}
             {declared.receivedBy ? `, colis reçu par ${declared.receivedBy}` : ''}. Appelez le
             destinataire ({displayPhone(order.recipient.phone)}) : s’il confirme, validez. La
-            commande passe alors en « Livrée ».
+            commande passe alors en « Livrée ». Déclaration ancienne : la remise se fait maintenant
+            toujours avec le code, que le livreur peut aussi saisir.
           </p>
           <div className="mt-3">
             <ValidateDeliveryForm orderId={order.id} />

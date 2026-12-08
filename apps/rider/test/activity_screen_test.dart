@@ -111,6 +111,45 @@ void main() {
     expect(find.byType(DepositScreen), findsNothing);
   });
 
+  testWidgets('recharger refusé, solde insuffisant : message clair (R1)', (tester) async {
+    final api = activityApi()
+      ..paymentStatuses = ['PENDING', 'FAILED']
+      ..paymentFailureCode = 'INSUFFICIENT_FUNDS';
+    await pumpVariant(tester, Variant.matrix.first, activity(api, shown: true));
+    await settle(tester);
+    await tapText(tester, 'Recharger');
+    await tapText(tester, '20\u00a0000');
+    await tapText(tester, 'Envoyer la demande');
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(
+      find.text(
+        'Solde Mobile Money insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis réessayez '
+        '(ou rechargez au bureau Tara).',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('recharger refusé par l’opérateur (texte de Sebpay) : les trois causes dites (R1)', (tester) async {
+    final api = activityApi()
+      ..paymentStatuses = ['PENDING', 'FAILED']
+      ..paymentFailureCode = 'OPERATOR_REFUSED';
+    await pumpVariant(tester, Variant.matrix.first, activity(api, shown: true));
+    await settle(tester);
+    await tapText(tester, 'Recharger');
+    await tapText(tester, '20\u00a0000');
+    await tapText(tester, 'Envoyer la demande');
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(
+      find.textContaining('Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('recharger : la règle de retrait est dite avant de payer', (tester) async {
     final api = activityApi()
       ..wallet0 = const RiderWallet(

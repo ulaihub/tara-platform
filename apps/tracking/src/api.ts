@@ -22,6 +22,10 @@ export interface PublicTracking {
   /** Frais ajoutés si le destinataire paie par Mobile Money. */
   mobileMoneyFee: number;
   paymentPending: { amount: number } | null;
+  /** Dernière demande Mobile Money refusée (30 min), avec sa raison codée (R1). */
+  paymentFailed: {
+    failureCode: 'INSUFFICIENT_FUNDS' | 'OPERATOR_REFUSED' | 'DECLINED' | 'EXPIRED' | 'UNKNOWN';
+  } | null;
   failureDecision: 'RETRY' | 'RETURN' | 'OFFICE' | null;
   /** Code de livraison (jamais montré) : numéro masqué, dernier envoi, renvois possibles. */
   deliveryCode: { phone: string; sentAt: string; resendsLeft: number } | null;
@@ -64,6 +68,7 @@ export const PUBLIC_TRACKING_FIELDS: (keyof PublicTracking)[] = [
   'due',
   'mobileMoneyFee',
   'paymentPending',
+  'paymentFailed',
   'failureDecision',
   'deliveryCode',
   'map',

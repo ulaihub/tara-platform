@@ -730,25 +730,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get deliveryCodeHint => 'reçu par SMS';
 
   @override
-  String get noCodeLink => 'Le client n’a pas de code';
-
-  @override
-  String get hasCodeLink => 'Le client a un code';
-
-  @override
-  String get noCodeTitle => 'Livraison sans code';
-
-  @override
-  String get noCodeBody =>
-      'La photo de remise est obligatoire. Le support appelle le client pour confirmer avant de clôturer la course.';
-
-  @override
-  String get receivedByLabel => 'Nom de la personne qui reçoit';
-
-  @override
-  String get receivedByHint => 'Ex. sa sœur, le gardien…';
-
-  @override
   String get photoHandover => 'Photographier la remise';
 
   @override
@@ -767,13 +748,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get deliveryQueuedBody => 'Pas de réseau : la livraison part automatiquement dès son retour.';
-
-  @override
-  String get awaitingSupportTitle => 'Livraison déclarée';
-
-  @override
-  String get awaitingSupportBody =>
-      'Le support appelle le client pour confirmer la remise. Vous serez prévenu dès la validation.';
 
   @override
   String get orderDeliveredNotice => 'Course livrée. Merci !';
@@ -2886,4 +2860,61 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get landmarkOffline => 'Pas de réseau. Réessayez dans un instant.';
+
+  @override
+  String get noCodeHelpTitle => 'Le client n’a pas le code ?';
+
+  @override
+  String get noCodeHelpBody => 'Renvoyez-le par SMS à son numéro, ou appelez-le. Le code n’est jamais affiché ici.';
+
+  @override
+  String resendCodeAction(int count) {
+    return 'Renvoyer le code par SMS ($count restants)';
+  }
+
+  @override
+  String get resendCodeOneLeft => 'Renvoyer le code par SMS (dernier envoi)';
+
+  @override
+  String get resendCodeNoneLeft => 'Code déjà renvoyé 3 fois : appelez le client.';
+
+  @override
+  String get resendCodeSent => 'Nouveau code envoyé par SMS au client. L’ancien ne marche plus.';
+
+  @override
+  String get resendCodeNeedsNetwork => 'Renvoi du code impossible sans réseau : appelez le client.';
+
+  @override
+  String get callCustomerAction => 'Appeler le client';
+
+  @override
+  String deliveryWaitHint(String time) {
+    return 'Client absent ? Attendez-le sur place : « Livraison impossible » apparaîtra à $time.';
+  }
+
+  @override
+  String get deliveryWaitNotArrived =>
+      'Client absent ? Signalez « Je suis arrivé » une fois devant chez lui, puis attendez 10 minutes.';
+
+  @override
+  String get customerRefusesLink => 'Le client refuse le colis ou de payer';
+
+  @override
+  String get paymentInsufficientFunds =>
+      'Solde Mobile Money insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara).';
+
+  @override
+  String get momoInsufficientFunds =>
+      'Solde Mobile Money du client insuffisant. Il recharge son compte Orange Money ou MTN MoMo, puis renvoyez la demande, ou encaissez en espèces.';
+
+  @override
+  String get customerRefusalTitle => 'Refus du client';
+
+  @override
+  String get paymentOperatorRefused =>
+      'Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect ou demande refusée. Vérifiez votre solde Orange Money ou MTN MoMo et votre code, puis réessayez (ou rechargez au bureau Tara).';
+
+  @override
+  String get momoOperatorRefused =>
+      'Paiement refusé par l’opérateur du client : solde insuffisant, code secret incorrect ou demande refusée. Il vérifie son solde et son code, puis renvoyez la demande, ou encaissez en espèces.';
 }

@@ -68,6 +68,7 @@ export function tracking(status: OrderStatus, patch: Partial<PublicTracking> = {
     due: { fee: 1500, cod: 12500, total: 14000 },
     mobileMoneyFee: 0,
     paymentPending: null,
+    paymentFailed: null,
     failureDecision: null,
     deliveryCode: ['PICKED_UP', 'IN_DELIVERY'].includes(status)
       ? { phone: '+237 6•• •• 22 33', sentAt: at('09:12'), resendsLeft: 3 }

@@ -9,7 +9,8 @@ import type { z } from 'zod';
 import { AppError } from '../common/errors/app-error.js';
 import { PresenceService } from '../dispatch/presence.service.js';
 import { OrderFinanceService } from '../finance/order-finance.service.js';
-import type { OrderStatus } from '../generated/prisma/enums.js';
+import type { Order } from '../generated/prisma/client.js';
+import type { OrderStatus, PaymentFailureCode } from '../generated/prisma/enums.js';
 import type { PublicTrackingDto } from '../orders/orders.schemas.js';
 import { shortName } from '../orders/orders.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -63,6 +64,15 @@ export class PublicTrackingService {
   async resendDeliveryCode(token: string, now = new Date()): Promise<void> {
     const order = await this.prisma.order.findUnique({ where: { trackingToken: token } });
     if (!order) throw AppError.notFound('ORDER_NOT_FOUND');
+    await this.resendCode(order, now);
+  }
+
+  /**
+   * Renvoi du code de livraison, demandé par le destinataire (page de suivi) ou par le
+   * livreur devant sa porte (R3) : 3 renvois au plus par course, tous demandeurs confondus,
+   * 2 minutes au moins entre deux. Le code n'est jamais montré : il part par SMS seulement.
+   */
+  async resendCode(order: Order, now = new Date()): Promise<{ resendsLeft: number }> {
     if (!codeActive(order) || !order.pickedUpAt)
       throw AppError.conflict('DELIVERY_CODE_NOT_ACTIVE');
     if (order.deliveryCodeResends >= DELIVERY_CODE_RESENDS) {
@@ -91,6 +101,22 @@ export class PublicTrackingService {
       params: { reference: order.reference, url: trackingUrl(this.env, order.trackingToken) },
       secretParams: { code },
     });
+    return { resendsLeft: DELIVERY_CODE_RESENDS - order.deliveryCodeResends - 1 };
+  }
+
+  /** Dernière demande de paiement à la porte refusée depuis peu (R1), null sinon. */
+  private async lastFailure(
+    orderId: string,
+    now: Date,
+  ): Promise<{ failureCode: PaymentFailureCode } | null> {
+    const last = await this.prisma.payment.findFirst({
+      where: { orderId, purpose: { in: ['COD', 'DELIVERY_FEE'] } },
+      orderBy: { createdAt: 'desc' },
+      select: { status: true, failureCode: true, updatedAt: true },
+    });
+    if (last?.status !== 'FAILED') return null;
+    if (now.getTime() - last.updatedAt.getTime() > 30 * 60_000) return null;
+    return { failureCode: last.failureCode ?? 'UNKNOWN' };
   }
 
   async view(token: string, now = new Date()): Promise<z.output<typeof PublicTrackingDto>> {
@@ -186,6 +212,7 @@ export class PublicTrackingService {
       due: settled ? { fee: 0, cod: 0, total: 0 } : collection.due,
       mobileMoneyFee: settled ? 0 : collection.mobileMoneyFee,
       paymentPending: !settled && collection.payment ? { amount: collection.payment.total } : null,
+      paymentFailed: settled || collection.payment ? null : await this.lastFailure(order.id, now),
       failureDecision: order.status === 'DELIVERY_FAILED' ? order.failureDecision : null,
     };
   }

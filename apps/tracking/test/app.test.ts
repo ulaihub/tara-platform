@@ -128,6 +128,38 @@ describe('page de suivi du destinataire (F2)', () => {
     );
   });
 
+  it('demande Mobile Money refusée, solde insuffisant : la page le dit clairement (R1)', async () => {
+    const { app } = setup(
+      new FakeApi(
+        tracking('IN_DELIVERY', { paymentFailed: { failureCode: 'INSUFFICIENT_FUNDS' } }),
+      ),
+    );
+    const { html } = await page(app);
+    expect(text(html)).toContain(
+      'Solde Mobile Money insuffisant. Rechargez votre compte Orange Money ou MTN MoMo',
+    );
+    expect(text(html)).not.toContain('est arrivée sur votre téléphone');
+  });
+
+  it('demande Mobile Money refusée par l’opérateur : les trois causes dites (R1)', async () => {
+    const { app } = setup(
+      new FakeApi(tracking('IN_DELIVERY', { paymentFailed: { failureCode: 'OPERATOR_REFUSED' } })),
+    );
+    const { html } = await page(app);
+    expect(text(html)).toContain(
+      'Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect ou demande refusée.',
+    );
+  });
+
+  it('demande Mobile Money refusée pour une autre raison : message général (R1)', async () => {
+    const { app } = setup(
+      new FakeApi(tracking('IN_DELIVERY', { paymentFailed: { failureCode: 'DECLINED' } })),
+    );
+    const { html } = await page(app);
+    expect(text(html)).toContain('Le paiement Mobile Money n’a pas abouti.');
+    expect(text(html)).not.toContain('Solde Mobile Money insuffisant');
+  });
+
   it('paiement par Mobile Money : frais de l’opérateur annoncés, compris dans la demande', async () => {
     const { app } = setup(
       new FakeApi(

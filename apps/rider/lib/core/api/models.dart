@@ -764,9 +764,31 @@ class RiderOrder {
     'failureDecisionDueAt',
     'office',
     'awaitingSupportValidation',
+    'arrivedDropoffAt',
+    'failureAllowedAt',
+    'deliveryCodeResendsLeft',
     'completedAt',
     'collected',
   ];
+
+  /// Attente chez le client avant « Livraison impossible » (client absent, R3).
+  static const deliveryWait = Duration(minutes: 10);
+
+  /// Arrivée signalée chez le destinataire pour cette tentative (R3), null sinon.
+  DateTime? get arrivedDropoffAt => switch (raw['arrivedDropoffAt']) {
+    final String at => DateTime.parse(at).toLocal(),
+    _ => null,
+  };
+
+  /// « Livraison impossible » (client absent ou injoignable, adresse introuvable, autre)
+  /// permis à partir de cette heure : arrivée + 10 min ; null tant que l'arrivée manque.
+  DateTime? get failureAllowedAt => switch (raw['failureAllowedAt']) {
+    final String at => DateTime.parse(at).toLocal(),
+    _ => arrivedDropoffAt?.add(deliveryWait),
+  };
+
+  /// Renvois du code au destinataire encore possibles (3 par course, page de suivi comprise).
+  int get deliveryCodeResendsLeft => (raw['deliveryCodeResendsLeft'] as num?)?.toInt() ?? 3;
 
   /// Réponse de l'API telle quelle (sauvegarde sur le téléphone).
   final Json raw;
@@ -843,6 +865,9 @@ class RiderOrder {
   /// Argent encaissé auprès du destinataire : montant et moyen (CASH ou MOBILE_MONEY).
   final int? collectedAmount;
   final String? collectedMethod;
+
+  /// Ancienne remise sans code (avant la R3) en attente du support : plus aucune n'est
+  /// créée ; l'app propose la remise avec le code à la place.
   final bool awaitingSupportValidation;
 
   /// Toujours en cours pour le livreur (sinon : terminée, annulée ou réattribuée).
@@ -851,7 +876,7 @@ class RiderOrder {
   /// Statut changé sur le téléphone, avant la confirmation du serveur (action en file).
   RiderOrder withStatus(String status) => RiderOrder.fromJson({...raw, 'status': status});
 
-  /// Champs changés sur le téléphone (ex. livraison déclarée, en attente du support).
+  /// Champs changés sur le téléphone (ex. arrivée chez le client, avant la confirmation).
   RiderOrder withChanges(Json changes) => RiderOrder.fromJson({...raw, ...changes});
 
   /// Livraison enregistrée sur le téléphone, pas encore reçue par le serveur (sans réseau).
@@ -943,7 +968,13 @@ class RiderRoute {
 /// Ce qui reste à encaisser auprès du destinataire (E5).
 @immutable
 class Collection {
-  const Collection({required this.total, required this.complete, this.paymentId, this.paymentStatus});
+  const Collection({
+    required this.total,
+    required this.complete,
+    this.paymentId,
+    this.paymentStatus,
+    this.lastFailureCode,
+  });
 
   factory Collection.fromJson(Json json) {
     final payment = json['payment'] as Json?;
@@ -952,10 +983,11 @@ class Collection {
       complete: _field(json, 'complete'),
       paymentId: payment?['id'] as String?,
       paymentStatus: payment?['status'] as String?,
+      lastFailureCode: json['lastFailureCode'] as String?,
     );
   }
 
-  static const fields = ['due', 'complete', 'payment'];
+  static const fields = ['due', 'complete', 'payment', 'lastFailureCode'];
 
   final int total;
   final bool complete;
@@ -963,6 +995,10 @@ class Collection {
   /// Demande Mobile Money en attente de la validation du client.
   final String? paymentId;
   final String? paymentStatus;
+
+  /// Dernière demande refusée : INSUFFICIENT_FUNDS (solde du client insuffisant), OPERATOR_REFUSED, DECLINED,
+  /// EXPIRED ou UNKNOWN (R1) ; null sinon.
+  final String? lastFailureCode;
 }
 
 /// Portefeuille du livreur : gains et espèces détenues (plafond D4).
@@ -1104,13 +1140,18 @@ class Payout {
 /// Paiement Mobile Money demandé au téléphone du payeur (recharge du solde, dépôt d'espèces, G5).
 @immutable
 class PaymentRequest {
-  const PaymentRequest({required this.id, required this.status, required this.amount});
+  const PaymentRequest({required this.id, required this.status, required this.amount, this.failureCode});
   factory PaymentRequest.fromJson(Json json) => PaymentRequest(
     id: _field(json, 'id'),
     status: _field(json, 'status'),
     amount: _field<num>(json, 'amount').toInt(),
+    failureCode: json['failureCode'] as String?,
   );
-  static const fields = ['id', 'status', 'amount'];
+  static const fields = ['id', 'status', 'amount', 'failureCode'];
+
+  /// Échec : INSUFFICIENT_FUNDS (solde Mobile Money insuffisant), OPERATOR_REFUSED, DECLINED, EXPIRED ou
+  /// UNKNOWN (R1) ; null sinon.
+  final String? failureCode;
 
   final String id;
 

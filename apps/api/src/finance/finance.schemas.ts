@@ -11,6 +11,10 @@ export const MobileMoneyPayer = z.object({
   operator: Operator,
 });
 
+export const PaymentFailureCodeEnum = z
+  .enum(['INSUFFICIENT_FUNDS', 'OPERATOR_REFUSED', 'DECLINED', 'EXPIRED', 'UNKNOWN'])
+  .meta({ id: 'PaymentFailureCode' });
+
 export const PaymentDto = z
   .object({
     id: z.uuid(),
@@ -33,6 +37,12 @@ export const PaymentDto = z
     /** Lot de livraisons payé en une fois (C4). */
     batchId: z.uuid().nullable(),
     failureReason: z.string().nullable(),
+    /**
+     * Raison codée de l'échec (R1) : INSUFFICIENT_FUNDS (solde Mobile Money insuffisant),
+     * OPERATOR_REFUSED (refus de l'opérateur : solde insuffisant, code secret incorrect ou
+     * demande refusée, sans savoir laquelle), DECLINED, EXPIRED ou UNKNOWN ; null tant que le paiement n'a pas échoué.
+     */
+    failureCode: PaymentFailureCodeEnum.nullable(),
     createdAt: z.iso.datetime(),
     confirmedAt: z.iso.datetime().nullable(),
   })
@@ -93,6 +103,11 @@ export const CollectionDto = z
     payment: z
       .object({ id: z.uuid(), status: z.string(), amount: z.int(), total: z.int() })
       .nullable(),
+    /**
+     * Sans demande en attente : raison de la dernière demande Mobile Money refusée (R1), pour
+     * dire « solde insuffisant » clairement ; null sinon.
+     */
+    lastFailureCode: PaymentFailureCodeEnum.nullable(),
   })
   .meta({ id: 'Collection' });
 

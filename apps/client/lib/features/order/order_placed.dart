@@ -29,6 +29,7 @@ class PaymentPending extends StatelessWidget {
     required this.busy,
     required this.onRetry,
     required this.onCancel,
+    this.failureCode,
     this.error,
     this.reference,
     this.method,
@@ -40,6 +41,9 @@ class PaymentPending extends StatelessWidget {
   /// Chiffres nationaux du numéro qui paie.
   final String phone;
   final bool failed;
+
+  /// Raison codée du refus (R1) : « solde insuffisant » ou refus de l'opérateur dits clairement.
+  final String? failureCode;
   final bool busy;
   final VoidCallback onRetry;
   final VoidCallback onCancel;
@@ -177,7 +181,9 @@ class PaymentPending extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               Text(
-                failed ? l.paymentFailedBody : l.payingBodyOperator(amountText, shown, operatorName),
+                failed
+                    ? paymentFailureText(l, failureCode, l.paymentFailedBody)
+                    : l.payingBodyOperator(amountText, shown, operatorName),
                 textAlign: TextAlign.center,
                 style: TaraText.label.copyWith(color: c.textPrimary.withValues(alpha: .74), fontSize: 13, height: 1.5),
               ),

@@ -12,6 +12,14 @@ import { LedgerService } from './ledger.service.js';
 
 type Db = Prisma.TransactionClient | PrismaService;
 
+/** Ce qui reste à encaisser chez le client une fois le colis enlevé. */
+export function stillToCollect(
+  order: Pick<Order, 'codAmount' | 'totalPrice' | 'feePaymentMethod' | 'feePayer'>,
+): number {
+  const feeAtPickup = order.feePayer === 'SENDER' && order.feePaymentMethod === 'CASH';
+  return cashCarried(order) - (feeAtPickup ? order.totalPrice : 0);
+}
+
 /**
  * Solde prépayé du livreur (G5, décision 36). Le solde est le compte « gains dus au
  * livreur » : ses gains et ses recharges l'augmentent ; l'argent qu'il encaisse en espèces
@@ -78,10 +86,20 @@ export class RiderBalanceService implements OnModuleInit {
     );
   }
 
+  /**
+   * Règle du porteur (08/12, R2) : l'argent mis de côté n'est retenu que pour une course que
+   * le livreur peut encore terminer chez le client. Il lui est rendu dès qu'elle n'est plus à
+   * lui (annulée, retirée, rendue, déposée au bureau, non réclamée) ou terminée.
+   */
   private async onTransition({ tx, before, after, to }: TransitionHookContext): Promise<void> {
     switch (to) {
       case 'ASSIGNED':
         if (after.riderId) await this.reserve(tx, after, after.riderId);
+        return;
+      case 'PICKED_UP':
+        // Frais payés en espèces par l'expéditeur à l'enlèvement : déjà pris sur le solde,
+        // ils ne restent pas mis de côté une seconde fois (décision du 08/12).
+        await this.shrinkTo(tx, after.id, stillToCollect(after));
         return;
       case 'SEARCHING_RIDER':
         // Course rendue ou retirée au livreur : son argent redevient disponible.
@@ -90,6 +108,8 @@ export class RiderBalanceService implements OnModuleInit {
       case 'DELIVERED':
       case 'RETURNED':
       case 'CANCELLED':
+      case 'HELD_AT_OFFICE':
+      case 'UNCLAIMED':
         await this.release(tx, after.id);
         return;
       default:
@@ -97,13 +117,35 @@ export class RiderBalanceService implements OnModuleInit {
     }
   }
 
+  /**
+   * Après un échec de livraison, l'expéditeur (ou le support) a choisi : retour ou bureau,
+   * l'argent est rendu au livreur ; nouvelle tentative, il est de nouveau mis de côté (refus
+   * si le solde ne le couvre plus, comme à l'acceptation).
+   */
+  async onFailureDecision(
+    tx: Prisma.TransactionClient,
+    order: Order,
+    decision: 'RETRY' | 'RETURN' | 'OFFICE',
+  ): Promise<void> {
+    if (decision !== 'RETRY') {
+      await this.release(tx, order.id);
+      return;
+    }
+    if (!order.riderId) return;
+    const held = await tx.riderBalanceHold.findFirst({
+      where: { orderId: order.id, releasedAt: null },
+      select: { id: true },
+    });
+    if (!held) await this.reserve(tx, order, order.riderId, stillToCollect(order));
+  }
+
   /** Met de côté l'argent à encaisser ; refuse si le solde disponible ne le couvre pas. */
   private async reserve(
     tx: Prisma.TransactionClient,
     order: Order,
     riderId: string,
+    amount = cashCarried(order),
   ): Promise<void> {
-    const amount = cashCarried(order);
     if (amount <= 0) return;
     // Deux acceptations simultanées ne peuvent pas engager le même solde.
     await this.ledger.lock(tx, [riderPayable(riderId), riderCashHeld(riderId)]);
@@ -113,6 +155,17 @@ export class RiderBalanceService implements OnModuleInit {
       throw AppError.unprocessable('RIDER_BALANCE_TOO_LOW', { available, required: amount });
     }
     await tx.riderBalanceHold.create({ data: { riderId, orderId: order.id, amount } });
+  }
+
+  /** Ramène le montant mis de côté à `amount` (jamais plus haut). */
+  private async shrinkTo(tx: Prisma.TransactionClient, orderId: string, amount: number) {
+    const held = await tx.riderBalanceHold.findFirst({ where: { orderId, releasedAt: null } });
+    if (!held || held.amount <= amount) return;
+    if (amount <= 0) {
+      await this.release(tx, orderId);
+      return;
+    }
+    await tx.riderBalanceHold.update({ where: { id: held.id }, data: { amount } });
   }
 
   private async release(tx: Prisma.TransactionClient, orderId: string): Promise<void> {

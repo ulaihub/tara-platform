@@ -908,6 +908,7 @@ class Payment {
     required this.status,
     required this.amount,
     required this.failureReason,
+    this.failureCode,
     this.mobileMoneyFee = 0,
   });
   factory Payment.fromJson(Json json) => Payment(
@@ -915,9 +916,10 @@ class Payment {
     status: _field(json, 'status'),
     amount: _field<num>(json, 'amount').toInt(),
     failureReason: _field(json, 'failureReason'),
+    failureCode: json['failureCode'] as String?,
     mobileMoneyFee: _field<num>(json, 'mobileMoneyFee').toInt(),
   );
-  static const fields = ['id', 'status', 'amount', 'failureReason', 'mobileMoneyFee', 'total'];
+  static const fields = ['id', 'status', 'amount', 'failureReason', 'failureCode', 'mobileMoneyFee', 'total'];
 
   final String id;
 
@@ -927,7 +929,12 @@ class Payment {
   /// Montant dû à Tara ; le téléphone reçoit une demande de amount + mobileMoneyFee.
   final int amount;
   final String? failureReason;
+
+  /// Raison codée d'un refus : INSUFFICIENT_FUNDS (solde insuffisant), OPERATOR_REFUSED (refus de
+  /// l'opérateur : solde, code secret ou demande refusée), DECLINED, EXPIRED ou UNKNOWN.
+  final String? failureCode;
   final int mobileMoneyFee;
+
   int get total => amount + mobileMoneyFee;
 }
 

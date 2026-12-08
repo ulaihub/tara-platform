@@ -65,6 +65,12 @@ const fr: Strings = {
   mobileMoneyFee: (fee: string) => `Par Mobile Money, ${fee} de frais de l’opérateur s’ajoutent.`,
   paymentPending: (amount: string) =>
     `Une demande de ${amount} est arrivée sur votre téléphone : validez-la avec votre code secret Mobile Money.`,
+  paymentInsufficientFunds:
+    'Solde Mobile Money insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis demandez au livreur de renvoyer la demande (ou payez en espèces).',
+  paymentOperatorRefused:
+    'Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect ou demande refusée. Vérifiez votre solde Orange Money ou MTN MoMo et votre code, puis demandez au livreur de renvoyer la demande (ou payez en espèces).',
+  paymentFailed:
+    'Le paiement Mobile Money n’a pas abouti. Le livreur peut renvoyer la demande, ou payez en espèces.',
   nothingToPay: 'Rien à payer : la livraison est réglée.',
   codeTitle: 'Votre code de livraison',
   codeSent: (phone: string, time: string) =>
@@ -224,6 +230,12 @@ const en: Strings = {
   mobileMoneyFee: (fee: string) => `By Mobile Money, an operator fee of ${fee} is added.`,
   paymentPending: (amount: string) =>
     `A payment request of ${amount} reached your phone: approve it with your Mobile Money PIN.`,
+  paymentInsufficientFunds:
+    'Insufficient Mobile Money balance. Top up your Orange Money or MTN MoMo account, then ask the rider to send the request again (or pay in cash).',
+  paymentOperatorRefused:
+    'Payment refused by the operator: insufficient balance, wrong PIN or request declined. Check your Orange Money or MTN MoMo balance and PIN, then ask the rider to send the request again (or pay in cash).',
+  paymentFailed:
+    'The Mobile Money payment did not go through. The rider can send the request again, or pay in cash.',
   nothingToPay: 'Nothing to pay: the delivery is settled.',
   codeTitle: 'Your delivery code',
   codeSent: (phone: string, time: string) =>
@@ -374,6 +386,9 @@ export interface Strings {
   payShort: Text;
   mobileMoneyFee: Template;
   paymentPending: Template;
+  paymentInsufficientFunds: Text;
+  paymentOperatorRefused: Text;
+  paymentFailed: Text;
   nothingToPay: Text;
   codeHint: Text;
   codeTitle: Text;

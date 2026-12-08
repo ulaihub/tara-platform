@@ -574,6 +574,22 @@ export const ERROR_MESSAGES = {
     fr: 'Le colis est déjà récupéré ou la course n’est plus la vôtre.',
     en: 'The parcel has already been picked up or the job is no longer yours.',
   },
+  NOT_AT_DROPOFF: {
+    fr: 'Vous êtes à {meters} m du point de livraison : signalez votre arrivée une fois sur place.',
+    en: 'You are {meters} m from the delivery point: report your arrival once you are there.',
+  },
+  DROPOFF_ARRIVAL_NOT_EXPECTED: {
+    fr: 'Le colis n’est plus en route vers le client, ou la course n’est plus la vôtre.',
+    en: 'The parcel is no longer on its way to the customer, or the job is no longer yours.',
+  },
+  ARRIVAL_AT_DROPOFF_REQUIRED: {
+    fr: 'Signalez d’abord votre arrivée chez le client (« Je suis arrivé »), puis attendez 10 minutes sur place.',
+    en: 'First report your arrival at the customer’s (“I have arrived”), then wait 10 minutes there.',
+  },
+  DELIVERY_WAIT_REQUIRED: {
+    fr: 'Attendez le client 10 minutes sur place avant de déclarer la livraison impossible : renvoyez-lui le code ou appelez-le.',
+    en: 'Wait 10 minutes for the customer before reporting the delivery as impossible: resend the code or call them.',
+  },
   CONVERSATION_CLOSED: {
     fr: 'La course est terminée : vous ne pouvez plus écrire.',
     en: 'The job is over: you can no longer write.',

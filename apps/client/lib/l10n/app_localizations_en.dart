@@ -3629,4 +3629,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String walletWeekCollected(String amount) {
     return '$amount collected';
   }
+
+  @override
+  String get paymentInsufficientFunds =>
+      'Insufficient Mobile Money balance. Top up your Orange Money or MTN MoMo account, then try again (or top up at the Tara office).';
+
+  @override
+  String get paymentOperatorRefused =>
+      'Payment refused by the operator: insufficient balance, wrong PIN or request declined. Check your Orange Money or MTN MoMo balance and PIN, then try again (or top up at the Tara office).';
 }

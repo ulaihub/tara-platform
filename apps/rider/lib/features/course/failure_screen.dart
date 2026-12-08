@@ -33,6 +33,10 @@ const failureReasons = [
   'OTHER',
 ];
 
+/// Refus du client sur place (colis, paiement, colis abîmé) : déclarés sans attendre les
+/// 10 minutes exigées pour un client absent (R3, décision du 08/12).
+const refusalReasons = ['REFUSED', 'DAMAGED', 'PAYMENT_REFUSED'];
+
 String failureReasonLabel(AppLocalizations l, String reason) => switch (reason) {
   'RECIPIENT_ABSENT' => l.reasonRecipientAbsent,
   'RECIPIENT_UNREACHABLE' => l.reasonRecipientUnreachable,
@@ -47,9 +51,19 @@ String failureReasonLabel(AppLocalizations l, String reason) => switch (reason) 
 /// selon le motif), photo du lieu. L'échec part par la file hors connexion ; l'expéditeur
 /// choisit ensuite nouvelle tentative ou retour.
 class FailureScreen extends ConsumerStatefulWidget {
-  const FailureScreen({super.key, required this.order, required this.onBack, required this.onDone, this.now});
+  const FailureScreen({
+    super.key,
+    required this.order,
+    required this.onBack,
+    required this.onDone,
+    this.refusalsOnly = false,
+    this.now,
+  });
 
   final RiderOrder order;
+
+  /// Avant les 10 minutes d'attente chez le client : seulement les refus du client (R3).
+  final bool refusalsOnly;
   final VoidCallback onBack;
 
   /// Échec envoyé (sent) ou gardé sur le téléphone (queued).
@@ -69,7 +83,9 @@ class _FailureScreenState extends ConsumerState<FailureScreen> {
   ];
 
   final _note = TextEditingController();
-  String _reason = failureReasons.first;
+  late String _reason = _reasons.first;
+
+  List<String> get _reasons => widget.refusalsOnly ? refusalReasons : failureReasons;
   String? _photoPath;
   DateTime? _photoAt;
   bool _busy = false;
@@ -94,6 +110,7 @@ class _FailureScreenState extends ConsumerState<FailureScreen> {
       _photoPath = refused.photoPath;
       _photoAt = refused.createdAt;
       _reason = refused.body['reason'] as String? ?? _reason;
+      if (!_reasons.contains(_reason)) _reason = _reasons.first;
       _note.text = refused.body['note'] as String? ?? '';
     }
   }
@@ -195,7 +212,7 @@ class _FailureScreenState extends ConsumerState<FailureScreen> {
             top: 8,
             content: [
               CourseHeader(
-                kicker: l.failureTitle,
+                kicker: widget.refusalsOnly ? l.customerRefusalTitle : l.failureTitle,
 
                 title: name,
 
@@ -208,7 +225,7 @@ class _FailureScreenState extends ConsumerState<FailureScreen> {
               const SizedBox(height: 8),
               ChoiceChips<String>(
                 wrap: true,
-                options: [for (final reason in failureReasons) ChoiceOption(reason, failureReasonLabel(l, reason))],
+                options: [for (final reason in _reasons) ChoiceOption(reason, failureReasonLabel(l, reason))],
                 selected: _reason,
                 onSelected: (reason) {
                   if (!_busy) {

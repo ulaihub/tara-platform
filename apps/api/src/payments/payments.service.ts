@@ -8,7 +8,7 @@ import { type OrderChange, OrderEventsBus } from '../events/order-events.bus.js'
 import { PLATFORM_ACCOUNTS } from '../finance/ledger.accounts.js';
 import { LedgerService } from '../finance/ledger.service.js';
 import { Prisma, type Payment } from '../generated/prisma/client.js';
-import type { PaymentPurpose } from '../generated/prisma/enums.js';
+import type { PaymentFailureCode, PaymentPurpose } from '../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { RealtimeService } from '../realtime/realtime.service.js';
 import { mobileMoneySurcharge, SURCHARGED_PURPOSES } from './mobile-money-fees.js';
@@ -49,6 +49,25 @@ export interface CollectionInput {
 /** Invites sans succès vers un même numéro sur la fenêtre, avant blocage. */
 const MAX_UNANSWERED_PROMPTS = 5;
 const UNANSWERED_WINDOW_MS = 10 * 60_000;
+
+/**
+ * Raison codée d'un échec d'après le texte du prestataire (R1). Sans texte : refus du payeur
+ * (valeur gardée par défaut). Le texte reste enregistré tel quel dans `failureReason`.
+ */
+export function failureCodeOf(reason: string | undefined): PaymentFailureCode {
+  if (reason === undefined) return 'DECLINED';
+  const text = reason.toLowerCase();
+  // Sebpay : « Refusée par l'opérateur (solde insuffisant, code incorrect ou validation
+  // refusée) » ne dit pas laquelle des trois causes : message qui les donne toutes.
+  if (/op[ée]rateur|operator/.test(text) && /refus|reject|declin/.test(text))
+    return 'OPERATOR_REFUSED';
+  if (/insuffi|not enough|low balance|low_balance|no funds|balance too low/.test(text)) {
+    return 'INSUFFICIENT_FUNDS';
+  }
+  if (/délai|expir|timeout|timed out/.test(text)) return 'EXPIRED';
+  if (/refus|reject|declin|cancel|annul/.test(text)) return 'DECLINED';
+  return 'UNKNOWN';
+}
 
 const isUniqueViolation = (error: unknown): boolean =>
   error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002';
@@ -194,6 +213,7 @@ export class PaymentsService {
       providerReference?: string;
       fee?: number;
       failureReason?: string;
+      failureCode?: PaymentFailureCode;
       amount?: number | null;
     } = {},
   ): Promise<boolean> {
@@ -204,7 +224,11 @@ export class PaymentsService {
     if (status === 'FAILED') {
       const { count } = await this.prisma.payment.updateMany({
         where: { id: paymentId, status: 'PENDING' },
-        data: { status: 'FAILED', failureReason: details.failureReason ?? 'Refusé par le payeur' },
+        data: {
+          status: 'FAILED',
+          failureReason: details.failureReason ?? 'Refusé par le payeur',
+          failureCode: details.failureCode ?? failureCodeOf(details.failureReason),
+        },
       });
       if (count !== 1) return false;
       const updated = await this.prisma.payment.findUniqueOrThrow({ where: { id: paymentId } });
@@ -289,6 +313,7 @@ export class PaymentsService {
       status: payment.status,
       amount: payment.amount,
       orderId: payment.orderId,
+      failureCode: payment.failureCode,
     };
     if (payment.payerId) this.realtime.toUser(payment.payerId, 'payment.status', event);
     if (payment.orderId) this.realtime.toOrder(payment.orderId, 'payment.status', event);
@@ -328,6 +353,7 @@ export class PaymentsService {
           providerReference: event.providerReference,
           ...(event.fee !== undefined ? { fee: event.fee } : {}),
           ...(event.failureReason ? { failureReason: event.failureReason } : {}),
+          ...(event.failureCode ? { failureCode: event.failureCode } : {}),
           amount: event.amount,
         });
         handled = true;
@@ -400,6 +426,7 @@ export class PaymentsService {
         if (payment.createdAt.getTime() < expiry) {
           await this.applyStatus(payment.id, 'FAILED', {
             failureReason: 'Délai de validation dépassé',
+            failureCode: 'EXPIRED',
           });
         }
       } catch (error) {

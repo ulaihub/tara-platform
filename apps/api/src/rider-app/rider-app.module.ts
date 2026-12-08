@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { PublicTrackingModule } from '../public-tracking/public-tracking.module.js';
 import { DispatchModule } from '../dispatch/dispatch.module.js';
 import { FinanceModule } from '../finance/finance.module.js';
 import { GeoModule } from '../geo/geo.module.js';
@@ -26,6 +27,7 @@ import { SafetyAlertsService } from './safety-alerts.service.js';
     PricingModule,
     TrackingModule,
     LegalModule,
+    PublicTrackingModule,
   ],
   controllers: [
     RiderAppController,

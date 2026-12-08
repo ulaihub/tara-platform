@@ -3637,4 +3637,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String walletWeekCollected(String amount) {
     return '$amount encaissés';
   }
+
+  @override
+  String get paymentInsufficientFunds =>
+      'Solde Mobile Money insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara).';
+
+  @override
+  String get paymentOperatorRefused =>
+      'Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect ou demande refusée. Vérifiez votre solde Orange Money ou MTN MoMo et votre code, puis réessayez (ou rechargez au bureau Tara).';
 }

@@ -98,8 +98,9 @@ export async function assignRider(_: ActionState, form: FormData): Promise<Actio
 }
 
 /**
- * Remise sans code (E4) : le support a appelé le destinataire, qui confirme avoir reçu le
- * colis. La commande passe en « Livrée » et le livreur est payé.
+ * Remise sans code (E4), déclarations faites avant la remise toujours avec le code (R3) : le
+ * support a appelé le destinataire, qui confirme avoir reçu le colis. La commande passe en
+ * « Livrée » et le livreur est payé.
  */
 export async function validateDelivery(_: ActionState, form: FormData): Promise<ActionState> {
   await requireStaff(OPS_ROLES);

@@ -1,5 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { ProviderUnavailableError } from './payment.provider.js';
+import { failureCodeOf } from './payments.service.js';
 import { cameroonOperator, SebpayError, SebpayPaymentProvider } from './sebpay.provider.js';
 
 const json = (status: number, body: unknown): Response =>
@@ -258,6 +259,39 @@ describe('Sebpay', () => {
     });
     expect(confirmed).toMatchObject({ status: 'FAILED', reference: 'payout-1', amount: 5000 });
     expect(calls.map((c) => c.url)).toEqual([`${BASE}/collections/po-1`, `${BASE}/payouts/po-1`]);
+  });
+
+  it('collecte refusée : la raison donnée par Sebpay est gardée (R1)', async () => {
+    const { sebpay } = provider([
+      ok({
+        transaction_id: 'co-9',
+        external_reference: 'pay-9',
+        status: 'rejected',
+        amount: 20000,
+        failure_reason: 'Insufficient balance',
+      }),
+    ]);
+    const confirmed = await sebpay.confirmEvent({
+      eventId: 'co-9:FAILED',
+      reference: 'pay-9',
+      providerReference: 'co-9',
+      status: 'FAILED',
+      amount: 20000,
+    });
+    expect(confirmed).toMatchObject({ status: 'FAILED', failureReason: 'Insufficient balance' });
+    // Texte réel du tableau de bord Sebpay (08/12) : une seule phrase pour trois causes.
+    const sebpayText =
+      "Refusée par l'opérateur (solde insuffisant, code incorrect ou validation refusée)";
+    const payload = { transaction_id: 'co-9', status: 'rejected', message: sebpayText };
+    const { rawBody, signature } = signed(payload);
+    const event = await sebpay.parseWebhook({
+      rawBody,
+      headers: { 'x-sebpay-signature': signature },
+      query: {},
+      body: payload,
+    });
+    expect(event.failureReason).toBe(sebpayText);
+    expect(failureCodeOf(event.failureReason)).toBe('OPERATOR_REFUSED');
   });
 
   it('rapprochement : chaque opération relue par notre référence', async () => {

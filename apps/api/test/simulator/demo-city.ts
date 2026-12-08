@@ -175,8 +175,6 @@ interface Course {
   dropoff: Point;
   /** Livreur figé (retard ou signal perdu mis en scène). */
   frozen?: 'still' | 'silent';
-  /** Remise sans code (le destinataire n'a pas son code). */
-  withoutCode?: boolean;
 }
 
 interface Bot {
@@ -412,14 +410,11 @@ try {
     const code = /le code au livreur : (\d{4})/.exec(
       ctx.sms.lastTo(course.order.recipientPhone)?.text ?? '',
     )?.[1];
-    const body =
-      course.withoutCode || !code
-        ? { receivedBy: 'Sa sœur Brigitte', photoKey: bot.photoKey, ...bot.at }
-        : { deliveryCode: code, photoKey: bot.photoKey, ...bot.at };
+    if (!code) throw new Error('code de livraison introuvable');
     await request(ctx.http)
       .post(`/v1/rider/orders/${course.order.id}/deliver`)
       .set(bot.rider.auth)
-      .send(body)
+      .send({ deliveryCode: code, photoKey: bot.photoKey, ...bot.at })
       .expect(200);
   }
 
@@ -536,17 +531,20 @@ try {
     if (!bot) throw new Error('aucun livreur disponible');
     course.frozen = 'silent';
   });
-  await scene('remise sans code à valider', async () => {
+  await scene('livreur qui attend le client devant sa porte (R3)', async () => {
     const course = await order(shops[5] as Shop);
     const bot = await acceptFor(course);
     if (!bot) throw new Error('aucun livreur disponible');
-    course.withoutCode = true;
     bot.at = near(course.pickup, 0.0005);
     await send(bot);
     await pickUp(bot, course);
     bot.at = near(course.dropoff, 0.0004);
     await send(bot);
-    await deliver(bot, course);
+    await request(ctx.http)
+      .post(`/v1/rider/orders/${course.order.id}/arrived-dropoff`)
+      .set(bot.rider.auth)
+      .send(bot.at)
+      .expect(200);
     course.frozen = 'still';
   });
   await scene('SOS d’un livreur à Ndokoti', async () => {

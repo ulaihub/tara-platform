@@ -299,6 +299,14 @@ const Payment: FC<{ data: PublicTracking; t: Strings }> = ({ data, t }) => {
         <p class="note" role="status">
           {t.paymentPending(formatAmount(data.paymentPending.amount))}
         </p>
+      ) : data.paymentFailed ? (
+        <p class="note error" role="status">
+          {data.paymentFailed.failureCode === 'INSUFFICIENT_FUNDS'
+            ? t.paymentInsufficientFunds
+            : data.paymentFailed.failureCode === 'OPERATOR_REFUSED'
+              ? t.paymentOperatorRefused
+              : t.paymentFailed}
+        </p>
       ) : null}
     </section>
   );

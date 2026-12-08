@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { Logger } from '@nestjs/common';
 import {
   type CollectRequest,
   type DisburseRequest,
@@ -38,6 +39,20 @@ interface SebpayTransaction {
   currency?: string;
   fee_amount?: number | string;
   created_at?: string;
+  /**
+   * Raison d'un refus, si Sebpay la donne (champ à confirmer sur le bac à sable : la
+   * documentation n'a pas pu être relue). Classée ensuite par `failureCodeOf` (R1).
+   */
+  failure_reason?: string;
+  reason?: string;
+  status_reason?: string;
+  message?: string;
+}
+
+/** Texte de la raison d'un refus, quel que soit le champ utilisé par Sebpay. */
+function reasonOf(body: SebpayTransaction): string | undefined {
+  const text = body.failure_reason ?? body.status_reason ?? body.reason ?? body.message;
+  return typeof text === 'string' && text.trim() ? text.trim().slice(0, 300) : undefined;
 }
 
 interface SebpayEnvelope<T> {
@@ -102,6 +117,7 @@ const amountOf = (value: number | string | undefined): number | null =>
  * nos opérations (`lookup`). À valider sur le bac à sable avant la mise en production.
  */
 export class SebpayPaymentProvider implements PaymentProvider {
+  private readonly logger = new Logger('Sebpay');
   readonly name = 'sebpay';
   private readonly http: typeof fetch;
 
@@ -223,11 +239,20 @@ export class SebpayPaymentProvider implements PaymentProvider {
   private operation(body: SebpayTransaction, fallback: string): ProviderOperation {
     const amount = amountOf(body.amount);
     const fee = amountOf(body.fee_amount);
+    const status = mapStatus(body.status);
+    const reason = status === 'FAILED' ? reasonOf(body) : undefined;
+    if (status === 'FAILED') {
+      // Noms des champs seulement (aucune valeur personnelle) : où Sebpay range sa raison.
+      this.logger.log(
+        `Opération refusée : raison « ${reason ?? 'absente'} » ; champs reçus : ${Object.keys(body).join(', ')}`,
+      );
+    }
     return {
       providerReference: body.transaction_id ?? fallback,
-      status: mapStatus(body.status),
+      status,
       ...(amount !== null ? { amount } : {}),
       ...(fee !== null ? { fee } : {}),
+      ...(reason ? { failureReason: reason } : {}),
     };
   }
 
@@ -275,12 +300,14 @@ export class SebpayPaymentProvider implements PaymentProvider {
       return Promise.reject(new InvalidWebhookError('Notification Sebpay sans transaction'));
     }
     const status = mapStatus(body.status);
+    const reason = status === 'FAILED' ? reasonOf(body) : undefined;
     return Promise.resolve({
       eventId: `${providerReference}:${status}`,
       reference: body.external_reference ?? null,
       providerReference,
       status,
       amount: amountOf(body.amount),
+      ...(reason ? { failureReason: reason } : {}),
     });
   }
 
@@ -299,6 +326,7 @@ export class SebpayPaymentProvider implements PaymentProvider {
       status: found.status,
       amount: found.amount,
       ...(found.fee ? { fee: found.fee } : {}),
+      ...(found.failureReason ? { failureReason: found.failureReason } : {}),
       reference: found.reference ?? event.reference,
     };
   }
@@ -328,6 +356,7 @@ export class SebpayPaymentProvider implements PaymentProvider {
       amount: operation.amount ?? 0,
       fee: operation.fee ?? 0,
       status: operation.status,
+      ...(operation.failureReason ? { failureReason: operation.failureReason } : {}),
       at: body.created_at ? new Date(body.created_at) : new Date(),
     };
   }

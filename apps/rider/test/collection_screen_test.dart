@@ -138,6 +138,27 @@ void main() {
     expect(find.textContaining('13\u00A0298'), findsNothing);
   });
 
+  testWidgets('Mobile Money refusé, solde du client insuffisant : message clair (R1)', (tester) async {
+    await pumpCollection(tester);
+    await tapText(tester, 'Mobile Money');
+    await tapText(tester, 'Envoyer la demande de paiement');
+    api.collections = [const Collection(total: 12500, complete: false, lastFailureCode: 'INSUFFICIENT_FUNDS')];
+    await wait(tester, const Duration(seconds: 7));
+    expect(find.textContaining('Solde Mobile Money du client insuffisant'), findsOneWidget);
+    expect(find.text('Renvoyer la demande'), findsOneWidget);
+    expect(done, isNull);
+  });
+
+  testWidgets('Mobile Money refusé par l’opérateur (texte de Sebpay) : les trois causes dites (R1)', (tester) async {
+    await pumpCollection(tester);
+    await tapText(tester, 'Mobile Money');
+    await tapText(tester, 'Envoyer la demande de paiement');
+    api.collections = [const Collection(total: 12500, complete: false, lastFailureCode: 'OPERATOR_REFUSED')];
+    await wait(tester, const Duration(seconds: 7));
+    expect(find.textContaining('Paiement refusé par l’opérateur du client'), findsOneWidget);
+    expect(find.textContaining('Solde Mobile Money du client insuffisant'), findsNothing);
+  });
+
   testWidgets('Mobile Money refusé : message, renvoi possible', (tester) async {
     await pumpCollection(tester);
     await tapText(tester, 'Mobile Money');
