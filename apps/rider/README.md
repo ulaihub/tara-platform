@@ -21,3 +21,8 @@ contrôles cochés avant la fermeture (solde sous le minimum de retrait : appele
 client) ; détail du gain lu dans `approachBonus` et `boostBonus` de la course ; écran Noter
 ouvert depuis le gain, pastilles envoyées dans le mot pour l'équipe (`comment` de
 `POST /rider/orders/{id}/rating`, en français).
+
+**Proposer un repère** (PR 105, sans maquette) : bouton épingle sur l'accueil en ligne, au-dessus
+de « Recentrer », caché pendant une course ; feuille « Proposer un repère » (nom, Envoyer),
+placé à la dernière position suivie, sinon celle du téléphone ; `POST /rider/landmarks`.
+Capture de référence : `test/goldens/19_proposer_un_repere`.

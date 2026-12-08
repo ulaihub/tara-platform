@@ -2835,4 +2835,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rateThanksBody => 'Your rating helps Tara pick its customers well.';
+
+  @override
+  String get proposeLandmark => 'Suggest a landmark';
+
+  @override
+  String get proposeLandmarkHelp =>
+      'A place everyone knows that is missing from the map. It will be placed where you are; the Tara team checks it before showing it.';
+
+  @override
+  String get proposeLandmarkHint => 'E.g. Carrefour Excellence';
+
+  @override
+  String get proposeLandmarkSend => 'Send';
+
+  @override
+  String get landmarkNameTooShort => 'Give the name of the place (at least 3 letters).';
+
+  @override
+  String get landmarkNoPosition => 'Location not found. Turn on location, then try again.';
+
+  @override
+  String get landmarkSent => 'Thank you! The Tara team will check this landmark.';
+
+  @override
+  String get landmarkAlreadyKnown => 'This landmark is already known here. Thank you!';
+
+  @override
+  String get landmarkOffline => 'No network. Try again in a moment.';
 }

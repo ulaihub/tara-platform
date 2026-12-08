@@ -88,6 +88,15 @@ class RiderApi {
 
   Future<Presence> presence() async => Presence.fromJson(await _api.get('/rider/presence') as Json);
 
+  /// Propose un repère que la carte ne connaît pas ; true s'il existait déjà à cet endroit.
+  Future<bool> proposeLandmark(String name, GeoPoint position) async {
+    final json = await _api.post(
+      '/rider/landmarks',
+      body: {'name': name, 'latitude': position.latitude, 'longitude': position.longitude},
+    ) as Json;
+    return json['status'] == 'ALREADY_KNOWN';
+  }
+
   Future<void> sendLocation(GeoPoint position) => _api.post('/rider/location', body: position.toJson());
 
   Future<List<Json>> offers() async => [

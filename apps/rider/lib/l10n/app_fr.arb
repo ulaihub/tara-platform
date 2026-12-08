@@ -2021,5 +2021,14 @@
   "rateSend": "Envoyer ma note",
   "rateLater": "Plus tard",
   "rateThanksTitle": "Merci !",
-  "rateThanksBody": "Votre note aide Tara à bien choisir ses clients."
+  "rateThanksBody": "Votre note aide Tara à bien choisir ses clients.",
+  "proposeLandmark": "Proposer un repère",
+  "proposeLandmarkHelp": "Un lieu que tout le monde connaît mais absent de la carte. Il sera placé là où vous êtes ; l'équipe Tara le vérifie avant de l'afficher.",
+  "proposeLandmarkHint": "Ex. : Carrefour Excellence",
+  "proposeLandmarkSend": "Envoyer",
+  "landmarkNameTooShort": "Donnez le nom du lieu (3 lettres au moins).",
+  "landmarkNoPosition": "Position introuvable. Activez la localisation puis réessayez.",
+  "landmarkSent": "Merci ! L'équipe Tara va vérifier ce repère.",
+  "landmarkAlreadyKnown": "Ce repère est déjà connu ici. Merci !",
+  "landmarkOffline": "Pas de réseau. Réessayez dans un instant."
 }

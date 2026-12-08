@@ -101,6 +101,15 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
   « Repères ». Les repères de quartier absents d'OpenStreetMap (« Carrefour Excellence »,
   « Entrée Linda ») : ajoutés à la main par l'équipe, puis lot « Proposer un repère ».
   La page web (suivi, « placez votre point ») affiche aussi les repères.
+- **Proposer un repère** (décision du 08/12, PR 105) : bouton dans l'app livreur, sur l'accueil
+  en ligne, seulement sans course en cours ; jamais obligatoire ; placé à la position du
+  livreur, un nom (3 à 80 lettres) ; au plus 10 propositions par jour et par livreur ; l'équipe
+  valide (nom corrigeable) ou refuse dans l'onglet « Repères ». **Sans prime** pour commencer
+  (une prime serait une règle d'argent, à décider plus tard si peu de livreurs participent).
+- Lieux manquants : **jamais copiés depuis Google Maps** (ni ses données, ni des captures) ;
+  seulement la connaissance de l'équipe et des livreurs, ou OpenStreetMap.
+- Carte : ne retirer que les points sans nom et les noms vagues seuls ; **rien de ce qui était
+  déjà clair** (demande du 08/12).
 - Messages expéditeur ↔ livreur et support en direct ; photo du livreur et de sa moto (PR 76).
 
 ## Apparence (refonte)

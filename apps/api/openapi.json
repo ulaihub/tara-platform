@@ -2019,6 +2019,112 @@
         ]
       }
     },
+    "/v1/admin/landmarks/pending": {
+      "get": {
+        "operationId": "AdminLandmarks_pending",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PendingLandmarkList"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · zones"
+        ]
+      }
+    },
+    "/v1/admin/landmarks/{id}/approve": {
+      "post": {
+        "operationId": "AdminLandmarks_approve",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 80
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Landmark"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · zones"
+        ]
+      }
+    },
+    "/v1/admin/landmarks/{id}/reject": {
+      "post": {
+        "operationId": "AdminLandmarks_reject",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · zones"
+        ]
+      }
+    },
     "/v1/admin/landmarks/{id}": {
       "delete": {
         "operationId": "AdminLandmarks_remove",
@@ -2065,6 +2171,64 @@
         },
         "tags": [
           "Adresses"
+        ]
+      }
+    },
+    "/v1/rider/landmarks": {
+      "post": {
+        "operationId": "RiderLandmarks_propose",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 80
+                  },
+                  "latitude": {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  "longitude": {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  }
+                },
+                "required": [
+                  "name",
+                  "latitude",
+                  "longitude"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LandmarkProposalResult"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Livreur"
         ]
       }
     },
@@ -14134,6 +14298,8 @@
                   "MEDIA_TOO_LARGE",
                   "MEDIA_NOT_FOUND",
                   "OUT_OF_SERVICE_AREA",
+                  "LANDMARK_PROPOSAL_LIMIT",
+                  "LANDMARK_NOT_PENDING",
                   "ZONE_GEOMETRY_INVALID",
                   "ADDRESS_NOT_FOUND",
                   "LOCATION_LINK_NOT_FOUND",
@@ -14548,6 +14714,22 @@
         "required": [
           "version",
           "items"
+        ],
+        "additionalProperties": false
+      },
+      "LandmarkProposalResult": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "SENT",
+              "ALREADY_KNOWN"
+            ]
+          }
+        },
+        "required": [
+          "status"
         ],
         "additionalProperties": false
       },
@@ -17095,6 +17277,56 @@
           "BLOCKED",
           "CANCELLED"
         ]
+      },
+      "PendingLandmark": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "proposedBy": {
+            "nullable": true,
+            "type": "string"
+          },
+          "proposedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "latitude",
+          "longitude",
+          "proposedBy",
+          "proposedAt"
+        ],
+        "additionalProperties": false
+      },
+      "PendingLandmarkList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PendingLandmark"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
       },
       "PickupCode": {
         "type": "object",

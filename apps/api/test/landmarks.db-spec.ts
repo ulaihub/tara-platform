@@ -9,6 +9,8 @@ import {
 } from './helpers/app.js';
 import { importOsmLandmarks, type OsmLandmark } from '../src/geo/landmarks-import.js';
 import { nearAkwa, setupDouala } from './helpers/orders.js';
+import { activeRider } from './helpers/riders.js';
+import { LANDMARK_PROPOSALS_PER_DAY } from '../src/geo/landmarks.controller.js';
 
 describe('Repères de Douala (carrefours, lieux connus)', () => {
   let ctx: TestContext;
@@ -138,5 +140,113 @@ describe('Import des repères OpenStreetMap', () => {
       expect(item.longitude).toBeGreaterThan(9.5);
       expect(item.longitude).toBeLessThan(9.95);
     }
+  });
+});
+
+describe('Repères proposés par les livreurs', () => {
+  let ctx: TestContext;
+  let admin: SignedIn;
+
+  beforeAll(async () => {
+    ctx = await createTestApp();
+    admin = await staffUser(ctx, ['ADMIN']);
+    await setupDouala(ctx, admin);
+  });
+  afterAll(async () => {
+    await ctx.app.close();
+  });
+
+  it('le livreur propose, l’équipe valide (nom corrigé) ou refuse ; rien ne s’affiche avant', async () => {
+    const rider = await activeRider(ctx);
+    const tag = Date.now().toString(36);
+    const sent = await request(ctx.http)
+      .post('/v1/rider/landmarks')
+      .set(rider.auth)
+      .send({ name: `carrefour excellence ${tag}`, ...nearAkwa(0.005) })
+      .expect(201);
+    expect(sent.body).toEqual({ status: 'SENT' });
+    // Le même, au même endroit : déjà connu, rien d'ajouté.
+    const again = await request(ctx.http)
+      .post('/v1/rider/landmarks')
+      .set(rider.auth)
+      .send({ name: `Carrefour Excellence ${tag}`, ...nearAkwa(0.0051) })
+      .expect(201);
+    expect(again.body).toEqual({ status: 'ALREADY_KNOWN' });
+    await request(ctx.http)
+      .post('/v1/rider/landmarks')
+      .set(rider.auth)
+      .send({ name: `Entrée Linda ${tag}`, ...nearAkwa(0.006) })
+      .expect(201);
+    // Hors de Douala : refusé ; un expéditeur ne peut pas proposer.
+    await request(ctx.http)
+      .post('/v1/rider/landmarks')
+      .set(rider.auth)
+      .send({ name: 'Ailleurs', latitude: 3.87, longitude: 11.52 })
+      .expect(422);
+    const sender = await signIn(ctx);
+    await request(ctx.http)
+      .post('/v1/rider/landmarks')
+      .set(sender.auth)
+      .send({ name: 'Mon repère', ...nearAkwa(0.002) })
+      .expect(403);
+
+    // Pas encore sur les cartes.
+    const before = await request(ctx.http).get('/v1/public/landmarks').expect(200);
+    expect(JSON.stringify(before.body)).not.toContain(tag);
+
+    const pending = await request(ctx.http)
+      .get('/v1/admin/landmarks/pending')
+      .set(admin.auth)
+      .expect(200);
+    const mine = (
+      pending.body.items as { id: string; name: string; proposedBy: string | null }[]
+    ).filter((i) => i.name.includes(tag));
+    expect(mine).toHaveLength(2);
+    expect(mine[0]?.proposedBy).toBeTruthy();
+    const [excellence, linda] = mine;
+
+    await request(ctx.http)
+      .post(`/v1/admin/landmarks/${excellence!.id}/approve`)
+      .set(admin.auth)
+      .send({ name: `Carrefour Excellence ${tag}` })
+      .expect(200);
+    await request(ctx.http)
+      .post(`/v1/admin/landmarks/${linda!.id}/reject`)
+      .set(admin.auth)
+      .expect(204);
+    // Déjà traité : refusé une seconde fois.
+    await request(ctx.http)
+      .post(`/v1/admin/landmarks/${linda!.id}/approve`)
+      .set(admin.auth)
+      .send({})
+      .expect(409);
+
+    const after = await request(ctx.http).get('/v1/public/landmarks').expect(200);
+    const names = (after.body.items as { name: string }[]).map((i) => i.name);
+    expect(names).toContain(`Carrefour Excellence ${tag}`);
+    expect(names).not.toContain(`Entrée Linda ${tag}`);
+    const left = await request(ctx.http)
+      .get('/v1/admin/landmarks/pending')
+      .set(admin.auth)
+      .expect(200);
+    expect(JSON.stringify(left.body)).not.toContain(tag);
+  });
+
+  it('au plus 10 propositions par jour et par livreur', async () => {
+    const rider = await activeRider(ctx);
+    const tag = Date.now().toString(36);
+    for (let i = 0; i < LANDMARK_PROPOSALS_PER_DAY; i += 1) {
+      await request(ctx.http)
+        .post('/v1/rider/landmarks')
+        .set(rider.auth)
+        .send({ name: `Repère ${tag} ${i}`, ...nearAkwa(0.001 * i) })
+        .expect(201);
+    }
+    const limited = await request(ctx.http)
+      .post('/v1/rider/landmarks')
+      .set(rider.auth)
+      .send({ name: `Repère ${tag} de trop`, ...nearAkwa(0.02) })
+      .expect(429);
+    expect(limited.body.error.code).toBe('LANDMARK_PROPOSAL_LIMIT');
   });
 });
