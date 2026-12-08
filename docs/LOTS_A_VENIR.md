@@ -165,13 +165,55 @@ que le compte Mobile Money du livreur n'avait pas assez d'argent, mais l'app aff
 - Apps : textes `topUpFailed`, `depositFailed`, `momoFailed` (`apps/rider/lib/l10n/app_fr.arb`),
   `trackPayFailed` et autres échecs de paiement (`apps/client/lib/l10n/app_fr.arb`) : un texte
   par raison, ajoutés avec `tools/arb_ins.py` puis `flutter gen-l10n`.
-  Proposition de texte : « Solde Mobile Money insuffisant. Rechargez votre compte Orange Money
-  ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara). » **À faire valider par le porteur.**
+  Texte **validé par le porteur (08/12)** : « Solde Mobile Money insuffisant. Rechargez votre
+  compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara). »
 - Garder le message actuel quand la raison est inconnue.
 
 **Vérifier :** tests du serveur (faux prestataire qui refuse pour solde insuffisant → raison
 `INSUFFICIENT_FUNDS` dans la réponse), test de chaque écran d'échec dans les deux apps, captures.
 **Aucune règle d'argent ne change** (seul le message change).
+
+### R2 · Solde du livreur bloqué « mis de côté » sans course en cours
+
+**Constat** (app livreur, onglet Gains) : le livreur a rechargé 1 000 F. L'app affiche « Solde
+disponible 0 F » et « 1 000 F mis de côté pour vos courses en cours », alors qu'il n'a aucune
+course en cours (dernière course : Babylone → Akwa, 23/11, annulée).
+
+**Comment ça marche :** `apps/api/src/finance/rider-balance.service.ts`. Quand une course est
+attribuée (`ASSIGNED`), l'argent à encaisser est mis de côté (table `rider_balance_holds`) ;
+il est rendu (`releasedAt`) quand la course passe à `DELIVERED`, `RETURNED`, `CANCELLED`, ou
+revient à `SEARCHING_RIDER` depuis `ASSIGNED`. Disponible = solde − mis de côté − anciennes
+espèces dues.
+
+**Pistes, à vérifier dans cet ordre :**
+
+1. **Regarder la base du serveur** (le porteur lance, données réelles, ne rien copier dans le
+   dépôt) : `cd /opt/tara && docker compose exec -T postgres psql -U tara -d tara -c "select
+   h.created_at, h.amount, o.reference, o.status from rider_balance_holds h join orders o on
+   o.id = h.order_id where h.released_at is null order by h.created_at"` (vérifier les noms de
+   colonnes dans `schema.prisma` et la commande `dc` de `infra/production/tara`). Cela dit
+   quelle course garde l'argent et dans quel état elle est restée.
+2. **États qui ne rendent pas l'argent** : `HELD_AT_OFFICE` et `UNCLAIMED` (colis gardé au
+   bureau, PR 94), `DELIVERY_FAILED`, et le retour à `SEARCHING_RIDER` depuis `PICKED_UP` ou
+   `IN_DELIVERY` (seul le retour depuis `ASSIGNED` rend l'argent). Une course restée dans un de
+   ces états garde l'argent pour toujours.
+3. **Course annulée par une autre voie** (back-office, annulation automatique, expiration) qui
+   ne passerait pas par les « hooks » de transition (`TransitionHookContext`) : chercher les
+   `order.update`/`updateMany` qui changent `status` sans passer par la machine d'états.
+4. **Course de test « coincée »** dans un état en cours (`ASSIGNED`, `PICKED_UP`…) jamais
+   terminée : l'app ne la montre peut-être pas dans « Dernières courses ».
+
+**À faire :** écrire d'abord un test de base (`apps/api/test/*.db-spec.ts`) qui reproduit le
+cas trouvé, puis corriger la remise à disposition. Prévoir aussi une **réparation** des
+montants déjà bloqués (script ou migration qui rend l'argent des courses terminées) et, dans le
+back-office, peut-être un moyen pour l'équipe de voir l'argent mis de côté d'un livreur.
+
+**Règle d'argent :** rendre l'argent d'une course terminée suit la règle existante (rien de
+nouveau). Mais pour `HELD_AT_OFFICE` / `UNCLAIMED` (le livreur a-t-il encore des espèces à
+reverser ?), **demander au porteur** avant de choisir quand l'argent est rendu.
+
+**Vérifier :** `test:db` (nouveau test), puis sur le serveur le solde de ce livreur redevient
+1 000 F disponibles.
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
