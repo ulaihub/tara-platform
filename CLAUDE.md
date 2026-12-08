@@ -74,5 +74,4 @@ référence se font dans Docker (`tools/design/captures-linux.sh`), Flutter depu
 réclamé) et donner l'adresse définitive du bureau ; recharger GitHub Actions (la CI ne démarre
 plus), vérifier le compte Meta puis brancher le webhook WhatsApp, lancer `tara update` et
 `tara apk` après les fusions (et regarder les repères sur un vrai téléphone) ; ajouter dans
-l'onglet « Repères » les lieux qu'il connaît (Collège des Nations, Flexi Market…) ; lancer
-`flutter test` dans `apps/rider` avant `tara apk` (carte 0.28.1, non testée dans la PR 108).
+l'onglet « Repères » les lieux qu'il connaît (Collège des Nations, Flexi Market…).

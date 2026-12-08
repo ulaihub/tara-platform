@@ -42,7 +42,11 @@ montrerait le retrait du travail fusionné depuis).
    Dependabot (`git diff <commit>~1 <commit> -- apps/rider | git apply`) ou `flutter pub upgrade`.
 4. Vérifier : `pnpm infra:up`, `pnpm db:deploy` (base vide sinon), `pnpm --filter @tara/api
    generate`, tests du serveur, `test:db`, back-office, page web, `pnpm lint`, `pnpm typecheck`,
-   `pnpm build`, `pnpm --filter @tara/api openapi` ; `flutter test` des apps touchées.
+   `pnpm build`, `pnpm --filter @tara/api openapi` ; `flutter test` des apps touchées. Sans
+   Flutter sur la machine, sur le serveur après `tara update` :
+   `sudo docker build -t tara-flutter /opt/tara/src/infra/production/apk && sudo docker run --rm
+   -v /opt/tara/src:/src:ro -v tara_flutter_cache:/cache tara-flutter bash -c 'mkdir -p /tmp/t &&
+   cp -r /src/apps /src/packages /tmp/t/ && cd /tmp/t/apps/rider && flutter pub get && flutter test'`.
 5. Une mise à jour qui casse ou demande de gros changements : la retirer et la garder pour plus
    tard (dire pourquoi au porteur). Ne jamais changer une règle d'argent pour faire passer un test.
 6. Après « ouvre et fusionne » : fermer les demandes de Dependabot remplacées, avec un court
