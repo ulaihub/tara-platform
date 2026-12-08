@@ -57,21 +57,28 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 08/12/2026, PR 108)
+## État et suite (mis à jour le 08/12/2026, PR 110)
 
-Fait récemment : **mises à jour de paquets** (PR 108 : les trois demandes de Dependabot 100 à 102 reprises et testées ensemble, sans changement de version majeure ; la carte 0.28.1 de l'app livreur a été retirée ensuite, car elle bloquait `tara apk` ; à refaire de même à chaque vague, méthode dans `docs/LOTS_A_VENIR.md`), **carte plus claire** (PR 106 : plus de points sans nom ni de noms vagues seuls, tout lieu au nom clair reste ; Babylone rattaché à New Bell, 133 quartiers ; la suite des lieux par les livreurs), **« Proposer un repère »** (PR 105 : bouton dans l'app livreur, hors course,
-10 par jour au plus, l'équipe valide ou refuse dans l'onglet « Repères », sans prime),
-**repères de Douala tirés d'OpenStreetMap** (PR 104 : 893 lieux, aussi sur la page web,
-import par `tara update`). La refonte des deux apps est finie. Sous Windows, les captures de
-référence se font dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
+Fait récemment : **remarques des essais sur téléphone** notées (PR 110 : R1 à R11 dans
+`docs/LOTS_A_VENIR.md`, décisions dans `docs/DECISIONS.md`), **mises à jour de paquets** (PR 108,
+carte 0.28.1 de l'app livreur retirée à la PR 109 car elle bloquait `tara apk` ; méthode pour
+chaque vague de Dependabot dans `docs/LOTS_A_VENIR.md`), **carte plus claire** (PR 106),
+**« Proposer un repère »** (PR 105), **repères OpenStreetMap** (PR 104). Sous Windows, captures
+de référence dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
 
-À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`) :
+À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`, section 1) :
 
-1. Rien en cours. Plus tard, au signal du porteur : autre agrégateur de paiement quand les papiers
-   d'entreprise de Tara seront prêts (minimum de retrait, petits soldes).
+1. **Argent et courses bloquées** : R2 (argent mis de côté rendu), R3 (remise toujours avec le
+   code), R1 (message « solde insuffisant »). Serveur d'abord, puis les deux apps.
+2. **Portefeuille de l'app expéditeur** : R5 (Recharger, Retirer, Recevoir sans effet).
+3. **Livreur** : R11 (Ma moto) et R10 (photo du profil).
+4. **Finitions d'apparence** : R7 (retour rond), R8 (code pays avec drapeau), R9 et R4
+   (boutons, écrans pas retouchés : planche à montrer au porteur), R6 (chevauchement).
+5. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
+   soldes).
 
-À lui rappeler : faire relire par l'avocat les conditions 2026-11.12 (bureau, colis non
-réclamé) et donner l'adresse définitive du bureau ; recharger GitHub Actions (la CI ne démarre
-plus), vérifier le compte Meta puis brancher le webhook WhatsApp, lancer `tara update` et
-`tara apk` après les fusions (et regarder les repères sur un vrai téléphone) ; ajouter dans
-l'onglet « Repères » les lieux qu'il connaît (Collège des Nations, Flexi Market…).
+À lui rappeler : faire relire par l'avocat les conditions 2026-11.12 (et celles qui parleront
+de la remise avec code, R3) et donner l'adresse définitive du bureau ; recharger GitHub
+Actions ; vérifier le compte Meta puis brancher le webhook WhatsApp ; `tara update` et
+`tara apk` après les fusions ; ajouter ses lieux dans l'onglet « Repères » ; régler dans le
+back-office la course TR-7C3335 restée « livraison déclarée ».
