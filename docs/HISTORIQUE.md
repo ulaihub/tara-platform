@@ -125,3 +125,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [104](historique/PR-104.md) | 2026-12-08 | Repères de Douala tirés d'OpenStreetMap (893 lieux), aussi sur la page web |
 | [105](historique/PR-105.md) | 2026-12-08 | Livreurs : « Proposer un repère », l'équipe valide dans l'onglet « Repères » |
 | [106](historique/PR-106.md) | 2026-12-08 | Carte plus claire : sans points muets ni noms vagues ; Babylone rattaché à New Bell |
+| [107](historique/PR-107.md) | 2026-12-08 | Décision : code de livraison par SMS seulement, jamais en QR |
