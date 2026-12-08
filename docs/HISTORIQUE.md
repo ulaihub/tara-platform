@@ -124,3 +124,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [103](historique/PR-103.md) | 2026-12-07 | Livreur : Fermer le compte, Gain, Noter fidèles aux maquettes ; capture « 02 code » stable |
 | [104](historique/PR-104.md) | 2026-12-08 | Repères de Douala tirés d'OpenStreetMap (893 lieux), aussi sur la page web |
 | [105](historique/PR-105.md) | 2026-12-08 | Livreurs : « Proposer un repère », l'équipe valide dans l'onglet « Repères » |
+| [106](historique/PR-106.md) | 2026-12-08 | Carte plus claire : sans points muets ni noms vagues ; Babylone rattaché à New Bell |

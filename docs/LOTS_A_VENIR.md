@@ -98,21 +98,6 @@ Utile pour les lots suivants (appris à la PR 103) :
 
 ---
 
-## 1. Carte : points sans nom et quartiers (branche `carte/points-et-quartiers`, en cours)
-
-- Fait sur la branche (non fusionné) : le fond de carte n'affiche plus les points sans nom ni
-  les noms vagues seuls (« École », « Centre Médical ») ; tout lieu au nom clair reste, avec
-  son point (vérifié : 6 quartiers comptés avant/après). Demande du porteur du 08/12 : **ne
-  rien retirer de ce qui était déjà clair**.
-- Reste : le porteur relit la liste des 134 quartiers (`apps/api/prisma/data/douala-quartiers.json`)
-  et dit lesquels rattacher à un autre (« Babylone → New Bell ») ; puis fusionner ces quartiers
-  et écrire sur la carte nos noms de quartier à la place de ceux du fond de carte.
-- Lieux connus absents d'OpenStreetMap (Collège des Nations, Flexi Market, Shell New Bell) :
-  ajout par l'équipe dans l'onglet « Repères » ou par les livreurs (« Proposer un repère »).
-  **Jamais copiés depuis Google Maps** (conditions de Google), ni depuis des captures.
-
----
-
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara

@@ -59,7 +59,7 @@ Rester court : ce fichier est relu à chaque message.
 
 ## État et suite (mis à jour le 08/12/2026)
 
-Fait récemment : **« Proposer un repère »** (PR 105 : bouton dans l'app livreur, hors course,
+Fait récemment : **carte plus claire** (PR 106 : plus de points sans nom ni de noms vagues seuls, tout lieu au nom clair reste ; Babylone rattaché à New Bell, 133 quartiers ; la suite des lieux par les livreurs), **« Proposer un repère »** (PR 105 : bouton dans l'app livreur, hors course,
 10 par jour au plus, l'équipe valide ou refuse dans l'onglet « Repères », sans prime),
 **repères de Douala tirés d'OpenStreetMap** (PR 104 : 893 lieux, aussi sur la page web,
 import par `tara update`). La refonte des deux apps est finie. Sous Windows, les captures de
@@ -67,10 +67,7 @@ référence se font dans Docker (`tools/design/captures-linux.sh`), Flutter depu
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`) :
 
-1. Carte : points sans nom et quartiers (branche `carte/points-et-quartiers`, non fusionnée) :
-   le porteur relit les 134 quartiers (« Babylone → New Bell ») ; ne rien retirer de ce qui
-   est déjà clair. Lieux manquants : jamais copiés de Google Maps.
-2. Décision en attente : scanner le code de livraison en QR (recommandé : non, SMS seulement).
+1. Décision en attente : scanner le code de livraison en QR (recommandé : non, SMS seulement).
    Plus tard, au signal du porteur : autre agrégateur de paiement quand les papiers
    d'entreprise de Tara seront prêts (minimum de retrait, petits soldes).
 
