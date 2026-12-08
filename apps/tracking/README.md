@@ -17,7 +17,9 @@ payer à la porte et demande Mobile Money en cours, confirmation de disponibilit
   elle ; sans WebGL ou sans réseau, la ville dessinée reste. Suivi : point de livraison et
   livreur (position relue toutes les 20 s) ; « Mon point » : la carte bouge sous l'épingle,
   un point placé à la main compte comme la position GPS. Tuiles : `MAP_TILES_URL`,
-  `MAP_GLYPHS_URL` (OpenFreeMap par défaut, comme les apps).
+  `MAP_GLYPHS_URL` (OpenFreeMap par défaut, comme les apps). Repères de Douala (carrefours,
+  marchés, écoles… © contributeurs OpenStreetMap et équipe Tara) : `/carte/reperes.json`,
+  lu dans l'API (`GET /v1/public/landmarks`) et gardé 10 minutes ; API en panne : liste vide.
 - **Code de livraison** : jamais affiché (le lien peut circuler) ; la page dit à quel numéro
   (masqué) et à quelle heure il est parti, et « Je n'ai pas reçu le code » en renvoie un
   nouveau au même numéro (3 fois au plus, 2 minutes d'écart ; l'ancien ne marche plus).

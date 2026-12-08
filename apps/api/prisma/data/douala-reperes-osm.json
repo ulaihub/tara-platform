@@ -1,0 +1,6259 @@
+{
+ "source": "OpenStreetMap (Overpass, serveur maps.mail.ru)",
+ "downloadedOn": "2026-12-07",
+ "license": "ODbL 1.0",
+ "attribution": "© contributeurs OpenStreetMap",
+ "items": [
+  {
+   "osmId": "node/732152205",
+   "category": "carrefour",
+   "name": "Carrefour BP Cité",
+   "latitude": 4.047369,
+   "longitude": 9.728428
+  },
+  {
+   "osmId": "node/732148859",
+   "category": "carrefour",
+   "name": "Carrefour Chicago",
+   "latitude": 4.003196,
+   "longitude": 9.770578
+  },
+  {
+   "osmId": "node/732118162",
+   "category": "carrefour",
+   "name": "Carrefour Deido Plage",
+   "latitude": 4.06885,
+   "longitude": 9.711933
+  },
+  {
+   "osmId": "node/7036458747",
+   "category": "carrefour",
+   "name": "Carrefour Espoir",
+   "latitude": 4.023026,
+   "longitude": 9.746941
+  },
+  {
+   "osmId": "node/732132267",
+   "category": "carrefour",
+   "name": "Carrefour Nyalla Rail",
+   "latitude": 4.034669,
+   "longitude": 9.778698
+  },
+  {
+   "osmId": "node/4198316091",
+   "category": "carrefour",
+   "name": "Fin goudron Mbangue",
+   "latitude": 4.100372,
+   "longitude": 9.750672
+  },
+  {
+   "osmId": "node/12739420061",
+   "category": "carrefour",
+   "name": "Petit Terrain",
+   "latitude": 4.084249,
+   "longitude": 9.738323
+  },
+  {
+   "osmId": "way/300469436",
+   "category": "ecole",
+   "name": "African Institute of Mines",
+   "latitude": 4.072638,
+   "longitude": 9.793263
+  },
+  {
+   "osmId": "way/298436037",
+   "category": "ecole",
+   "name": "Akala Institute",
+   "latitude": 4.087333,
+   "longitude": 9.664068
+  },
+  {
+   "osmId": "way/301575879",
+   "category": "ecole",
+   "name": "Atlantic Bilingual Collège",
+   "latitude": 4.071272,
+   "longitude": 9.650577
+  },
+  {
+   "osmId": "way/298368450",
+   "category": "ecole",
+   "name": "Auto école Moro",
+   "latitude": 4.093054,
+   "longitude": 9.648714
+  },
+  {
+   "osmId": "node/3074851760",
+   "category": "ecole",
+   "name": "Bandom Michel Bilingue",
+   "latitude": 4.048997,
+   "longitude": 9.735446
+  },
+  {
+   "osmId": "node/4446073935",
+   "category": "ecole",
+   "name": "Bilingual Foundation School Mother Berenice",
+   "latitude": 3.99507,
+   "longitude": 9.758007
+  },
+  {
+   "osmId": "way/299463745",
+   "category": "ecole",
+   "name": "Bilingual Kindergarden and Primary School Bonaberi",
+   "latitude": 4.072065,
+   "longitude": 9.666754
+  },
+  {
+   "osmId": "node/4547849770",
+   "category": "ecole",
+   "name": "CAFRAD",
+   "latitude": 4.080874,
+   "longitude": 9.673419
+  },
+  {
+   "osmId": "node/3074851763",
+   "category": "ecole",
+   "name": "CBC École de Babylone",
+   "latitude": 4.024435,
+   "longitude": 9.708949
+  },
+  {
+   "osmId": "node/3074851764",
+   "category": "ecole",
+   "name": "CEBAD",
+   "latitude": 4.06954,
+   "longitude": 9.722543
+  },
+  {
+   "osmId": "way/303219315",
+   "category": "ecole",
+   "name": "CEGET Bilingue de Bonaberi",
+   "latitude": 4.08171,
+   "longitude": 9.667893
+  },
+  {
+   "osmId": "way/368958970",
+   "category": "ecole",
+   "name": "CES",
+   "latitude": 4.16921,
+   "longitude": 9.673634
+  },
+  {
+   "osmId": "way/368958036",
+   "category": "ecole",
+   "name": "CES de Bomono-Bomono",
+   "latitude": 4.155177,
+   "longitude": 9.615211
+  },
+  {
+   "osmId": "way/303165417",
+   "category": "ecole",
+   "name": "CES de Mambanda",
+   "latitude": 4.061187,
+   "longitude": 9.664991
+  },
+  {
+   "osmId": "node/3074851768",
+   "category": "ecole",
+   "name": "CETIC de DOUALA AKWA",
+   "latitude": 4.050631,
+   "longitude": 9.704297
+  },
+  {
+   "osmId": "node/3074851769",
+   "category": "ecole",
+   "name": "CFPD",
+   "latitude": 4.07707,
+   "longitude": 9.75333
+  },
+  {
+   "osmId": "way/856735904",
+   "category": "ecole",
+   "name": "Camara Laye Groupe Scolaire Bilingue",
+   "latitude": 4.076621,
+   "longitude": 9.768865
+  },
+  {
+   "osmId": "node/9972534217",
+   "category": "ecole",
+   "name": "Centrale Thermique de Yassa",
+   "latitude": 3.996303,
+   "longitude": 9.819408
+  },
+  {
+   "osmId": "node/3074851773",
+   "category": "ecole",
+   "name": "Centre Linguistique",
+   "latitude": 4.030456,
+   "longitude": 9.688127
+  },
+  {
+   "osmId": "node/3074851772",
+   "category": "ecole",
+   "name": "Centre Linguistique Islamique du Cameroun",
+   "latitude": 4.02897,
+   "longitude": 9.698354
+  },
+  {
+   "osmId": "node/3074851774",
+   "category": "ecole",
+   "name": "Centre Romulus et Remus",
+   "latitude": 4.089594,
+   "longitude": 9.739277
+  },
+  {
+   "osmId": "node/3074851775",
+   "category": "ecole",
+   "name": "Centre de Formation Professionelle et Universitaire",
+   "latitude": 4.029595,
+   "longitude": 9.696188
+  },
+  {
+   "osmId": "way/299881636",
+   "category": "ecole",
+   "name": "Centre de Formation Professionnelle d'excellence de Douala",
+   "latitude": 4.046392,
+   "longitude": 9.731606
+  },
+  {
+   "osmId": "node/4741294322",
+   "category": "ecole",
+   "name": "Centre de Rééducation des Enfants Sourds-CRES",
+   "latitude": 4.032297,
+   "longitude": 9.71205
+  },
+  {
+   "osmId": "node/3074851777",
+   "category": "ecole",
+   "name": "Centre de l'Artisanat Feminin d'AKWA CARFEM",
+   "latitude": 4.050167,
+   "longitude": 9.704217
+  },
+  {
+   "osmId": "node/3074851778",
+   "category": "ecole",
+   "name": "Charité",
+   "latitude": 4.053407,
+   "longitude": 9.720984
+  },
+  {
+   "osmId": "node/4468111253",
+   "category": "ecole",
+   "name": "Christ the king Bilingual school",
+   "latitude": 4.064031,
+   "longitude": 9.654692
+  },
+  {
+   "osmId": "node/4706138390",
+   "category": "ecole",
+   "name": "Christina Bilingual Primary school",
+   "latitude": 4.090305,
+   "longitude": 9.653503
+  },
+  {
+   "osmId": "node/4443408464",
+   "category": "ecole",
+   "name": "Colbex College Bilingue de L'exactitude",
+   "latitude": 4.100742,
+   "longitude": 9.650653
+  },
+  {
+   "osmId": "way/450597565",
+   "category": "ecole",
+   "name": "College Bilingue Polyvalent de Yassa",
+   "latitude": 4.003278,
+   "longitude": 9.804743
+  },
+  {
+   "osmId": "node/4926194422",
+   "category": "ecole",
+   "name": "College Bilingue Royal-Ndogbong",
+   "latitude": 4.065011,
+   "longitude": 9.74754
+  },
+  {
+   "osmId": "node/4468113301",
+   "category": "ecole",
+   "name": "College Bilingue de l'unité",
+   "latitude": 4.084956,
+   "longitude": 9.654781
+  },
+  {
+   "osmId": "way/753058630",
+   "category": "ecole",
+   "name": "College Fosto Daniel d'Oyack",
+   "latitude": 4.022022,
+   "longitude": 9.74622
+  },
+  {
+   "osmId": "way/299550573",
+   "category": "ecole",
+   "name": "College Saint Esprit",
+   "latitude": 4.042981,
+   "longitude": 9.692512
+  },
+  {
+   "osmId": "way/299831363",
+   "category": "ecole",
+   "name": "College prive Sainte Marthe",
+   "latitude": 4.026989,
+   "longitude": 9.728582
+  },
+  {
+   "osmId": "way/457307814",
+   "category": "ecole",
+   "name": "Collège Alfred Saker",
+   "latitude": 4.065983,
+   "longitude": 9.707279
+  },
+  {
+   "osmId": "node/3074851780",
+   "category": "ecole",
+   "name": "Collège Bilingue Excellence Tercio",
+   "latitude": 4.019896,
+   "longitude": 9.729327
+  },
+  {
+   "osmId": "node/3074851782",
+   "category": "ecole",
+   "name": "Collège Bilingue FO KAMGA 2",
+   "latitude": 4.058644,
+   "longitude": 9.750451
+  },
+  {
+   "osmId": "way/300094752",
+   "category": "ecole",
+   "name": "Collège Bilingue La Bergère",
+   "latitude": 4.022679,
+   "longitude": 9.743209
+  },
+  {
+   "osmId": "node/3074851783",
+   "category": "ecole",
+   "name": "Collège Bilingue Les Rachetes",
+   "latitude": 4.013983,
+   "longitude": 9.763489
+  },
+  {
+   "osmId": "node/3074851784",
+   "category": "ecole",
+   "name": "Collège Bilingue Mafi Lowa",
+   "latitude": 4.00019,
+   "longitude": 9.742862
+  },
+  {
+   "osmId": "node/4440834577",
+   "category": "ecole",
+   "name": "Collège Bilingue New Look",
+   "latitude": 4.076956,
+   "longitude": 9.658466
+  },
+  {
+   "osmId": "node/3074851785",
+   "category": "ecole",
+   "name": "Collège Bilingue du Centre",
+   "latitude": 4.058428,
+   "longitude": 9.723589
+  },
+  {
+   "osmId": "way/889376079",
+   "category": "ecole",
+   "name": "Collège Bilingue la Perfection",
+   "latitude": 4.005349,
+   "longitude": 9.764243
+  },
+  {
+   "osmId": "node/3074851786",
+   "category": "ecole",
+   "name": "Collège Bénédicte",
+   "latitude": 4.043989,
+   "longitude": 9.7351
+  },
+  {
+   "osmId": "node/3074851788",
+   "category": "ecole",
+   "name": "Collège CPFO",
+   "latitude": 4.030236,
+   "longitude": 9.695728
+  },
+  {
+   "osmId": "node/3074851789",
+   "category": "ecole",
+   "name": "Collège CPLN",
+   "latitude": 4.021941,
+   "longitude": 9.735733
+  },
+  {
+   "osmId": "node/3074851790",
+   "category": "ecole",
+   "name": "Collège Catholique Notre Dame",
+   "latitude": 4.042973,
+   "longitude": 9.692467
+  },
+  {
+   "osmId": "node/3074851791",
+   "category": "ecole",
+   "name": "Collège Catholique Saint Charles Boréomée",
+   "latitude": 4.039296,
+   "longitude": 9.734889
+  },
+  {
+   "osmId": "way/457411364",
+   "category": "ecole",
+   "name": "Collège Charles de Gaulle",
+   "latitude": 4.086108,
+   "longitude": 9.762502
+  },
+  {
+   "osmId": "way/454412802",
+   "category": "ecole",
+   "name": "Collège Chevreul",
+   "latitude": 4.036131,
+   "longitude": 9.733048
+  },
+  {
+   "osmId": "node/3074851794",
+   "category": "ecole",
+   "name": "Collège Comeuk",
+   "latitude": 3.9813,
+   "longitude": 9.767539
+  },
+  {
+   "osmId": "node/3074851795",
+   "category": "ecole",
+   "name": "Collège Copseco",
+   "latitude": 4.029016,
+   "longitude": 9.699642
+  },
+  {
+   "osmId": "node/3074851797",
+   "category": "ecole",
+   "name": "Collège EYENGA NKONGO",
+   "latitude": 4.071722,
+   "longitude": 9.712262
+  },
+  {
+   "osmId": "node/3074851798",
+   "category": "ecole",
+   "name": "Collège Esao",
+   "latitude": 4.040829,
+   "longitude": 9.693452
+  },
+  {
+   "osmId": "node/3074851800",
+   "category": "ecole",
+   "name": "Collège Fanon et Cesar",
+   "latitude": 3.994961,
+   "longitude": 9.770629
+  },
+  {
+   "osmId": "node/3074851799",
+   "category": "ecole",
+   "name": "Collège Fotso Daniel",
+   "latitude": 4.021846,
+   "longitude": 9.745977
+  },
+  {
+   "osmId": "node/3074851801",
+   "category": "ecole",
+   "name": "Collège Henri Dumont",
+   "latitude": 4.021306,
+   "longitude": 9.772976
+  },
+  {
+   "osmId": "node/3074851802",
+   "category": "ecole",
+   "name": "Collège INTAC",
+   "latitude": 4.074033,
+   "longitude": 9.724931
+  },
+  {
+   "osmId": "node/3074851803",
+   "category": "ecole",
+   "name": "Collège INTEG",
+   "latitude": 4.046993,
+   "longitude": 9.701091
+  },
+  {
+   "osmId": "node/3074851804",
+   "category": "ecole",
+   "name": "Collège Impérial Lozena",
+   "latitude": 4.010004,
+   "longitude": 9.759715
+  },
+  {
+   "osmId": "way/457975134",
+   "category": "ecole",
+   "name": "Collège Kamtchoum-Ndami",
+   "latitude": 4.037455,
+   "longitude": 9.759734
+  },
+  {
+   "osmId": "node/3074851805",
+   "category": "ecole",
+   "name": "Collège King AKWA",
+   "latitude": 4.048201,
+   "longitude": 9.699197
+  },
+  {
+   "osmId": "node/3074968599",
+   "category": "ecole",
+   "name": "Collège L'Educateur",
+   "latitude": 3.990009,
+   "longitude": 9.772992
+  },
+  {
+   "osmId": "node/3074851808",
+   "category": "ecole",
+   "name": "Collège La Conquette",
+   "latitude": 4.067888,
+   "longitude": 9.755797
+  },
+  {
+   "osmId": "node/3074851809",
+   "category": "ecole",
+   "name": "Collège La Roche",
+   "latitude": 4.043531,
+   "longitude": 9.750865
+  },
+  {
+   "osmId": "way/303078558",
+   "category": "ecole",
+   "name": "Collège Lamartine Cefop",
+   "latitude": 4.090287,
+   "longitude": 9.658546
+  },
+  {
+   "osmId": "node/3074851810",
+   "category": "ecole",
+   "name": "Collège Le Nil",
+   "latitude": 4.08263,
+   "longitude": 9.773793
+  },
+  {
+   "osmId": "node/3074851811",
+   "category": "ecole",
+   "name": "Collège Les Conquerants COL-CO",
+   "latitude": 4.021974,
+   "longitude": 9.745526
+  },
+  {
+   "osmId": "way/299547386",
+   "category": "ecole",
+   "name": "Collège Libermann",
+   "latitude": 4.045752,
+   "longitude": 9.692796
+  },
+  {
+   "osmId": "node/3074851813",
+   "category": "ecole",
+   "name": "Collège MALANGUÉ",
+   "latitude": 4.068149,
+   "longitude": 9.759674
+  },
+  {
+   "osmId": "node/3074851814",
+   "category": "ecole",
+   "name": "Collège Mahoua Tachomkam",
+   "latitude": 4.000417,
+   "longitude": 9.76082
+  },
+  {
+   "osmId": "node/4447581350",
+   "category": "ecole",
+   "name": "Collège Manga et Sarah",
+   "latitude": 4.016635,
+   "longitude": 9.797819
+  },
+  {
+   "osmId": "node/3074851815",
+   "category": "ecole",
+   "name": "Collège Maître Fotso",
+   "latitude": 4.013736,
+   "longitude": 9.770135
+  },
+  {
+   "osmId": "way/457411363",
+   "category": "ecole",
+   "name": "Collège Moderne Bilingue l'Étoile",
+   "latitude": 4.086205,
+   "longitude": 9.763122
+  },
+  {
+   "osmId": "node/3074851817",
+   "category": "ecole",
+   "name": "Collège Pascal Tohoua KAMGA",
+   "latitude": 4.058287,
+   "longitude": 9.75293
+  },
+  {
+   "osmId": "node/3074851818",
+   "category": "ecole",
+   "name": "Collège Pilote Bilingue de KOTTO",
+   "latitude": 4.089396,
+   "longitude": 9.754763
+  },
+  {
+   "osmId": "way/480005581",
+   "category": "ecole",
+   "name": "Collège Polyvalent Bilingue Baho",
+   "latitude": 4.082464,
+   "longitude": 9.73436
+  },
+  {
+   "osmId": "node/3074851820",
+   "category": "ecole",
+   "name": "Collège Polyvalent BÉPANDA",
+   "latitude": 4.074344,
+   "longitude": 9.722956
+  },
+  {
+   "osmId": "node/3074851821",
+   "category": "ecole",
+   "name": "Collège Polyvalent Deogratias",
+   "latitude": 4.035362,
+   "longitude": 9.780343
+  },
+  {
+   "osmId": "node/3074851822",
+   "category": "ecole",
+   "name": "Collège Polyvalent Maria Goretti",
+   "latitude": 4.030199,
+   "longitude": 9.706821
+  },
+  {
+   "osmId": "node/3074851823",
+   "category": "ecole",
+   "name": "Collège Polyvalent Sainte Louise",
+   "latitude": 3.987905,
+   "longitude": 9.764902
+  },
+  {
+   "osmId": "node/3074851824",
+   "category": "ecole",
+   "name": "Collège Polyvalent de DOUALA",
+   "latitude": 4.039871,
+   "longitude": 9.697615
+  },
+  {
+   "osmId": "way/449567803",
+   "category": "ecole",
+   "name": "Collège Pozam",
+   "latitude": 4.014818,
+   "longitude": 9.727358
+  },
+  {
+   "osmId": "node/3074851826",
+   "category": "ecole",
+   "name": "Collège Prime Agnesseau",
+   "latitude": 4.028808,
+   "longitude": 9.760273
+  },
+  {
+   "osmId": "node/3074851827",
+   "category": "ecole",
+   "name": "Collège Privé La Manne",
+   "latitude": 3.98962,
+   "longitude": 9.764878
+  },
+  {
+   "osmId": "node/3074851771",
+   "category": "ecole",
+   "name": "Collège Privé Laïc André Nguebong",
+   "latitude": 4.019337,
+   "longitude": 9.768949
+  },
+  {
+   "osmId": "way/448335124",
+   "category": "ecole",
+   "name": "Collège Privé Laïc Bilingue Saint-Benoît",
+   "latitude": 4.093793,
+   "longitude": 9.621123
+  },
+  {
+   "osmId": "node/3074851828",
+   "category": "ecole",
+   "name": "Collège Privé Moungang",
+   "latitude": 4.018829,
+   "longitude": 9.755114
+  },
+  {
+   "osmId": "node/3074851829",
+   "category": "ecole",
+   "name": "Collège Privé NKOUALONG",
+   "latitude": 4.076384,
+   "longitude": 9.803596
+  },
+  {
+   "osmId": "node/3074851830",
+   "category": "ecole",
+   "name": "Collège Privée la Cadenelle",
+   "latitude": 4.05272,
+   "longitude": 9.771399
+  },
+  {
+   "osmId": "way/458336331",
+   "category": "ecole",
+   "name": "Collège Protestant Emilie Saker",
+   "latitude": 4.054379,
+   "longitude": 9.702279
+  },
+  {
+   "osmId": "node/3074851832",
+   "category": "ecole",
+   "name": "Collège Saint Joseph Bassa",
+   "latitude": 4.051016,
+   "longitude": 9.774429
+  },
+  {
+   "osmId": "way/301197653",
+   "category": "ecole",
+   "name": "Collège Saint Michel",
+   "latitude": 4.038309,
+   "longitude": 9.726652
+  },
+  {
+   "osmId": "node/3074852433",
+   "category": "ecole",
+   "name": "Collège St. Laurent Ndogpassi III",
+   "latitude": 4.012629,
+   "longitude": 9.754547
+  },
+  {
+   "osmId": "node/3074852435",
+   "category": "ecole",
+   "name": "Collège Ste. Marthe",
+   "latitude": 4.026986,
+   "longitude": 9.728987
+  },
+  {
+   "osmId": "way/303079503",
+   "category": "ecole",
+   "name": "Collège Tcheuffa Fils",
+   "latitude": 4.088832,
+   "longitude": 9.656063
+  },
+  {
+   "osmId": "way/303218297",
+   "category": "ecole",
+   "name": "Collège Technique",
+   "latitude": 4.083464,
+   "longitude": 9.664141
+  },
+  {
+   "osmId": "node/3074852436",
+   "category": "ecole",
+   "name": "Collège Technique",
+   "latitude": 4.040779,
+   "longitude": 9.731039
+  },
+  {
+   "osmId": "node/3074852437",
+   "category": "ecole",
+   "name": "Collège Technique",
+   "latitude": 4.047,
+   "longitude": 9.73419
+  },
+  {
+   "osmId": "node/4382170112",
+   "category": "ecole",
+   "name": "Collège bilingue l'orchidee",
+   "latitude": 4.075601,
+   "longitude": 9.746643
+  },
+  {
+   "osmId": "way/298442515",
+   "category": "ecole",
+   "name": "Collège bilingue petit Rousseau",
+   "latitude": 4.079492,
+   "longitude": 9.662719
+  },
+  {
+   "osmId": "node/3074852441",
+   "category": "ecole",
+   "name": "Collège de La Salle",
+   "latitude": 4.058338,
+   "longitude": 9.703359
+  },
+  {
+   "osmId": "node/3074852442",
+   "category": "ecole",
+   "name": "Collège de La Vallée",
+   "latitude": 3.993969,
+   "longitude": 9.764347
+  },
+  {
+   "osmId": "node/3074852443",
+   "category": "ecole",
+   "name": "Collège de Ndogmbe",
+   "latitude": 4.038467,
+   "longitude": 9.772086
+  },
+  {
+   "osmId": "node/3074973737",
+   "category": "ecole",
+   "name": "Collège de l'Agape",
+   "latitude": 4.048652,
+   "longitude": 9.735911
+  },
+  {
+   "osmId": "node/3074852445",
+   "category": "ecole",
+   "name": "Collège de la Maternité",
+   "latitude": 4.071894,
+   "longitude": 9.732701
+  },
+  {
+   "osmId": "node/3074852446",
+   "category": "ecole",
+   "name": "Collège de la Responsabilité",
+   "latitude": 4.028337,
+   "longitude": 9.786986
+  },
+  {
+   "osmId": "way/303080501",
+   "category": "ecole",
+   "name": "Collège du Levant",
+   "latitude": 4.087377,
+   "longitude": 9.672491
+  },
+  {
+   "osmId": "node/3074852447",
+   "category": "ecole",
+   "name": "Collège du Renouveau Centre Social",
+   "latitude": 4.050149,
+   "longitude": 9.703259
+  },
+  {
+   "osmId": "way/457736134",
+   "category": "ecole",
+   "name": "Collège et Lycée Dominique Savio",
+   "latitude": 4.033845,
+   "longitude": 9.690943
+  },
+  {
+   "osmId": "node/4468111259",
+   "category": "ecole",
+   "name": "Collège privé laic saint emile",
+   "latitude": 4.061725,
+   "longitude": 9.655035
+  },
+  {
+   "osmId": "node/3074852449",
+   "category": "ecole",
+   "name": "Collège Évangélique",
+   "latitude": 4.032711,
+   "longitude": 9.716528
+  },
+  {
+   "osmId": "node/3074852451",
+   "category": "ecole",
+   "name": "Collége André Malraux",
+   "latitude": 4.052512,
+   "longitude": 9.734439
+  },
+  {
+   "osmId": "way/889380725",
+   "category": "ecole",
+   "name": "Collége Herphil",
+   "latitude": 4.005815,
+   "longitude": 9.773406
+  },
+  {
+   "osmId": "node/4444144974",
+   "category": "ecole",
+   "name": "Complex bilingue",
+   "latitude": 4.083677,
+   "longitude": 9.653192
+  },
+  {
+   "osmId": "way/966733025",
+   "category": "ecole",
+   "name": "Complexe Scolaire Bilingue l'ébène de Yassa",
+   "latitude": 3.990784,
+   "longitude": 9.815239
+  },
+  {
+   "osmId": "way/457975139",
+   "category": "ecole",
+   "name": "Complexe Scolaire INFA",
+   "latitude": 4.038118,
+   "longitude": 9.756946
+  },
+  {
+   "osmId": "node/3074852455",
+   "category": "ecole",
+   "name": "Complexe Scolaire de la Liberté",
+   "latitude": 4.03382,
+   "longitude": 9.745903
+  },
+  {
+   "osmId": "node/3074852456",
+   "category": "ecole",
+   "name": "Complexe Scolaire les Bassons",
+   "latitude": 4.076949,
+   "longitude": 9.773947
+  },
+  {
+   "osmId": "node/3074851770",
+   "category": "ecole",
+   "name": "Copkoto Collège",
+   "latitude": 4.00295,
+   "longitude": 9.743126
+  },
+  {
+   "osmId": "node/3074852457",
+   "category": "ecole",
+   "name": "Crèche Le Mérite",
+   "latitude": 3.996435,
+   "longitude": 9.772125
+  },
+  {
+   "osmId": "way/299769315",
+   "category": "ecole",
+   "name": "Divine International College of Wisdom",
+   "latitude": 4.060811,
+   "longitude": 9.722782
+  },
+  {
+   "osmId": "way/298442669",
+   "category": "ecole",
+   "name": "Divine Vision English Nursarry and Primary School",
+   "latitude": 4.074288,
+   "longitude": 9.665752
+  },
+  {
+   "osmId": "node/3074852461",
+   "category": "ecole",
+   "name": "Down Nursery School",
+   "latitude": 4.080964,
+   "longitude": 9.772138
+  },
+  {
+   "osmId": "node/3074852462",
+   "category": "ecole",
+   "name": "EACH",
+   "latitude": 4.038748,
+   "longitude": 9.711721
+  },
+  {
+   "osmId": "way/300470178",
+   "category": "ecole",
+   "name": "ECOLE BILINGUE DU SOLEIL",
+   "latitude": 4.07925,
+   "longitude": 9.789674
+  },
+  {
+   "osmId": "node/3074852463",
+   "category": "ecole",
+   "name": "EEC Cité Berge",
+   "latitude": 3.997321,
+   "longitude": 9.747153
+  },
+  {
+   "osmId": "node/3074852464",
+   "category": "ecole",
+   "name": "EES Bilingue GBSS de Bobongo",
+   "latitude": 4.008479,
+   "longitude": 9.740371
+  },
+  {
+   "osmId": "node/3074852465",
+   "category": "ecole",
+   "name": "EMPB Les Sept Nains",
+   "latitude": 4.018202,
+   "longitude": 9.772002
+  },
+  {
+   "osmId": "node/3074852466",
+   "category": "ecole",
+   "name": "EMPL La Bonté",
+   "latitude": 4.023525,
+   "longitude": 9.729211
+  },
+  {
+   "osmId": "node/3074852467",
+   "category": "ecole",
+   "name": "ENIEG Écoles Maternelles Annexes",
+   "latitude": 4.089096,
+   "longitude": 9.73917
+  },
+  {
+   "osmId": "node/3074852470",
+   "category": "ecole",
+   "name": "ENSET",
+   "latitude": 4.0569,
+   "longitude": 9.743399
+  },
+  {
+   "osmId": "node/4394185960",
+   "category": "ecole",
+   "name": "ENTREE COLLEGE CHRISTINA",
+   "latitude": 4.081444,
+   "longitude": 9.786208
+  },
+  {
+   "osmId": "node/4394185964",
+   "category": "ecole",
+   "name": "ENTREE ECOLE MARTERNELLE PRAMAIRE BILINGUE",
+   "latitude": 4.079354,
+   "longitude": 9.79023
+  },
+  {
+   "osmId": "node/3074852471",
+   "category": "ecole",
+   "name": "EPB NISSI",
+   "latitude": 4.023406,
+   "longitude": 9.789201
+  },
+  {
+   "osmId": "node/3074852472",
+   "category": "ecole",
+   "name": "EPB École Stakis",
+   "latitude": 4.024489,
+   "longitude": 9.769481
+  },
+  {
+   "osmId": "node/3074852473",
+   "category": "ecole",
+   "name": "EPIRC",
+   "latitude": 4.058312,
+   "longitude": 9.723641
+  },
+  {
+   "osmId": "node/3074852474",
+   "category": "ecole",
+   "name": "EPL Bilingue La RIVE",
+   "latitude": 4.014781,
+   "longitude": 9.732171
+  },
+  {
+   "osmId": "node/3074852475",
+   "category": "ecole",
+   "name": "EPL La Béthanie",
+   "latitude": 4.086778,
+   "longitude": 9.754784
+  },
+  {
+   "osmId": "node/3074852476",
+   "category": "ecole",
+   "name": "EPL La Destinée",
+   "latitude": 4.024388,
+   "longitude": 9.735088
+  },
+  {
+   "osmId": "node/3074852477",
+   "category": "ecole",
+   "name": "EPL La Rose",
+   "latitude": 4.006241,
+   "longitude": 9.762947
+  },
+  {
+   "osmId": "node/3074852478",
+   "category": "ecole",
+   "name": "EPL Lara",
+   "latitude": 4.041407,
+   "longitude": 9.76153
+  },
+  {
+   "osmId": "node/3074852479",
+   "category": "ecole",
+   "name": "EPL Rivonia",
+   "latitude": 4.013998,
+   "longitude": 9.762634
+  },
+  {
+   "osmId": "node/3074852481",
+   "category": "ecole",
+   "name": "EPLB",
+   "latitude": 4.081937,
+   "longitude": 9.756466
+  },
+  {
+   "osmId": "node/3074852480",
+   "category": "ecole",
+   "name": "EPLB La Promesse",
+   "latitude": 4.015927,
+   "longitude": 9.764426
+  },
+  {
+   "osmId": "node/3074852482",
+   "category": "ecole",
+   "name": "EPM Bilingue LEATA",
+   "latitude": 4.06404,
+   "longitude": 9.738331
+  },
+  {
+   "osmId": "node/3074852483",
+   "category": "ecole",
+   "name": "EPM Bilingue Le Reflet",
+   "latitude": 4.009567,
+   "longitude": 9.752191
+  },
+  {
+   "osmId": "node/3074852484",
+   "category": "ecole",
+   "name": "EPM Bilingue TOUMPING",
+   "latitude": 4.039289,
+   "longitude": 9.771184
+  },
+  {
+   "osmId": "node/3074852485",
+   "category": "ecole",
+   "name": "EPM Joseph le Juste",
+   "latitude": 4.038132,
+   "longitude": 9.771977
+  },
+  {
+   "osmId": "node/3074852486",
+   "category": "ecole",
+   "name": "EPM La Fontaine Diboum II",
+   "latitude": 4.018032,
+   "longitude": 9.74621
+  },
+  {
+   "osmId": "node/3074852487",
+   "category": "ecole",
+   "name": "EPM Ste. Agnés Madagascar",
+   "latitude": 4.026124,
+   "longitude": 9.733466
+  },
+  {
+   "osmId": "node/3074852488",
+   "category": "ecole",
+   "name": "EPMB Cornerstone",
+   "latitude": 4.054731,
+   "longitude": 9.775202
+  },
+  {
+   "osmId": "node/3074852489",
+   "category": "ecole",
+   "name": "EPMB MAKÉPÉ MATURITÉ",
+   "latitude": 4.056749,
+   "longitude": 9.733029
+  },
+  {
+   "osmId": "way/374542439",
+   "category": "ecole",
+   "name": "ESG ISTA",
+   "latitude": 4.041816,
+   "longitude": 9.754023
+  },
+  {
+   "osmId": "node/3074852493",
+   "category": "ecole",
+   "name": "ESIAC",
+   "latitude": 4.044843,
+   "longitude": 9.753786
+  },
+  {
+   "osmId": "node/3074852494",
+   "category": "ecole",
+   "name": "ETI Collège Annalité",
+   "latitude": 4.025133,
+   "longitude": 9.741572
+  },
+  {
+   "osmId": "node/967892146",
+   "category": "ecole",
+   "name": "Ecole Adventiste",
+   "latitude": 4.037741,
+   "longitude": 9.693505
+  },
+  {
+   "osmId": "node/3074852495",
+   "category": "ecole",
+   "name": "Ecole Genie Civile",
+   "latitude": 4.034301,
+   "longitude": 9.78536
+  },
+  {
+   "osmId": "way/364139592",
+   "category": "ecole",
+   "name": "Ecole Maternelle Publique Bojongo",
+   "latitude": 4.086824,
+   "longitude": 9.620444
+  },
+  {
+   "osmId": "way/753058633",
+   "category": "ecole",
+   "name": "Ecole Motue Philomene",
+   "latitude": 4.022348,
+   "longitude": 9.746947
+  },
+  {
+   "osmId": "node/3074852490",
+   "category": "ecole",
+   "name": "Ecole Primaire Maternelle Mixte la Paix de Nyalla",
+   "latitude": 4.03357,
+   "longitude": 9.784069
+  },
+  {
+   "osmId": "way/368957902",
+   "category": "ecole",
+   "name": "Ecole Primaire et Maternelle de Bomono-ba-Jedou",
+   "latitude": 4.156541,
+   "longitude": 9.60934
+  },
+  {
+   "osmId": "way/753058632",
+   "category": "ecole",
+   "name": "Ecole Privee les Conquerants",
+   "latitude": 4.02172,
+   "longitude": 9.746391
+  },
+  {
+   "osmId": "way/368958145",
+   "category": "ecole",
+   "name": "Ecole Publique de Bomono Gare",
+   "latitude": 4.166064,
+   "longitude": 9.600228
+  },
+  {
+   "osmId": "way/457407034",
+   "category": "ecole",
+   "name": "Ecole Publique de Deido",
+   "latitude": 4.065197,
+   "longitude": 9.716071
+  },
+  {
+   "osmId": "node/3424944544",
+   "category": "ecole",
+   "name": "Ecole bilingue la Persévérance Plus",
+   "latitude": 4.014091,
+   "longitude": 9.747958
+  },
+  {
+   "osmId": "way/456090654",
+   "category": "ecole",
+   "name": "Ecole primaire et maternelle de Bonewonda Akwa Nord",
+   "latitude": 4.074922,
+   "longitude": 9.71737
+  },
+  {
+   "osmId": "node/4332529898",
+   "category": "ecole",
+   "name": "Ecole primaire marternel la grâce",
+   "latitude": 4.093166,
+   "longitude": 9.740869
+  },
+  {
+   "osmId": "node/6990209328",
+   "category": "ecole",
+   "name": "Ecole privee Petit Monde",
+   "latitude": 4.061689,
+   "longitude": 9.71979
+  },
+  {
+   "osmId": "node/3074852496",
+   "category": "ecole",
+   "name": "El Shadai",
+   "latitude": 4.072744,
+   "longitude": 9.740709
+  },
+  {
+   "osmId": "way/300361748",
+   "category": "ecole",
+   "name": "Elidens Bilingue Nursary and Primary School Boko",
+   "latitude": 3.996775,
+   "longitude": 9.760348
+  },
+  {
+   "osmId": "way/300397422",
+   "category": "ecole",
+   "name": "Elohim Bilingual Institute",
+   "latitude": 3.998195,
+   "longitude": 9.765408
+  },
+  {
+   "osmId": "node/4516055381",
+   "category": "ecole",
+   "name": "Faculté de Génie Industriel",
+   "latitude": 4.09073,
+   "longitude": 9.804006
+  },
+  {
+   "osmId": "node/4516055380",
+   "category": "ecole",
+   "name": "Faculté de Médecine et des Sciences Pharmaceutiques",
+   "latitude": 4.090286,
+   "longitude": 9.801943
+  },
+  {
+   "osmId": "node/3074852499",
+   "category": "ecole",
+   "name": "Faculté des Sciences",
+   "latitude": 4.058031,
+   "longitude": 9.740613
+  },
+  {
+   "osmId": "node/3074852500",
+   "category": "ecole",
+   "name": "Fondation Olivia GS Maternelle et Primaire Bilingue",
+   "latitude": 4.019654,
+   "longitude": 9.770169
+  },
+  {
+   "osmId": "node/3074852501",
+   "category": "ecole",
+   "name": "Fondation Pierre Marie DJOKO",
+   "latitude": 4.04325,
+   "longitude": 9.754941
+  },
+  {
+   "osmId": "node/3074852502",
+   "category": "ecole",
+   "name": "Fraternité Modern Bilingual NDS",
+   "latitude": 4.064269,
+   "longitude": 9.72931
+  },
+  {
+   "osmId": "node/7816867485",
+   "category": "ecole",
+   "name": "G.B.H.S. BONASSAMA",
+   "latitude": 4.075137,
+   "longitude": 9.68602
+  },
+  {
+   "osmId": "way/441708705",
+   "category": "ecole",
+   "name": "GROUP SCOLAIR BILINGUE LES COLOMBES",
+   "latitude": 4.07968,
+   "longitude": 9.784121
+  },
+  {
+   "osmId": "node/3074852504",
+   "category": "ecole",
+   "name": "GSB La Recherche 2",
+   "latitude": 4.067175,
+   "longitude": 9.758803
+  },
+  {
+   "osmId": "node/3074852505",
+   "category": "ecole",
+   "name": "GSB Le Globe",
+   "latitude": 4.018244,
+   "longitude": 9.769746
+  },
+  {
+   "osmId": "node/3074852506",
+   "category": "ecole",
+   "name": "GSB Les Dinosaures",
+   "latitude": 4.068439,
+   "longitude": 9.755881
+  },
+  {
+   "osmId": "node/3074852507",
+   "category": "ecole",
+   "name": "GSB Les Rois Mages",
+   "latitude": 4.100569,
+   "longitude": 9.754662
+  },
+  {
+   "osmId": "node/4472464060",
+   "category": "ecole",
+   "name": "GSB colette et helene",
+   "latitude": 4.116306,
+   "longitude": 9.631868
+  },
+  {
+   "osmId": "node/4446073960",
+   "category": "ecole",
+   "name": "Gildo Maria Comforting Catholic School Boko",
+   "latitude": 3.992433,
+   "longitude": 9.765116
+  },
+  {
+   "osmId": "node/3074852509",
+   "category": "ecole",
+   "name": "Groupe Scolaire A. Gouelle",
+   "latitude": 4.035764,
+   "longitude": 9.683222
+  },
+  {
+   "osmId": "node/3074852510",
+   "category": "ecole",
+   "name": "Groupe Scolaire Acacias",
+   "latitude": 4.083378,
+   "longitude": 9.726265
+  },
+  {
+   "osmId": "node/3074852511",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue Achouka",
+   "latitude": 3.993089,
+   "longitude": 9.756877
+  },
+  {
+   "osmId": "way/435658125",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue BRIQUINY",
+   "latitude": 4.092122,
+   "longitude": 9.755453
+  },
+  {
+   "osmId": "node/4447691247",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue Bercy",
+   "latitude": 4.0042,
+   "longitude": 9.803271
+  },
+  {
+   "osmId": "node/3074852513",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue Ernest EYDI Juliana",
+   "latitude": 4.034607,
+   "longitude": 9.756805
+  },
+  {
+   "osmId": "node/3074852515",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue La Pentecôte de BOKO",
+   "latitude": 3.981549,
+   "longitude": 9.767482
+  },
+  {
+   "osmId": "node/3074852516",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue Les Brebis de BOKO",
+   "latitude": 3.994656,
+   "longitude": 9.770325
+  },
+  {
+   "osmId": "node/3074852517",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue Nouvelle Génération de BOKO",
+   "latitude": 3.995268,
+   "longitude": 9.75838
+  },
+  {
+   "osmId": "node/14001148023",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue Nyabe Bambinos",
+   "latitude": 4.019838,
+   "longitude": 9.759016
+  },
+  {
+   "osmId": "node/13206763249",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue Papyrus",
+   "latitude": 4.08261,
+   "longitude": 9.77076
+  },
+  {
+   "osmId": "way/303167257",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue Primaire et Maternelle Tonji",
+   "latitude": 4.069304,
+   "longitude": 9.661381
+  },
+  {
+   "osmId": "node/4446073929",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue Tuedjo Maman Macho",
+   "latitude": 3.997049,
+   "longitude": 9.757503
+  },
+  {
+   "osmId": "node/4905685821",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue UNIVERSEL",
+   "latitude": 4.002518,
+   "longitude": 9.797754
+  },
+  {
+   "osmId": "way/889380724",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue de Ndogpassi",
+   "latitude": 4.007093,
+   "longitude": 9.771193
+  },
+  {
+   "osmId": "node/3074852519",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue de la Sagesse",
+   "latitude": 4.068332,
+   "longitude": 9.73985
+  },
+  {
+   "osmId": "node/4446073923",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue la nouvelle Generation de Boko",
+   "latitude": 3.998835,
+   "longitude": 9.760889
+  },
+  {
+   "osmId": "node/3074973811",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue ÉTOILE D'OR",
+   "latitude": 4.028809,
+   "longitude": 9.769277
+  },
+  {
+   "osmId": "way/303165190",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilingue Émergence",
+   "latitude": 4.062857,
+   "longitude": 9.658486
+  },
+  {
+   "osmId": "way/448343871",
+   "category": "ecole",
+   "name": "Groupe Scolaire Bilngue les Fotues",
+   "latitude": 4.104708,
+   "longitude": 9.637121
+  },
+  {
+   "osmId": "node/3074852521",
+   "category": "ecole",
+   "name": "Groupe Scolaire CAFRAD",
+   "latitude": 4.068749,
+   "longitude": 9.728782
+  },
+  {
+   "osmId": "way/303167258",
+   "category": "ecole",
+   "name": "Groupe Scolaire Charles Nguesson",
+   "latitude": 4.070466,
+   "longitude": 9.665736
+  },
+  {
+   "osmId": "way/298369498",
+   "category": "ecole",
+   "name": "Groupe Scolaire Foeje Mandise Mambanda",
+   "latitude": 4.070888,
+   "longitude": 9.653652
+  },
+  {
+   "osmId": "way/886714068",
+   "category": "ecole",
+   "name": "Groupe Scolaire G.S.B Monoma Mbanga Bakoko",
+   "latitude": 4.005815,
+   "longitude": 9.79518
+  },
+  {
+   "osmId": "node/3074852522",
+   "category": "ecole",
+   "name": "Groupe Scolaire La Confiance BONAMOUSSADI",
+   "latitude": 4.099219,
+   "longitude": 9.736222
+  },
+  {
+   "osmId": "node/3074852523",
+   "category": "ecole",
+   "name": "Groupe Scolaire La Paternité",
+   "latitude": 4.041527,
+   "longitude": 9.723433
+  },
+  {
+   "osmId": "node/3074852524",
+   "category": "ecole",
+   "name": "Groupe Scolaire La Roche",
+   "latitude": 4.081386,
+   "longitude": 9.738406
+  },
+  {
+   "osmId": "node/4446073936",
+   "category": "ecole",
+   "name": "Groupe Scolaire Laïc Bartheregine",
+   "latitude": 3.996443,
+   "longitude": 9.759257
+  },
+  {
+   "osmId": "node/3074852525",
+   "category": "ecole",
+   "name": "Groupe Scolaire Laïque La Manne",
+   "latitude": 3.989165,
+   "longitude": 9.765106
+  },
+  {
+   "osmId": "node/3074852527",
+   "category": "ecole",
+   "name": "Groupe Scolaire Le Plateau",
+   "latitude": 4.024801,
+   "longitude": 9.775071
+  },
+  {
+   "osmId": "way/303216689",
+   "category": "ecole",
+   "name": "Groupe Scolaire Moderne Bilingue",
+   "latitude": 4.076765,
+   "longitude": 9.662259
+  },
+  {
+   "osmId": "node/3074852528",
+   "category": "ecole",
+   "name": "Groupe Scolaire Moderne Bilingue WAFO",
+   "latitude": 4.087088,
+   "longitude": 9.735818
+  },
+  {
+   "osmId": "way/889376085",
+   "category": "ecole",
+   "name": "Groupe Scolaire Tatie",
+   "latitude": 4.002569,
+   "longitude": 9.766543
+  },
+  {
+   "osmId": "node/3074852532",
+   "category": "ecole",
+   "name": "Groupe Scolaire Tenfa",
+   "latitude": 3.99407,
+   "longitude": 9.769158
+  },
+  {
+   "osmId": "node/4468113302",
+   "category": "ecole",
+   "name": "Groupe Scolaire bilingue la reliance",
+   "latitude": 4.083543,
+   "longitude": 9.653187
+  },
+  {
+   "osmId": "way/300108244",
+   "category": "ecole",
+   "name": "Groupe Scolaire bilingue marseillai",
+   "latitude": 4.086848,
+   "longitude": 9.743944
+  },
+  {
+   "osmId": "node/3074852634",
+   "category": "ecole",
+   "name": "Groupe Scolaire la Madone",
+   "latitude": 4.0674,
+   "longitude": 9.802206
+  },
+  {
+   "osmId": "node/3074852635",
+   "category": "ecole",
+   "name": "Groupe Scolaire la TENGA",
+   "latitude": 4.079525,
+   "longitude": 9.7639
+  },
+  {
+   "osmId": "node/4468113300",
+   "category": "ecole",
+   "name": "Groupe Scolaire laïc Etienne",
+   "latitude": 4.086154,
+   "longitude": 9.654829
+  },
+  {
+   "osmId": "way/303164866",
+   "category": "ecole",
+   "name": "Groupe Scolaire le Djione",
+   "latitude": 4.079912,
+   "longitude": 9.656563
+  },
+  {
+   "osmId": "node/3074852636",
+   "category": "ecole",
+   "name": "Groupe Scolaire le Grenier",
+   "latitude": 4.08662,
+   "longitude": 9.781757
+  },
+  {
+   "osmId": "way/300371423",
+   "category": "ecole",
+   "name": "Groupe Scolaire privé laïc Bilingue Madja Boko",
+   "latitude": 3.995189,
+   "longitude": 9.763079
+  },
+  {
+   "osmId": "node/4444155068",
+   "category": "ecole",
+   "name": "Groupe scolaire Moderne et Bilingue le Parfait",
+   "latitude": 4.070917,
+   "longitude": 9.672512
+  },
+  {
+   "osmId": "node/6665818540",
+   "category": "ecole",
+   "name": "Groupe scolaire billingue la martinière",
+   "latitude": 4.022898,
+   "longitude": 9.731417
+  },
+  {
+   "osmId": "node/7037840485",
+   "category": "ecole",
+   "name": "Groupe scolaire la Différence",
+   "latitude": 4.082113,
+   "longitude": 9.735399
+  },
+  {
+   "osmId": "node/3074852637",
+   "category": "ecole",
+   "name": "HEC",
+   "latitude": 4.025337,
+   "longitude": 9.691653
+  },
+  {
+   "osmId": "way/303167408",
+   "category": "ecole",
+   "name": "Happy Children",
+   "latitude": 4.070791,
+   "longitude": 9.671998
+  },
+  {
+   "osmId": "way/303162874",
+   "category": "ecole",
+   "name": "Happy Children School",
+   "latitude": 4.087279,
+   "longitude": 9.668345
+  },
+  {
+   "osmId": "node/7713402286",
+   "category": "ecole",
+   "name": "Hipe University Institute",
+   "latitude": 4.074068,
+   "longitude": 9.675808
+  },
+  {
+   "osmId": "node/4468111252",
+   "category": "ecole",
+   "name": "Holy star bilingual school",
+   "latitude": 4.06628,
+   "longitude": 9.653859
+  },
+  {
+   "osmId": "node/3074852639",
+   "category": "ecole",
+   "name": "Home-Ateliers",
+   "latitude": 4.036328,
+   "longitude": 9.69463
+  },
+  {
+   "osmId": "node/3074852640",
+   "category": "ecole",
+   "name": "Hôtel Piano",
+   "latitude": 4.057514,
+   "longitude": 9.69906
+  },
+  {
+   "osmId": "node/3074852641",
+   "category": "ecole",
+   "name": "IAES Institut African des Enseignement Secondaire",
+   "latitude": 4.027921,
+   "longitude": 9.790599
+  },
+  {
+   "osmId": "node/3074852642",
+   "category": "ecole",
+   "name": "IAI Annexe de Douala",
+   "latitude": 4.053295,
+   "longitude": 9.733548
+  },
+  {
+   "osmId": "node/8148524221",
+   "category": "ecole",
+   "name": "IESBB",
+   "latitude": 4.063573,
+   "longitude": 9.717702
+  },
+  {
+   "osmId": "way/300437826",
+   "category": "ecole",
+   "name": "INS KOLOMBO",
+   "latitude": 4.089895,
+   "longitude": 9.781224
+  },
+  {
+   "osmId": "node/3074852643",
+   "category": "ecole",
+   "name": "INSAM",
+   "latitude": 4.045543,
+   "longitude": 9.736871
+  },
+  {
+   "osmId": "node/3074852644",
+   "category": "ecole",
+   "name": "INSTAP",
+   "latitude": 4.085644,
+   "longitude": 9.754517
+  },
+  {
+   "osmId": "node/3074852645",
+   "category": "ecole",
+   "name": "IPBP Institut Polyvalent Bilingue Piedjou",
+   "latitude": 3.995597,
+   "longitude": 9.784577
+  },
+  {
+   "osmId": "node/3074852647",
+   "category": "ecole",
+   "name": "IPPM",
+   "latitude": 4.052327,
+   "longitude": 9.702965
+  },
+  {
+   "osmId": "node/3074852648",
+   "category": "ecole",
+   "name": "ISAMET",
+   "latitude": 4.042939,
+   "longitude": 9.756276
+  },
+  {
+   "osmId": "way/410263402",
+   "category": "ecole",
+   "name": "ISEM IBCG",
+   "latitude": 4.054639,
+   "longitude": 9.698856
+  },
+  {
+   "osmId": "node/7713479685",
+   "category": "ecole",
+   "name": "ISEM IBCG",
+   "latitude": 4.074305,
+   "longitude": 9.675011
+  },
+  {
+   "osmId": "way/457307801",
+   "category": "ecole",
+   "name": "ISGA ISICO",
+   "latitude": 4.064997,
+   "longitude": 9.70781
+  },
+  {
+   "osmId": "node/3074852649",
+   "category": "ecole",
+   "name": "ISIG",
+   "latitude": 4.048368,
+   "longitude": 9.700272
+  },
+  {
+   "osmId": "way/300454187",
+   "category": "ecole",
+   "name": "ISIM",
+   "latitude": 4.08584,
+   "longitude": 9.768395
+  },
+  {
+   "osmId": "way/435301382",
+   "category": "ecole",
+   "name": "ISMA",
+   "latitude": 4.093743,
+   "longitude": 9.736523
+  },
+  {
+   "osmId": "node/3074852650",
+   "category": "ecole",
+   "name": "ISMA RTM",
+   "latitude": 4.04156,
+   "longitude": 9.694043
+  },
+  {
+   "osmId": "node/3074852651",
+   "category": "ecole",
+   "name": "IST UCAC",
+   "latitude": 4.055824,
+   "longitude": 9.737894
+  },
+  {
+   "osmId": "node/5178318475",
+   "category": "ecole",
+   "name": "ISTAMA",
+   "latitude": 4.081789,
+   "longitude": 9.729281
+  },
+  {
+   "osmId": "node/3074852653",
+   "category": "ecole",
+   "name": "ISTM École",
+   "latitude": 4.000086,
+   "longitude": 9.761243
+  },
+  {
+   "osmId": "node/3074852654",
+   "category": "ecole",
+   "name": "ITBA Collège",
+   "latitude": 4.009976,
+   "longitude": 9.735688
+  },
+  {
+   "osmId": "node/3074852655",
+   "category": "ecole",
+   "name": "IUT",
+   "latitude": 4.055676,
+   "longitude": 9.745085
+  },
+  {
+   "osmId": "way/298378631",
+   "category": "ecole",
+   "name": "IVAN Bilingual Primary School",
+   "latitude": 4.091496,
+   "longitude": 9.651514
+  },
+  {
+   "osmId": "node/3074852657",
+   "category": "ecole",
+   "name": "Institut Bilingue Nzihi",
+   "latitude": 4.007177,
+   "longitude": 9.7649
+  },
+  {
+   "osmId": "way/298446952",
+   "category": "ecole",
+   "name": "Institut Bilingue Tonji",
+   "latitude": 4.069025,
+   "longitude": 9.660702
+  },
+  {
+   "osmId": "node/3074852659",
+   "category": "ecole",
+   "name": "Institut Bilingue de l'Excellence",
+   "latitude": 4.019816,
+   "longitude": 9.725026
+  },
+  {
+   "osmId": "way/303161508",
+   "category": "ecole",
+   "name": "Institut Moderne Polyvalent",
+   "latitude": 4.087389,
+   "longitude": 9.669965
+  },
+  {
+   "osmId": "node/3074852660",
+   "category": "ecole",
+   "name": "Institut NCEASSI",
+   "latitude": 4.030771,
+   "longitude": 9.767313
+  },
+  {
+   "osmId": "node/3074852661",
+   "category": "ecole",
+   "name": "Institut NKEUNE Polyvalent Bilingue de MAKÉPÉ",
+   "latitude": 4.077291,
+   "longitude": 9.746462
+  },
+  {
+   "osmId": "node/3074852662",
+   "category": "ecole",
+   "name": "Institut Polyvalent La Sorbone Fondation EPABO",
+   "latitude": 4.066272,
+   "longitude": 9.726734
+  },
+  {
+   "osmId": "node/3074852664",
+   "category": "ecole",
+   "name": "Institut Polyvalent MITANYOU",
+   "latitude": 4.046928,
+   "longitude": 9.734956
+  },
+  {
+   "osmId": "way/303218130",
+   "category": "ecole",
+   "name": "Institut Polyvalent Martin Luther King",
+   "latitude": 4.076937,
+   "longitude": 9.666492
+  },
+  {
+   "osmId": "way/719668484",
+   "category": "ecole",
+   "name": "Institut Polyvalent Minfana",
+   "latitude": 4.081834,
+   "longitude": 9.7948
+  },
+  {
+   "osmId": "node/4347022089",
+   "category": "ecole",
+   "name": "Institut Polyvalent Njo Njo",
+   "latitude": 4.024335,
+   "longitude": 9.698307
+  },
+  {
+   "osmId": "node/3074852667",
+   "category": "ecole",
+   "name": "Institut Polyvalent Ouakam Ndogpassi II",
+   "latitude": 4.02345,
+   "longitude": 9.776688
+  },
+  {
+   "osmId": "node/3074852668",
+   "category": "ecole",
+   "name": "Institut Polyvalent de BONAMOUSSADI",
+   "latitude": 4.093313,
+   "longitude": 9.744053
+  },
+  {
+   "osmId": "node/3074852669",
+   "category": "ecole",
+   "name": "Institut Privé Polyvalent FOSSO IPPF",
+   "latitude": 4.077427,
+   "longitude": 9.731708
+  },
+  {
+   "osmId": "node/3074852670",
+   "category": "ecole",
+   "name": "Institut Professionnel des Technologie Industriel",
+   "latitude": 4.021367,
+   "longitude": 9.728867
+  },
+  {
+   "osmId": "node/3074852671",
+   "category": "ecole",
+   "name": "Institut Saint Louis",
+   "latitude": 4.05615,
+   "longitude": 9.78356
+  },
+  {
+   "osmId": "way/449381557",
+   "category": "ecole",
+   "name": "Institut Secondaire de Technologie",
+   "latitude": 4.043457,
+   "longitude": 9.726671
+  },
+  {
+   "osmId": "way/299539429",
+   "category": "ecole",
+   "name": "Institut Superieur de Management",
+   "latitude": 4.046041,
+   "longitude": 9.692291
+  },
+  {
+   "osmId": "way/606742367",
+   "category": "ecole",
+   "name": "Institut Supérieur Evangélique des Technologies Appliquées et de Gestion",
+   "latitude": 3.998058,
+   "longitude": 9.800479
+  },
+  {
+   "osmId": "way/303080395",
+   "category": "ecole",
+   "name": "Institut Supérieur de Technologie et de Management",
+   "latitude": 4.087431,
+   "longitude": 9.673439
+  },
+  {
+   "osmId": "way/454357954",
+   "category": "ecole",
+   "name": "Institut Supérieur des Technologies et du Design Industriel",
+   "latitude": 4.083465,
+   "longitude": 9.780594
+  },
+  {
+   "osmId": "node/3074852677",
+   "category": "ecole",
+   "name": "Institut Technique Industriel et Commercial",
+   "latitude": 4.038163,
+   "longitude": 9.765745
+  },
+  {
+   "osmId": "node/4534752178",
+   "category": "ecole",
+   "name": "Institut Universitaire Maaron",
+   "latitude": 4.065627,
+   "longitude": 9.70801
+  },
+  {
+   "osmId": "way/456015283",
+   "category": "ecole",
+   "name": "Institut Universitaire de la Côte",
+   "latitude": 4.05918,
+   "longitude": 9.702676
+  },
+  {
+   "osmId": "node/6202524786",
+   "category": "ecole",
+   "name": "Institut Universitaire des Grandes École des tropiques (IUGET)",
+   "latitude": 4.084674,
+   "longitude": 9.734266
+  },
+  {
+   "osmId": "way/303164451",
+   "category": "ecole",
+   "name": "Institut d'Études Techniques",
+   "latitude": 4.089154,
+   "longitude": 9.661921
+  },
+  {
+   "osmId": "node/3074852680",
+   "category": "ecole",
+   "name": "Institut de Technologie et de Gestion",
+   "latitude": 4.024735,
+   "longitude": 9.781942
+  },
+  {
+   "osmId": "node/3074852681",
+   "category": "ecole",
+   "name": "Institut des Sciences Economiques et Sociales",
+   "latitude": 4.062746,
+   "longitude": 9.714556
+  },
+  {
+   "osmId": "way/298436007",
+   "category": "ecole",
+   "name": "Institut tech et prof",
+   "latitude": 4.086238,
+   "longitude": 9.665207
+  },
+  {
+   "osmId": "node/6755381986",
+   "category": "ecole",
+   "name": "Institut universitaire de la côte (annexe)",
+   "latitude": 4.08173,
+   "longitude": 9.779497
+  },
+  {
+   "osmId": "way/457491873",
+   "category": "ecole",
+   "name": "Institute Universitaire et Strategique de L'estuaire",
+   "latitude": 4.045434,
+   "longitude": 9.735017
+  },
+  {
+   "osmId": "node/12742097793",
+   "category": "ecole",
+   "name": "JFN Hightech University Institute",
+   "latitude": 4.07513,
+   "longitude": 9.735969
+  },
+  {
+   "osmId": "way/450614578",
+   "category": "ecole",
+   "name": "Kathy Nursery and Primary School",
+   "latitude": 4.08484,
+   "longitude": 9.735896
+  },
+  {
+   "osmId": "node/3074852683",
+   "category": "ecole",
+   "name": "La Bergeronette Bilingue",
+   "latitude": 4.040574,
+   "longitude": 9.760621
+  },
+  {
+   "osmId": "node/3074852684",
+   "category": "ecole",
+   "name": "Ladybird English Primary School Bassa",
+   "latitude": 4.03081,
+   "longitude": 9.755215
+  },
+  {
+   "osmId": "way/900485475",
+   "category": "ecole",
+   "name": "Lauréats Modern Bilingual Secondary School",
+   "latitude": 4.092067,
+   "longitude": 9.736389
+  },
+  {
+   "osmId": "node/3074852686",
+   "category": "ecole",
+   "name": "Le Bambina",
+   "latitude": 4.043043,
+   "longitude": 9.756518
+  },
+  {
+   "osmId": "way/303078213",
+   "category": "ecole",
+   "name": "Le Fleuron",
+   "latitude": 4.092402,
+   "longitude": 9.657184
+  },
+  {
+   "osmId": "node/3074852687",
+   "category": "ecole",
+   "name": "Les Canaris Collège Moderne Bilingue",
+   "latitude": 4.098326,
+   "longitude": 9.746966
+  },
+  {
+   "osmId": "node/3074852688",
+   "category": "ecole",
+   "name": "Les Laborieux GSPMB",
+   "latitude": 4.075573,
+   "longitude": 9.765973
+  },
+  {
+   "osmId": "way/301575546",
+   "category": "ecole",
+   "name": "Lyceé Bilingue de Bojongo",
+   "latitude": 4.095844,
+   "longitude": 9.624828
+  },
+  {
+   "osmId": "way/457407033",
+   "category": "ecole",
+   "name": "Lycée Bilingue de Deido",
+   "latitude": 4.065144,
+   "longitude": 9.715333
+  },
+  {
+   "osmId": "node/3074852690",
+   "category": "ecole",
+   "name": "Lycée Bilingue de NIALA",
+   "latitude": 4.031067,
+   "longitude": 9.769768
+  },
+  {
+   "osmId": "way/449411165",
+   "category": "ecole",
+   "name": "Lycée Bilingue du Génie Militaire",
+   "latitude": 4.044829,
+   "longitude": 9.779909
+  },
+  {
+   "osmId": "way/459422588",
+   "category": "ecole",
+   "name": "Lycée Cité des Palmiers",
+   "latitude": 4.052188,
+   "longitude": 9.765767
+  },
+  {
+   "osmId": "way/450654611",
+   "category": "ecole",
+   "name": "Lycée Joss",
+   "latitude": 4.034001,
+   "longitude": 9.686382
+  },
+  {
+   "osmId": "way/303221785",
+   "category": "ecole",
+   "name": "Lycée Polyvalent de Bonaberi",
+   "latitude": 4.08387,
+   "longitude": 9.669369
+  },
+  {
+   "osmId": "way/402895399",
+   "category": "ecole",
+   "name": "Lycée TSF Mongo Joseph",
+   "latitude": 4.030889,
+   "longitude": 9.701849
+  },
+  {
+   "osmId": "way/457960348",
+   "category": "ecole",
+   "name": "Lycée Technique Douala Koumassi",
+   "latitude": 4.035016,
+   "longitude": 9.692336
+  },
+  {
+   "osmId": "node/3074852698",
+   "category": "ecole",
+   "name": "Lycée Technique de Bonadoumbe",
+   "latitude": 4.025154,
+   "longitude": 9.69894
+  },
+  {
+   "osmId": "way/889376078",
+   "category": "ecole",
+   "name": "Lycée Technique de Nylon Ndogpassi",
+   "latitude": 4.007499,
+   "longitude": 9.763473
+  },
+  {
+   "osmId": "way/301581202",
+   "category": "ecole",
+   "name": "Lycée bilingue de sodiko",
+   "latitude": 4.115882,
+   "longitude": 9.668793
+  },
+  {
+   "osmId": "way/457394820",
+   "category": "ecole",
+   "name": "Lycée d'Akwa",
+   "latitude": 4.051668,
+   "longitude": 9.704149
+  },
+  {
+   "osmId": "node/3074974187",
+   "category": "ecole",
+   "name": "Lycée d'OYAK",
+   "latitude": 4.027301,
+   "longitude": 9.741424
+  },
+  {
+   "osmId": "way/457415574",
+   "category": "ecole",
+   "name": "Lycée de Bonamoussadi",
+   "latitude": 4.095073,
+   "longitude": 9.73789
+  },
+  {
+   "osmId": "way/479048904",
+   "category": "ecole",
+   "name": "Lycée de Bépanda",
+   "latitude": 4.071645,
+   "longitude": 9.722156
+  },
+  {
+   "osmId": "way/454357963",
+   "category": "ecole",
+   "name": "Lycée de Japoma",
+   "latitude": 4.030761,
+   "longitude": 9.79972
+  },
+  {
+   "osmId": "node/3074852707",
+   "category": "ecole",
+   "name": "Lycée de MAKÉPÉ",
+   "latitude": 4.08244,
+   "longitude": 9.757862
+  },
+  {
+   "osmId": "node/3074852708",
+   "category": "ecole",
+   "name": "Lycée de NDOGHEM",
+   "latitude": 4.062272,
+   "longitude": 9.791592
+  },
+  {
+   "osmId": "way/230105343",
+   "category": "ecole",
+   "name": "Lycée de New Bell",
+   "latitude": 4.037842,
+   "longitude": 9.707226
+  },
+  {
+   "osmId": "node/3074852710",
+   "category": "ecole",
+   "name": "Lycée de Nylon Brazzaville",
+   "latitude": 4.026076,
+   "longitude": 9.727349
+  },
+  {
+   "osmId": "way/889271790",
+   "category": "ecole",
+   "name": "Lycée de Nylon Ndogpassi",
+   "latitude": 4.008486,
+   "longitude": 9.765985
+  },
+  {
+   "osmId": "node/3046875729",
+   "category": "ecole",
+   "name": "Manna Bilingual School",
+   "latitude": 4.100657,
+   "longitude": 9.626462
+  },
+  {
+   "osmId": "node/3074852712",
+   "category": "ecole",
+   "name": "Marine Marchande",
+   "latitude": 4.042401,
+   "longitude": 9.685531
+  },
+  {
+   "osmId": "way/303223911",
+   "category": "ecole",
+   "name": "Memory Bilingual Nursery and Primary School",
+   "latitude": 4.07887,
+   "longitude": 9.671577
+  },
+  {
+   "osmId": "node/3074852714",
+   "category": "ecole",
+   "name": "Menemo Bilingual Collège",
+   "latitude": 3.993983,
+   "longitude": 9.771223
+  },
+  {
+   "osmId": "node/3074852715",
+   "category": "ecole",
+   "name": "Monde-Uni Bilingual School",
+   "latitude": 4.074592,
+   "longitude": 9.752279
+  },
+  {
+   "osmId": "node/4446073924",
+   "category": "ecole",
+   "name": "Mount Sinai Anglo-Saxon Nursary and Primary School",
+   "latitude": 3.998324,
+   "longitude": 9.760402
+  },
+  {
+   "osmId": "way/303172390",
+   "category": "ecole",
+   "name": "Mount Zion Bilingual Nursery Primary School",
+   "latitude": 4.073249,
+   "longitude": 9.666227
+  },
+  {
+   "osmId": "way/441137898",
+   "category": "ecole",
+   "name": "New Hope School",
+   "latitude": 4.094801,
+   "longitude": 9.776514
+  },
+  {
+   "osmId": "node/5671968925",
+   "category": "ecole",
+   "name": "Ngounou school",
+   "latitude": 4.099329,
+   "longitude": 9.639626
+  },
+  {
+   "osmId": "node/3074852717",
+   "category": "ecole",
+   "name": "Nouveau Espoir",
+   "latitude": 4.054669,
+   "longitude": 9.731232
+  },
+  {
+   "osmId": "node/3074852718",
+   "category": "ecole",
+   "name": "Nouvelle Expression",
+   "latitude": 4.054066,
+   "longitude": 9.695613
+  },
+  {
+   "osmId": "node/3074852719",
+   "category": "ecole",
+   "name": "Nursery and Primary Annex St. Gerard",
+   "latitude": 4.066476,
+   "longitude": 9.712753
+  },
+  {
+   "osmId": "node/3074852723",
+   "category": "ecole",
+   "name": "Orphelinat St. Jean de DEIDO",
+   "latitude": 4.066323,
+   "longitude": 9.713227
+  },
+  {
+   "osmId": "way/299460815",
+   "category": "ecole",
+   "name": "Peuple Nouveau",
+   "latitude": 4.077096,
+   "longitude": 9.666224
+  },
+  {
+   "osmId": "way/303079504",
+   "category": "ecole",
+   "name": "Pneu Classical English School",
+   "latitude": 4.092051,
+   "longitude": 9.674766
+  },
+  {
+   "osmId": "way/303169449",
+   "category": "ecole",
+   "name": "Presbyterian Secondary School of Douala",
+   "latitude": 4.072089,
+   "longitude": 9.668739
+  },
+  {
+   "osmId": "way/300468621",
+   "category": "ecole",
+   "name": "PriVATE PRIMARY SCHOOL CLAIQUE LA JUVENILE",
+   "latitude": 4.081777,
+   "longitude": 9.785559
+  },
+  {
+   "osmId": "node/3074852726",
+   "category": "ecole",
+   "name": "Prosperity Bilingual Primary School",
+   "latitude": 4.010492,
+   "longitude": 9.730145
+  },
+  {
+   "osmId": "way/303077693",
+   "category": "ecole",
+   "name": "Renaissance Bilingual School",
+   "latitude": 4.095151,
+   "longitude": 9.659322
+  },
+  {
+   "osmId": "way/300205780",
+   "category": "ecole",
+   "name": "Russia International school",
+   "latitude": 4.081109,
+   "longitude": 9.751972
+  },
+  {
+   "osmId": "node/3074852727",
+   "category": "ecole",
+   "name": "SHALOM Complex EMPB",
+   "latitude": 4.048324,
+   "longitude": 9.748396
+  },
+  {
+   "osmId": "node/3074852728",
+   "category": "ecole",
+   "name": "STAF Collège",
+   "latitude": 4.009012,
+   "longitude": 9.739134
+  },
+  {
+   "osmId": "node/3074852730",
+   "category": "ecole",
+   "name": "Sacred Heart College of Douala",
+   "latitude": 4.031116,
+   "longitude": 9.706915
+  },
+  {
+   "osmId": "node/13256662445",
+   "category": "ecole",
+   "name": "Saint Louis University Institute",
+   "latitude": 4.009455,
+   "longitude": 9.742082
+  },
+  {
+   "osmId": "node/4416224627",
+   "category": "ecole",
+   "name": "School day Care",
+   "latitude": 4.049647,
+   "longitude": 9.739738
+  },
+  {
+   "osmId": "node/12752425785",
+   "category": "ecole",
+   "name": "Seven Intel",
+   "latitude": 4.081669,
+   "longitude": 9.727744
+  },
+  {
+   "osmId": "node/12753771684",
+   "category": "ecole",
+   "name": "Sikati",
+   "latitude": 4.00176,
+   "longitude": 9.81802
+  },
+  {
+   "osmId": "node/12442704602",
+   "category": "ecole",
+   "name": "Step By Step school",
+   "latitude": 4.112817,
+   "longitude": 9.627513
+  },
+  {
+   "osmId": "node/3074852833",
+   "category": "ecole",
+   "name": "Séminaire Saint Paul de Nylon",
+   "latitude": 4.039183,
+   "longitude": 9.72577
+  },
+  {
+   "osmId": "node/4893589724",
+   "category": "ecole",
+   "name": "UNIVERSEL Bilingual Nursery and Primary School",
+   "latitude": 4.002543,
+   "longitude": 9.797777
+  },
+  {
+   "osmId": "way/299545472",
+   "category": "ecole",
+   "name": "Université Catholique Saint Jérome",
+   "latitude": 4.042184,
+   "longitude": 9.691824
+  },
+  {
+   "osmId": "node/3074852834",
+   "category": "ecole",
+   "name": "Université de DOUALA Écoles Doctorales",
+   "latitude": 4.058568,
+   "longitude": 9.701653
+  },
+  {
+   "osmId": "way/772269579",
+   "category": "ecole",
+   "name": "Université de Douala Campus de Logbesou",
+   "latitude": 4.091896,
+   "longitude": 9.803471
+  },
+  {
+   "osmId": "way/349873426",
+   "category": "ecole",
+   "name": "Université de Douala campus Ndog-Bong",
+   "latitude": 4.056357,
+   "longitude": 9.743551
+  },
+  {
+   "osmId": "way/349869565",
+   "category": "ecole",
+   "name": "Université de Douala campus principal",
+   "latitude": 4.055738,
+   "longitude": 9.734422
+  },
+  {
+   "osmId": "way/298381761",
+   "category": "ecole",
+   "name": "Valle Bilingual Nursery and Primary School",
+   "latitude": 4.098854,
+   "longitude": 9.651018
+  },
+  {
+   "osmId": "node/13067902836",
+   "category": "ecole",
+   "name": "Youpwe Bilingual School",
+   "latitude": 4.012714,
+   "longitude": 9.699583
+  },
+  {
+   "osmId": "node/9967147618",
+   "category": "ecole",
+   "name": "asassa",
+   "latitude": 3.99033,
+   "longitude": 9.804744
+  },
+  {
+   "osmId": "way/300428309",
+   "category": "ecole",
+   "name": "auto école planète pk10",
+   "latitude": 4.049813,
+   "longitude": 9.774559
+  },
+  {
+   "osmId": "way/300246918",
+   "category": "ecole",
+   "name": "complexe de coeur",
+   "latitude": 4.086343,
+   "longitude": 9.752138
+  },
+  {
+   "osmId": "node/4447581360",
+   "category": "ecole",
+   "name": "institus Africain des enseignements secondaires",
+   "latitude": 4.02763,
+   "longitude": 9.79163
+  },
+  {
+   "osmId": "node/4382170120",
+   "category": "ecole",
+   "name": "l'aubain",
+   "latitude": 4.081283,
+   "longitude": 9.755822
+  },
+  {
+   "osmId": "node/4441800676",
+   "category": "ecole",
+   "name": "Écoele princess",
+   "latitude": 4.073757,
+   "longitude": 9.656602
+  },
+  {
+   "osmId": "node/3074852835",
+   "category": "ecole",
+   "name": "École Américaine",
+   "latitude": 4.023152,
+   "longitude": 9.703461
+  },
+  {
+   "osmId": "node/3074852836",
+   "category": "ecole",
+   "name": "École Bilingue Américaine",
+   "latitude": 4.092264,
+   "longitude": 9.801065
+  },
+  {
+   "osmId": "node/13760089513",
+   "category": "ecole",
+   "name": "École Bilingue La Pouponnière D'Akwa",
+   "latitude": 4.043411,
+   "longitude": 9.712533
+  },
+  {
+   "osmId": "node/3074852837",
+   "category": "ecole",
+   "name": "École Bilingue Le Grand Monde",
+   "latitude": 4.066877,
+   "longitude": 9.760827
+  },
+  {
+   "osmId": "node/7075544885",
+   "category": "ecole",
+   "name": "École Bilingue Nouvel Espoir",
+   "latitude": 4.051988,
+   "longitude": 9.739301
+  },
+  {
+   "osmId": "node/3074852839",
+   "category": "ecole",
+   "name": "École Bilingue St Vladimir",
+   "latitude": 4.061901,
+   "longitude": 9.766339
+  },
+  {
+   "osmId": "node/3074852840",
+   "category": "ecole",
+   "name": "École Bilingue la Pouponnière d&apos;AKWA",
+   "latitude": 4.043566,
+   "longitude": 9.712339
+  },
+  {
+   "osmId": "node/3074852844",
+   "category": "ecole",
+   "name": "École CEBEC",
+   "latitude": 4.020985,
+   "longitude": 9.733678
+  },
+  {
+   "osmId": "node/3074852843",
+   "category": "ecole",
+   "name": "École CEBEC Bépanda",
+   "latitude": 4.054652,
+   "longitude": 9.724719
+  },
+  {
+   "osmId": "node/3074852845",
+   "category": "ecole",
+   "name": "École Catholique Bilingue Notre Dame",
+   "latitude": 4.042965,
+   "longitude": 9.692039
+  },
+  {
+   "osmId": "node/3074852846",
+   "category": "ecole",
+   "name": "École Catholique Notre Dame de Lourdes de Japoma",
+   "latitude": 4.031703,
+   "longitude": 9.795206
+  },
+  {
+   "osmId": "node/3074852848",
+   "category": "ecole",
+   "name": "École Catholique St. Kisito de Bépanda",
+   "latitude": 4.05223,
+   "longitude": 9.722478
+  },
+  {
+   "osmId": "node/3074852849",
+   "category": "ecole",
+   "name": "École Catholique de Ndogbong",
+   "latitude": 4.059155,
+   "longitude": 9.746522
+  },
+  {
+   "osmId": "node/3074852850",
+   "category": "ecole",
+   "name": "École Catholique de Newtown Aéroport",
+   "latitude": 4.013251,
+   "longitude": 9.727388
+  },
+  {
+   "osmId": "node/3074852852",
+   "category": "ecole",
+   "name": "École Henri Dumont",
+   "latitude": 4.025492,
+   "longitude": 9.773108
+  },
+  {
+   "osmId": "node/3074852853",
+   "category": "ecole",
+   "name": "École La Colombe de BOKO",
+   "latitude": 3.989542,
+   "longitude": 9.758396
+  },
+  {
+   "osmId": "node/3074852854",
+   "category": "ecole",
+   "name": "École La Conscience de BOKO",
+   "latitude": 3.993735,
+   "longitude": 9.763913
+  },
+  {
+   "osmId": "node/3074852855",
+   "category": "ecole",
+   "name": "École La Dignité",
+   "latitude": 3.991299,
+   "longitude": 9.748227
+  },
+  {
+   "osmId": "node/3074852856",
+   "category": "ecole",
+   "name": "École La Dignité",
+   "latitude": 3.998371,
+   "longitude": 9.747795
+  },
+  {
+   "osmId": "node/3074852857",
+   "category": "ecole",
+   "name": "École La Prévoyance de MAKÉPÉ",
+   "latitude": 4.070116,
+   "longitude": 9.73705
+  },
+  {
+   "osmId": "node/3074852858",
+   "category": "ecole",
+   "name": "École Les Amis de Jesus",
+   "latitude": 4.091784,
+   "longitude": 9.739263
+  },
+  {
+   "osmId": "node/3074852865",
+   "category": "ecole",
+   "name": "École Maternelle Cité des Palmiers",
+   "latitude": 4.056647,
+   "longitude": 9.761516
+  },
+  {
+   "osmId": "node/3074852866",
+   "category": "ecole",
+   "name": "École Maternelle La Gloire",
+   "latitude": 3.999882,
+   "longitude": 9.751884
+  },
+  {
+   "osmId": "node/3074852868",
+   "category": "ecole",
+   "name": "École Maternelle Publique de Bilongue",
+   "latitude": 4.015023,
+   "longitude": 9.73943
+  },
+  {
+   "osmId": "node/3074852876",
+   "category": "ecole",
+   "name": "École Maternelle Saint Raymond",
+   "latitude": 4.031575,
+   "longitude": 9.717434
+  },
+  {
+   "osmId": "node/3074852870",
+   "category": "ecole",
+   "name": "École Maternelle et Primaire Bilingue St. Augustin",
+   "latitude": 4.083863,
+   "longitude": 9.764737
+  },
+  {
+   "osmId": "node/3074852871",
+   "category": "ecole",
+   "name": "École Maternelle et Primaire Les Vainqueurs",
+   "latitude": 3.993813,
+   "longitude": 9.762814
+  },
+  {
+   "osmId": "node/3074852879",
+   "category": "ecole",
+   "name": "École Moderne Emili-Fran",
+   "latitude": 4.027624,
+   "longitude": 9.78812
+  },
+  {
+   "osmId": "node/3075597111",
+   "category": "ecole",
+   "name": "École Normale d'Instituteur de l'Enseignemunt General",
+   "latitude": 4.090925,
+   "longitude": 9.732249
+  },
+  {
+   "osmId": "way/855780552",
+   "category": "ecole",
+   "name": "École Normale d'Instituteurs de l'Enseignement Technique de Douala",
+   "latitude": 3.983566,
+   "longitude": 9.780689
+  },
+  {
+   "osmId": "node/3074852881",
+   "category": "ecole",
+   "name": "École Petit Joss",
+   "latitude": 4.036073,
+   "longitude": 9.683772
+  },
+  {
+   "osmId": "node/3074852882",
+   "category": "ecole",
+   "name": "École Populaire Bilingue YOYONG",
+   "latitude": 4.066253,
+   "longitude": 9.729793
+  },
+  {
+   "osmId": "node/3074852883",
+   "category": "ecole",
+   "name": "École Primaire Bilingue La Gloire",
+   "latitude": 4.000263,
+   "longitude": 9.752303
+  },
+  {
+   "osmId": "way/457736130",
+   "category": "ecole",
+   "name": "École Primaire Dominique Savio",
+   "latitude": 4.026083,
+   "longitude": 9.695325
+  },
+  {
+   "osmId": "node/3074852885",
+   "category": "ecole",
+   "name": "École Primaire Laïque Bilingüe des Nations",
+   "latitude": 4.012127,
+   "longitude": 9.723366
+  },
+  {
+   "osmId": "node/3074852887",
+   "category": "ecole",
+   "name": "École Primaire St. Gerard",
+   "latitude": 4.0665,
+   "longitude": 9.713657
+  },
+  {
+   "osmId": "node/3074852888",
+   "category": "ecole",
+   "name": "École Primaire Ste. Anne",
+   "latitude": 4.029605,
+   "longitude": 9.70978
+  },
+  {
+   "osmId": "node/3074852889",
+   "category": "ecole",
+   "name": "École Primaire et Maternelle Bilingue Combi 747",
+   "latitude": 3.996228,
+   "longitude": 9.768662
+  },
+  {
+   "osmId": "node/3074852890",
+   "category": "ecole",
+   "name": "École Primaire et Maternelle Bilingue La Jeunesse",
+   "latitude": 4.003864,
+   "longitude": 9.744208
+  },
+  {
+   "osmId": "node/3074852891",
+   "category": "ecole",
+   "name": "École Primaire et Maternelle Bilingue de La Régénération",
+   "latitude": 3.995386,
+   "longitude": 9.772502
+  },
+  {
+   "osmId": "node/3074852892",
+   "category": "ecole",
+   "name": "École Primaire et Maternelle Saint Raymond",
+   "latitude": 4.032344,
+   "longitude": 9.718489
+  },
+  {
+   "osmId": "node/3074852893",
+   "category": "ecole",
+   "name": "École Primaire et Maternelle du Camp Bertaut",
+   "latitude": 4.040748,
+   "longitude": 9.707055
+  },
+  {
+   "osmId": "node/3074852899",
+   "category": "ecole",
+   "name": "École Prime Laïc de NDOGSEMBI",
+   "latitude": 4.042945,
+   "longitude": 9.738864
+  },
+  {
+   "osmId": "node/3074974681",
+   "category": "ecole",
+   "name": "École Privé Bilingue les Oisillons",
+   "latitude": 4.088709,
+   "longitude": 9.780994
+  },
+  {
+   "osmId": "node/3074852901",
+   "category": "ecole",
+   "name": "École Privé La Dauphine",
+   "latitude": 4.055916,
+   "longitude": 9.749958
+  },
+  {
+   "osmId": "node/3074852902",
+   "category": "ecole",
+   "name": "École Privé Laïc Bonamoussongo",
+   "latitude": 4.073,
+   "longitude": 9.725775
+  },
+  {
+   "osmId": "node/3074852903",
+   "category": "ecole",
+   "name": "École Privé Laïque Ouambo Abraham",
+   "latitude": 4.023216,
+   "longitude": 9.731304
+  },
+  {
+   "osmId": "node/3074852904",
+   "category": "ecole",
+   "name": "École Privée Alliance",
+   "latitude": 3.995505,
+   "longitude": 9.779698
+  },
+  {
+   "osmId": "node/3074852905",
+   "category": "ecole",
+   "name": "École Privée La Fontaine II Bobongo",
+   "latitude": 4.004763,
+   "longitude": 9.749045
+  },
+  {
+   "osmId": "way/303167263",
+   "category": "ecole",
+   "name": "École Privée Laïque Bilingue Le Futur Monde",
+   "latitude": 4.065781,
+   "longitude": 9.666592
+  },
+  {
+   "osmId": "node/3074852907",
+   "category": "ecole",
+   "name": "École Privée Laïque La Capacité",
+   "latitude": 3.992227,
+   "longitude": 9.747708
+  },
+  {
+   "osmId": "node/3074852910",
+   "category": "ecole",
+   "name": "École Public De Yatchika",
+   "latitude": 3.98155,
+   "longitude": 9.803863
+  },
+  {
+   "osmId": "way/303174644",
+   "category": "ecole",
+   "name": "École Publique Bilingue Nkonjibe",
+   "latitude": 4.080241,
+   "longitude": 9.660823
+  },
+  {
+   "osmId": "way/301583793",
+   "category": "ecole",
+   "name": "École Publique Bilingue de Bonaberi",
+   "latitude": 4.097653,
+   "longitude": 9.656629
+  },
+  {
+   "osmId": "node/3074852912",
+   "category": "ecole",
+   "name": "École Publique Bonadiwoto",
+   "latitude": 4.015327,
+   "longitude": 9.728446
+  },
+  {
+   "osmId": "way/479999472",
+   "category": "ecole",
+   "name": "École Publique Bépanda-Bonewanda",
+   "latitude": 4.071824,
+   "longitude": 9.723563
+  },
+  {
+   "osmId": "node/3074852914",
+   "category": "ecole",
+   "name": "École Publique Cité des Palmiers",
+   "latitude": 4.056708,
+   "longitude": 9.760792
+  },
+  {
+   "osmId": "node/3074852915",
+   "category": "ecole",
+   "name": "École Publique Mixte de New Bell Aviation",
+   "latitude": 4.024359,
+   "longitude": 9.711168
+  },
+  {
+   "osmId": "node/3074852916",
+   "category": "ecole",
+   "name": "École Publique Newtown Aéroport Bloc 4",
+   "latitude": 4.010231,
+   "longitude": 9.725901
+  },
+  {
+   "osmId": "node/3074852917",
+   "category": "ecole",
+   "name": "École Publique Primaire et Maternelle GR.I et II Cité Berge",
+   "latitude": 4.000962,
+   "longitude": 9.745869
+  },
+  {
+   "osmId": "way/457394819",
+   "category": "ecole",
+   "name": "École Publique d'Akwa",
+   "latitude": 4.051045,
+   "longitude": 9.70367
+  },
+  {
+   "osmId": "node/3074974699",
+   "category": "ecole",
+   "name": "École Publique d'OYAK",
+   "latitude": 4.027162,
+   "longitude": 9.741675
+  },
+  {
+   "osmId": "node/3074852920",
+   "category": "ecole",
+   "name": "École Publique de BALI",
+   "latitude": 4.037388,
+   "longitude": 9.697565
+  },
+  {
+   "osmId": "node/3074852921",
+   "category": "ecole",
+   "name": "École Publique de Bilongue",
+   "latitude": 4.014388,
+   "longitude": 9.738139
+  },
+  {
+   "osmId": "way/303174786",
+   "category": "ecole",
+   "name": "École Publique de Bonaberi",
+   "latitude": 4.076509,
+   "longitude": 9.670869
+  },
+  {
+   "osmId": "node/3074852924",
+   "category": "ecole",
+   "name": "École Publique de Bonadoumbe",
+   "latitude": 4.02583,
+   "longitude": 9.699432
+  },
+  {
+   "osmId": "way/303079505",
+   "category": "ecole",
+   "name": "École Publique de Bonamatoumbe",
+   "latitude": 4.094323,
+   "longitude": 9.669971
+  },
+  {
+   "osmId": "way/303224565",
+   "category": "ecole",
+   "name": "École Publique de Bonamikano",
+   "latitude": 4.081088,
+   "longitude": 9.677145
+  },
+  {
+   "osmId": "way/457299350",
+   "category": "ecole",
+   "name": "École Publique de Bonamouang",
+   "latitude": 4.083278,
+   "longitude": 9.720214
+  },
+  {
+   "osmId": "node/3074852927",
+   "category": "ecole",
+   "name": "École Publique de Bonapriso",
+   "latitude": 4.023516,
+   "longitude": 9.704709
+  },
+  {
+   "osmId": "way/335380665",
+   "category": "ecole",
+   "name": "École Publique de Diboum II",
+   "latitude": 4.011546,
+   "longitude": 9.748449
+  },
+  {
+   "osmId": "node/3074852933",
+   "category": "ecole",
+   "name": "École Publique de Dubamba-Bonaloko",
+   "latitude": 4.025572,
+   "longitude": 9.725087
+  },
+  {
+   "osmId": "node/3074852934",
+   "category": "ecole",
+   "name": "École Publique de JAPOMA",
+   "latitude": 4.031661,
+   "longitude": 9.799176
+  },
+  {
+   "osmId": "way/301380525",
+   "category": "ecole",
+   "name": "École Publique de Logbessou",
+   "latitude": 4.082027,
+   "longitude": 9.782405
+  },
+  {
+   "osmId": "node/3074852940",
+   "category": "ecole",
+   "name": "École Publique de NEW BELL",
+   "latitude": 4.033044,
+   "longitude": 9.706709
+  },
+  {
+   "osmId": "node/3074852967",
+   "category": "ecole",
+   "name": "École Publique de Ndogbong",
+   "latitude": 4.051547,
+   "longitude": 9.747742
+  },
+  {
+   "osmId": "way/457975140",
+   "category": "ecole",
+   "name": "École Publique de Ndogmbe",
+   "latitude": 4.037219,
+   "longitude": 9.761774
+  },
+  {
+   "osmId": "way/449434195",
+   "category": "ecole",
+   "name": "École Publique de Ndogpassi III",
+   "latitude": 4.001969,
+   "longitude": 9.756553
+  },
+  {
+   "osmId": "node/3074852937",
+   "category": "ecole",
+   "name": "École Publique de Ndogpassi IIIB",
+   "latitude": 4.004123,
+   "longitude": 9.746349
+  },
+  {
+   "osmId": "way/743151326",
+   "category": "ecole",
+   "name": "École Publique de New Bell Bassa",
+   "latitude": 4.02974,
+   "longitude": 9.704299
+  },
+  {
+   "osmId": "way/301197945",
+   "category": "ecole",
+   "name": "École Publique de New Deido",
+   "latitude": 4.061275,
+   "longitude": 9.716714
+  },
+  {
+   "osmId": "node/3074852942",
+   "category": "ecole",
+   "name": "École Publique de Newtown Aéroport",
+   "latitude": 4.017056,
+   "longitude": 9.724554
+  },
+  {
+   "osmId": "node/3074852943",
+   "category": "ecole",
+   "name": "École Publique de Nkongmondo",
+   "latitude": 4.035063,
+   "longitude": 9.699668
+  },
+  {
+   "osmId": "node/3074852944",
+   "category": "ecole",
+   "name": "École Publique de Nylon",
+   "latitude": 4.029654,
+   "longitude": 9.727422
+  },
+  {
+   "osmId": "node/3074852945",
+   "category": "ecole",
+   "name": "École Publique de la Cité SIC",
+   "latitude": 4.050977,
+   "longitude": 9.730157
+  },
+  {
+   "osmId": "node/13406406947",
+   "category": "ecole",
+   "name": "École Régionale de Sécurité Incendie",
+   "latitude": 4.027877,
+   "longitude": 9.723176
+  },
+  {
+   "osmId": "node/3074852948",
+   "category": "ecole",
+   "name": "École Saint André",
+   "latitude": 4.053877,
+   "longitude": 9.77785
+  },
+  {
+   "osmId": "node/3074852949",
+   "category": "ecole",
+   "name": "École Saint Bruno",
+   "latitude": 4.028755,
+   "longitude": 9.724618
+  },
+  {
+   "osmId": "way/298326120",
+   "category": "ecole",
+   "name": "École Saint Louis",
+   "latitude": 4.087959,
+   "longitude": 9.646809
+  },
+  {
+   "osmId": "way/299538962",
+   "category": "ecole",
+   "name": "École St. Jean Bosco",
+   "latitude": 4.044862,
+   "longitude": 9.692818
+  },
+  {
+   "osmId": "node/3074852950",
+   "category": "ecole",
+   "name": "École St. Nicolas Ndogpassi II",
+   "latitude": 4.019214,
+   "longitude": 9.759915
+  },
+  {
+   "osmId": "node/3074852951",
+   "category": "ecole",
+   "name": "École Ste. Anne",
+   "latitude": 4.037713,
+   "longitude": 9.709115
+  },
+  {
+   "osmId": "node/8532225822",
+   "category": "ecole",
+   "name": "École Supérieure d’Ingenieur d’Afrique Centrale",
+   "latitude": 4.037541,
+   "longitude": 9.765863
+  },
+  {
+   "osmId": "node/4468113305",
+   "category": "ecole",
+   "name": "École bilingue de l'estuaire",
+   "latitude": 4.080552,
+   "longitude": 9.650124
+  },
+  {
+   "osmId": "node/4472439395",
+   "category": "ecole",
+   "name": "École bilingue la sagesse",
+   "latitude": 4.10207,
+   "longitude": 9.646129
+  },
+  {
+   "osmId": "node/3074852952",
+   "category": "ecole",
+   "name": "École de Football des Brasseries du Cameroun",
+   "latitude": 4.043409,
+   "longitude": 9.744234
+  },
+  {
+   "osmId": "node/3074852953",
+   "category": "ecole",
+   "name": "École de la Paix de Dieu",
+   "latitude": 4.061856,
+   "longitude": 9.789058
+  },
+  {
+   "osmId": "way/298444445",
+   "category": "ecole",
+   "name": "École du pneu",
+   "latitude": 4.08615,
+   "longitude": 9.660189
+  },
+  {
+   "osmId": "node/4447581357",
+   "category": "ecole",
+   "name": "École la trinité",
+   "latitude": 4.026635,
+   "longitude": 9.792639
+  },
+  {
+   "osmId": "way/301577577",
+   "category": "ecole",
+   "name": "École maternelle de Bonendale",
+   "latitude": 4.115329,
+   "longitude": 9.652302
+  },
+  {
+   "osmId": "node/4472439396",
+   "category": "ecole",
+   "name": "École maternelle monelle",
+   "latitude": 4.101508,
+   "longitude": 9.645107
+  },
+  {
+   "osmId": "way/298442486",
+   "category": "ecole",
+   "name": "École maternelle petir rousseau",
+   "latitude": 4.079686,
+   "longitude": 9.663342
+  },
+  {
+   "osmId": "way/298436008",
+   "category": "ecole",
+   "name": "École primaire bilingue petit Rousseau",
+   "latitude": 4.079312,
+   "longitude": 9.663051
+  },
+  {
+   "osmId": "node/4472439394",
+   "category": "ecole",
+   "name": "École primaire et maternelle leader",
+   "latitude": 4.09833,
+   "longitude": 9.644724
+  },
+  {
+   "osmId": "node/4472440864",
+   "category": "ecole",
+   "name": "École primaire et maternelle ndobo",
+   "latitude": 4.107463,
+   "longitude": 9.632417
+  },
+  {
+   "osmId": "node/4444144984",
+   "category": "ecole",
+   "name": "École primaire mabanda",
+   "latitude": 4.071669,
+   "longitude": 9.663407
+  },
+  {
+   "osmId": "way/300447202",
+   "category": "ecole",
+   "name": "École primaire maternelle de Nyalla",
+   "latitude": 4.04932,
+   "longitude": 9.773196
+  },
+  {
+   "osmId": "node/3255758495",
+   "category": "ecole",
+   "name": "École privée laïque Le Bobongo",
+   "latitude": 4.006603,
+   "longitude": 9.747314
+  },
+  {
+   "osmId": "way/301577581",
+   "category": "ecole",
+   "name": "École publique de Bonendale",
+   "latitude": 4.115935,
+   "longitude": 9.651959
+  },
+  {
+   "osmId": "way/457402252",
+   "category": "ecole",
+   "name": "École publique de Bépanda",
+   "latitude": 4.056783,
+   "longitude": 9.720926
+  },
+  {
+   "osmId": "way/900485478",
+   "category": "ecole",
+   "name": "Écoles Publiques Annexes de Bonamoussadi",
+   "latitude": 4.094362,
+   "longitude": 9.74065
+  },
+  {
+   "osmId": "node/3074852966",
+   "category": "ecole",
+   "name": "Écoles Publiques de NDOGBONG Groupe I et II",
+   "latitude": 4.051299,
+   "longitude": 9.747438
+  },
+  {
+   "osmId": "node/3074852969",
+   "category": "ecole",
+   "name": "Écoles Publiques de NKOLOLOUN",
+   "latitude": 4.036403,
+   "longitude": 9.717478
+  },
+  {
+   "osmId": "node/3074852968",
+   "category": "ecole",
+   "name": "Écoles Publiques de New Bell Bamileke",
+   "latitude": 4.029264,
+   "longitude": 9.714097
+  },
+  {
+   "osmId": "node/5843031285",
+   "category": "ecole",
+   "name": "école maternelle lili",
+   "latitude": 4.09684,
+   "longitude": 9.738981
+  },
+  {
+   "osmId": "way/298324048",
+   "category": "eglise",
+   "name": "Baptist Church Ndobo",
+   "latitude": 4.101431,
+   "longitude": 9.634279
+  },
+  {
+   "osmId": "node/4446073903",
+   "category": "eglise",
+   "name": "Baptist Church Ndogpassi 3",
+   "latitude": 3.998529,
+   "longitude": 9.765797
+  },
+  {
+   "osmId": "node/11295889269",
+   "category": "eglise",
+   "name": "Bethel Baptist Church",
+   "latitude": 4.110406,
+   "longitude": 9.625712
+  },
+  {
+   "osmId": "way/446860480",
+   "category": "eglise",
+   "name": "Catholic Church Mambanda",
+   "latitude": 4.067984,
+   "longitude": 9.657801
+  },
+  {
+   "osmId": "node/4443408473",
+   "category": "eglise",
+   "name": "Catholic Church Sodiko",
+   "latitude": 4.09642,
+   "longitude": 9.655688
+  },
+  {
+   "osmId": "way/212641141",
+   "category": "eglise",
+   "name": "Cathédrale St. Pierre et St. Paul",
+   "latitude": 4.044245,
+   "longitude": 9.692638
+  },
+  {
+   "osmId": "way/298446385",
+   "category": "eglise",
+   "name": "Chapelle St Archange Raphael Sodiko",
+   "latitude": 4.115801,
+   "longitude": 9.664067
+  },
+  {
+   "osmId": "node/13336439806",
+   "category": "eglise",
+   "name": "Chapelle Ucac-Icam",
+   "latitude": 3.970074,
+   "longitude": 9.792403
+  },
+  {
+   "osmId": "node/5269281523",
+   "category": "eglise",
+   "name": "Chapelle de l'EELC Douala Rédemption",
+   "latitude": 4.013292,
+   "longitude": 9.731039
+  },
+  {
+   "osmId": "way/363191355",
+   "category": "eglise",
+   "name": "EEC Ban-jumba",
+   "latitude": 4.161427,
+   "longitude": 9.617193
+  },
+  {
+   "osmId": "way/300426800",
+   "category": "eglise",
+   "name": "EPC Paroisse Manogla pk 10",
+   "latitude": 4.05065,
+   "longitude": 9.775282
+  },
+  {
+   "osmId": "way/300372643",
+   "category": "eglise",
+   "name": "EPC, Eglise Presbyterienne du Cameroun",
+   "latitude": 4.092177,
+   "longitude": 9.759649
+  },
+  {
+   "osmId": "node/967892144",
+   "category": "eglise",
+   "name": "Eglise Adventiste",
+   "latitude": 4.037377,
+   "longitude": 9.693505
+  },
+  {
+   "osmId": "node/4446073959",
+   "category": "eglise",
+   "name": "Eglise Catholique Boko",
+   "latitude": 3.991856,
+   "longitude": 9.76532
+  },
+  {
+   "osmId": "way/299769856",
+   "category": "eglise",
+   "name": "Eglise Catholique Omnisport",
+   "latitude": 4.05094,
+   "longitude": 9.718546
+  },
+  {
+   "osmId": "node/4413360076",
+   "category": "eglise",
+   "name": "Eglise Catholique Pk 11",
+   "latitude": 4.053511,
+   "longitude": 9.778584
+  },
+  {
+   "osmId": "node/4397285246",
+   "category": "eglise",
+   "name": "Eglise Catholique de Newtown",
+   "latitude": 4.014016,
+   "longitude": 9.727737
+  },
+  {
+   "osmId": "node/4415137589",
+   "category": "eglise",
+   "name": "Eglise Evangelique du Cameroon",
+   "latitude": 4.034841,
+   "longitude": 9.774805
+  },
+  {
+   "osmId": "way/363275421",
+   "category": "eglise",
+   "name": "Eglise Evangelique du Cameroun",
+   "latitude": 4.155801,
+   "longitude": 9.613984
+  },
+  {
+   "osmId": "way/368975779",
+   "category": "eglise",
+   "name": "Eglise Evangelique du Cameroun",
+   "latitude": 4.164665,
+   "longitude": 9.603959
+  },
+  {
+   "osmId": "way/364139598",
+   "category": "eglise",
+   "name": "Eglise Evangelique du Cameroun Bojongo",
+   "latitude": 4.086894,
+   "longitude": 9.621008
+  },
+  {
+   "osmId": "way/363166893",
+   "category": "eglise",
+   "name": "Eglise Evangélique du Cameroun",
+   "latitude": 4.154183,
+   "longitude": 9.641265
+  },
+  {
+   "osmId": "way/363169775",
+   "category": "eglise",
+   "name": "Eglise Evangélique du Cameroun",
+   "latitude": 4.166371,
+   "longitude": 9.652426
+  },
+  {
+   "osmId": "way/363169785",
+   "category": "eglise",
+   "name": "Eglise Evangélique du Cameroun",
+   "latitude": 4.154129,
+   "longitude": 9.662031
+  },
+  {
+   "osmId": "way/363174168",
+   "category": "eglise",
+   "name": "Eglise Evangélique du Cameroun",
+   "latitude": 4.142121,
+   "longitude": 9.621259
+  },
+  {
+   "osmId": "node/4472464056",
+   "category": "eglise",
+   "name": "Eglise GOSPEL",
+   "latitude": 4.111109,
+   "longitude": 9.631699
+  },
+  {
+   "osmId": "way/300094840",
+   "category": "eglise",
+   "name": "Eglise PCC",
+   "latitude": 4.092864,
+   "longitude": 9.744109
+  },
+  {
+   "osmId": "way/300322523",
+   "category": "eglise",
+   "name": "Eglise Presbyterienne du Cameroon PK 8",
+   "latitude": 4.046549,
+   "longitude": 9.758832
+  },
+  {
+   "osmId": "way/455579655",
+   "category": "eglise",
+   "name": "Eglise de Bonalembé",
+   "latitude": 4.052591,
+   "longitude": 9.697315
+  },
+  {
+   "osmId": "way/300106570",
+   "category": "eglise",
+   "name": "Eglise protestante du Cameroun",
+   "latitude": 4.097995,
+   "longitude": 9.743574
+  },
+  {
+   "osmId": "way/299691215",
+   "category": "eglise",
+   "name": "Eglise évangélique de Deido",
+   "latitude": 4.065264,
+   "longitude": 9.707493
+  },
+  {
+   "osmId": "node/4468111258",
+   "category": "eglise",
+   "name": "Emmanuel Church",
+   "latitude": 4.062156,
+   "longitude": 9.654155
+  },
+  {
+   "osmId": "way/301372956",
+   "category": "eglise",
+   "name": "Evangelical Presbyterian Church",
+   "latitude": 4.033156,
+   "longitude": 9.781806
+  },
+  {
+   "osmId": "way/298327238",
+   "category": "eglise",
+   "name": "Faith Bible Church",
+   "latitude": 4.157829,
+   "longitude": 9.60927
+  },
+  {
+   "osmId": "way/448338411",
+   "category": "eglise",
+   "name": "Faith Bible Church",
+   "latitude": 4.099964,
+   "longitude": 9.624088
+  },
+  {
+   "osmId": "way/298373556",
+   "category": "eglise",
+   "name": "Full Gospel Mission Church de Mabanda St Richard qautier",
+   "latitude": 4.072151,
+   "longitude": 9.655262
+  },
+  {
+   "osmId": "node/4446073965",
+   "category": "eglise",
+   "name": "Jehovah Witness Church",
+   "latitude": 3.99422,
+   "longitude": 9.762314
+  },
+  {
+   "osmId": "way/298323157",
+   "category": "eglise",
+   "name": "Jehovah's Witnesses Church",
+   "latitude": 4.102412,
+   "longitude": 9.636587
+  },
+  {
+   "osmId": "way/363275439",
+   "category": "eglise",
+   "name": "Mission Catholique de Bomono-ba-Jedou",
+   "latitude": 4.157507,
+   "longitude": 9.611151
+  },
+  {
+   "osmId": "node/4437477634",
+   "category": "eglise",
+   "name": "Mission plein evangile du Cameroun",
+   "latitude": 4.11604,
+   "longitude": 9.666014
+  },
+  {
+   "osmId": "node/4463531510",
+   "category": "eglise",
+   "name": "Native baptist church",
+   "latitude": 4.05219,
+   "longitude": 9.73718
+  },
+  {
+   "osmId": "way/299769009",
+   "category": "eglise",
+   "name": "Notre Dame des 7 Douleurs",
+   "latitude": 4.031805,
+   "longitude": 9.717652
+  },
+  {
+   "osmId": "node/4740267421",
+   "category": "eglise",
+   "name": "Orthodox church",
+   "latitude": 4.088136,
+   "longitude": 9.660856
+  },
+  {
+   "osmId": "way/300105662",
+   "category": "eglise",
+   "name": "Paroisse Antioche Bonamoussadi",
+   "latitude": 4.090329,
+   "longitude": 9.740746
+  },
+  {
+   "osmId": "node/7044546536",
+   "category": "eglise",
+   "name": "Paroisse St Francois Xavier d'Oyack",
+   "latitude": 4.024932,
+   "longitude": 9.741407
+  },
+  {
+   "osmId": "node/12750107699",
+   "category": "eglise",
+   "name": "Paroisse de New Bell 1",
+   "latitude": 4.028119,
+   "longitude": 9.711228
+  },
+  {
+   "osmId": "node/4422016684",
+   "category": "eglise",
+   "name": "Presbytarian Church Ndobo",
+   "latitude": 4.103721,
+   "longitude": 9.637192
+  },
+  {
+   "osmId": "node/2608217383",
+   "category": "eglise",
+   "name": "Presbyterian Church Bonabéri",
+   "latitude": 4.079911,
+   "longitude": 9.666216
+  },
+  {
+   "osmId": "way/298311150",
+   "category": "eglise",
+   "name": "Saint Gregory the Great parish",
+   "latitude": 4.101226,
+   "longitude": 9.63394
+  },
+  {
+   "osmId": "way/95854817",
+   "category": "eglise",
+   "name": "Saint Paul de Nylon",
+   "latitude": 4.040506,
+   "longitude": 9.726054
+  },
+  {
+   "osmId": "way/300305573",
+   "category": "eglise",
+   "name": "Saint Simon De Kondi",
+   "latitude": 4.047321,
+   "longitude": 9.757636
+  },
+  {
+   "osmId": "way/300247385",
+   "category": "eglise",
+   "name": "Sainte Monique de Maképe",
+   "latitude": 4.082508,
+   "longitude": 9.754117
+  },
+  {
+   "osmId": "way/298446514",
+   "category": "eglise",
+   "name": "Salle de Royaume de Temoins de Jehovah",
+   "latitude": 4.070588,
+   "longitude": 9.663584
+  },
+  {
+   "osmId": "way/300199565",
+   "category": "eglise",
+   "name": "Salle du Royaume",
+   "latitude": 4.014398,
+   "longitude": 9.749232
+  },
+  {
+   "osmId": "way/299607340",
+   "category": "eglise",
+   "name": "Salle du Royaume des Témoins de Jéhovah",
+   "latitude": 4.038944,
+   "longitude": 9.697651
+  },
+  {
+   "osmId": "way/449452859",
+   "category": "eglise",
+   "name": "Salle du royaume des temoins de jehovah",
+   "latitude": 4.067528,
+   "longitude": 9.789908
+  },
+  {
+   "osmId": "node/8148305220",
+   "category": "eglise",
+   "name": "Salle du royaume des témoins de Jéhovah",
+   "latitude": 4.072104,
+   "longitude": 9.717827
+  },
+  {
+   "osmId": "way/299539066",
+   "category": "eglise",
+   "name": "Temple du Centenaire",
+   "latitude": 4.050726,
+   "longitude": 9.692064
+  },
+  {
+   "osmId": "way/298443220",
+   "category": "eglise",
+   "name": "The True Church of God Mambanda",
+   "latitude": 4.069675,
+   "longitude": 9.663587
+  },
+  {
+   "osmId": "way/298310888",
+   "category": "eglise",
+   "name": "The true Church of God Cameroon",
+   "latitude": 4.103174,
+   "longitude": 9.630426
+  },
+  {
+   "osmId": "way/300468579",
+   "category": "eglise",
+   "name": "True Church of God",
+   "latitude": 4.082627,
+   "longitude": 9.784313
+  },
+  {
+   "osmId": "node/4442370291",
+   "category": "eglise",
+   "name": "U.E.B.C Church Mambanda",
+   "latitude": 4.071682,
+   "longitude": 9.666279
+  },
+  {
+   "osmId": "way/363275463",
+   "category": "eglise",
+   "name": "Union Baptiste Cameroun",
+   "latitude": 4.155564,
+   "longitude": 9.611822
+  },
+  {
+   "osmId": "way/363172771",
+   "category": "eglise",
+   "name": "Union des Eglises Baptistes du Cameroun",
+   "latitude": 4.14777,
+   "longitude": 9.627817
+  },
+  {
+   "osmId": "way/363191390",
+   "category": "eglise",
+   "name": "Union des Eglises Baptistes du Cameroun",
+   "latitude": 4.160693,
+   "longitude": 9.619074
+  },
+  {
+   "osmId": "way/363275624",
+   "category": "eglise",
+   "name": "Union des Eglises Baptistes du Cameroun",
+   "latitude": 4.155082,
+   "longitude": 9.613098
+  },
+  {
+   "osmId": "way/369057954",
+   "category": "eglise",
+   "name": "Union des Eglises Baptistes du Cameroun",
+   "latitude": 4.171657,
+   "longitude": 9.694477
+  },
+  {
+   "osmId": "node/4444144976",
+   "category": "eglise",
+   "name": "Zion Baptist Church",
+   "latitude": 4.088009,
+   "longitude": 9.654499
+  },
+  {
+   "osmId": "node/4447581359",
+   "category": "eglise",
+   "name": "Église Nyalla judce",
+   "latitude": 4.026384,
+   "longitude": 9.79002
+  },
+  {
+   "osmId": "node/4472439404",
+   "category": "eglise",
+   "name": "Église Presbytérienne Ndobo",
+   "latitude": 4.105052,
+   "longitude": 9.634703
+  },
+  {
+   "osmId": "way/299613443",
+   "category": "eglise",
+   "name": "Église Saint-Constantin et Sainte-Hélène",
+   "latitude": 4.043234,
+   "longitude": 9.706913
+  },
+  {
+   "osmId": "way/298310476",
+   "category": "eglise",
+   "name": "Église catholique ngwele",
+   "latitude": 4.087529,
+   "longitude": 9.647234
+  },
+  {
+   "osmId": "node/4444144972",
+   "category": "eglise",
+   "name": "Église de washington",
+   "latitude": 4.0825,
+   "longitude": 9.651616
+  },
+  {
+   "osmId": "node/4444144985",
+   "category": "eglise",
+   "name": "Église du 7e jour",
+   "latitude": 4.071257,
+   "longitude": 9.659674
+  },
+  {
+   "osmId": "way/454357965",
+   "category": "eglise",
+   "name": "Église locale Nazareth",
+   "latitude": 4.068993,
+   "longitude": 9.711123
+  },
+  {
+   "osmId": "way/300246916",
+   "category": "eglise",
+   "name": "Église Évangélique de Makepe",
+   "latitude": 4.084132,
+   "longitude": 9.755332
+  },
+  {
+   "osmId": "node/4389097677",
+   "category": "eglise",
+   "name": "Église évangelique du cameroun",
+   "latitude": 4.088996,
+   "longitude": 9.782021
+  },
+  {
+   "osmId": "way/230105347",
+   "category": "marche",
+   "name": "Marché Central de Douala",
+   "latitude": 4.035814,
+   "longitude": 9.705583
+  },
+  {
+   "osmId": "way/454557578",
+   "category": "marche",
+   "name": "Marché Cité des Palmiers",
+   "latitude": 4.052389,
+   "longitude": 9.764112
+  },
+  {
+   "osmId": "way/455844761",
+   "category": "marche",
+   "name": "Marché Congo",
+   "latitude": 4.040513,
+   "longitude": 9.703658
+  },
+  {
+   "osmId": "way/454390361",
+   "category": "marche",
+   "name": "Marché Grand Hangar",
+   "latitude": 4.083471,
+   "longitude": 9.66106
+  },
+  {
+   "osmId": "way/457411419",
+   "category": "marche",
+   "name": "Marché Logpom",
+   "latitude": 4.085381,
+   "longitude": 9.764959
+  },
+  {
+   "osmId": "way/454405514",
+   "category": "marche",
+   "name": "Marché Madagascar",
+   "latitude": 4.027535,
+   "longitude": 9.734242
+  },
+  {
+   "osmId": "way/454516520",
+   "category": "marche",
+   "name": "Marché Mboppi",
+   "latitude": 4.046796,
+   "longitude": 9.714862
+  },
+  {
+   "osmId": "way/454527118",
+   "category": "marche",
+   "name": "Marché Monkam de Ndokoti",
+   "latitude": 4.04462,
+   "longitude": 9.74421
+  },
+  {
+   "osmId": "way/449433298",
+   "category": "marche",
+   "name": "Marché Ndogpassi",
+   "latitude": 4.003845,
+   "longitude": 9.757549
+  },
+  {
+   "osmId": "way/230089937",
+   "category": "marche",
+   "name": "Marché New Deïdo",
+   "latitude": 4.057138,
+   "longitude": 9.715662
+  },
+  {
+   "osmId": "way/230105349",
+   "category": "marche",
+   "name": "Marché Nkololoun",
+   "latitude": 4.036468,
+   "longitude": 9.71171
+  },
+  {
+   "osmId": "way/455805288",
+   "category": "marche",
+   "name": "Marché Oignon",
+   "latitude": 4.031034,
+   "longitude": 9.717703
+  },
+  {
+   "osmId": "way/855912602",
+   "category": "marche",
+   "name": "Marché PK10",
+   "latitude": 4.049044,
+   "longitude": 9.772704
+  },
+  {
+   "osmId": "way/451411193",
+   "category": "marche",
+   "name": "Marché Sandaga",
+   "latitude": 4.061539,
+   "longitude": 9.702547
+  },
+  {
+   "osmId": "way/449371638",
+   "category": "marche",
+   "name": "Marché Tanko",
+   "latitude": 4.097026,
+   "longitude": 9.65279
+  },
+  {
+   "osmId": "way/450614579",
+   "category": "marche",
+   "name": "Marché de Bonamoussadi",
+   "latitude": 4.093333,
+   "longitude": 9.737897
+  },
+  {
+   "osmId": "way/454505941",
+   "category": "marche",
+   "name": "Marché de Bonassama",
+   "latitude": 4.071949,
+   "longitude": 9.68701
+  },
+  {
+   "osmId": "way/456102684",
+   "category": "marche",
+   "name": "Marché du rail Ngwele",
+   "latitude": 4.094104,
+   "longitude": 9.647523
+  },
+  {
+   "osmId": "node/4413360079",
+   "category": "marche",
+   "name": "Marché pk12",
+   "latitude": 4.062758,
+   "longitude": 9.7863
+  },
+  {
+   "osmId": "node/4393873431",
+   "category": "marche",
+   "name": "Petit Marché Akwa Nord",
+   "latitude": 4.082517,
+   "longitude": 9.718884
+  },
+  {
+   "osmId": "node/4540317364",
+   "category": "marche",
+   "name": "Petit marché Logbaba",
+   "latitude": 4.037266,
+   "longitude": 9.758888
+  },
+  {
+   "osmId": "node/4447581364",
+   "category": "marche",
+   "name": "petit marché nyalla",
+   "latitude": 4.032165,
+   "longitude": 9.788887
+  },
+  {
+   "osmId": "way/298312962",
+   "category": "mosquee",
+   "name": "Mosqué de Ndobo",
+   "latitude": 4.099984,
+   "longitude": 9.64376
+  },
+  {
+   "osmId": "node/13998605186",
+   "category": "mosquee",
+   "name": "Mosquée Bilal",
+   "latitude": 4.013036,
+   "longitude": 9.722125
+  },
+  {
+   "osmId": "way/454491416",
+   "category": "mosquee",
+   "name": "Mosquée Centrale",
+   "latitude": 4.037056,
+   "longitude": 9.704554
+  },
+  {
+   "osmId": "way/457498252",
+   "category": "mosquee",
+   "name": "Mosquée Fadil",
+   "latitude": 4.036232,
+   "longitude": 9.740747
+  },
+  {
+   "osmId": "node/4740242725",
+   "category": "pharmacie",
+   "name": "Africa Pharmacy",
+   "latitude": 4.09451,
+   "longitude": 9.647463
+  },
+  {
+   "osmId": "node/4402478172",
+   "category": "pharmacie",
+   "name": "Deido Pharmacy",
+   "latitude": 4.060822,
+   "longitude": 9.713034
+  },
+  {
+   "osmId": "node/4418786102",
+   "category": "pharmacie",
+   "name": "Djakoume Phamacy",
+   "latitude": 4.058505,
+   "longitude": 9.727822
+  },
+  {
+   "osmId": "node/12019758169",
+   "category": "pharmacie",
+   "name": "Grande Cœur Pharmacie",
+   "latitude": 4.066905,
+   "longitude": 9.758848
+  },
+  {
+   "osmId": "node/12739450869",
+   "category": "pharmacie",
+   "name": "La Concorde",
+   "latitude": 4.083973,
+   "longitude": 9.738054
+  },
+  {
+   "osmId": "way/298435283",
+   "category": "pharmacie",
+   "name": "La Providence",
+   "latitude": 4.087277,
+   "longitude": 9.665083
+  },
+  {
+   "osmId": "way/299607302",
+   "category": "pharmacie",
+   "name": "Laborex",
+   "latitude": 4.052131,
+   "longitude": 9.701245
+  },
+  {
+   "osmId": "way/299453623",
+   "category": "pharmacie",
+   "name": "Nkomba Mambanda Phamarcy",
+   "latitude": 4.071182,
+   "longitude": 9.667965
+  },
+  {
+   "osmId": "node/7832097786",
+   "category": "pharmacie",
+   "name": "Nouveau pharmacie d'Akwa",
+   "latitude": 4.046367,
+   "longitude": 9.698381
+  },
+  {
+   "osmId": "way/410034588",
+   "category": "pharmacie",
+   "name": "PHARMACIE CARREFOUR PK11",
+   "latitude": 4.051089,
+   "longitude": 9.776753
+  },
+  {
+   "osmId": "node/4413468087",
+   "category": "pharmacie",
+   "name": "People's pharmacy PK 8",
+   "latitude": 4.047254,
+   "longitude": 9.759486
+  },
+  {
+   "osmId": "node/4523809419",
+   "category": "pharmacie",
+   "name": "Phamacie de l'Amour",
+   "latitude": 4.095773,
+   "longitude": 9.651004
+  },
+  {
+   "osmId": "way/442604623",
+   "category": "pharmacie",
+   "name": "Phamacie de l'Horizon",
+   "latitude": 4.066069,
+   "longitude": 9.729358
+  },
+  {
+   "osmId": "way/456090655",
+   "category": "pharmacie",
+   "name": "Pharmacie Akwa-Nord",
+   "latitude": 4.073353,
+   "longitude": 9.716825
+  },
+  {
+   "osmId": "way/299769716",
+   "category": "pharmacie",
+   "name": "Pharmacie Axiale",
+   "latitude": 4.070765,
+   "longitude": 9.718707
+  },
+  {
+   "osmId": "node/967892138",
+   "category": "pharmacie",
+   "name": "Pharmacie Bell",
+   "latitude": 4.0359,
+   "longitude": 9.694128
+  },
+  {
+   "osmId": "node/6681130985",
+   "category": "pharmacie",
+   "name": "Pharmacie Carrefour Z",
+   "latitude": 4.054597,
+   "longitude": 9.749566
+  },
+  {
+   "osmId": "node/13760089522",
+   "category": "pharmacie",
+   "name": "Pharmacie De La Charité",
+   "latitude": 4.042304,
+   "longitude": 9.715468
+  },
+  {
+   "osmId": "way/299821220",
+   "category": "pharmacie",
+   "name": "Pharmacie Gabriel",
+   "latitude": 4.059494,
+   "longitude": 9.724415
+  },
+  {
+   "osmId": "node/1217636098",
+   "category": "pharmacie",
+   "name": "Pharmacie Joss",
+   "latitude": 4.042138,
+   "longitude": 9.687051
+  },
+  {
+   "osmId": "node/4393873409",
+   "category": "pharmacie",
+   "name": "Pharmacie KD",
+   "latitude": 4.066853,
+   "longitude": 9.709129
+  },
+  {
+   "osmId": "way/300204108",
+   "category": "pharmacie",
+   "name": "Pharmacie Kotto",
+   "latitude": 4.091792,
+   "longitude": 9.749665
+  },
+  {
+   "osmId": "way/455843766",
+   "category": "pharmacie",
+   "name": "Pharmacie La Concorde",
+   "latitude": 4.055052,
+   "longitude": 9.698911
+  },
+  {
+   "osmId": "node/4402478176",
+   "category": "pharmacie",
+   "name": "Pharmacie La Coupole",
+   "latitude": 4.063639,
+   "longitude": 9.71441
+  },
+  {
+   "osmId": "way/300367521",
+   "category": "pharmacie",
+   "name": "Pharmacie La Shekinah",
+   "latitude": 4.002233,
+   "longitude": 9.761925
+  },
+  {
+   "osmId": "node/4355986394",
+   "category": "pharmacie",
+   "name": "Pharmacie Lamarine",
+   "latitude": 4.06349,
+   "longitude": 9.706006
+  },
+  {
+   "osmId": "node/4414699603",
+   "category": "pharmacie",
+   "name": "Pharmacie Les Merveilles",
+   "latitude": 4.041466,
+   "longitude": 9.745328
+  },
+  {
+   "osmId": "node/4402711544",
+   "category": "pharmacie",
+   "name": "Pharmacie Lilias",
+   "latitude": 4.069833,
+   "longitude": 9.726141
+  },
+  {
+   "osmId": "node/4475378856",
+   "category": "pharmacie",
+   "name": "Pharmacie Makepe",
+   "latitude": 4.084838,
+   "longitude": 9.755264
+  },
+  {
+   "osmId": "way/457396216",
+   "category": "pharmacie",
+   "name": "Pharmacie Mondial",
+   "latitude": 4.057972,
+   "longitude": 9.710331
+  },
+  {
+   "osmId": "node/4523355882",
+   "category": "pharmacie",
+   "name": "Pharmacie Nouvelle",
+   "latitude": 4.048309,
+   "longitude": 9.694475
+  },
+  {
+   "osmId": "way/410257559",
+   "category": "pharmacie",
+   "name": "Pharmacie Olympique",
+   "latitude": 4.059915,
+   "longitude": 9.702259
+  },
+  {
+   "osmId": "node/4464016533",
+   "category": "pharmacie",
+   "name": "Pharmacie PK8",
+   "latitude": 4.046269,
+   "longitude": 9.75364
+  },
+  {
+   "osmId": "node/12750491972",
+   "category": "pharmacie",
+   "name": "Pharmacie Royale",
+   "latitude": 4.027269,
+   "longitude": 9.70398
+  },
+  {
+   "osmId": "node/13311229538",
+   "category": "pharmacie",
+   "name": "Pharmacie Shell",
+   "latitude": 4.008786,
+   "longitude": 9.742199
+  },
+  {
+   "osmId": "node/13311222570",
+   "category": "pharmacie",
+   "name": "Pharmacie Sipen",
+   "latitude": 4.032622,
+   "longitude": 9.725343
+  },
+  {
+   "osmId": "node/13424594989",
+   "category": "pharmacie",
+   "name": "Pharmacie St Pierre",
+   "latitude": 4.014534,
+   "longitude": 9.728675
+  },
+  {
+   "osmId": "node/7713430785",
+   "category": "pharmacie",
+   "name": "Pharmacie de Bonambappe",
+   "latitude": 4.073879,
+   "longitude": 9.676003
+  },
+  {
+   "osmId": "node/6121576885",
+   "category": "pharmacie",
+   "name": "Pharmacie de Bonamoussadi",
+   "latitude": 4.086826,
+   "longitude": 9.735659
+  },
+  {
+   "osmId": "node/6127533986",
+   "category": "pharmacie",
+   "name": "Pharmacie de Bonamoussadi",
+   "latitude": 4.091903,
+   "longitude": 9.737371
+  },
+  {
+   "osmId": "node/8118627917",
+   "category": "pharmacie",
+   "name": "Pharmacie de Bonapriso",
+   "latitude": 4.024509,
+   "longitude": 9.698712
+  },
+  {
+   "osmId": "node/4525298987",
+   "category": "pharmacie",
+   "name": "Pharmacie de Côte",
+   "latitude": 4.040447,
+   "longitude": 9.693454
+  },
+  {
+   "osmId": "node/6633200985",
+   "category": "pharmacie",
+   "name": "Pharmacie de Douala",
+   "latitude": 4.045859,
+   "longitude": 9.699222
+  },
+  {
+   "osmId": "node/4442370288",
+   "category": "pharmacie",
+   "name": "Pharmacie de Grace",
+   "latitude": 4.072538,
+   "longitude": 9.668508
+  },
+  {
+   "osmId": "way/300477787",
+   "category": "pharmacie",
+   "name": "Pharmacie de La République PK14",
+   "latitude": 4.07829,
+   "longitude": 9.79347
+  },
+  {
+   "osmId": "node/13059458386",
+   "category": "pharmacie",
+   "name": "Pharmacie de Logbaba",
+   "latitude": 4.032243,
+   "longitude": 9.766724
+  },
+  {
+   "osmId": "node/13206776830",
+   "category": "pharmacie",
+   "name": "Pharmacie de Logpom",
+   "latitude": 4.08279,
+   "longitude": 9.7705
+  },
+  {
+   "osmId": "way/409970886",
+   "category": "pharmacie",
+   "name": "Pharmacie de Ndobo",
+   "latitude": 4.094397,
+   "longitude": 9.643002
+  },
+  {
+   "osmId": "node/4402748924",
+   "category": "pharmacie",
+   "name": "Pharmacie de Palmier",
+   "latitude": 4.044713,
+   "longitude": 9.686681
+  },
+  {
+   "osmId": "way/300103488",
+   "category": "pharmacie",
+   "name": "Pharmacie de Rocher",
+   "latitude": 4.048698,
+   "longitude": 9.740888
+  },
+  {
+   "osmId": "node/12737638244",
+   "category": "pharmacie",
+   "name": "Pharmacie de Yassa",
+   "latitude": 3.999622,
+   "longitude": 9.802719
+  },
+  {
+   "osmId": "way/457299351",
+   "category": "pharmacie",
+   "name": "Pharmacie de l'Harmonie",
+   "latitude": 4.082858,
+   "longitude": 9.720069
+  },
+  {
+   "osmId": "node/4543647557",
+   "category": "pharmacie",
+   "name": "Pharmacie de la Jouvence",
+   "latitude": 4.050769,
+   "longitude": 9.698209
+  },
+  {
+   "osmId": "node/4340980389",
+   "category": "pharmacie",
+   "name": "Pharmacie de la Rive",
+   "latitude": 4.067813,
+   "longitude": 9.712603
+  },
+  {
+   "osmId": "node/6641237786",
+   "category": "pharmacie",
+   "name": "Pharmacie de la trinite",
+   "latitude": 4.054311,
+   "longitude": 9.700579
+  },
+  {
+   "osmId": "way/300008634",
+   "category": "pharmacie",
+   "name": "Pharmacie de salen",
+   "latitude": 4.098412,
+   "longitude": 9.736907
+  },
+  {
+   "osmId": "way/457419049",
+   "category": "pharmacie",
+   "name": "Pharmacie des Hopitaux",
+   "latitude": 4.048679,
+   "longitude": 9.701128
+  },
+  {
+   "osmId": "node/4447581354",
+   "category": "pharmacie",
+   "name": "Pharmacie du Boulevard",
+   "latitude": 4.022975,
+   "longitude": 9.793809
+  },
+  {
+   "osmId": "way/444421358",
+   "category": "pharmacie",
+   "name": "Pharmacie du Centre",
+   "latitude": 4.056962,
+   "longitude": 9.721954
+  },
+  {
+   "osmId": "node/4523351572",
+   "category": "pharmacie",
+   "name": "Pharmacie du Centre",
+   "latitude": 4.047591,
+   "longitude": 9.694126
+  },
+  {
+   "osmId": "node/7713315091",
+   "category": "pharmacie",
+   "name": "Pharmacie du Pont",
+   "latitude": 4.070856,
+   "longitude": 9.682807
+  },
+  {
+   "osmId": "node/4414657921",
+   "category": "pharmacie",
+   "name": "Pharmacie la Vita",
+   "latitude": 4.036123,
+   "longitude": 9.762708
+  },
+  {
+   "osmId": "node/4382447689",
+   "category": "pharmacie",
+   "name": "Pharmacie la patience",
+   "latitude": 4.081124,
+   "longitude": 9.74717
+  },
+  {
+   "osmId": "node/4386655701",
+   "category": "pharmacie",
+   "name": "Pharmacie notre dame des victoire",
+   "latitude": 4.086982,
+   "longitude": 9.765056
+  },
+  {
+   "osmId": "way/299887223",
+   "category": "pharmacie",
+   "name": "Pharmacy Cosmos Sante",
+   "latitude": 4.046107,
+   "longitude": 9.732223
+  },
+  {
+   "osmId": "node/4418786088",
+   "category": "pharmacie",
+   "name": "Pharmacy ESSEC",
+   "latitude": 4.053298,
+   "longitude": 9.735907
+  },
+  {
+   "osmId": "node/4419001712",
+   "category": "pharmacie",
+   "name": "Pharmacy Gabriel",
+   "latitude": 4.059796,
+   "longitude": 9.724818
+  },
+  {
+   "osmId": "node/4419001723",
+   "category": "pharmacie",
+   "name": "Pharmacy Sante pour tous",
+   "latitude": 4.052048,
+   "longitude": 9.719411
+  },
+  {
+   "osmId": "node/4413468071",
+   "category": "pharmacie",
+   "name": "Pharmacy de Ndog-passi axe-lourd",
+   "latitude": 4.004861,
+   "longitude": 9.75499
+  },
+  {
+   "osmId": "node/4415137600",
+   "category": "pharmacie",
+   "name": "Pharmacy la Vita Nyalla",
+   "latitude": 4.03371,
+   "longitude": 9.783502
+  },
+  {
+   "osmId": "node/5807235206",
+   "category": "pharmacie",
+   "name": "Pharmarcie de la cité des palmiers",
+   "latitude": 4.052833,
+   "longitude": 9.761663
+  },
+  {
+   "osmId": "way/410217040",
+   "category": "pharmacie",
+   "name": "UBI PHARM",
+   "latitude": 4.034373,
+   "longitude": 9.735907
+  },
+  {
+   "osmId": "node/4447581363",
+   "category": "pharmacie",
+   "name": "louxia pharmacie",
+   "latitude": 4.03104,
+   "longitude": 9.789534
+  },
+  {
+   "osmId": "way/220023463",
+   "category": "rondpoint",
+   "name": "Carrefour CCC",
+   "latitude": 4.033524,
+   "longitude": 9.740237
+  },
+  {
+   "osmId": "node/3075654040",
+   "category": "rondpoint",
+   "name": "Carrefour Express",
+   "latitude": 4.082705,
+   "longitude": 9.765529
+  },
+  {
+   "osmId": "way/587509969",
+   "category": "rondpoint",
+   "name": "Carrefour Sodiko",
+   "latitude": 4.090054,
+   "longitude": 9.660973
+  },
+  {
+   "osmId": "way/59262510",
+   "category": "rondpoint",
+   "name": "Feu Rouge Bessengué",
+   "latitude": 4.059164,
+   "longitude": 9.711284
+  },
+  {
+   "osmId": "way/59262516",
+   "category": "rondpoint",
+   "name": "Place de Dakar",
+   "latitude": 4.060592,
+   "longitude": 9.703251
+  },
+  {
+   "osmId": "way/454491426",
+   "category": "rondpoint",
+   "name": "Place de l'Indépendance",
+   "latitude": 4.036688,
+   "longitude": 9.705938
+  },
+  {
+   "osmId": "way/59262512",
+   "category": "rondpoint",
+   "name": "Place des Lions Indomptables",
+   "latitude": 4.050483,
+   "longitude": 9.702318
+  },
+  {
+   "osmId": "way/228388133",
+   "category": "rondpoint",
+   "name": "Rond-Point Maetur",
+   "latitude": 4.085543,
+   "longitude": 9.734138
+  },
+  {
+   "osmId": "way/59262517",
+   "category": "rondpoint",
+   "name": "Rond-Point de Deido",
+   "latitude": 4.064197,
+   "longitude": 9.706881
+  },
+  {
+   "osmId": "way/300482904",
+   "category": "sante",
+   "name": "Ad Lucem Hospital Logbessou",
+   "latitude": 4.083199,
+   "longitude": 9.783799
+  },
+  {
+   "osmId": "way/299452907",
+   "category": "sante",
+   "name": "Alpha Clinical Health Centre Mambanda",
+   "latitude": 4.0721,
+   "longitude": 9.666975
+  },
+  {
+   "osmId": "node/3255758433",
+   "category": "sante",
+   "name": "Apostolic Church of Cameroon Medical Institutions",
+   "latitude": 4.008108,
+   "longitude": 9.729864
+  },
+  {
+   "osmId": "node/4465138988",
+   "category": "sante",
+   "name": "CERAD",
+   "latitude": 4.063148,
+   "longitude": 9.714319
+  },
+  {
+   "osmId": "way/298381262",
+   "category": "sante",
+   "name": "CMA Sodiko",
+   "latitude": 4.097851,
+   "longitude": 9.655526
+  },
+  {
+   "osmId": "node/8934346417",
+   "category": "sante",
+   "name": "Cabinet Biomédical Adonaï",
+   "latitude": 4.018593,
+   "longitude": 9.79755
+  },
+  {
+   "osmId": "node/3255758362",
+   "category": "sante",
+   "name": "Cabinet Dentaire",
+   "latitude": 4.053654,
+   "longitude": 9.704638
+  },
+  {
+   "osmId": "node/7713399388",
+   "category": "sante",
+   "name": "Cabinet Médical Chinois Accupunture-Massage",
+   "latitude": 4.073094,
+   "longitude": 9.677832
+  },
+  {
+   "osmId": "node/3255758369",
+   "category": "sante",
+   "name": "Cabinet de Soins Médicaux",
+   "latitude": 4.037415,
+   "longitude": 9.718681
+  },
+  {
+   "osmId": "way/300477822",
+   "category": "sante",
+   "name": "Cabinet de Soins Médicaux l'Expérience",
+   "latitude": 4.079055,
+   "longitude": 9.790159
+  },
+  {
+   "osmId": "node/4444144982",
+   "category": "sante",
+   "name": "Cabinet medical chinois",
+   "latitude": 4.071937,
+   "longitude": 9.663568
+  },
+  {
+   "osmId": "way/299607814",
+   "category": "sante",
+   "name": "Centre Hospitalier",
+   "latitude": 4.034064,
+   "longitude": 9.706174
+  },
+  {
+   "osmId": "node/4444155063",
+   "category": "sante",
+   "name": "Centre Medical Islamique de L'union Koumba Bonaberi",
+   "latitude": 4.071048,
+   "longitude": 9.669798
+  },
+  {
+   "osmId": "way/300387800",
+   "category": "sante",
+   "name": "Centre Medical St Michel",
+   "latitude": 3.997211,
+   "longitude": 9.764955
+  },
+  {
+   "osmId": "way/299876471",
+   "category": "sante",
+   "name": "Centre Medical d'Arrondissement",
+   "latitude": 4.019497,
+   "longitude": 9.732263
+  },
+  {
+   "osmId": "way/300397341",
+   "category": "sante",
+   "name": "Centre Medico Social Horizon 2035",
+   "latitude": 3.996153,
+   "longitude": 9.764539
+  },
+  {
+   "osmId": "node/3255758372",
+   "category": "sante",
+   "name": "Centre Medico-Social Cité SIC",
+   "latitude": 4.052335,
+   "longitude": 9.731091
+  },
+  {
+   "osmId": "way/299823086",
+   "category": "sante",
+   "name": "Centre Médical Camrail",
+   "latitude": 4.044982,
+   "longitude": 9.725641
+  },
+  {
+   "osmId": "way/300308133",
+   "category": "sante",
+   "name": "Centre Médical La Référence",
+   "latitude": 4.002862,
+   "longitude": 9.756414
+  },
+  {
+   "osmId": "way/300469370",
+   "category": "sante",
+   "name": "Centre Médical PK13",
+   "latitude": 4.073544,
+   "longitude": 9.792456
+  },
+  {
+   "osmId": "way/319166310",
+   "category": "sante",
+   "name": "Centre Médical d'Arrondissement de Bonamoussadi",
+   "latitude": 4.091781,
+   "longitude": 9.740498
+  },
+  {
+   "osmId": "node/3255758373",
+   "category": "sante",
+   "name": "Centre Médical d'Arrondissement de Bépanda",
+   "latitude": 4.059441,
+   "longitude": 9.727401
+  },
+  {
+   "osmId": "way/299608920",
+   "category": "sante",
+   "name": "Centre Médical d'Arrondissement de Congo",
+   "latitude": 4.041501,
+   "longitude": 9.705344
+  },
+  {
+   "osmId": "node/4511233090",
+   "category": "sante",
+   "name": "Centre Médical de Bessengué",
+   "latitude": 4.058556,
+   "longitude": 9.710821
+  },
+  {
+   "osmId": "node/3255758374",
+   "category": "sante",
+   "name": "Centre Médical de la Gendarmerie de Mboppi",
+   "latitude": 4.043357,
+   "longitude": 9.716221
+  },
+  {
+   "osmId": "node/3424944543",
+   "category": "sante",
+   "name": "Centre Médical la Solidarité",
+   "latitude": 4.015458,
+   "longitude": 9.746831
+  },
+  {
+   "osmId": "way/300254860",
+   "category": "sante",
+   "name": "Centre Médico Social La Paix",
+   "latitude": 4.095448,
+   "longitude": 9.752237
+  },
+  {
+   "osmId": "way/781812750",
+   "category": "sante",
+   "name": "Centre Neuro-Psychiatrique Sainte Jeanne",
+   "latitude": 4.078712,
+   "longitude": 9.743654
+  },
+  {
+   "osmId": "way/300428274",
+   "category": "sante",
+   "name": "Centre cabinet de soins Elim",
+   "latitude": 4.04948,
+   "longitude": 9.774623
+  },
+  {
+   "osmId": "node/4389097656",
+   "category": "sante",
+   "name": "Centre de District de Bangais",
+   "latitude": 4.094788,
+   "longitude": 9.765033
+  },
+  {
+   "osmId": "way/299613477",
+   "category": "sante",
+   "name": "Centre de Pneumo Physiologie",
+   "latitude": 4.049964,
+   "longitude": 9.704102
+  },
+  {
+   "osmId": "way/299463789",
+   "category": "sante",
+   "name": "Centre de Sante Gromes garage",
+   "latitude": 4.071558,
+   "longitude": 9.674212
+  },
+  {
+   "osmId": "node/4447691233",
+   "category": "sante",
+   "name": "Centre de Sante de Yassa",
+   "latitude": 4.00182,
+   "longitude": 9.804715
+  },
+  {
+   "osmId": "node/4446073961",
+   "category": "sante",
+   "name": "Centre de Sante le Compassion de Boko",
+   "latitude": 3.994822,
+   "longitude": 9.763231
+  },
+  {
+   "osmId": "way/299460118",
+   "category": "sante",
+   "name": "Centre de Santé Aprosap Bonaberi",
+   "latitude": 4.071024,
+   "longitude": 9.670581
+  },
+  {
+   "osmId": "node/3255758384",
+   "category": "sante",
+   "name": "Centre de Santé Catholique Deo Gratias Douala-Boko",
+   "latitude": 3.990473,
+   "longitude": 9.773681
+  },
+  {
+   "osmId": "node/3255758385",
+   "category": "sante",
+   "name": "Centre de Santé Cité SIC",
+   "latitude": 4.051434,
+   "longitude": 9.73101
+  },
+  {
+   "osmId": "way/298310937",
+   "category": "sante",
+   "name": "Centre de Santé Espoir de Ndobo",
+   "latitude": 4.101452,
+   "longitude": 9.634813
+  },
+  {
+   "osmId": "node/3255758386",
+   "category": "sante",
+   "name": "Centre de Santé Intégré Bonago",
+   "latitude": 4.038429,
+   "longitude": 9.683527
+  },
+  {
+   "osmId": "way/300397727",
+   "category": "sante",
+   "name": "Centre de Santé La Passion",
+   "latitude": 3.998202,
+   "longitude": 9.765593
+  },
+  {
+   "osmId": "node/3255758387",
+   "category": "sante",
+   "name": "Centre de Santé La Persévérance",
+   "latitude": 3.979155,
+   "longitude": 9.767805
+  },
+  {
+   "osmId": "node/3255758388",
+   "category": "sante",
+   "name": "Centre de Santé La Pitié",
+   "latitude": 4.070226,
+   "longitude": 9.668899
+  },
+  {
+   "osmId": "way/299874353",
+   "category": "sante",
+   "name": "Centre de Santé Le Flambeau",
+   "latitude": 4.068081,
+   "longitude": 9.731059
+  },
+  {
+   "osmId": "node/13061317869",
+   "category": "sante",
+   "name": "Centre de Santé Le Repère",
+   "latitude": 4.000965,
+   "longitude": 9.741758
+  },
+  {
+   "osmId": "way/301577213",
+   "category": "sante",
+   "name": "Centre de Santé Médicalisé de Bonendale",
+   "latitude": 4.112467,
+   "longitude": 9.647543
+  },
+  {
+   "osmId": "way/300367993",
+   "category": "sante",
+   "name": "Centre de Santé Polyvalent de Boko",
+   "latitude": 3.992964,
+   "longitude": 9.762821
+  },
+  {
+   "osmId": "way/300502333",
+   "category": "sante",
+   "name": "Centre de Santé de Japoma",
+   "latitude": 4.032822,
+   "longitude": 9.805199
+  },
+  {
+   "osmId": "way/300148952",
+   "category": "sante",
+   "name": "Centre de Santé de Nylon Dibom II",
+   "latitude": 4.014074,
+   "longitude": 9.747696
+  },
+  {
+   "osmId": "node/3255758389",
+   "category": "sante",
+   "name": "Centre de Santé et Maternité Sainte Thérèse",
+   "latitude": 4.056206,
+   "longitude": 9.774138
+  },
+  {
+   "osmId": "node/3255758390",
+   "category": "sante",
+   "name": "Centre de Santé les Glycines",
+   "latitude": 4.030621,
+   "longitude": 9.7118
+  },
+  {
+   "osmId": "way/363164922",
+   "category": "sante",
+   "name": "Centre de santé integré de Bomono Gare",
+   "latitude": 4.167101,
+   "longitude": 9.602808
+  },
+  {
+   "osmId": "node/5812896019",
+   "category": "sante",
+   "name": "Centre médical des capucines",
+   "latitude": 4.021788,
+   "longitude": 9.702485
+  },
+  {
+   "osmId": "node/3255758399",
+   "category": "sante",
+   "name": "Chinecam",
+   "latitude": 4.033563,
+   "longitude": 9.709171
+  },
+  {
+   "osmId": "node/9343810518",
+   "category": "sante",
+   "name": "Clinic C2T",
+   "latitude": 4.020429,
+   "longitude": 9.703104
+  },
+  {
+   "osmId": "node/3255758400",
+   "category": "sante",
+   "name": "Clinique Arc-en-ciel",
+   "latitude": 4.089419,
+   "longitude": 9.767039
+  },
+  {
+   "osmId": "way/456257317",
+   "category": "sante",
+   "name": "Clinique Chendjou Joseph",
+   "latitude": 4.03931,
+   "longitude": 9.694117
+  },
+  {
+   "osmId": "node/6547725185",
+   "category": "sante",
+   "name": "Clinique Chrisma",
+   "latitude": 4.013893,
+   "longitude": 9.733265
+  },
+  {
+   "osmId": "way/299607595",
+   "category": "sante",
+   "name": "Clinique De Gaulle",
+   "latitude": 4.025124,
+   "longitude": 9.705147
+  },
+  {
+   "osmId": "way/299875191",
+   "category": "sante",
+   "name": "Clinique La Régénérescence",
+   "latitude": 4.046813,
+   "longitude": 9.731582
+  },
+  {
+   "osmId": "way/299608800",
+   "category": "sante",
+   "name": "Clinique Le Berceau",
+   "latitude": 4.057454,
+   "longitude": 9.701062
+  },
+  {
+   "osmId": "node/3255758401",
+   "category": "sante",
+   "name": "Clinique Louis Pasteur",
+   "latitude": 4.055157,
+   "longitude": 9.762157
+  },
+  {
+   "osmId": "node/3255758402",
+   "category": "sante",
+   "name": "Clinique Médicale",
+   "latitude": 4.025489,
+   "longitude": 9.70384
+  },
+  {
+   "osmId": "node/13943215801",
+   "category": "sante",
+   "name": "Clinique Necker",
+   "latitude": 4.092182,
+   "longitude": 9.744892
+  },
+  {
+   "osmId": "way/300319100",
+   "category": "sante",
+   "name": "Clinique Picardie",
+   "latitude": 4.08311,
+   "longitude": 9.756747
+  },
+  {
+   "osmId": "way/300246788",
+   "category": "sante",
+   "name": "Clinique Saint François",
+   "latitude": 4.084414,
+   "longitude": 9.752224
+  },
+  {
+   "osmId": "way/300245219",
+   "category": "sante",
+   "name": "Clinique Saint Nicolas",
+   "latitude": 4.085333,
+   "longitude": 9.754857
+  },
+  {
+   "osmId": "node/3255758403",
+   "category": "sante",
+   "name": "Clinique Saint Thomas",
+   "latitude": 4.073695,
+   "longitude": 9.673309
+  },
+  {
+   "osmId": "way/299694794",
+   "category": "sante",
+   "name": "Clinique de Chirurgie",
+   "latitude": 4.067558,
+   "longitude": 9.71058
+  },
+  {
+   "osmId": "node/3255758404",
+   "category": "sante",
+   "name": "Clinique de Tchoumba Julienne",
+   "latitude": 4.0965,
+   "longitude": 9.669377
+  },
+  {
+   "osmId": "node/3255758405",
+   "category": "sante",
+   "name": "Clinique de l'Aéroport",
+   "latitude": 4.020032,
+   "longitude": 9.705127
+  },
+  {
+   "osmId": "node/4418786090",
+   "category": "sante",
+   "name": "Clinique de l'Université",
+   "latitude": 4.054864,
+   "longitude": 9.733007
+  },
+  {
+   "osmId": "node/8148524320",
+   "category": "sante",
+   "name": "Clinique de la source",
+   "latitude": 4.070606,
+   "longitude": 9.718414
+  },
+  {
+   "osmId": "way/450618875",
+   "category": "sante",
+   "name": "Clinique des Cités",
+   "latitude": 4.085668,
+   "longitude": 9.756198
+  },
+  {
+   "osmId": "node/3255758408",
+   "category": "sante",
+   "name": "Clinique des Rameaux",
+   "latitude": 4.087406,
+   "longitude": 9.664843
+  },
+  {
+   "osmId": "way/299608226",
+   "category": "sante",
+   "name": "Clinique du Gros Chêne",
+   "latitude": 4.050015,
+   "longitude": 9.701621
+  },
+  {
+   "osmId": "node/3255758409",
+   "category": "sante",
+   "name": "Clinique l'Oliveraie",
+   "latitude": 4.058903,
+   "longitude": 9.703814
+  },
+  {
+   "osmId": "way/300095441",
+   "category": "sante",
+   "name": "Clinique la Bassée",
+   "latitude": 4.097058,
+   "longitude": 9.741398
+  },
+  {
+   "osmId": "way/363191245",
+   "category": "sante",
+   "name": "Dispensaire Cebec",
+   "latitude": 4.160787,
+   "longitude": 9.619151
+  },
+  {
+   "osmId": "node/4413468293",
+   "category": "sante",
+   "name": "Dispensaire Pouis Pasteur Annexe PK 9",
+   "latitude": 4.047131,
+   "longitude": 9.765321
+  },
+  {
+   "osmId": "way/300247481",
+   "category": "sante",
+   "name": "Dispensaire St. Luc",
+   "latitude": 4.006854,
+   "longitude": 9.755845
+  },
+  {
+   "osmId": "way/410035724",
+   "category": "sante",
+   "name": "Dispensaire et Maternité Sainte Rita",
+   "latitude": 4.046215,
+   "longitude": 9.767644
+  },
+  {
+   "osmId": "way/298313821",
+   "category": "sante",
+   "name": "Evergreen",
+   "latitude": 4.097267,
+   "longitude": 9.643454
+  },
+  {
+   "osmId": "node/3255758413",
+   "category": "sante",
+   "name": "Fondation Medicale Ad Lucem",
+   "latitude": 4.089322,
+   "longitude": 9.668048
+  },
+  {
+   "osmId": "node/3255758414",
+   "category": "sante",
+   "name": "Fondation Médicale",
+   "latitude": 4.051865,
+   "longitude": 9.700023
+  },
+  {
+   "osmId": "node/4333925410",
+   "category": "sante",
+   "name": "Fondation Médicale Sarah Eboumbou",
+   "latitude": 4.08598,
+   "longitude": 9.740094
+  },
+  {
+   "osmId": "node/4468113303",
+   "category": "sante",
+   "name": "Fondation médicale Zaina",
+   "latitude": 4.083939,
+   "longitude": 9.651068
+  },
+  {
+   "osmId": "node/7816867185",
+   "category": "sante",
+   "name": "Fortune Clinic",
+   "latitude": 4.109969,
+   "longitude": 9.621537
+  },
+  {
+   "osmId": "node/5924509985",
+   "category": "sante",
+   "name": "Hallelujah Clinic",
+   "latitude": 4.090652,
+   "longitude": 9.655011
+  },
+  {
+   "osmId": "node/3255758415",
+   "category": "sante",
+   "name": "Hôpital Ad Lucem de Bali",
+   "latitude": 4.036171,
+   "longitude": 9.699478
+  },
+  {
+   "osmId": "way/319166312",
+   "category": "sante",
+   "name": "Hôpital Catholique Notre Dame de l'Amour",
+   "latitude": 4.078605,
+   "longitude": 9.767789
+  },
+  {
+   "osmId": "way/300373245",
+   "category": "sante",
+   "name": "Hôpital De District de la Cité des palmiers",
+   "latitude": 4.051906,
+   "longitude": 9.761999
+  },
+  {
+   "osmId": "way/375109987",
+   "category": "sante",
+   "name": "Hôpital Gynéco-Obstétrique et Pédiatrique de Douala",
+   "latitude": 3.98946,
+   "longitude": 9.797258
+  },
+  {
+   "osmId": "way/455175975",
+   "category": "sante",
+   "name": "Hôpital Général de Douala",
+   "latitude": 4.064794,
+   "longitude": 9.758483
+  },
+  {
+   "osmId": "way/319166313",
+   "category": "sante",
+   "name": "Hôpital Laquintinie",
+   "latitude": 4.047856,
+   "longitude": 9.703175
+  },
+  {
+   "osmId": "way/299547547",
+   "category": "sante",
+   "name": "Hôpital Militaire",
+   "latitude": 4.033822,
+   "longitude": 9.685131
+  },
+  {
+   "osmId": "way/409973322",
+   "category": "sante",
+   "name": "Hôpital Protestant Bonaberi CEBEC",
+   "latitude": 4.093903,
+   "longitude": 9.653035
+  },
+  {
+   "osmId": "node/3255758418",
+   "category": "sante",
+   "name": "Hôpital Protestant Cité SIC",
+   "latitude": 4.048712,
+   "longitude": 9.727638
+  },
+  {
+   "osmId": "way/300428201",
+   "category": "sante",
+   "name": "Hôpital Santa Héléna",
+   "latitude": 4.057464,
+   "longitude": 9.782187
+  },
+  {
+   "osmId": "way/299831196",
+   "category": "sante",
+   "name": "Hôpital de Bonamoussadi",
+   "latitude": 4.083342,
+   "longitude": 9.725284
+  },
+  {
+   "osmId": "way/454385526",
+   "category": "sante",
+   "name": "Hôpital de District de Bonassama",
+   "latitude": 4.07185,
+   "longitude": 9.685832
+  },
+  {
+   "osmId": "way/299700922",
+   "category": "sante",
+   "name": "Hôpital de District de Deido",
+   "latitude": 4.064609,
+   "longitude": 9.713911
+  },
+  {
+   "osmId": "way/319166315",
+   "category": "sante",
+   "name": "Hôpital de District de Logbaba",
+   "latitude": 4.035814,
+   "longitude": 9.754176
+  },
+  {
+   "osmId": "way/299700904",
+   "category": "sante",
+   "name": "Hôpital de District de New Bell",
+   "latitude": 4.029283,
+   "longitude": 9.71122
+  },
+  {
+   "osmId": "way/319166316",
+   "category": "sante",
+   "name": "Hôpital de District de Nylon",
+   "latitude": 4.031039,
+   "longitude": 9.731595
+  },
+  {
+   "osmId": "way/300370962",
+   "category": "sante",
+   "name": "Hôpital des soeurs",
+   "latitude": 4.002327,
+   "longitude": 9.763134
+  },
+  {
+   "osmId": "node/14382556908",
+   "category": "sante",
+   "name": "Jackson Eye Clinic / Clinique des Yeux Jackson",
+   "latitude": 4.092276,
+   "longitude": 9.748432
+  },
+  {
+   "osmId": "node/14007239910",
+   "category": "sante",
+   "name": "La Rochère",
+   "latitude": 4.005473,
+   "longitude": 9.740435
+  },
+  {
+   "osmId": "way/319166318",
+   "category": "sante",
+   "name": "Léproserie de La Dibamba",
+   "latitude": 3.967375,
+   "longitude": 9.816594
+  },
+  {
+   "osmId": "way/319166319",
+   "category": "sante",
+   "name": "Maternité Saint Paul de Nylon",
+   "latitude": 4.038029,
+   "longitude": 9.725449
+  },
+  {
+   "osmId": "way/456644468",
+   "category": "sante",
+   "name": "Mboppi Baptist Hospital",
+   "latitude": 4.040914,
+   "longitude": 9.716361
+  },
+  {
+   "osmId": "way/319166320",
+   "category": "sante",
+   "name": "Novel Medical Center",
+   "latitude": 4.091106,
+   "longitude": 9.665038
+  },
+  {
+   "osmId": "way/299608993",
+   "category": "sante",
+   "name": "PAD Centre Medico-Social",
+   "latitude": 4.06612,
+   "longitude": 9.70385
+  },
+  {
+   "osmId": "node/5178318476",
+   "category": "sante",
+   "name": "Plateforme de Diagnostic Médical de Douala",
+   "latitude": 4.08256,
+   "longitude": 9.726614
+  },
+  {
+   "osmId": "way/455148248",
+   "category": "sante",
+   "name": "Polyclinique",
+   "latitude": 4.089918,
+   "longitude": 9.660109
+  },
+  {
+   "osmId": "node/3255758427",
+   "category": "sante",
+   "name": "Polyclinique Bonanjo",
+   "latitude": 4.039066,
+   "longitude": 9.687569
+  },
+  {
+   "osmId": "way/299704251",
+   "category": "sante",
+   "name": "Polyclinique Daah Njiabi",
+   "latitude": 4.056504,
+   "longitude": 9.708629
+  },
+  {
+   "osmId": "node/12750499644",
+   "category": "sante",
+   "name": "Polyclinique Idimed",
+   "latitude": 4.027705,
+   "longitude": 9.703867
+  },
+  {
+   "osmId": "node/3255758429",
+   "category": "sante",
+   "name": "Polyclinique Soppo Priso",
+   "latitude": 4.029152,
+   "longitude": 9.695359
+  },
+  {
+   "osmId": "node/4524631890",
+   "category": "sante",
+   "name": "Polyclinique de Poitiers",
+   "latitude": 4.046465,
+   "longitude": 9.699248
+  },
+  {
+   "osmId": "node/3255758430",
+   "category": "sante",
+   "name": "Presbyterian Health Center",
+   "latitude": 4.070011,
+   "longitude": 9.721609
+  },
+  {
+   "osmId": "node/6004672985",
+   "category": "sante",
+   "name": "Saint Ange",
+   "latitude": 4.024357,
+   "longitude": 9.69817
+  },
+  {
+   "osmId": "way/456089133",
+   "category": "sante",
+   "name": "Saint Padre Pio Hospital",
+   "latitude": 4.07577,
+   "longitude": 9.717693
+  },
+  {
+   "osmId": "way/298377550",
+   "category": "sante",
+   "name": "Wisdom Health Care Center",
+   "latitude": 4.096542,
+   "longitude": 9.656326
+  },
+  {
+   "osmId": "way/364139738",
+   "category": "sante",
+   "name": "Wisdom healthcare center",
+   "latitude": 4.093429,
+   "longitude": 9.622029
+  },
+  {
+   "osmId": "node/6212293885",
+   "category": "sante",
+   "name": "centre medical pour les maldies du ventre",
+   "latitude": 4.086235,
+   "longitude": 9.753858
+  },
+  {
+   "osmId": "node/4722286702",
+   "category": "sante",
+   "name": "centre médical Dikolo",
+   "latitude": 4.08416,
+   "longitude": 9.676605
+  },
+  {
+   "osmId": "node/9708931917",
+   "category": "sante",
+   "name": "polyclinique Chrisma",
+   "latitude": 3.99874,
+   "longitude": 9.765598
+  },
+  {
+   "osmId": "node/4449200634",
+   "category": "station",
+   "name": "Afrigaz – Bonaberi",
+   "latitude": 4.086099,
+   "longitude": 9.666078
+  },
+  {
+   "osmId": "way/300475018",
+   "category": "station",
+   "name": "Alpha Oil",
+   "latitude": 4.060755,
+   "longitude": 9.784927
+  },
+  {
+   "osmId": "node/4163605093",
+   "category": "station",
+   "name": "Blessing – Yassa",
+   "latitude": 3.99685,
+   "longitude": 9.827582
+  },
+  {
+   "osmId": "way/410237698",
+   "category": "station",
+   "name": "Bocom Direction Générale",
+   "latitude": 4.049338,
+   "longitude": 9.701292
+  },
+  {
+   "osmId": "way/299465027",
+   "category": "station",
+   "name": "Bocom Mambanda",
+   "latitude": 4.071098,
+   "longitude": 9.666965
+  },
+  {
+   "osmId": "way/300468079",
+   "category": "station",
+   "name": "Citizen's Oil",
+   "latitude": 4.083172,
+   "longitude": 9.783226
+  },
+  {
+   "osmId": "way/409963452",
+   "category": "station",
+   "name": "Complex-Oil – Ndobo",
+   "latitude": 4.095132,
+   "longitude": 9.641272
+  },
+  {
+   "osmId": "way/409817341",
+   "category": "station",
+   "name": "Delta Petroleum",
+   "latitude": 4.033138,
+   "longitude": 9.823584
+  },
+  {
+   "osmId": "way/299769318",
+   "category": "station",
+   "name": "Gulfin – Bonamouang",
+   "latitude": 4.084013,
+   "longitude": 9.721179
+  },
+  {
+   "osmId": "way/300467907",
+   "category": "station",
+   "name": "Gulfin – Logbessou Pk.14",
+   "latitude": 4.074327,
+   "longitude": 9.79298
+  },
+  {
+   "osmId": "way/410217037",
+   "category": "station",
+   "name": "Gulfin – Madagascar",
+   "latitude": 4.033536,
+   "longitude": 9.733372
+  },
+  {
+   "osmId": "way/410226818",
+   "category": "station",
+   "name": "Gulfin – Bonanjo",
+   "latitude": 4.04455,
+   "longitude": 9.685843
+  },
+  {
+   "osmId": "way/410232057",
+   "category": "station",
+   "name": "Gulfin – Bali",
+   "latitude": 4.041584,
+   "longitude": 9.69372
+  },
+  {
+   "osmId": "node/4414657923",
+   "category": "station",
+   "name": "Gulfin – Logbaba",
+   "latitude": 4.032735,
+   "longitude": 9.766164
+  },
+  {
+   "osmId": "way/410218696",
+   "category": "station",
+   "name": "Hydrac S.A.",
+   "latitude": 4.029325,
+   "longitude": 9.722533
+  },
+  {
+   "osmId": "way/300364785",
+   "category": "station",
+   "name": "MRS Cité des Palmiers",
+   "latitude": 4.052082,
+   "longitude": 9.76155
+  },
+  {
+   "osmId": "way/410223405",
+   "category": "station",
+   "name": "MRS Manga Bell",
+   "latitude": 4.036326,
+   "longitude": 9.695746
+  },
+  {
+   "osmId": "way/301594369",
+   "category": "station",
+   "name": "MRS Ndokoti",
+   "latitude": 4.044508,
+   "longitude": 9.748212
+  },
+  {
+   "osmId": "way/301594370",
+   "category": "station",
+   "name": "MRS Nkololoun",
+   "latitude": 4.036756,
+   "longitude": 9.713889
+  },
+  {
+   "osmId": "node/4413468051",
+   "category": "station",
+   "name": "MRS Village",
+   "latitude": 4.008832,
+   "longitude": 9.741293
+  },
+  {
+   "osmId": "way/409975080",
+   "category": "station",
+   "name": "Neptune Oil",
+   "latitude": 4.096266,
+   "longitude": 9.653528
+  },
+  {
+   "osmId": "node/2993783984",
+   "category": "station",
+   "name": "Oilibya Bonamoussadi",
+   "latitude": 4.085102,
+   "longitude": 9.733334
+  },
+  {
+   "osmId": "way/410004193",
+   "category": "station",
+   "name": "Oilibya Bonapriso",
+   "latitude": 4.032168,
+   "longitude": 9.695343
+  },
+  {
+   "osmId": "way/300109525",
+   "category": "station",
+   "name": "Oilibya Ndokoti",
+   "latitude": 4.04918,
+   "longitude": 9.740269
+  },
+  {
+   "osmId": "way/410218697",
+   "category": "station",
+   "name": "PPSM – Nkololoun",
+   "latitude": 4.02987,
+   "longitude": 9.722914
+  },
+  {
+   "osmId": "way/450593693",
+   "category": "station",
+   "name": "Petrolex – Ndogpassi III",
+   "latitude": 4.001834,
+   "longitude": 9.75999
+  },
+  {
+   "osmId": "node/3056587770",
+   "category": "station",
+   "name": "Petrolex – Koumassi",
+   "latitude": 4.03609,
+   "longitude": 9.698604
+  },
+  {
+   "osmId": "way/409954398",
+   "category": "station",
+   "name": "Petrolex Bojongo",
+   "latitude": 4.102488,
+   "longitude": 9.628991
+  },
+  {
+   "osmId": "node/4447581361",
+   "category": "station",
+   "name": "Socamit – Bessengue",
+   "latitude": 4.029512,
+   "longitude": 9.790311
+  },
+  {
+   "osmId": "node/4198317990",
+   "category": "station",
+   "name": "Station Neptune",
+   "latitude": 4.096906,
+   "longitude": 9.75341
+  },
+  {
+   "osmId": "node/8148288221",
+   "category": "station",
+   "name": "Station servixe First oil",
+   "latitude": 4.071799,
+   "longitude": 9.718183
+  },
+  {
+   "osmId": "node/9151331817",
+   "category": "station",
+   "name": "TOTAL Aéroport Dla",
+   "latitude": 4.015508,
+   "longitude": 9.726716
+  },
+  {
+   "osmId": "node/9152203217",
+   "category": "station",
+   "name": "TOTAL Bepanda Yoyong",
+   "latitude": 4.06591,
+   "longitude": 9.731775
+  },
+  {
+   "osmId": "node/4356068292",
+   "category": "station",
+   "name": "TOTAL Besseke",
+   "latitude": 4.047752,
+   "longitude": 9.689985
+  },
+  {
+   "osmId": "node/3056587789",
+   "category": "station",
+   "name": "TOTAL Bessengué",
+   "latitude": 4.05683,
+   "longitude": 9.708837
+  },
+  {
+   "osmId": "node/9152372517",
+   "category": "station",
+   "name": "TOTAL Bonaberi 1",
+   "latitude": 4.080893,
+   "longitude": 9.664765
+  },
+  {
+   "osmId": "node/9152372617",
+   "category": "station",
+   "name": "TOTAL Bonaberi 1",
+   "latitude": 4.082344,
+   "longitude": 9.668256
+  },
+  {
+   "osmId": "node/3056587784",
+   "category": "station",
+   "name": "TOTAL Bonalembé",
+   "latitude": 4.04348,
+   "longitude": 9.710735
+  },
+  {
+   "osmId": "node/9152190717",
+   "category": "station",
+   "name": "TOTAL Bonamoudourou",
+   "latitude": 4.059575,
+   "longitude": 9.71142
+  },
+  {
+   "osmId": "node/2993795424",
+   "category": "station",
+   "name": "TOTAL Bonamoussadi 1",
+   "latitude": 4.086402,
+   "longitude": 9.734557
+  },
+  {
+   "osmId": "node/4394643454",
+   "category": "station",
+   "name": "TOTAL Bonamoussadi 2",
+   "latitude": 4.084262,
+   "longitude": 9.732598
+  },
+  {
+   "osmId": "node/4393873414",
+   "category": "station",
+   "name": "TOTAL Bonateki 2",
+   "latitude": 4.070597,
+   "longitude": 9.714109
+  },
+  {
+   "osmId": "node/3056587787",
+   "category": "station",
+   "name": "TOTAL Carrefour Z",
+   "latitude": 4.054778,
+   "longitude": 9.749339
+  },
+  {
+   "osmId": "node/9152236818",
+   "category": "station",
+   "name": "TOTAL Cité SIC",
+   "latitude": 4.047591,
+   "longitude": 9.728221
+  },
+  {
+   "osmId": "node/4413468289",
+   "category": "station",
+   "name": "TOTAL Cité des Palmiers",
+   "latitude": 4.048044,
+   "longitude": 9.761597
+  },
+  {
+   "osmId": "node/9152236717",
+   "category": "station",
+   "name": "TOTAL Gare Bassa",
+   "latitude": 4.042185,
+   "longitude": 9.744501
+  },
+  {
+   "osmId": "node/9151890917",
+   "category": "station",
+   "name": "TOTAL Grand MALL",
+   "latitude": 4.024966,
+   "longitude": 9.720348
+  },
+  {
+   "osmId": "node/9151967617",
+   "category": "station",
+   "name": "TOTAL Independence",
+   "latitude": 4.027697,
+   "longitude": 9.706483
+  },
+  {
+   "osmId": "node/3056587783",
+   "category": "station",
+   "name": "TOTAL Jomat",
+   "latitude": 4.042737,
+   "longitude": 9.706518
+  },
+  {
+   "osmId": "node/9152109117",
+   "category": "station",
+   "name": "TOTAL Kassalafam",
+   "latitude": 4.036457,
+   "longitude": 9.711423
+  },
+  {
+   "osmId": "node/3056587786",
+   "category": "station",
+   "name": "TOTAL Laquintinie",
+   "latitude": 4.049473,
+   "longitude": 9.704209
+  },
+  {
+   "osmId": "node/4414657919",
+   "category": "station",
+   "name": "TOTAL Logbaba",
+   "latitude": 4.037288,
+   "longitude": 9.760843
+  },
+  {
+   "osmId": "node/9152250618",
+   "category": "station",
+   "name": "TOTAL Logpom",
+   "latitude": 4.083377,
+   "longitude": 9.770345
+  },
+  {
+   "osmId": "node/9152236817",
+   "category": "station",
+   "name": "TOTAL MAGZI Dla",
+   "latitude": 4.038911,
+   "longitude": 9.741503
+  },
+  {
+   "osmId": "node/4382170114",
+   "category": "station",
+   "name": "TOTAL Maképé",
+   "latitude": 4.077006,
+   "longitude": 9.751082
+  },
+  {
+   "osmId": "node/3056587781",
+   "category": "station",
+   "name": "TOTAL Manga Bell",
+   "latitude": 4.03661,
+   "longitude": 9.70131
+  },
+  {
+   "osmId": "node/9151331717",
+   "category": "station",
+   "name": "TOTAL Ndogpassi",
+   "latitude": 4.010141,
+   "longitude": 9.748904
+  },
+  {
+   "osmId": "node/9152033717",
+   "category": "station",
+   "name": "TOTAL Neuilly 2",
+   "latitude": 4.027981,
+   "longitude": 9.688694
+  },
+  {
+   "osmId": "node/9152077517",
+   "category": "station",
+   "name": "TOTAL Ngodi",
+   "latitude": 4.043086,
+   "longitude": 9.709905
+  },
+  {
+   "osmId": "node/9152033817",
+   "category": "station",
+   "name": "TOTAL Njo Njo",
+   "latitude": 4.035929,
+   "longitude": 9.69474
+  },
+  {
+   "osmId": "node/9152250717",
+   "category": "station",
+   "name": "TOTAL PK 12",
+   "latitude": 4.064622,
+   "longitude": 9.787506
+  },
+  {
+   "osmId": "node/9152157617",
+   "category": "station",
+   "name": "TOTAL Réunification",
+   "latitude": 4.054356,
+   "longitude": 9.715069
+  },
+  {
+   "osmId": "node/9152162218",
+   "category": "station",
+   "name": "TOTAL Wouri 1",
+   "latitude": 4.063743,
+   "longitude": 9.706861
+  },
+  {
+   "osmId": "node/4355986395",
+   "category": "station",
+   "name": "TOTAL Wouri 2",
+   "latitude": 4.063472,
+   "longitude": 9.706406
+  },
+  {
+   "osmId": "way/131547711",
+   "category": "station",
+   "name": "Texaco – Sodiko",
+   "latitude": 4.089888,
+   "longitude": 9.661348
+  },
+  {
+   "osmId": "way/300199438",
+   "category": "station",
+   "name": "Texaco – Bassa",
+   "latitude": 4.053697,
+   "longitude": 9.74872
+  },
+  {
+   "osmId": "way/301594368",
+   "category": "station",
+   "name": "Texaco – Didom II",
+   "latitude": 4.00874,
+   "longitude": 9.741407
+  },
+  {
+   "osmId": "way/301594371",
+   "category": "station",
+   "name": "Texaco – Camp Yabassi",
+   "latitude": 4.04272,
+   "longitude": 9.709208
+  },
+  {
+   "osmId": "way/301594373",
+   "category": "station",
+   "name": "Texaco – Ndogpassi III",
+   "latitude": 4.008001,
+   "longitude": 9.749455
+  },
+  {
+   "osmId": "way/301594375",
+   "category": "station",
+   "name": "Texaco – Madagascar",
+   "latitude": 4.029241,
+   "longitude": 9.735952
+  },
+  {
+   "osmId": "way/301594378",
+   "category": "station",
+   "name": "Texaco – Bonambape",
+   "latitude": 4.074981,
+   "longitude": 9.674279
+  },
+  {
+   "osmId": "way/301594381",
+   "category": "station",
+   "name": "Texaco – Madagascar",
+   "latitude": 4.034308,
+   "longitude": 9.73496
+  },
+  {
+   "osmId": "node/3056587772",
+   "category": "station",
+   "name": "Texaco – Bonapriso",
+   "latitude": 4.027725,
+   "longitude": 9.689047
+  },
+  {
+   "osmId": "node/3056587773",
+   "category": "station",
+   "name": "Texaco – Bonanjo",
+   "latitude": 4.041405,
+   "longitude": 9.687356
+  },
+  {
+   "osmId": "node/3056587775",
+   "category": "station",
+   "name": "Texaco – Camp Yabassi",
+   "latitude": 4.043957,
+   "longitude": 9.705673
+  },
+  {
+   "osmId": "node/3056587776",
+   "category": "station",
+   "name": "Texaco – Akwa",
+   "latitude": 4.05609,
+   "longitude": 9.695475
+  },
+  {
+   "osmId": "way/410261528",
+   "category": "station",
+   "name": "Total Akwa",
+   "latitude": 4.055538,
+   "longitude": 9.699214
+  },
+  {
+   "osmId": "way/300385595",
+   "category": "station",
+   "name": "Total Beedi",
+   "latitude": 4.061121,
+   "longitude": 9.765366
+  },
+  {
+   "osmId": "way/409954400",
+   "category": "station",
+   "name": "Total Bojongo",
+   "latitude": 4.099377,
+   "longitude": 9.636237
+  },
+  {
+   "osmId": "node/4163644189",
+   "category": "station",
+   "name": "Total Energies",
+   "latitude": 4.003531,
+   "longitude": 9.853158
+  },
+  {
+   "osmId": "way/299611429",
+   "category": "station",
+   "name": "Total Indépendance",
+   "latitude": 4.027705,
+   "longitude": 9.706483
+  },
+  {
+   "osmId": "way/301594386",
+   "category": "station",
+   "name": "Total Koch",
+   "latitude": 4.053575,
+   "longitude": 9.704452
+  },
+  {
+   "osmId": "way/409819013",
+   "category": "station",
+   "name": "Total Mbanga Bakoko",
+   "latitude": 4.017485,
+   "longitude": 9.796228
+  },
+  {
+   "osmId": "node/4414699604",
+   "category": "station",
+   "name": "Total Ndokoti",
+   "latitude": 4.041248,
+   "longitude": 9.745551
+  },
+  {
+   "osmId": "way/301594392",
+   "category": "station",
+   "name": "Total Njoh Njoh",
+   "latitude": 4.035935,
+   "longitude": 9.694742
+  },
+  {
+   "osmId": "way/410018980",
+   "category": "station",
+   "name": "Total PK12",
+   "latitude": 4.064627,
+   "longitude": 9.787508
+  },
+  {
+   "osmId": "way/301594383",
+   "category": "station",
+   "name": "Total Palmiers",
+   "latitude": 4.04806,
+   "longitude": 9.76167
+  },
+  {
+   "osmId": "way/301594384",
+   "category": "station",
+   "name": "Total Président",
+   "latitude": 4.045674,
+   "longitude": 9.698742
+  },
+  {
+   "osmId": "way/450716050",
+   "category": "station",
+   "name": "Tradex MAKEPE",
+   "latitude": 4.083895,
+   "longitude": 9.745384
+  },
+  {
+   "osmId": "way/410212772",
+   "category": "station",
+   "name": "Tradex Ndokoti",
+   "latitude": 4.044137,
+   "longitude": 9.743169
+  },
+  {
+   "osmId": "node/4413468079",
+   "category": "station",
+   "name": "Tradex Yassa",
+   "latitude": 4.000847,
+   "longitude": 9.804966
+  },
+  {
+   "osmId": "node/12753139389",
+   "category": "station",
+   "name": "Vision Energy",
+   "latitude": 4.08629,
+   "longitude": 9.79529
+  },
+  {
+   "osmId": "node/5079686621",
+   "category": "station",
+   "name": "bocom Missoké",
+   "latitude": 4.064874,
+   "longitude": 9.742437
+  }
+ ]
+}

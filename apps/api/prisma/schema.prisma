@@ -1852,6 +1852,8 @@ model Landmark {
   latitude    Float
   longitude   Float
   active      Boolean  @default(true)
+  /// Identifiant OpenStreetMap (« node/123 ») des repères importés ; null pour ceux de l'équipe.
+  osmId       String?  @unique @map("osm_id")
   createdById String?  @map("created_by_id") @db.Uuid
   createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)

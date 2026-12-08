@@ -246,6 +246,17 @@ le trajet enregistré pendant la course est lu.
 
 `POST /admin/orders/{id}/transition` permet aux opérations de forcer un statut en cas d'incident (tracé dans le journal d'audit).
 
+## Repères de la carte (PR 83, 104)
+
+- `GET /v1/map/landmarks` (apps, connecté) et `GET /v1/public/landmarks` (page web, sans
+  connexion, 60 par minute) : repères actifs `{ id, name, latitude, longitude }` et `version`,
+  qui change à chaque ajout ou retrait.
+- `GET/POST /v1/admin/landmarks`, `DELETE /v1/admin/landmarks/{id}` : l'équipe (ADMIN,
+  DISPATCHER) ajoute un repère dans la zone desservie ou le retire (gardé pour l'historique).
+- Pré-remplissage OpenStreetMap : `pnpm --filter @tara/api db:landmarks` (lancé aussi par
+  `tara update`), depuis `apps/api/prisma/data/douala-reperes-osm.json` ; un repère importé
+  porte son identifiant OSM (`osm_id`), n'est jamais ajouté deux fois ni remis après un retrait.
+
 ## Cycle de vie d'une commande à sa création
 
 - Paiement en espèces ou par le destinataire, sans créneau : la commande passe aussitôt en `SEARCHING_RIDER`.

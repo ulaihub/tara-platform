@@ -11,7 +11,7 @@ import {
   type TrackingApi,
 } from './api.js';
 import { type Locale, pickLocale, strings } from './i18n.js';
-import { loadMapAssets, TILES_ORIGIN } from './map-assets.js';
+import { landmarksGeoJson, LANDMARKS_TTL_MS, loadMapAssets, TILES_ORIGIN } from './map-assets.js';
 import { renderPage } from './render.js';
 import { EMPTY_PLACE, type PlaceValues } from './views/place.js';
 import type { CodeFlash } from './views/tracking.js';
@@ -149,6 +149,27 @@ export function createApp(options: AppOptions): Hono {
     return c.body(new Uint8Array(asset.body), 200, {
       'Content-Type': asset.type,
       'Cache-Control': 'public, max-age=604800',
+    });
+  });
+
+  /**
+   * Repères de la ville (carrefours, marchés, écoles… © contributeurs OpenStreetMap et équipe
+   * Tara), au format de la source `tara-landmarks` du style. Gardés 10 minutes en mémoire :
+   * l'API n'est pas sollicitée à chaque visite. API en panne : liste vide, la carte reste.
+   */
+  let landmarks: { at: number; body: string } | null = null;
+  app.get('/carte/reperes.json', async (c) => {
+    if (!landmarks || Date.now() - landmarks.at > LANDMARKS_TTL_MS) {
+      try {
+        const items = await api.landmarks();
+        landmarks = { at: Date.now(), body: JSON.stringify(landmarksGeoJson(items)) };
+      } catch {
+        if (!landmarks) return c.json(landmarksGeoJson([]), 200, { 'Cache-Control': 'no-store' });
+      }
+    }
+    return c.body(landmarks.body, 200, {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'public, max-age=600',
     });
   });
 

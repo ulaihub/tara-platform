@@ -122,3 +122,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [98](historique/PR-098.md) | 2026-11-30 | Expéditeur : envoi en masse fidèle aux maquettes, écran « En attente d'adresse »           |
 | [99](historique/PR-099.md) | 2026-11-30 | Expéditeur : portefeuille, demander l'adresse, supprimer le compte, service client fidèles aux maquettes |
 | [103](historique/PR-103.md) | 2026-12-07 | Livreur : Fermer le compte, Gain, Noter fidèles aux maquettes ; capture « 02 code » stable |
+| [104](historique/PR-104.md) | 2026-12-08 | Repères de Douala tirés d'OpenStreetMap (893 lieux), aussi sur la page web |

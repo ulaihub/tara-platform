@@ -123,6 +123,13 @@ nouvelles migrations puis vérifie que la base est à jour ; sinon il s'arrête 
 jour » avant de redémarrer l'API. Relancer alors `tara update` et transmettre le message si
 l'arrêt se répète.
 
+**Repères de Douala (OpenStreetMap)** : `tara update` les importe aussi, après les données de
+départ, depuis le fichier `apps/api/prisma/data/douala-reperes-osm.json` du dépôt (aucun
+accès à Internet). Relançable : rien n'est ajouté deux fois, les repères de l'équipe et ceux
+qu'elle a retirés ne sont jamais touchés. Le journal affiche « Repères OpenStreetMap : N
+ajouté(s) ». Commande sur le serveur : **`tara update`** (on peut la relancer sans risque). En local :
+`pnpm --filter @tara/api db:landmarks`.
+
 **Sauvegardes** : base et fichiers dans `/opt/tara/backups`, deux semaines gardées. Activer aussi les instantanés automatiques du VPS dans Hostinger, et copier de temps en temps une sauvegarde hors du serveur. Sans la clé `STORAGE_ENCRYPTION_KEY` (dans `/opt/tara/api.env`), les pièces d'identité sauvegardées sont illisibles : la garder en lieu sûr, hors du serveur.
 
 ## Bureau Tara (retour non payé)

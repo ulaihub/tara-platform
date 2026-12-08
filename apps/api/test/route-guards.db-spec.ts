@@ -61,6 +61,7 @@ const PUBLIC_ROUTES = [
   'GET /health',
   'GET /legal/:document',
   'GET /public/config',
+  'GET /public/landmarks',
   'GET /public/location-links/:token',
   'GET /public/receipts/:code',
   'GET /public/tracking/:token',

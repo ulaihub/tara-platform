@@ -175,7 +175,10 @@ tara-platform/
     fichier PMTiles servi par Martin derrière le CDN), rendu MapLibre avec nos styles sombre et
     clair, OSRM pour les distances et les itinéraires. Ni clé ni facturation à l'usage ; les
     zones de travail du livreur restent lisibles hors connexion. Seule la navigation pas à pas
-    part vers Google Maps ou Waze, par un simple lien.
+    part vers Google Maps ou Waze, par un simple lien. Les **repères de Douala** (table
+    `landmarks`) mêlent ceux de l'équipe et des lieux nommés d'OpenStreetMap, importés depuis
+    un fichier du dépôt par identifiant OSM (`osm_id`, import relançable, PR 104) ; apps et
+    page web les dessinent avec la même source `tara-landmarks` du style.
 28. **App livreur : un socle visuel unique.** Couleurs des deux thèmes dans une
     `ThemeExtension`, polices embarquées, un seul `Ticker` par écran pour le décor, mode effets
     réduits (sans flou, formes figées) sur les téléphones de 3 Go de RAM ou moins, arrêt des

@@ -145,6 +145,16 @@ export interface TrackingApi {
   resendCode(token: string, clientIp?: string): Promise<ResendResult>;
   /** null : code faux ou reçu inconnu (l'API ne distingue pas les deux). */
   receipt(code: string, clientIp?: string): Promise<PublicReceipt | null>;
+  /** Repères de la ville pour la carte (carrefours, marchés, écoles…). */
+  landmarks(): Promise<PublicLandmark[]>;
+}
+
+/** Repère de la carte (schéma `Landmark` de apps/api/openapi.json). */
+export interface PublicLandmark {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
 }
 
 export class ApiUnavailableError extends Error {}
@@ -240,6 +250,11 @@ export function httpApi(baseUrl: string, fetcher: typeof fetch = fetch): Trackin
       if (response.status === 404) return null;
       if (!response.ok) throw new ApiUnavailableError(`API : ${response.status}`);
       return (await response.json()) as PublicReceipt;
+    },
+    async landmarks() {
+      const response = await call(`${base}/v1/public/landmarks`, { headers: headers() });
+      if (!response.ok) throw new ApiUnavailableError(`API : ${response.status}`);
+      return ((await response.json()) as { items: PublicLandmark[] }).items;
     },
   };
 }

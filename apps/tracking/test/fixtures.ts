@@ -1,6 +1,7 @@
 import type {
   LocationSubmit,
   OrderStatus,
+  PublicLandmark,
   PublicLocationLink,
   PublicReceipt,
   PublicTracking,
@@ -119,6 +120,16 @@ export class FakeApi implements TrackingApi {
   respondResult: RespondResult = 'ok';
   responses: { token: string; body: { available: boolean; note?: string }; ip?: string }[] = [];
   views: { token: string; ip?: string }[] = [];
+  landmarkCalls = 0;
+  landmarkItems: PublicLandmark[] = [
+    { id: 'l1', name: 'Carrefour Ndokoti', latitude: 4.0455, longitude: 9.7381 },
+  ];
+
+  async landmarks(): Promise<PublicLandmark[]> {
+    this.landmarkCalls += 1;
+    if (this.down) throw new (await import('../src/api.js')).ApiUnavailableError('panne');
+    return this.landmarkItems;
+  }
 
   async view(token: string, ip?: string): Promise<PublicTracking | null> {
     this.views.push({ token, ...(ip ? { ip } : {}) });
