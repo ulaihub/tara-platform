@@ -502,6 +502,32 @@ dégradé. Le porteur veut **la photo du livreur**, en gardant exactement le mê
 peut pas la lire), test de l'écran (photo ou initiales), captures sous Linux. Aucun
 changement de règle d'argent.
 
+### R11 · Ma moto : pas de mot coupé, « Autre » avec saisie libre, marque et couleur obligatoires ?
+
+**Constat** (app livreur, Profil › Ma moto, `account/vehicle_screen.dart`) :
+
+1. Pastilles de couleur sur 3 colonnes : « Blanche » et « Violette » sont coupées en
+   « Blanch / e », « Violett / e ». **Aucun mot ne doit être coupé** : pastilles à largeur
+   libre qui passent à la ligne entières (`Wrap`), ou texte réduit d'un cran, jamais de césure.
+   Vérifier toutes les grilles de pastilles des deux apps (taille, motifs, Noter…) à 360 px de
+   large et texte à 130 %.
+2. Marque « Autre » : **ouvrir un champ pour taper la marque**. Aujourd'hui la marque est un
+   code de liste (`VehicleBrandEnum`, `apps/api/src/riders/riders.schemas.ts` vers la ligne 29 ;
+   colonne `vehicle_brand`) : ajouter un texte libre (ex. `vehicleBrandOther`, 30 caractères
+   au plus, nettoyé), migration Prisma, `docs/API.md`, openapi ; l'afficher à l'expéditeur
+   (`orders.service.ts` vers la ligne 283, `tracking_screen.dart`) à la place de « Autre ».
+3. Marque et couleur servent à **reconnaître le livreur** : l'expéditeur et le client voient
+   « moto rouge Haojue · LT 456 CC » au suivi. Aujourd'hui elles sont **facultatives** : sans
+   elles, on ne montre que la plaque.
+
+**Décision à prendre par le porteur (point 3).** Recommandation : couleur et marque
+**obligatoires** (avec « Autre » + saisie) à l'inscription (`onboarding/profile_screen.dart`)
+et dans Ma moto ; les livreurs déjà inscrits sans ces informations sont invités à les remplir
+avant de passer en ligne (écran court, une seule fois). Plaque déjà demandée.
+
+**Vérifier :** tests du serveur (marque libre acceptée seulement avec « Autre »), tests et
+captures de Ma moto et de l'inscription, suivi côté expéditeur.
+
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara
