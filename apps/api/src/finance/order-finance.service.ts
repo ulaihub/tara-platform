@@ -602,10 +602,9 @@ export class OrderFinanceService implements OnModuleInit {
     tx: Prisma.TransactionClient,
     order: Order,
     returned: boolean,
-    actorRole: string,
+    _actorRole: string,
   ): Promise<void> {
     if (!order.riderId) throw new Error(`Course terminée sans livreur (${order.reference})`);
-    void actorRole;
     if (!order.feePaidAt) {
       if (!returned) {
         throw AppError.conflict('COLLECTION_REQUIRED', { amount: order.totalPrice });

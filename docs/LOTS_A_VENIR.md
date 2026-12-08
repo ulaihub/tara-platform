@@ -22,6 +22,36 @@ Déroulé commun à chaque lot :
 
 ## Fait
 
+- Mises à jour de paquets (Dependabot, PR 100 à 102) : reprises dans la PR 108 ; méthode pour
+  les prochaines vagues ci-dessous.
+
+### Mises à jour de paquets (à refaire à chaque vague de Dependabot)
+
+Dependabot ouvre des demandes de fusion (« Bump … ») sur `apps/rider`, `apps/client` (Flutter)
+et les paquets npm (groupes « production » et « developpement »). **Ne jamais les fusionner
+telles quelles** : leurs branches partent d'un vieux `main` (un `git diff main <branche>`
+montrerait le retrait du travail fusionné depuis).
+
+1. Pour chaque demande : lister les fichiers (`gh api repos/ulaihub/tara-platform/pulls/N/files`),
+   expliquer au porteur en français simple ce qui change, à quoi ça sert, le risque (premier
+   chiffre de version qui change = gros changement). Recommander, attendre son accord.
+2. Une branche depuis `main` à jour. Lancer d'abord les tests sur `main` pour savoir quels
+   échecs existaient déjà.
+3. Reporter **seulement les numéros de version** dans les `package.json` (petit script), puis
+   `pnpm install` qui refait `pnpm-lock.yaml`. Côté Flutter, appliquer le seul commit de
+   Dependabot (`git diff <commit>~1 <commit> -- apps/rider | git apply`) ou `flutter pub upgrade`.
+4. Vérifier : `pnpm infra:up`, `pnpm db:deploy` (base vide sinon), `pnpm --filter @tara/api
+   generate`, tests du serveur, `test:db`, back-office, page web, `pnpm lint`, `pnpm typecheck`,
+   `pnpm build`, `pnpm --filter @tara/api openapi` ; `flutter test` des apps touchées.
+5. Une mise à jour qui casse ou demande de gros changements : la retirer et la garder pour plus
+   tard (dire pourquoi au porteur). Ne jamais changer une règle d'argent pour faire passer un test.
+6. Après « ouvre et fusionne » : fermer les demandes de Dependabot remplacées, avec un court
+   message qui renvoie à la PR du lot.
+
+Bon à savoir : le test de base `tracking` (« le compte de l'API ne peut pas modifier un point
+de trajet ») échoue en local parce que le compte `tara` possède les tables (déjà sur `main`) ;
+le simulateur de 50 livreurs peut dépasser le temps si la machine est chargée : relancer seul.
+
 - Proposer un repère (livreurs, l'équipe valide) : PR 105, sans prime (décision du 08/12).
 - Repères de Douala tirés d'OpenStreetMap : PR 104 (893 lieux, aussi sur la page web). Pour
   retélécharger plus tard : le serveur de secours `maps.mail.ru/osm/tools/overpass` répond
