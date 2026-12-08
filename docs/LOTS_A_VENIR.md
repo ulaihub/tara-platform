@@ -310,6 +310,35 @@ dépôt au bureau (`11_depot_bureau`, PR 94). Les écrans avec maquette sont lis
 **Question au porteur avant de coder :** quels autres écrans a-t-il remarqués ? (sinon, la
 planche du point 1 sert à choisir.)
 
+### R5 · App expéditeur : « Recharger » et « Retirer » du portefeuille semblent ne rien faire
+
+**Constat** (app expéditeur, onglet Portefeuille, compte boutique : cartes « Ventes à recevoir »
+et « Solde Tara », solde masqué) : un appui sur les ronds « Recharger » et « Retirer » ne semble
+rien ouvrir. À préciser avec le porteur : rien du tout, ou une feuille qui s'ouvre puis se
+ferme, ou un écran qui reste vide ?
+
+**Comment ça marche :** `apps/client/lib/features/wallet/wallet_screen.dart`. Les ronds (vers
+la ligne 468) appellent `_openTopUp` et `_openWithdraw` (ou `_openBalance` si le retrait n'est
+pas encore possible, solde sous 30 370 F) ; tout passe par une feuille du bas (`_openSheet`,
+`showModalBottomSheet` avec `UncontrolledProviderScope` et un `ValueNotifier`, PR 99). Retirer
+demande d'abord le code secret si le solde est masqué (`balanceVisibilityProvider`).
+
+**Pistes :**
+
+1. La feuille s'ouvre derrière la barre d'onglets en pilule ou hors de l'écran (feuille dans
+   le `Navigator` de l'onglet et non de l'app : essayer `useRootNavigator: true`).
+2. Erreur pendant la construction de la feuille (portefeuille encore en chargement, valeur
+   nulle) qui n'apparaît pas en mode « release » : lancer l'app en mode debug ou lire les
+   journaux (`flutter logs` / `adb logcat`) en touchant les boutons.
+3. Le test des captures (PR 99) ouvre la feuille avec `find.byType(Navigator).first` : vérifier
+   qu'un test **touche vraiment** les ronds de l'écran Portefeuille d'un compte boutique et
+   attend la feuille ; sinon en écrire un qui échoue d'abord.
+4. Vérifier aussi dans l'app livreur que « Recharger » ouvre bien son écran (R1 : il s'ouvre).
+
+**Vérifier :** test d'écran qui touche « Recharger » puis « Retirer » (compte boutique et
+compte simple, solde masqué et visible) et voit la feuille ; essai sur un vrai téléphone après
+`tara apk`. Aucune règle d'argent ne change.
+
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara
