@@ -223,6 +223,9 @@ class FakeClientApi extends ClientApi {
   /// États successifs du paiement relu (le dernier est répété).
   List<String> paymentStatuses = ['PENDING'];
 
+  /// Raison codée d'un paiement refusé (par exemple `INSUFFICIENT_FUNDS`).
+  String? paymentFailureCode;
+
   /// Tarif pro de la boutique (points de base), comme le calcule le serveur.
   int proDiscountBps = 0;
 
@@ -469,7 +472,13 @@ class FakeClientApi extends ClientApi {
   @override
   Future<Payment> payment(String id) async {
     final status = paymentStatuses.length > 1 ? paymentStatuses.removeAt(0) : paymentStatuses.first;
-    return Payment(id: id, status: status, amount: 1200, failureReason: null);
+    return Payment(
+      id: id,
+      status: status,
+      amount: 1200,
+      failureReason: null,
+      failureCode: status == 'FAILED' ? paymentFailureCode : null,
+    );
   }
 
   @override

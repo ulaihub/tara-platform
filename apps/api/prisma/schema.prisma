@@ -1096,6 +1096,9 @@ model Order {
   stopSeq              Int?             @map("stop_seq")
   /// Le livreur a signalé son arrivée au point d'enlèvement : l'attente compte depuis là (D).
   arrivedPickupAt      DateTime?        @map("arrived_pickup_at") @db.Timestamptz(3)
+  /// Le livreur a signalé son arrivée chez le destinataire (position vérifiée) : « Livraison
+  /// impossible » pour un client absent n'est permis qu'après l'attente sur place (R3).
+  arrivedDropoffAt     DateTime?        @map("arrived_dropoff_at") @db.Timestamptz(3)
   /// Expéditeur prévenu que le livreur partira bientôt s'il ne vient pas.
   waitingWarnedAt      DateTime?        @map("waiting_warned_at") @db.Timestamptz(3)
   pickedUpAt           DateTime?        @map("picked_up_at") @db.Timestamptz(3)
@@ -1473,32 +1476,34 @@ model Rating {
 
 /// Encaissement entrant (Mobile Money ou espèces) suivi auprès d'un prestataire.
 model Payment {
-  id                String         @id @default(uuid(7)) @db.Uuid
+  id                String              @id @default(uuid(7)) @db.Uuid
   purpose           PaymentPurpose
   method            PaymentMethod
   amount            Int
-  payerPhone        String?        @map("payer_phone")
-  payerId           String?        @map("payer_id") @db.Uuid
-  orderId           String?        @map("order_id") @db.Uuid
+  payerPhone        String?             @map("payer_phone")
+  payerId           String?             @map("payer_id") @db.Uuid
+  orderId           String?             @map("order_id") @db.Uuid
   /// Lot de livraisons payé en une fois (C4) : réparti ensuite sur chaque commande.
-  batchId           String?        @map("batch_id") @db.Uuid
-  riderId           String?        @map("rider_id") @db.Uuid
+  batchId           String?             @map("batch_id") @db.Uuid
+  riderId           String?             @map("rider_id") @db.Uuid
   /// Code du prestataire : "fake", "aggregator", "mtn_momo", "orange_money", "cash".
   provider          String
-  providerReference String?        @map("provider_reference")
-  idempotencyKey    String         @unique @map("idempotency_key")
-  status            PaymentStatus  @default(PENDING)
-  failureReason     String?        @map("failure_reason")
-  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
-  confirmedAt       DateTime?      @map("confirmed_at") @db.Timestamptz(3)
+  providerReference String?             @map("provider_reference")
+  idempotencyKey    String              @unique @map("idempotency_key")
+  status            PaymentStatus       @default(PENDING)
+  failureReason     String?             @map("failure_reason")
+  /// Raison codée d'un échec (R1) : les apps affichent un message clair par raison.
+  failureCode       PaymentFailureCode? @map("failure_code")
+  createdAt         DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
+  confirmedAt       DateTime?           @map("confirmed_at") @db.Timestamptz(3)
   /// Frais retenus par le prestataire Mobile Money, s'il les communique.
-  fee               Int            @default(0)
+  fee               Int                 @default(0)
   /// Frais Mobile Money payés par le payeur, en plus du montant : le prestataire encaisse
   /// amount + surcharge (0 pour les espèces et les recharges des livreurs).
-  surcharge         Int            @default(0)
+  surcharge         Int                 @default(0)
   /// Dernière interrogation du prestataire (paiement en attente).
-  lastCheckedAt     DateTime?      @map("last_checked_at") @db.Timestamptz(3)
+  lastCheckedAt     DateTime?           @map("last_checked_at") @db.Timestamptz(3)
 
   payer          User?          @relation(fields: [payerId], references: [id])
   order          Order?         @relation(fields: [orderId], references: [id])
@@ -1511,6 +1516,23 @@ model Payment {
   @@index([status, createdAt])
   @@index([batchId])
   @@map("payments")
+}
+
+/// Raison codée d'un paiement échoué (R1).
+enum PaymentFailureCode {
+  /// Solde Mobile Money du payeur insuffisant.
+  INSUFFICIENT_FUNDS
+  /// Refusé par l'opérateur sans cause précise : solde insuffisant, code secret incorrect ou
+  /// demande refusée (texte de Sebpay).
+  OPERATOR_REFUSED
+  /// Refusé ou annulé par le payeur (ou par l'opérateur).
+  DECLINED
+  /// Délai de validation dépassé.
+  EXPIRED
+  /// Autre cause, ou cause non communiquée par le prestataire.
+  UNKNOWN
+
+  @@map("payment_failure_code")
 }
 
 /// Encaissement à la livraison réalisé par le livreur (E5).

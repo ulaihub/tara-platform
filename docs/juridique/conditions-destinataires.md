@@ -1,6 +1,6 @@
 # Ce qu'il faut savoir quand vous recevez un colis Tara
 
-Version 2026-11.1 · Texte affiché sur la page de suivi et accessible depuis le lien des SMS. Les
+Version 2026-12.1 · Texte affiché sur la page de suivi et accessible depuis le lien des SMS. Les
 informations marquées **[À COMPLÉTER]** sont à renseigner avant la publication.
 
 Vous recevez un colis envoyé par une boutique ou un particulier avec Tara. Vous n'avez pas besoin
@@ -10,7 +10,9 @@ de compte ni d'application.
    livreur et l'heure d'arrivée estimée. Ne transférez pas ce lien.
 2. **Code de livraison** : vous recevez par SMS un code à 4 chiffres. **Vérifiez d'abord l'état
    du colis**, puis donnez le code au livreur. Ce code prouve que vous avez reçu le colis en bon
-   état apparent.
+   état apparent. **Le colis n'est jamais remis sans ce code.** Pas reçu ? Demandez un nouvel
+   envoi depuis la page de suivi, ou au livreur (3 renvois au plus par livraison) : le nouveau
+   code remplace l'ancien. Ne donnez jamais le code par téléphone.
    - **Colis abîmé** : refusez-le. Le livreur le photographie et le ramène ; Tara ouvre une
      réclamation pour l'expéditeur.
    - **Dommage découvert à l'ouverture** : prévenez l'expéditeur ou le service client de Tara
@@ -19,7 +21,9 @@ de compte ni d'application.
 3. **Paiement à la porte** : si l'expéditeur l'a prévu, vous payez au livreur la somme affichée
    sur la page de suivi (prix de l'article et/ou livraison), en espèces ou par Mobile Money.
    Le livreur ne peut pas vous demander plus. Par Mobile Money, la demande arrive sur votre
-   téléphone : validez-la avec votre code secret.
+   téléphone : validez-la avec votre code secret. Si votre solde Mobile Money est insuffisant,
+   la page de suivi vous le dit : rechargez votre compte puis demandez au livreur de renvoyer la
+   demande, ou payez en espèces.
 4. **Absence** : si vous n'êtes pas joignable, le livreur vous appelle deux fois avant de
    repartir. L'expéditeur décide alors d'une nouvelle tentative ou du retour du colis. Ces
    frais ne vous sont jamais demandés.

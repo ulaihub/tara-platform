@@ -15,5 +15,6 @@ import { PublicTrackingService } from './public-tracking.service.js';
   imports: [OrdersModule, DispatchModule, FinanceModule, NotificationsModule],
   controllers: [PublicTrackingController, PublicReceiptController],
   providers: [PublicTrackingService, PublicReceiptService],
+  exports: [PublicTrackingService],
 })
 export class PublicTrackingModule {}

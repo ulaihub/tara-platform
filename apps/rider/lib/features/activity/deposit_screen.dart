@@ -85,6 +85,9 @@ class _DepositScreenState extends ConsumerState<DepositScreen> {
   String? _error;
   String? _paymentId;
 
+  /// Raison du dernier échec (INSUFFICIENT_FUNDS : solde Mobile Money insuffisant ; OPERATOR_REFUSED : refus de l'opérateur, R1).
+  String? _failureCode;
+
   /// Même demande renvoyée (réponse perdue) : pas de second paiement. Une demande changée
   /// (montant, numéro, opérateur) en est une autre.
   String _key = newEventId();
@@ -160,7 +163,7 @@ class _DepositScreenState extends ConsumerState<DepositScreen> {
           : await api.depositCash(amount: _amount, phone: '+237$digits', operator: operator, idempotencyKey: _key);
       if (!mounted) return;
       _paymentId = payment.id;
-      _apply(payment.status);
+      _apply(payment.status, payment.failureCode);
       if (_state == _DepositState.sending) setState(() => _state = _DepositState.waiting);
       _poll?.cancel();
       _poll = Timer.periodic(const Duration(seconds: 5), (_) => unawaited(_check()));
@@ -175,20 +178,21 @@ class _DepositScreenState extends ConsumerState<DepositScreen> {
 
   void _onEvent(RealtimeEvent event) {
     if (event.name != 'payment.status' || event.payload['paymentId'] != _paymentId) return;
-    _apply(event.payload['status'] as String?);
+    _apply(event.payload['status'] as String?, event.payload['failureCode'] as String?);
   }
 
   Future<void> _check() async {
     final id = _paymentId;
     if (id == null || _state != _DepositState.waiting) return;
     try {
-      _apply((await ref.read(riderApiProvider).payment(id)).status);
+      final payment = await ref.read(riderApiProvider).payment(id);
+      _apply(payment.status, payment.failureCode);
     } catch (_) {
       // Réseau coupé : prochain passage.
     }
   }
 
-  void _apply(String? status) {
+  void _apply(String? status, [String? failureCode]) {
     if (!mounted) return;
     switch (status) {
       case 'SUCCEEDED':
@@ -198,6 +202,7 @@ class _DepositScreenState extends ConsumerState<DepositScreen> {
         _poll?.cancel();
         setState(() {
           _state = _DepositState.failed;
+          _failureCode = failureCode;
           // Nouvelle demande : nouvel identifiant.
           _key = newEventId();
         });
@@ -334,7 +339,12 @@ class _DepositScreenState extends ConsumerState<DepositScreen> {
           ],
           if (_state == _DepositState.failed) ...[
             const SizedBox(height: 12),
-            ErrorLine(topUp ? l.topUpFailed : l.depositFailed),
+            // Solde insuffisant ou refus de l'opérateur : messages clairs validés (R1).
+            ErrorLine(switch (_failureCode) {
+              'INSUFFICIENT_FUNDS' => l.paymentInsufficientFunds,
+              'OPERATOR_REFUSED' => l.paymentOperatorRefused,
+              _ => topUp ? l.topUpFailed : l.depositFailed,
+            }),
           ],
           if (_error != null) ...[const SizedBox(height: 12), ErrorLine(_error!)],
         ],

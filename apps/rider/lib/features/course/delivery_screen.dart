@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:tara_core/api/api_exception.dart';
 import 'package:tara_ui/components/buttons.dart';
 import 'package:tara_ui/components/glass.dart';
 import 'package:tara_ui/components/inputs.dart';
@@ -32,9 +33,10 @@ const farFromAddressMeters = 200;
 const arrivedMeters = 150;
 
 /// 09 · Livraison : itinéraire jusqu'au client, argent à encaisser à la remise, code du
-/// destinataire ou livraison sans code (nom de la personne qui reçoit, le support appelle le
-/// client), photo de remise. Avec de l'argent à encaisser, l'encaissement (12) vient avant
-/// l'envoi de la livraison (décision : encaisser puis livrer).
+/// destinataire (toujours exigé, R3) et photo de remise. Client sans code : renvoi du code
+/// par SMS (3 fois au plus) et appel ; « Livraison impossible » seulement après 10 minutes
+/// sur place, comptées depuis l'arrivée. Avec de l'argent à encaisser, l'encaissement (12)
+/// vient avant l'envoi de la livraison (décision : encaisser puis livrer).
 class DeliveryScreen extends ConsumerStatefulWidget {
   const DeliveryScreen({
     super.key,
@@ -44,6 +46,7 @@ class DeliveryScreen extends ConsumerStatefulWidget {
     required this.onDelivered,
     required this.onCollect,
     required this.onFailure,
+    required this.onRefusal,
     this.tourProgress,
     this.now,
   });
@@ -61,8 +64,12 @@ class DeliveryScreen extends ConsumerStatefulWidget {
   /// Argent à encaisser d'abord : ouvre l'encaissement (12) avec la livraison préparée.
   final void Function(DeliveryDraft draft) onCollect;
 
-  /// « Livraison impossible ? » : écran d'échec (10).
+  /// « Livraison impossible » : écran d'échec (10), après l'attente sur place.
   final VoidCallback onFailure;
+
+  /// Le client refuse le colis ou de payer : écran d'échec (10), motifs de refus seulement,
+  /// sans attente (décision du 08/12).
+  final VoidCallback onRefusal;
 
   /// Horloge (tests).
   final DateTime Function()? now;
@@ -73,8 +80,6 @@ class DeliveryScreen extends ConsumerStatefulWidget {
 
 class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
   final _code = TextEditingController();
-  final _receivedBy = TextEditingController();
-  bool _withCode = true;
   String? _photoPath;
   DateTime? _photoAt;
   bool _busy = false;
@@ -84,12 +89,29 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
   /// « Je suis arrivé » touché : code et photo s'affichent (sinon, dès 150 m de l'adresse).
   bool _arrived = false;
 
+  /// Arrivée chez le client déjà envoyée au serveur (une fois par tentative, R3).
+  bool _arrivalSent = false;
+
+  /// Renvoi du code en cours, et message de réussite.
+  bool _resending = false;
+
+  /// Renvois restants selon la dernière réponse du serveur (avant que la course enregistrée suive).
+  int? _resendsLeft;
+  String? _notice;
+
+  /// Rafraîchit l'écran quand « Livraison impossible » devient possible.
+  Timer? _tick;
+
+  DateTime _now() => widget.now?.call() ?? DateTime.now();
+
   @override
   void initState() {
     super.initState();
     void clearError() => setState(() => _error = null);
     _code.addListener(clearError);
-    _receivedBy.addListener(clearError);
+    _tick = Timer.periodic(const Duration(seconds: 20), (_) {
+      if (mounted && !_failureAllowed) setState(() {});
+    });
     // Livraison refusée restée dans la file (code faux saisi hors réseau) : on la reprend.
     final refused = ref.read(courseActionsProvider).refused(widget.order.id, 'deliver');
     if (refused != null) {
@@ -97,18 +119,73 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
       _error = refused.failureMessage;
       _photoPath = refused.photoPath;
       _photoAt = refused.createdAt;
-      _withCode = refused.body.containsKey('deliveryCode');
     }
   }
 
   @override
   void dispose() {
+    _tick?.cancel();
     _code.dispose();
-    _receivedBy.dispose();
     super.dispose();
   }
 
-  bool get _ready => _photoPath != null && (_withCode ? _code.text.length == 4 : _receivedBy.text.trim().length >= 2);
+  bool get _ready => _photoPath != null && _code.text.length == 4;
+
+  /// « Livraison impossible » permis : 10 minutes passées depuis l'arrivée chez le client.
+  bool get _failureAllowed {
+    final at = widget.order.failureAllowedAt;
+    return at != null && !_now().isBefore(at);
+  }
+
+  /// Arrivée chez le client : envoyée une fois, l'attente compte depuis là (R3).
+  Future<void> _signalArrival() async {
+    if (_arrivalSent || widget.order.arrivedDropoffAt != null) return;
+    _arrivalSent = true;
+    final actions = ref.read(courseActionsProvider);
+    final at = await actions.position();
+    if (at == null) {
+      _arrivalSent = false;
+      return;
+    }
+    await actions.arrivedAtDropoff(widget.order, at: at, now: _now());
+  }
+
+  /// Le client n'a pas son code : un nouveau part par SMS à son numéro (jamais affiché ici).
+  Future<void> _resendCode() async {
+    final l = AppLocalizations.of(context);
+    setState(() {
+      _resending = true;
+      _error = null;
+      _notice = null;
+    });
+    try {
+      final fresh = await ref.read(riderApiProvider).resendDeliveryCode(widget.order.id);
+      if (!mounted) return;
+      // Garde l'arrivée notée sur le téléphone si le serveur ne l'a pas encore reçue.
+      await ref
+          .read(activeOrderProvider)
+          .update(
+            fresh.arrivedDropoffAt == null && widget.order.arrivedDropoffAt != null
+                ? fresh.withChanges({
+                    'arrivedDropoffAt': widget.order.raw['arrivedDropoffAt'],
+                    'failureAllowedAt': widget.order.raw['failureAllowedAt'],
+                  })
+                : fresh,
+          );
+      if (!mounted) return;
+      setState(() {
+        _resending = false;
+        _resendsLeft = fresh.deliveryCodeResendsLeft;
+        _notice = l.resendCodeSent;
+      });
+    } on ApiException catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _resending = false;
+        _error = error.isNetwork ? l.resendCodeNeedsNetwork : errorMessage(context, error);
+      });
+    }
+  }
 
   Future<void> _takePhoto() async {
     final path = await ref.read(takeProofPhotoProvider)();
@@ -126,14 +203,7 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
     if (photo == null || !_ready) return;
     // Argent à encaisser : l'encaissement d'abord, la livraison partira ensuite.
     if (widget.order.collectAtDelivery > 0) {
-      widget.onCollect(
-        DeliveryDraft(
-          photoPath: photo,
-          code: _withCode ? _code.text : null,
-          receivedBy: _withCode ? null : _receivedBy.text.trim(),
-          retryActionId: _refusedActionId,
-        ),
-      );
+      widget.onCollect(DeliveryDraft(photoPath: photo, code: _code.text, retryActionId: _refusedActionId));
       return;
     }
     setState(() {
@@ -152,8 +222,7 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
     }
     final result = await actions.deliver(
       widget.order,
-      code: _withCode ? _code.text : null,
-      receivedBy: _withCode ? null : _receivedBy.text.trim(),
+      code: _code.text,
       photoPath: photo,
       at: at,
       retryActionId: _refusedActionId,
@@ -172,11 +241,6 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
     TaraFeedback.play(context, TaraSound.delivered);
     widget.onDelivered(result.outcome);
   }
-
-  void _toggleMode() => setState(() {
-    _withCode = !_withCode;
-    _error = null;
-  });
 
   @override
   Widget build(BuildContext context) {
@@ -206,8 +270,8 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
         ? CollectBox(amount: order.collectAtDelivery, title: l.collectAtDeliveryTitle, body: l.collectAtDeliveryBody)
         : null;
 
-    // En route (maquette Livreur-En-Route) : tant qu'il est loin et n'a pas dit être arrivé.
-    if (!_arrived && meters != null && meters > arrivedMeters) {
+    // En route (maquette Livreur-En-Route) : tant qu'il est loin et que l'arrivée n'est pas notée.
+    if (!_arrived && order.arrivedDropoffAt == null && meters != null && meters > arrivedMeters) {
       return _EnRoute(
         order: order,
         name: name,
@@ -219,11 +283,28 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
         onBack: widget.onBack,
         onCall: call,
         collect: collect,
-        onArrived: () => setState(() => _arrived = true),
-        onFailure: _busy ? null : widget.onFailure,
-        now: widget.now?.call() ?? DateTime.now(),
+        onArrived: () {
+          setState(() => _arrived = true);
+          unawaited(_signalArrival());
+        },
+        now: _now(),
       );
     }
+    // Sur place (près de l'adresse, ou « Je suis arrivé ») : l'attente compte depuis là.
+    if (widget.order.arrivedDropoffAt == null && !_arrivalSent) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_signalArrival());
+      });
+    }
+    final allowedAt = order.failureAllowedAt;
+    final resendsLeft = _resendsLeft == null
+        ? order.deliveryCodeResendsLeft
+        : (_resendsLeft! < order.deliveryCodeResendsLeft ? _resendsLeft! : order.deliveryCodeResendsLeft);
+    final quiet = TaraText.label.copyWith(
+      fontSize: 13,
+      fontWeight: FontWeight.w700,
+      color: c.textPrimary.withValues(alpha: .72),
+    );
 
     return CoursePage(
       stop: stop,
@@ -252,19 +333,28 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
             loading: _busy,
             onConfirmed: _ready ? _submit : null,
           ),
-          Center(
-            child: TextButton(
-              onPressed: _busy ? null : widget.onFailure,
-              child: Text(
-                l.cantDeliverShort,
-                style: TaraText.label.copyWith(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: c.textPrimary.withValues(alpha: .72),
-                ),
+          // Client absent : « Livraison impossible » seulement après 10 min sur place (R3).
+          // Refus du client (colis, paiement) : tout de suite, il est là.
+          if (_failureAllowed)
+            Center(
+              child: TextButton(
+                onPressed: _busy ? null : widget.onFailure,
+                child: Text(l.cantDeliverShort, style: quiet),
+              ),
+            )
+          else ...[
+            Center(
+              child: TextButton(
+                onPressed: _busy ? null : widget.onRefusal,
+                child: Text(l.customerRefusesLink, style: quiet),
               ),
             ),
-          ),
+            Text(
+              allowedAt == null ? l.deliveryWaitNotArrived : l.deliveryWaitHint(formatClock(allowedAt)),
+              textAlign: TextAlign.center,
+              style: TaraText.small.copyWith(fontSize: 12, color: c.textPrimary.withValues(alpha: .66)),
+            ),
+          ],
         ],
       ),
       children: [
@@ -307,48 +397,59 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (_withCode) ...[
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l.deliveryCodeLabel,
-                        style: TaraText.bodyStrong.copyWith(fontSize: 14, color: c.textPrimary),
-                      ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Expanded(
+                    child: Text(
+                      l.deliveryCodeLabel,
+                      style: TaraText.bodyStrong.copyWith(fontSize: 14, color: c.textPrimary),
                     ),
-                    Text(
-                      l.deliveryCodeHint,
-                      style: TaraText.small.copyWith(fontSize: 12, color: c.textPrimary.withValues(alpha: .66)),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                CodeCells(length: 4, controller: _code, cellHeight: 52, autofocus: false, digitLabel: l.digitLabel),
-                const SizedBox(height: 4),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TaraLink(label: l.noCodeLink, onPressed: _busy ? null : _toggleMode),
-                ),
-              ] else ...[
-                Text(l.noCodeTitle, style: TaraText.bodyStrong.copyWith(fontSize: 14, color: c.textPrimary)),
-                const SizedBox(height: 4),
+                  ),
+                  Text(
+                    l.deliveryCodeHint,
+                    style: TaraText.small.copyWith(fontSize: 12, color: c.textPrimary.withValues(alpha: .66)),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              CodeCells(length: 4, controller: _code, cellHeight: 52, autofocus: false, digitLabel: l.digitLabel),
+            ],
+          ),
+        ),
+        // Client sans code (R3) : renvoi par SMS à son numéro et appel ; jamais de code affiché.
+        CourseCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.noCodeHelpTitle, style: TaraText.bodyStrong.copyWith(fontSize: 14, color: c.textPrimary)),
+              const SizedBox(height: 4),
+              Text(
+                l.noCodeHelpBody,
+                style: TaraText.small.copyWith(fontSize: 12, height: 1.4, color: c.textPrimary.withValues(alpha: .72)),
+              ),
+              const SizedBox(height: 12),
+              if (resendsLeft > 0)
+                GlassButton(
+                  label: resendsLeft == 1 ? l.resendCodeOneLeft : l.resendCodeAction(resendsLeft),
+                  icon: TaraIcons.message,
+                  onPressed: _busy || _resending ? null : () => unawaited(_resendCode()),
+                )
+              else
                 Text(
-                  l.noCodeBody,
-                  style: TaraText.small.copyWith(fontSize: 12, color: c.textPrimary.withValues(alpha: .72)),
+                  l.resendCodeNoneLeft,
+                  style: TaraText.small.copyWith(fontSize: 12, fontWeight: FontWeight.w700, color: c.textPrimary),
                 ),
+              if (call != null) ...[
+                const SizedBox(height: 8),
+                GlassButton(label: l.callCustomerAction, icon: TaraIcons.phone, onPressed: call),
+              ],
+              if (_notice case final notice?) ...[
                 const SizedBox(height: 10),
-                TaraTextField(
-                  label: l.receivedByLabel,
-                  hint: l.receivedByHint,
-                  controller: _receivedBy,
-                  textInputAction: TextInputAction.done,
-                  textCapitalization: TextCapitalization.sentences,
-                ),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TaraLink(label: l.hasCodeLink, onPressed: _busy ? null : _toggleMode),
+                Text(
+                  notice,
+                  style: TaraText.small.copyWith(fontSize: 12, fontWeight: FontWeight.w700, color: c.success),
                 ),
               ],
             ],
@@ -370,7 +471,7 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
 
 /// En route vers le client (maquette Livreur-En-Route) : carte plein écran, bandeau de
 /// distance en haut avec le SOS, panneau du bas (client, adresse, aide, montant à
-/// encaisser), « Je suis arrivé » et « Livraison impossible ».
+/// encaisser) et « Je suis arrivé » (« Livraison impossible » vient sur place, R3).
 class _EnRoute extends ConsumerWidget {
   const _EnRoute({
     required this.order,
@@ -384,7 +485,6 @@ class _EnRoute extends ConsumerWidget {
     required this.onCall,
     required this.collect,
     required this.onArrived,
-    required this.onFailure,
     required this.now,
   });
 
@@ -400,7 +500,6 @@ class _EnRoute extends ConsumerWidget {
   final VoidCallback? onCall;
   final Widget? collect;
   final VoidCallback onArrived;
-  final VoidCallback? onFailure;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -600,19 +699,6 @@ class _EnRoute extends ConsumerWidget {
                         if (collect != null) ...[const SizedBox(height: 12), collect!],
                         const SizedBox(height: 12),
                         PrimaryButton(label: l.arrivedAction, height: 56, strong: true, onPressed: onArrived),
-                        Center(
-                          child: TextButton(
-                            onPressed: onFailure,
-                            child: Text(
-                              l.cantDeliverShort,
-                              style: TaraText.label.copyWith(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: c.textPrimary.withValues(alpha: .72),
-                              ),
-                            ),
-                          ),
-                        ),
                       ],
                     ),
                   ),

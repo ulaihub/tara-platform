@@ -1089,5 +1089,7 @@
   "accountDataSubtitle": "Download or delete",
   "callSupport": "Call customer service",
   "walletThisWeek": "This week",
-  "walletWeekCollected": "{amount} collected"
+  "walletWeekCollected": "{amount} collected",
+  "paymentInsufficientFunds": "Insufficient Mobile Money balance. Top up your Orange Money or MTN MoMo account, then try again (or top up at the Tara office).",
+  "paymentOperatorRefused": "Payment refused by the operator: insufficient balance, wrong PIN or request declined. Check your Orange Money or MTN MoMo balance and PIN, then try again (or top up at the Tara office)."
 }

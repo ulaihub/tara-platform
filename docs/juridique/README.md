@@ -146,3 +146,12 @@ consommateur et de l'Acte uniforme OHADA portant organisation des sûretés (201
     marchandises par route ; règles du dépôt), durée et forme des mises en demeure (SMS et
     notification suffisent-ils ?), preuve du dépôt (photo, journal), et adresse définitive du
     bureau à inscrire dans les conditions.
+15. Remise toujours avec le code et argent mis de côté (version 2026-12.1, conditions livreurs
+    et destinataires) : plus de remise déclarée sans code ; renvoi du code par SMS, 3 fois au
+    plus par course (livreur et destinataire ensemble) ; « Livraison impossible » pour un
+    destinataire absent, injoignable ou une adresse introuvable seulement après 10 minutes
+    d'attente sur place ; l'argent mis de côté sur le solde du livreur n'est pris que si le
+    colis est remis avec le code, sinon il lui est rendu. **À faire valider par l'avocat** : le
+    code reçu par SMS comme seule preuve de remise (valeur de preuve, contestation par un
+    destinataire qui dit ne rien avoir reçu), ce qui se passe si le destinataire refuse de
+    donner le code alors qu'il a le colis en main, et la durée d'attente imposée au livreur.

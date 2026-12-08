@@ -2116,6 +2116,38 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/rider/orders/{id}/arrived-dropoff': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['RiderApp_arrivedDropoff'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/rider/orders/{id}/resend-delivery-code': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['RiderApp_resendDeliveryCode'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/rider/orders/{id}/sender-absent': {
     parameters: {
       query?: never;
@@ -3695,6 +3727,7 @@ export interface components {
         amount: number;
         total: number;
       } | null;
+      lastFailureCode: components['schemas']['PaymentFailureCode'] | null;
     };
     Consent: {
       /** @enum {string} */
@@ -4064,6 +4097,10 @@ export interface components {
           | 'SENDER_ABSENT_TOO_EARLY'
           | 'SENDER_CALLS_REQUIRED'
           | 'ARRIVAL_NOT_EXPECTED'
+          | 'NOT_AT_DROPOFF'
+          | 'DROPOFF_ARRIVAL_NOT_EXPECTED'
+          | 'ARRIVAL_AT_DROPOFF_REQUIRED'
+          | 'DELIVERY_WAIT_REQUIRED'
           | 'CONVERSATION_CLOSED';
         /** @description Message prêt à afficher, en français ou en anglais */
         message: string;
@@ -4768,11 +4805,15 @@ export interface components {
       /** Format: uuid */
       batchId: string | null;
       failureReason: string | null;
+      failureCode: components['schemas']['PaymentFailureCode'] | null;
       /** Format: date-time */
       createdAt: string;
       /** Format: date-time */
       confirmedAt: string | null;
     };
+    /** @enum {string} */
+    PaymentFailureCode:
+      'INSUFFICIENT_FUNDS' | 'OPERATOR_REFUSED' | 'DECLINED' | 'EXPIRED' | 'UNKNOWN';
     /** @enum {string} */
     PaymentMethod: 'MOMO_MTN' | 'MOMO_ORANGE' | 'CASH' | 'WALLET';
     Payout: {
@@ -4995,6 +5036,10 @@ export interface components {
       paymentPending: {
         amount: number;
       } | null;
+      paymentFailed: {
+        /** @enum {string} */
+        failureCode: 'INSUFFICIENT_FUNDS' | 'OPERATOR_REFUSED' | 'DECLINED' | 'EXPIRED' | 'UNKNOWN';
+      } | null;
       failureDecision: components['schemas']['FailureDecision'] | null;
     };
     PushTokenBody: {
@@ -5194,6 +5239,11 @@ export interface components {
       failureDecisionDueAt: string | null;
       office: components['schemas']['Office'] | null;
       awaitingSupportValidation: boolean;
+      /** Format: date-time */
+      arrivedDropoffAt: string | null;
+      /** Format: date-time */
+      failureAllowedAt: string | null;
+      deliveryCodeResendsLeft: number;
       /** Format: date-time */
       assignedAt: string | null;
       /** Format: date-time */
@@ -9557,6 +9607,60 @@ export interface operations {
       };
     };
   };
+  RiderApp_arrivedDropoff: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          latitude: number;
+          longitude: number;
+          /** Format: date-time */
+          occurredAt?: string;
+          clientEventId?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RiderOrder'];
+        };
+      };
+    };
+  };
+  RiderApp_resendDeliveryCode: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RiderOrder'];
+        };
+      };
+    };
+  };
   RiderApp_senderAbsent: {
     parameters: {
       query?: never;
@@ -9710,8 +9814,7 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': {
-          deliveryCode?: string;
-          receivedBy?: string;
+          deliveryCode: string;
           photoKey: string;
           latitude: number;
           longitude: number;

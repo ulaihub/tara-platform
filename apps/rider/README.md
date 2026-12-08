@@ -26,3 +26,14 @@ ouvert depuis le gain, pastilles envoyées dans le mot pour l'équipe (`comment`
 de « Recentrer », caché pendant une course ; feuille « Proposer un repère » (nom, Envoyer),
 placé à la dernière position suivie, sinon celle du téléphone ; `POST /rider/landmarks`.
 Capture de référence : `test/goldens/19_proposer_un_repere`.
+
+**Remise toujours avec le code** (PR 114, R1 à R3) : plus de « le client n'a pas de code ».
+Sur place, `POST /rider/orders/{id}/arrived-dropoff` note l'arrivée (« Je suis arrivé » ou à
+150 m de l'adresse, action gardée hors réseau ; refusée, elle ne bloque pas la file). Carte
+« Le client n'a pas le code ? » : « Renvoyer le code par SMS » (3 fois au plus par course, avec
+la page de suivi) et « Appeler le client ». « Livraison impossible » n'apparaît qu'après 10 min
+sur place ; avant, « Le client refuse le colis ou de payer » ouvre l'écran d'échec avec les
+seuls refus. Paiement refusé faute de solde (Recharger, Reverser, encaissement Mobile Money) :
+message « solde insuffisant », ou « refusé par l'opérateur » avec ses trois causes possibles
+(`failureCode` / `lastFailureCode` du serveur). Captures :
+`test/goldens/09_livraison`, `09_client_sans_code`.

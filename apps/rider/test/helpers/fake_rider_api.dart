@@ -43,6 +43,20 @@ class FakeRiderApi extends RiderApi {
     return RiderOrder.fromJson({...orderJson(id: orderId), 'status': 'CANCELLED'});
   }
 
+  /// Renvois du code de livraison demandés (R3) et renvois encore possibles.
+  final codeResends = <String>[];
+  int resendsLeft = 3;
+
+  @override
+  Future<RiderOrder> resendDeliveryCode(String orderId) async {
+    codeResends.add(orderId);
+    resendsLeft -= 1;
+    return RiderOrder.fromJson({
+      ...orderJson(id: orderId, status: 'IN_DELIVERY'),
+      'deliveryCodeResendsLeft': resendsLeft,
+    });
+  }
+
   @override
   Future<RiderOrder> arrived(String orderId, {required double latitude, required double longitude}) async {
     arrivals.add(orderId);
@@ -124,6 +138,9 @@ class FakeRiderApi extends RiderApi {
   final deposits = <(int amount, String phone, String operator, String key)>[];
   List<String> paymentStatuses = ['PENDING'];
 
+  /// Raison codée renvoyée avec un paiement échoué (par exemple `INSUFFICIENT_FUNDS`).
+  String? paymentFailureCode;
+
   @override
   Future<PaymentRequest> depositCash({
     required int amount,
@@ -187,11 +204,15 @@ class FakeRiderApi extends RiderApi {
   }
 
   @override
-  Future<PaymentRequest> payment(String id) async => PaymentRequest(
-    id: id,
-    status: paymentStatuses.length > 1 ? paymentStatuses.removeAt(0) : paymentStatuses.single,
-    amount: 0,
-  );
+  Future<PaymentRequest> payment(String id) async {
+    final status = paymentStatuses.length > 1 ? paymentStatuses.removeAt(0) : paymentStatuses.single;
+    return PaymentRequest(
+      id: id,
+      status: status,
+      amount: 0,
+      failureCode: status == 'FAILED' ? paymentFailureCode : null,
+    );
+  }
 
   @override
   Future<Collection> collectMobileMoney(String orderId, {required String phone, required String operator}) async {

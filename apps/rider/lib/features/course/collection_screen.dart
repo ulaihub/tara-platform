@@ -79,6 +79,9 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
   late int _received = widget.order.collectAtDelivery;
   String? _operator;
   _MomoState _momo = _MomoState.idle;
+
+  /// Raison du dernier refus (INSUFFICIENT_FUNDS : solde du client insuffisant ; OPERATOR_REFUSED : refus de l'opérateur, R1).
+  String? _failureCode;
   String? _paymentId;
   bool _busy = false;
   String? _error;
@@ -179,6 +182,11 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
         await _paid();
         return;
       }
+      // Refusée tout de suite (solde du client insuffisant…) : on le dit sans attendre.
+      if (collection.paymentId == null && collection.lastFailureCode != null) {
+        _failed(collection.lastFailureCode);
+        return;
+      }
       setState(() {
         _paymentId = collection.paymentId;
         _momo = _MomoState.waiting;
@@ -208,7 +216,7 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
       case 'SUCCEEDED':
         unawaited(_paid());
       case 'FAILED' || 'CANCELLED':
-        _failed();
+        _failed(event.payload['failureCode'] as String?);
     }
   }
 
@@ -220,17 +228,22 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
       if (collection.complete) {
         await _paid();
       } else if (collection.paymentId == null) {
-        _failed();
+        _failed(collection.lastFailureCode);
       }
     } catch (_) {
       // Réseau coupé : on réessaiera au prochain passage.
     }
   }
 
-  void _failed() {
+  void _failed([String? failureCode]) {
     _poll?.cancel();
     _noAnswer?.cancel();
-    if (mounted) setState(() => _momo = _MomoState.failed);
+    if (mounted) {
+      setState(() {
+        _momo = _MomoState.failed;
+        _failureCode = failureCode;
+      });
+    }
   }
 
   /// Paiement confirmé : la livraison préparée part aussitôt.
@@ -444,7 +457,15 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
               },
               active: waiting,
             ),
-            if (_momo == _MomoState.failed) ...[const SizedBox(height: 12), CourseWarning(l.momoFailed)],
+            // Solde Mobile Money du client insuffisant : message clair (R1).
+            if (_momo == _MomoState.failed) ...[
+              const SizedBox(height: 12),
+              CourseWarning(switch (_failureCode) {
+                'INSUFFICIENT_FUNDS' => l.momoInsufficientFunds,
+                'OPERATOR_REFUSED' => l.momoOperatorRefused,
+                _ => l.momoFailed,
+              }),
+            ],
           ],
           if (_error != null) ...[const SizedBox(height: 12), ErrorLine(_error!)],
         ],

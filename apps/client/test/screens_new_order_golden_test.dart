@@ -872,6 +872,26 @@ void main() {
       expect(closed, 1);
     });
 
+    testWidgets('paiement refusé, solde insuffisant : message clair (R1)', (tester) async {
+      final api = orderApi()
+        ..paymentStatuses = ['FAILED']
+        ..paymentFailureCode = 'INSUFFICIENT_FUNDS';
+      await pumpVariant(tester, Variant.matrix.first, flow(api), surface: const Size(390, 1500));
+      await toSummary(tester);
+      await tapVisible(tester, 'MTN Mobile Money');
+      await slideToOrder(tester);
+      await tester.pump(const Duration(seconds: 4));
+      await settle(tester);
+      expect(find.text('Le paiement n’a pas abouti.'), findsOneWidget);
+      expect(
+        find.text(
+          'Solde Mobile Money insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara).',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Renvoyer la demande'), findsOneWidget);
+    });
+
     testWidgets('espèces à l’enlèvement : commande envoyée sans paiement en ligne', (tester) async {
       final api = orderApi();
       await pumpVariant(tester, Variant.matrix.first, flow(api), surface: const Size(390, 1500));

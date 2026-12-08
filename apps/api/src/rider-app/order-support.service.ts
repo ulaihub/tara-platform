@@ -8,6 +8,7 @@ import type { Env } from '../config/env.js';
 import { AppError } from '../common/errors/app-error.js';
 import { OrderEventsBus } from '../events/order-events.bus.js';
 import { OrderFinanceService } from '../finance/order-finance.service.js';
+import { RiderBalanceService } from '../finance/rider-balance.service.js';
 import { NotificationService } from '../notifications/notification.service.js';
 import { OrderTransitionsService } from '../orders/order-transitions.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -49,6 +50,7 @@ export class OrderSupportService {
     private readonly realtime: RealtimeService,
     private readonly audit: AuditService,
     private readonly finance: OrderFinanceService,
+    private readonly riderBalance: RiderBalanceService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -212,6 +214,8 @@ export class OrderSupportService {
         chosen = 'OFFICE';
       }
       await tx.order.update({ where: { id: orderId }, data: { failureDecision: chosen } });
+      // Argent mis de côté du livreur (R2) : rendu si le colis ne sera pas remis au client.
+      await this.riderBalance.onFailureDecision(tx, current, chosen);
       // Frais de la nouvelle tentative, pris sur le solde de l'expéditeur : s'il ne suffit
       // pas, rien n'est enregistré et il recharge d'abord.
       if (chosen === 'RETRY') {

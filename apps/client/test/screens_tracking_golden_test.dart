@@ -543,6 +543,23 @@ void main() {
     await settle(tester);
     expect(find.text('Paiement non abouti. Réessayez, ou annulez la livraison.'), findsOneWidget);
 
+    // Refus faute de solde (R1) : le message le dit clairement.
+    api
+      ..paymentStatuses = ['PENDING', 'FAILED']
+      ..paymentFailureCode = 'INSUFFICIENT_FUNDS';
+    await tester.tap(find.text('Payer 1\u00a0596 F par Mobile Money'));
+    await settle(tester);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pump(const Duration(seconds: 3));
+    await settle(tester);
+    expect(
+      find.text(
+        'Solde Mobile Money insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara).',
+      ),
+      findsOneWidget,
+    );
+    api.paymentFailureCode = null;
+
     // Deuxième demande validée : la commande est payée et cherche un livreur.
     api.paymentStatuses = ['SUCCEEDED'];
     api.tracked[orderId] = tracked('SEARCHING_RIDER', feePaymentMethod: 'MOMO_ORANGE');
@@ -550,7 +567,7 @@ void main() {
     await settle(tester);
     await tester.pump(const Duration(seconds: 3));
     await settle(tester);
-    expect(api.paid, hasLength(2));
+    expect(api.paid, hasLength(3));
     expect(find.text('Recherche d’un livreur…'), findsOneWidget);
     expect(find.textContaining('par Mobile Money'), findsNothing);
     await tester.pumpWidget(const SizedBox());

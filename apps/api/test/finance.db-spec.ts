@@ -9,6 +9,7 @@ import {
 } from '../src/finance/ledger.accounts.js';
 import { LedgerService } from '../src/finance/ledger.service.js';
 import { cashCarried } from '../src/dispatch/rider-scoring.js';
+import { stillToCollect } from '../src/finance/rider-balance.service.js';
 import { PaymentsService } from '../src/payments/payments.service.js';
 import { PayoutsService } from '../src/finance/payouts.service.js';
 import { type FakePaymentProvider, PAYMENT_PROVIDER } from '../src/payments/payment.provider.js';
@@ -93,14 +94,14 @@ describe('Argent : paiements, encaissements, portefeuilles, reversements (G1 à 
     await toTheDoor(placed, rider);
     const o = await order(placed.id);
     expect(o.feePaidAt).not.toBeNull();
-    // Le livreur garde les espèces des frais : le montant est pris sur son solde, et l'argent
-    // de la course reste mis de côté jusqu'à la fin.
+    // Le livreur garde les espèces des frais : le montant est pris sur son solde ; seul ce qui
+    // reste à encaisser chez le client est mis de côté (pas les frais une seconde fois, R2).
     expect(await ledger.balance(riderCashHeld(rider.riderId))).toBe(0);
     expect(await ledger.balance(riderPayable(rider.riderId))).toBe(
       RIDER_START_BALANCE - o.totalPrice,
     );
     const during = await request(ctx.http).get('/v1/rider/wallet').set(rider.auth).expect(200);
-    expect(during.body.reserved).toBe(10_000 + o.totalPrice);
+    expect(during.body.reserved).toBe(10_000);
 
     const due = await request(ctx.http)
       .get(`/v1/rider/orders/${placed.id}/collection`)
@@ -552,6 +553,37 @@ describe('Argent : paiements, encaissements, portefeuilles, reversements (G1 à 
     ).toBe(1);
   });
 
+  it('paiement refusé : raison codée « solde insuffisant » pour un message clair (R1)', async () => {
+    const rider = await activeRider(ctx, { balance: 0 });
+    provider.decliningPhones.add(rider.phone);
+    try {
+      const refused = await request(ctx.http)
+        .post('/v1/rider/topups')
+        .set(rider.auth)
+        .set('Idempotency-Key', key())
+        .send({ amount: 20_000, phone: rider.phone, operator: 'MTN' })
+        .expect(201);
+      expect(refused.body).toMatchObject({
+        status: 'FAILED',
+        failureCode: 'INSUFFICIENT_FUNDS',
+        failureReason: 'Solde insuffisant',
+      });
+    } finally {
+      provider.decliningPhones.delete(rider.phone);
+    }
+    // Refus sans raison donnée par le prestataire : « refusé », message habituel.
+    const topUp = await request(ctx.http)
+      .post('/v1/rider/topups')
+      .set(rider.auth)
+      .set('Idempotency-Key', key())
+      .send({ amount: 20_000, phone: rider.phone, operator: 'MTN' })
+      .expect(201);
+    expect(topUp.body).toMatchObject({ status: 'PENDING', failureCode: null });
+    await settle(await pendingReference(topUp.body.id), 'FAILED');
+    const payment = await ctx.prisma.payment.findUniqueOrThrow({ where: { id: topUp.body.id } });
+    expect(payment).toMatchObject({ status: 'FAILED', failureCode: 'DECLINED' });
+  });
+
   it('livreur : solde prépayé rechargé sans frais, réservé à l’acceptation, retrait du disponible (G4, G5)', async () => {
     const shop = await merchant(ctx);
     const rider = await activeRider(ctx, { balance: 0 });
@@ -580,10 +612,11 @@ describe('Argent : paiements, encaissements, portefeuilles, reversements (G1 à 
     expect(await ledger.balance(riderPayable(rider.riderId))).toBe(30_000);
     expect(await ledger.balance(PLATFORM_ACCOUNTS.providerFees)).toBeGreaterThanOrEqual(fees);
 
-    // Course acceptée : l'argent à encaisser est mis de côté ; seul le reste se retire.
+    // Course acceptée : l'argent à encaisser est mis de côté ; seul le reste se retire. Colis
+    // enlevé : les frais payés en espèces sont déjà pris sur le solde, il reste le COD (R2).
     await toTheDoor(placed, rider);
     const wallet = await request(ctx.http).get('/v1/rider/wallet').set(rider.auth).expect(200);
-    expect(wallet.body.reserved).toBe(carried);
+    expect(wallet.body.reserved).toBe(stillToCollect(o));
     const tooMuch = await request(ctx.http)
       .post('/v1/rider/withdrawals')
       .set(rider.auth)

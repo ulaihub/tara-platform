@@ -1,5 +1,6 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import type { Redis } from 'ioredis';
+import type { PaymentFailureCode } from '../generated/prisma/enums.js';
 
 export const PAYMENT_PROVIDER = Symbol('PAYMENT_PROVIDER');
 
@@ -37,6 +38,8 @@ export interface ProviderOperation {
   /** Frais retenus par le prestataire, s'il les communique. */
   fee?: number;
   failureReason?: string;
+  /** Raison codée de l'échec, quand le prestataire la donne (R1). */
+  failureCode?: PaymentFailureCode;
 }
 
 export interface ProviderEvent {
@@ -48,6 +51,7 @@ export interface ProviderEvent {
   amount: number | null;
   fee?: number;
   failureReason?: string;
+  failureCode?: PaymentFailureCode;
 }
 
 export interface ProviderTransaction {
@@ -58,6 +62,8 @@ export interface ProviderTransaction {
   fee: number;
   status: ProviderStatus;
   at: Date;
+  /** Raison d'un échec, si le prestataire la donne. */
+  failureReason?: string;
 }
 
 export interface WebhookInput {
@@ -109,6 +115,7 @@ export interface PaymentProvider {
 interface FakeOperation extends ProviderTransaction {
   phone: string;
   failureReason?: string;
+  failureCode?: PaymentFailureCode;
 }
 
 const FAKE_SECRET = 'tara-fake-payment-webhook';
@@ -192,6 +199,7 @@ export class FakePaymentProvider implements PaymentProvider {
     if (this.decliningPhones.has(request.phone)) {
       operation.status = 'FAILED';
       operation.failureReason = 'Solde insuffisant';
+      operation.failureCode = 'INSUFFICIENT_FUNDS';
     }
     await this.persist(operation);
     return this.view(operation);
@@ -272,7 +280,9 @@ export class FakePaymentProvider implements PaymentProvider {
   async transactions(from: Date, to: Date): Promise<ProviderTransaction[]> {
     return (await this.all())
       .filter((operation) => operation.at >= from && operation.at < to)
-      .map(({ phone: _phone, failureReason: _reason, ...transaction }) => ({ ...transaction }));
+      .map(({ phone: _phone, failureReason: _reason, failureCode: _code, ...transaction }) => ({
+        ...transaction,
+      }));
   }
 
   async lookup(kind: OperationKind, reference: string): Promise<ProviderTransaction | null> {
@@ -282,7 +292,7 @@ export class FakePaymentProvider implements PaymentProvider {
         (operation.reference === reference || operation.providerReference === reference),
     );
     if (!found) return null;
-    const { phone: _phone, failureReason: _reason, ...transaction } = found;
+    const { phone: _phone, failureReason: _reason, failureCode: _code, ...transaction } = found;
     return { ...transaction };
   }
 
@@ -293,6 +303,7 @@ export class FakePaymentProvider implements PaymentProvider {
       amount: operation.amount,
       fee: operation.fee,
       ...(operation.failureReason ? { failureReason: operation.failureReason } : {}),
+      ...(operation.failureCode ? { failureCode: operation.failureCode } : {}),
     };
   }
 }

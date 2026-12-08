@@ -148,6 +148,7 @@ export function toPaymentDto(payment: Payment): z.output<typeof PaymentDto> {
     orderId: payment.orderId,
     batchId: payment.batchId,
     failureReason: payment.failureReason,
+    failureCode: payment.failureCode,
     createdAt: payment.createdAt.toISOString(),
     confirmedAt: payment.confirmedAt?.toISOString() ?? null,
   };

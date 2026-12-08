@@ -22,7 +22,11 @@ payer à la porte et demande Mobile Money en cours, confirmation de disponibilit
   lu dans l'API (`GET /v1/public/landmarks`) et gardé 10 minutes ; API en panne : liste vide.
 - **Code de livraison** : jamais affiché (le lien peut circuler) ; la page dit à quel numéro
   (masqué) et à quelle heure il est parti, et « Je n'ai pas reçu le code » en renvoie un
-  nouveau au même numéro (3 fois au plus, 2 minutes d'écart ; l'ancien ne marche plus).
+  nouveau au même numéro (3 fois au plus par course, renvois du livreur compris, 2 minutes
+  d'écart ; l'ancien ne marche plus). Le colis n'est jamais remis sans ce code.
+- **Paiement refusé** : si la dernière demande Mobile Money a échoué (30 min), la page le dit,
+  avec « Solde Mobile Money insuffisant… » quand c'est la raison, ou « Paiement refusé par
+  l'opérateur… » et ses trois causes possibles (`paymentFailed`).
 - **Retour non payé** : « Colis rapporté chez Tara » (sans montant : les frais ne regardent que
   l'expéditeur).
 - **Thème clair ou sombre** selon le téléphone ; français ou anglais selon le navigateur,

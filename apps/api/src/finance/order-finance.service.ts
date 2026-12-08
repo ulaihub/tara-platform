@@ -24,7 +24,7 @@ import {
 import { mobileMoneySurcharge } from '../payments/mobile-money-fees.js';
 import { cancellationFee } from '../orders/cancellation-fee.js';
 import { waitingFeeFor, waitingFeeMax } from '../orders/waiting-fee.js';
-import type { ActorRole } from '../generated/prisma/enums.js';
+import type { ActorRole, PaymentFailureCode } from '../generated/prisma/enums.js';
 import { LedgerService, type PostingInput } from './ledger.service.js';
 import { RiderBalanceService } from './rider-balance.service.js';
 
@@ -45,6 +45,11 @@ export interface CollectionState {
   complete: boolean;
   /** Demande Mobile Money en attente ; `total` : montant demandé au téléphone, frais compris. */
   payment: { id: string; status: string; amount: number; total: number } | null;
+  /**
+   * Sans demande en attente : raison codée de la dernière demande Mobile Money refusée,
+   * pour un message clair (R1) ; null si la dernière n'a pas échoué.
+   */
+  lastFailureCode: PaymentFailureCode | null;
 }
 
 function pendingPayment(payment: Payment): NonNullable<CollectionState['payment']> {
@@ -438,6 +443,7 @@ export class OrderFinanceService implements OnModuleInit {
         reason: 'RETURN',
         complete: true,
         payment: null,
+        lastFailureCode: null,
       };
     }
     // Une requête après l'autre : `db` peut être une transaction (une seule connexion).
@@ -446,6 +452,13 @@ export class OrderFinanceService implements OnModuleInit {
       where: { orderId: order.id, purpose: { in: ['COD', 'DELIVERY_FEE'] }, status: 'PENDING' },
       orderBy: { createdAt: 'desc' },
     });
+    const last = payment
+      ? null
+      : await db.payment.findFirst({
+          where: { orderId: order.id, purpose: { in: ['COD', 'DELIVERY_FEE'] } },
+          orderBy: { createdAt: 'desc' },
+          select: { status: true, failureCode: true },
+        });
     const fee = order.feePayer === 'RECIPIENT' && !order.feePaidAt ? order.totalPrice : 0;
     const cod = order.codAmount > 0 && !collection ? order.codAmount : 0;
     return {
@@ -454,6 +467,8 @@ export class OrderFinanceService implements OnModuleInit {
       reason: 'DELIVERY',
       complete: fee + cod === 0,
       payment: payment ? pendingPayment(payment) : null,
+      lastFailureCode:
+        fee + cod > 0 && last?.status === 'FAILED' ? (last.failureCode ?? 'UNKNOWN') : null,
     };
   }
 

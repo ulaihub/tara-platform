@@ -1334,42 +1334,6 @@ abstract class AppLocalizations {
   /// **'reçu par SMS'**
   String get deliveryCodeHint;
 
-  /// No description provided for @noCodeLink.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le client n’a pas de code'**
-  String get noCodeLink;
-
-  /// No description provided for @hasCodeLink.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le client a un code'**
-  String get hasCodeLink;
-
-  /// No description provided for @noCodeTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Livraison sans code'**
-  String get noCodeTitle;
-
-  /// No description provided for @noCodeBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'La photo de remise est obligatoire. Le support appelle le client pour confirmer avant de clôturer la course.'**
-  String get noCodeBody;
-
-  /// No description provided for @receivedByLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nom de la personne qui reçoit'**
-  String get receivedByLabel;
-
-  /// No description provided for @receivedByHint.
-  ///
-  /// In fr, this message translates to:
-  /// **'Ex. sa sœur, le gardien…'**
-  String get receivedByHint;
-
   /// No description provided for @photoHandover.
   ///
   /// In fr, this message translates to:
@@ -1405,18 +1369,6 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Pas de réseau : la livraison part automatiquement dès son retour.'**
   String get deliveryQueuedBody;
-
-  /// No description provided for @awaitingSupportTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Livraison déclarée'**
-  String get awaitingSupportTitle;
-
-  /// No description provided for @awaitingSupportBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'Le support appelle le client pour confirmer la remise. Vous serez prévenu dès la validation.'**
-  String get awaitingSupportBody;
 
   /// No description provided for @orderDeliveredNotice.
   ///
@@ -4993,6 +4945,102 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Pas de réseau. Réessayez dans un instant.'**
   String get landmarkOffline;
+
+  /// No description provided for @noCodeHelpTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le client n’a pas le code ?'**
+  String get noCodeHelpTitle;
+
+  /// No description provided for @noCodeHelpBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoyez-le par SMS à son numéro, ou appelez-le. Le code n’est jamais affiché ici.'**
+  String get noCodeHelpBody;
+
+  /// No description provided for @resendCodeAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoyer le code par SMS ({count} restants)'**
+  String resendCodeAction(int count);
+
+  /// No description provided for @resendCodeOneLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoyer le code par SMS (dernier envoi)'**
+  String get resendCodeOneLeft;
+
+  /// No description provided for @resendCodeNoneLeft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code déjà renvoyé 3 fois : appelez le client.'**
+  String get resendCodeNoneLeft;
+
+  /// No description provided for @resendCodeSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau code envoyé par SMS au client. L’ancien ne marche plus.'**
+  String get resendCodeSent;
+
+  /// No description provided for @resendCodeNeedsNetwork.
+  ///
+  /// In fr, this message translates to:
+  /// **'Renvoi du code impossible sans réseau : appelez le client.'**
+  String get resendCodeNeedsNetwork;
+
+  /// No description provided for @callCustomerAction.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler le client'**
+  String get callCustomerAction;
+
+  /// No description provided for @deliveryWaitHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Client absent ? Attendez-le sur place : « Livraison impossible » apparaîtra à {time}.'**
+  String deliveryWaitHint(String time);
+
+  /// No description provided for @deliveryWaitNotArrived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Client absent ? Signalez « Je suis arrivé » une fois devant chez lui, puis attendez 10 minutes.'**
+  String get deliveryWaitNotArrived;
+
+  /// No description provided for @customerRefusesLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le client refuse le colis ou de payer'**
+  String get customerRefusesLink;
+
+  /// No description provided for @paymentInsufficientFunds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde Mobile Money insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara).'**
+  String get paymentInsufficientFunds;
+
+  /// No description provided for @momoInsufficientFunds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde Mobile Money du client insuffisant. Il recharge son compte Orange Money ou MTN MoMo, puis renvoyez la demande, ou encaissez en espèces.'**
+  String get momoInsufficientFunds;
+
+  /// No description provided for @customerRefusalTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refus du client'**
+  String get customerRefusalTitle;
+
+  /// No description provided for @paymentOperatorRefused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect ou demande refusée. Vérifiez votre solde Orange Money ou MTN MoMo et votre code, puis réessayez (ou rechargez au bureau Tara).'**
+  String get paymentOperatorRefused;
+
+  /// No description provided for @momoOperatorRefused.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement refusé par l’opérateur du client : solde insuffisant, code secret incorrect ou demande refusée. Il vérifie son solde et son code, puis renvoyez la demande, ou encaissez en espèces.'**
+  String get momoOperatorRefused;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

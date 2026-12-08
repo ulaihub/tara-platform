@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import { type FakePushProvider, PUSH_PROVIDER } from '../src/notifications/push.provider.js';
+import { type FakePaymentProvider, PAYMENT_PROVIDER } from '../src/payments/payment.provider.js';
 import { RealtimeService } from '../src/realtime/realtime.service.js';
 import { OrderSupportService } from '../src/rider-app/order-support.service.js';
 import {
@@ -85,6 +86,28 @@ describe('Actions du livreur (E2 à E9)', () => {
       .set(rider.auth)
       .send(HERE)
       .expect(200);
+  }
+
+  /** Position au point de livraison de la commande. */
+  async function atDropoff(order: PlacedOrder): Promise<{ latitude: number; longitude: number }> {
+    const { dropoffAddress } = await ctx.prisma.order.findUniqueOrThrow({
+      where: { id: order.id },
+      select: { dropoffAddress: { select: { latitude: true, longitude: true } } },
+    });
+    return { latitude: dropoffAddress.latitude, longitude: dropoffAddress.longitude };
+  }
+
+  /** Arrivée signalée chez le destinataire, il y a `minutes` minutes (R3). */
+  async function waitedAtDoor(rider: TestRider, order: PlacedOrder, minutes = 11): Promise<void> {
+    await request(ctx.http)
+      .post(`/v1/rider/orders/${order.id}/arrived-dropoff`)
+      .set(rider.auth)
+      .send(await atDropoff(order))
+      .expect(200);
+    await ctx.prisma.order.update({
+      where: { id: order.id },
+      data: { arrivedDropoffAt: new Date(Date.now() - minutes * 60_000) },
+    });
   }
 
   it('bloque le code d’enlèvement après 5 erreurs, jusqu’à un nouveau code de l’expéditeur (E3)', async () => {
@@ -450,14 +473,44 @@ describe('Actions du livreur (E2 à E9)', () => {
     expect(asked.body.paymentPending).toEqual({ amount: total + 12_500 });
   });
 
-  it('sans code, le support valide après appel ; au-delà du plafond, un administrateur (E4)', async () => {
+  it('encaissement Mobile Money refusé, solde insuffisant : raison codée pour le livreur et la page de suivi (R1)', async () => {
+    const { rider, order } = await assigned({ codAmount: 5_000 });
+    await pickUp(rider, order);
+    const token = (await ctx.prisma.order.findUniqueOrThrow({ where: { id: order.id } }))
+      .trackingToken;
+    const payments = ctx.app.get<FakePaymentProvider>(PAYMENT_PROVIDER);
+    payments.decliningPhones.add('+237677009988');
+    try {
+      const refused = await request(ctx.http)
+        .post(`/v1/rider/orders/${order.id}/collect`)
+        .set(rider.auth)
+        .send({ method: 'MOBILE_MONEY', phone: '677009988', operator: 'MTN' })
+        .expect(200);
+      expect(refused.body).toMatchObject({
+        complete: false,
+        payment: null,
+        lastFailureCode: 'INSUFFICIENT_FUNDS',
+      });
+    } finally {
+      payments.decliningPhones.delete('+237677009988');
+    }
+    const failed = await ctx.prisma.payment.findFirstOrThrow({ where: { orderId: order.id } });
+    expect(failed).toMatchObject({ status: 'FAILED', failureCode: 'INSUFFICIENT_FUNDS' });
+    const page = await request(ctx.http).get(`/v1/public/tracking/${token}`).expect(200);
+    expect(page.body).toMatchObject({
+      paymentPending: null,
+      paymentFailed: { failureCode: 'INSUFFICIENT_FUNDS' },
+    });
+  });
+
+  it('remise toujours avec le code ; ancienne déclaration sans code encore validable (R3, E4)', async () => {
     const { rider, order } = await assigned({ codAmount: 5_000 });
     await pickUp(rider, order);
     const photoKey = await proofPhoto(ctx, rider);
     const unpaid = await request(ctx.http)
       .post(`/v1/rider/orders/${order.id}/deliver`)
       .set(rider.auth)
-      .send({ photoKey, ...HERE })
+      .send({ deliveryCode: deliveryCodeFor(order), photoKey, ...HERE })
       .expect(409);
     expect(unpaid.body.error.code).toBe('COLLECTION_REQUIRED');
     await request(ctx.http)
@@ -465,13 +518,36 @@ describe('Actions du livreur (E2 à E9)', () => {
       .set(rider.auth)
       .send({ method: 'CASH' })
       .expect(200);
-    const pending = await request(ctx.http)
+    // Plus de remise sans code : la demande est refusée, rien n'attend le support.
+    const noCode = await request(ctx.http)
       .post(`/v1/rider/orders/${order.id}/deliver`)
       .set(rider.auth)
       .send({ photoKey, receivedBy: 'Sa sœur, Brigitte', ...HERE })
+      .expect(400);
+    expect(noCode.body.error.code).toBe('VALIDATION_FAILED');
+    expect(
+      await ctx.prisma.deliveryProof.count({ where: { orderId: order.id, kind: 'DELIVERY' } }),
+    ).toBe(0);
+
+    // Déclaration sans code faite avant la R3 (comme TR-7C3335) : le support peut encore
+    // la valider après avoir joint le destinataire ; au-delà du plafond, un administrateur.
+    await ctx.prisma.deliveryProof.create({
+      data: {
+        orderId: order.id,
+        kind: 'DELIVERY',
+        photoKey,
+        codeVerified: false,
+        receivedBy: 'Sa sœur, Brigitte',
+        latitude: HERE.latitude,
+        longitude: HERE.longitude,
+        occurredAt: new Date(),
+      },
+    });
+    const pending = await request(ctx.http)
+      .get(`/v1/rider/orders/${order.id}`)
+      .set(rider.auth)
       .expect(200);
     expect(pending.body).toMatchObject({ status: 'IN_DELIVERY', awaitingSupportValidation: true });
-
     const refused = await request(ctx.http)
       .post(`/v1/admin/orders/${order.id}/validate-delivery`)
       .set(support.auth)
@@ -483,22 +559,120 @@ describe('Actions du livreur (E2 à E9)', () => {
       .set(admin.auth)
       .send({ note: 'Destinataire joint, colis bien reçu' })
       .expect(204);
-    const proof = await ctx.prisma.deliveryProof.findFirstOrThrow({
-      where: { orderId: order.id, kind: 'DELIVERY' },
-    });
-    expect(proof).toMatchObject({
-      codeVerified: false,
-      supportValidatorId: admin.userId,
-      receivedBy: 'Sa sœur, Brigitte',
-    });
     expect((await ctx.prisma.order.findUniqueOrThrow({ where: { id: order.id } })).status).toBe(
       'DELIVERED',
     );
-    await request(ctx.http)
-      .post(`/v1/admin/orders/${order.id}/validate-delivery`)
-      .set(admin.auth)
-      .send({ note: 'Deuxième fois' })
-      .expect(409);
+  });
+
+  it('client sans code : renvoi par SMS (3 au plus), arrivée sur place, « Livraison impossible » après 10 min (R3)', async () => {
+    const { rider, order } = await assigned();
+    await pickUp(rider, order);
+    const photoKey = await proofPhoto(ctx, rider);
+    const token = (await ctx.prisma.order.findUniqueOrThrow({ where: { id: order.id } }))
+      .trackingToken;
+    const view = await request(ctx.http)
+      .get(`/v1/rider/orders/${order.id}`)
+      .set(rider.auth)
+      .expect(200);
+    expect(view.body).toMatchObject({
+      deliveryCodeResendsLeft: 3,
+      arrivedDropoffAt: null,
+      failureAllowedAt: null,
+    });
+
+    // Renvoi du code par le livreur : trop tôt (2 min après l'envoi), puis un nouveau code au
+    // seul destinataire ; le livreur ne le voit jamais.
+    const early = await request(ctx.http)
+      .post(`/v1/rider/orders/${order.id}/resend-delivery-code`)
+      .set(rider.auth)
+      .expect(429);
+    expect(early.body.error.code).toBe('DELIVERY_CODE_RESEND_TOO_SOON');
+    await ctx.prisma.order.update({
+      where: { id: order.id },
+      data: { pickedUpAt: new Date(Date.now() - 10 * 60_000) },
+    });
+    const first = deliveryCodeFor(order);
+    const resent = await request(ctx.http)
+      .post(`/v1/rider/orders/${order.id}/resend-delivery-code`)
+      .set(rider.auth)
+      .expect(200);
+    expect(resent.body.deliveryCodeResendsLeft).toBe(2);
+    const second = deliveryCodeFor(order);
+    expect(JSON.stringify(resent.body)).not.toContain(`"${second}"`);
+    expect(ctx.sms.lastTo(order.recipientPhone)?.text).toContain(second);
+    // Les renvois du livreur et ceux de la page de suivi se partagent les 3 renvois.
+    await ctx.prisma.order.update({
+      where: { id: order.id },
+      data: { deliveryCodeSentAt: new Date(Date.now() - 3 * 60_000) },
+    });
+    await request(ctx.http).post(`/v1/public/tracking/${token}/delivery-code`).expect(204);
+    await ctx.prisma.order.update({
+      where: { id: order.id },
+      data: { deliveryCodeSentAt: new Date(Date.now() - 3 * 60_000) },
+    });
+    const last = await request(ctx.http)
+      .post(`/v1/rider/orders/${order.id}/resend-delivery-code`)
+      .set(rider.auth)
+      .expect(200);
+    expect(last.body.deliveryCodeResendsLeft).toBe(0);
+    await ctx.prisma.order.update({
+      where: { id: order.id },
+      data: { deliveryCodeSentAt: new Date(Date.now() - 3 * 60_000) },
+    });
+    const limit = await request(ctx.http)
+      .post(`/v1/rider/orders/${order.id}/resend-delivery-code`)
+      .set(rider.auth)
+      .expect(429);
+    expect(limit.body.error.code).toBe('DELIVERY_CODE_RESEND_LIMIT');
+    if (first !== deliveryCodeFor(order)) {
+      const old = await request(ctx.http)
+        .post(`/v1/rider/orders/${order.id}/deliver`)
+        .set(rider.auth)
+        .send({ deliveryCode: first, photoKey, ...HERE });
+      expect(old.status).toBe(422);
+    }
+
+    // Client absent : arrivée chez lui d'abord (sur place seulement), puis 10 minutes.
+    const call = (minutesAgo: number) => ({
+      to: 'RECIPIENT',
+      at: new Date(Date.now() - minutesAgo * 60_000).toISOString(),
+      durationSeconds: 30,
+    });
+    const absent = { reason: 'RECIPIENT_ABSENT', photoKey, callLog: [call(6), call(0)] };
+    const notArrived = await request(ctx.http)
+      .post(`/v1/rider/orders/${order.id}/fail`)
+      .set(rider.auth)
+      .send({ ...absent, ...HERE })
+      .expect(422);
+    expect(notArrived.body.error.code).toBe('ARRIVAL_AT_DROPOFF_REQUIRED');
+    const far = await request(ctx.http)
+      .post(`/v1/rider/orders/${order.id}/arrived-dropoff`)
+      .set(rider.auth)
+      .send({ latitude: 4.0, longitude: 9.6 })
+      .expect(422);
+    expect(far.body.error.code).toBe('NOT_AT_DROPOFF');
+    const door = await atDropoff(order);
+    const arrived = await request(ctx.http)
+      .post(`/v1/rider/orders/${order.id}/arrived-dropoff`)
+      .set(rider.auth)
+      .send(door)
+      .expect(200);
+    expect(
+      Date.parse(arrived.body.failureAllowedAt) - Date.parse(arrived.body.arrivedDropoffAt),
+    ).toBe(10 * 60_000);
+    const tooSoon = await request(ctx.http)
+      .post(`/v1/rider/orders/${order.id}/fail`)
+      .set(rider.auth)
+      .send({ ...absent, ...door })
+      .expect(422);
+    expect(tooSoon.body.error.code).toBe('DELIVERY_WAIT_REQUIRED');
+    await waitedAtDoor(rider, order);
+    const failed = await request(ctx.http)
+      .post(`/v1/rider/orders/${order.id}/fail`)
+      .set(rider.auth)
+      .send({ ...absent, ...door })
+      .expect(200);
+    expect(failed.body).toMatchObject({ status: 'DELIVERY_FAILED', arrivedDropoffAt: null });
   });
 
   it('échec avec motif et appels, choix de l’expéditeur, retour avec son code (E6)', async () => {
@@ -679,6 +853,7 @@ describe('Actions du livreur (E2 à E9)', () => {
         data: { pickedUpAt: new Date(Date.now() - 10 * 60_000) },
       });
       const photoKey = await proofPhoto(ctx, rider);
+      await waitedAtDoor(rider, order);
       await request(ctx.http)
         .post(`/v1/rider/orders/${order.id}/fail`)
         .set(rider.auth)

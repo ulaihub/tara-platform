@@ -129,12 +129,16 @@ void main() {
     expect(find.byType(PickupScreen), findsOneWidget);
   });
 
-  testWidgets('colis à bord : écran de livraison ; livraison déclarée sans code : attente du support', (tester) async {
+  testWidgets('colis à bord : écran de livraison ; ancienne remise sans code : de nouveau le code (R3)', (
+    tester,
+  ) async {
     final (:active, queue: _) = await pumpHome(tester, order(status: 'IN_DELIVERY'));
     expect(find.byType(DeliveryScreen), findsOneWidget);
     await tester.runAsync(() => active.update(active.order!.withChanges({'awaitingSupportValidation': true})));
     await settle(tester);
-    expect(find.text('Livraison déclarée'), findsOneWidget);
+    // Plus d'écran « Livraison déclarée » sans issue : la remise se fait avec le code.
+    expect(find.text('Livraison déclarée'), findsNothing);
+    expect(find.byType(DeliveryScreen), findsOneWidget);
   });
 
   testWidgets('argent à encaisser : « Confirmer la livraison » ouvre d’abord l’encaissement', (tester) async {
@@ -226,8 +230,19 @@ void main() {
     expect(find.byType(PickupScreen), findsNothing);
   });
 
+  testWidgets('avant 10 min chez le client : pas de « Livraison impossible », l’heure est annoncée (R3)', (
+    tester,
+  ) async {
+    final arrived = DateTime.now().subtract(const Duration(minutes: 3));
+    await pumpHome(tester, order(status: 'IN_DELIVERY').withChanges({'arrivedDropoffAt': isoUtc(arrived)}));
+    expect(find.text('Livraison impossible'), findsNothing);
+    expect(find.textContaining('« Livraison impossible » apparaîtra à'), findsOneWidget);
+    expect(find.text('Le client refuse le colis ou de payer'), findsOneWidget);
+  });
+
   testWidgets('« Livraison impossible ? » ouvre l’écran d’échec ; retour à la livraison', (tester) async {
-    await pumpHome(tester, order(status: 'IN_DELIVERY'));
+    final arrived = DateTime.now().subtract(const Duration(minutes: 11));
+    await pumpHome(tester, order(status: 'IN_DELIVERY').withChanges({'arrivedDropoffAt': isoUtc(arrived)}));
     await tester.ensureVisible(find.text('Livraison impossible'));
     await tester.tap(find.text('Livraison impossible'));
     await settle(tester);
@@ -239,11 +254,15 @@ void main() {
     expect(find.byType(DeliveryScreen), findsOneWidget);
   });
 
-  testWidgets('colis abîmé : aucun appel exigé, photo du dommage, réclamation annoncée', (tester) async {
+  testWidgets('colis abîmé : refus déclaré tout de suite, aucun appel exigé, réclamation annoncée', (tester) async {
     await pumpHome(tester, order(status: 'IN_DELIVERY'));
-    await tester.ensureVisible(find.text('Livraison impossible'));
-    await tester.tap(find.text('Livraison impossible'));
+    await tester.tap(find.text('Je suis arrivé'));
     await settle(tester);
+    await tester.ensureVisible(find.text('Le client refuse le colis ou de payer'));
+    await tester.tap(find.text('Le client refuse le colis ou de payer'));
+    await settle(tester);
+    // Refus seulement : pas de « client absent » avant l'attente sur place.
+    expect(find.text('Client absent'), findsNothing);
     await tester.ensureVisible(find.text('Colis abîmé, refusé'));
     await tester.tap(find.text('Colis abîmé, refusé'));
     await settle(tester);

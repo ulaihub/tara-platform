@@ -303,6 +303,33 @@ export class RiderAppController {
     return this.orders.arrived(user.id, id, body);
   }
 
+  /** Arrivé chez le destinataire : l'attente avant « Livraison impossible » compte de là (R3). */
+  @Post('orders/:id/arrived-dropoff')
+  @HttpCode(HttpStatus.OK)
+  @ApiZodBody(PositionActionBody)
+  @ApiZodResponse(RiderOrderDto)
+  arrivedDropoff(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+    @ValidBody(PositionActionBody) body: z.output<typeof PositionActionBody>,
+  ): Out<typeof RiderOrderDto> {
+    return this.orders.arrivedDropoff(user.id, id, body);
+  }
+
+  /**
+   * Nouveau code de livraison envoyé par SMS au destinataire (R3) : 3 renvois au plus par
+   * course, 2 minutes entre deux. Le code n'est jamais renvoyé au livreur.
+   */
+  @Post('orders/:id/resend-delivery-code')
+  @HttpCode(HttpStatus.OK)
+  @ApiZodResponse(RiderOrderDto)
+  resendDeliveryCode(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Out<typeof RiderOrderDto> {
+    return this.orders.resendDeliveryCode(user.id, id);
+  }
+
   /** Expéditeur absent après l'attente maximale : course annulée, attente payée (D). */
   @Post('orders/:id/sender-absent')
   @HttpCode(HttpStatus.OK)

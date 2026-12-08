@@ -169,6 +169,7 @@ DeliveryScreen delivery(RiderOrder order) => DeliveryScreen(
   onDelivered: (_) {},
   onCollect: (_) {},
   onFailure: () {},
+  onRefusal: () {},
   now: () => DateTime(2026, 11, 3, 15, 4),
 );
 
@@ -258,7 +259,7 @@ void main() {
       await expectLater(capture, matchesGoldenFile('goldens/09_livraison/${variant.name}.png'));
     });
 
-    goldenTest('09 livraison sans code ${variant.name}', (tester) async {
+    goldenTest('09 client sans code ${variant.name}', (tester) async {
       final online = OnlineController(
         positions: _Positions(),
         setPresence: ({required online, required position}) async => Presence(online: online, blockers: const []),
@@ -279,20 +280,20 @@ void main() {
       await tester.ensureVisible(find.text('Je suis arrivé'));
       await tester.tap(find.text('Je suis arrivé'));
       await settle(tester);
-      final context = tester.element(find.byType(DeliveryScreen));
-      await tester.runAsync(() => precacheImage(ResizeImage(FileImage(File(photo)), width: 168), context));
-      await tester.ensureVisible(find.text('Le client n’a pas de code'));
-      await tester.tap(find.text('Le client n’a pas de code'));
+      // Client sans code (R3) : renvoi par SMS (le code n'est jamais affiché) et appel ;
+      // « Livraison impossible » attend 10 min sur place, le refus du client reste possible.
+      await tester.ensureVisible(find.text('Renvoyer le code par SMS (3 restants)'));
+      await tester.tap(find.text('Renvoyer le code par SMS (3 restants)'));
       await settle(tester);
-      await tester.enterText(find.byType(EditableText).first, 'Sa sœur, Brigitte');
-      await tester.ensureVisible(find.text('Photographier la remise'));
-      await tester.tap(find.text('Photographier la remise'));
-      await tester.pump();
-      FocusManager.instance.primaryFocus?.unfocus();
+      expect(find.text('Nouveau code envoyé par SMS au client. L’ancien ne marche plus.'), findsOneWidget);
+      expect(find.text('Appeler le client'), findsOneWidget);
+      expect(find.text('Livraison impossible'), findsNothing);
+      expect(find.text('Le client refuse le colis ou de payer'), findsOneWidget);
+      await tester.ensureVisible(find.text('Le client n’a pas le code ?'));
       await settle(tester);
       expect(tester.takeException(), isNull);
       expect(find.textContaining('Vous êtes à 2,5'), findsOneWidget);
-      await expectLater(capture, matchesGoldenFile('goldens/09_livraison_sans_code/${variant.name}.png'));
+      await expectLater(capture, matchesGoldenFile('goldens/09_client_sans_code/${variant.name}.png'));
     });
 
     goldenTest('08 enlèvement ${variant.name}', (tester) async {

@@ -101,6 +101,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
   final _topUpPhone = TextEditingController();
   String? _topUpPayment;
   bool _topUpFailed = false;
+  String? _topUpFailureCode;
   Timer? _topUpPoll;
 
   /// Paiement Mobile Money des frais relancé depuis le suivi (demande manquée ou refusée),
@@ -108,6 +109,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
   final _payPhone = TextEditingController();
   String? _orderPayment;
   bool _orderPayFailed = false;
+  String? _orderPayFailureCode;
   Timer? _orderPayPoll;
   StreamSubscription<RealtimeEvent>? _events;
   late final RealtimeClient _realtime;
@@ -488,6 +490,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
         setState(() {
           _orderPayment = null;
           _orderPayFailed = true;
+          _orderPayFailureCode = payment.failureCode;
         });
     }
   }
@@ -573,6 +576,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
         setState(() {
           _topUpPayment = null;
           _topUpFailed = true;
+          _topUpFailureCode = payment.failureCode;
         });
     }
   }
@@ -827,6 +831,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                           phone: _payPhone,
                           pending: _orderPayment != null,
                           failed: _orderPayFailed,
+                          failureCode: _orderPayFailureCode,
                           onPay: () => unawaited(_payOrder(order)),
                         ),
                         onCall: (phone) => unawaited(ref.read(launcherProvider)(Uri(scheme: 'tel', path: phone))),
@@ -854,6 +859,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
           phone: _topUpPhone,
           pending: _topUpPayment != null,
           failed: _topUpFailed,
+          failureCode: _topUpFailureCode,
           onOperator: (value) => setState(() => _topUpOperator = value),
           onPay: () => unawaited(_payTopUp()),
           onCancel: _cancelTopUp,
@@ -1771,6 +1777,7 @@ class _PayState {
     required this.phone,
     required this.pending,
     required this.failed,
+    this.failureCode,
     required this.onPay,
   });
 
@@ -1781,6 +1788,7 @@ class _PayState {
   /// Demande envoyée au téléphone, en attente de validation.
   final bool pending;
   final bool failed;
+  final String? failureCode;
   final VoidCallback onPay;
 }
 
@@ -1821,7 +1829,10 @@ class _PayCard extends StatelessWidget {
               child: Text(l.trackPayPending, style: TaraText.label.copyWith(color: c.textPrimary)),
             ),
           ],
-          if (state.failed) ...[const SizedBox(height: 10), ErrorLine(l.trackPayFailed)],
+          if (state.failed) ...[
+            const SizedBox(height: 10),
+            ErrorLine(paymentFailureText(l, state.failureCode, l.trackPayFailed)),
+          ],
         ],
       ),
     );
@@ -1837,6 +1848,7 @@ class _TopUpState {
     required this.phone,
     required this.pending,
     required this.failed,
+    this.failureCode,
     required this.onOperator,
     required this.onPay,
     required this.onCancel,
@@ -1851,6 +1863,7 @@ class _TopUpState {
   /// Demande envoyée au téléphone, en attente de validation.
   final bool pending;
   final bool failed;
+  final String? failureCode;
   final ValueChanged<String> onOperator;
   final VoidCallback onPay;
   final VoidCallback onCancel;
@@ -1908,7 +1921,10 @@ class _TopUpCard extends StatelessWidget {
               child: Text(l.topUpPending(amount), style: TaraText.label.copyWith(color: c.textPrimary)),
             ),
           ],
-          if (state.failed) ...[const SizedBox(height: 10), ErrorLine(l.topUpFailed)],
+          if (state.failed) ...[
+            const SizedBox(height: 10),
+            ErrorLine(paymentFailureText(l, state.failureCode, l.topUpFailed)),
+          ],
           const SizedBox(height: 4),
           Align(
             alignment: Alignment.centerLeft,

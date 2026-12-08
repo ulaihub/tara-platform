@@ -2285,5 +2285,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "paymentInsufficientFunds": "Solde Mobile Money insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara).",
+  "paymentOperatorRefused": "Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect ou demande refusée. Vérifiez votre solde Orange Money ou MTN MoMo et votre code, puis réessayez (ou rechargez au bureau Tara)."
 }

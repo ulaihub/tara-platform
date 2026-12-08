@@ -22,6 +22,10 @@ import {
 } from '../orders/order-transitions.service.js';
 import { ratingDto } from '../orders/ratings.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import {
+  DELIVERY_CODE_RESENDS,
+  PublicTrackingService,
+} from '../public-tracking/public-tracking.service.js';
 import { RealtimeService } from '../realtime/realtime.service.js';
 import { DistanceService, type GeoPoint, haversineMeters } from '../routing/distance.service.js';
 import { NotificationService } from '../notifications/notification.service.js';
@@ -48,6 +52,21 @@ import type {
 
 /** Distance au point d'enlèvement au-delà de laquelle l'arrivée n'est pas acceptée (D). */
 const ARRIVAL_MAX_METERS = 300;
+/**
+ * Attente sur place chez le destinataire avant « Livraison impossible » pour un client
+ * absent ou injoignable, une adresse introuvable ou un autre motif (R3, décision du 08/12).
+ * Refus du colis, refus de payer ou colis abîmé : le client est là, pas d'attente.
+ */
+export const DELIVERY_WAIT_MS = 10 * 60_000;
+const WAIT_REQUIRED: Record<FailureReason, boolean> = {
+  RECIPIENT_ABSENT: true,
+  RECIPIENT_UNREACHABLE: true,
+  ADDRESS_NOT_FOUND: true,
+  OTHER: true,
+  REFUSED: false,
+  PAYMENT_REFUSED: false,
+  DAMAGED: false,
+};
 /** Appels à l'expéditeur exigés avant de partir sans le colis (D). */
 const SENDER_ABSENT_MIN_CALLS = 2;
 /** L'expéditeur est prévenu ce nombre de minutes avant que le livreur puisse partir. */
@@ -78,6 +97,12 @@ type ActionContext = z.output<typeof PositionActionBody>;
  * renvoyer sa file d'actions autant de fois que nécessaire.
  */
 /** Appels au destinataire exigés avant un échec, selon le motif (E6). */
+/** Arrivée chez le destinataire signalée pour la tentative en cours (pas une précédente). */
+function arrivedThisAttempt(order: Pick<Order, 'arrivedDropoffAt' | 'failedAt'>): boolean {
+  if (!order.arrivedDropoffAt) return false;
+  return !order.failedAt || order.arrivedDropoffAt.getTime() > order.failedAt.getTime();
+}
+
 const CALLS_REQUIRED: Record<FailureReason, number | 'policy'> = {
   RECIPIENT_ABSENT: 'policy',
   RECIPIENT_UNREACHABLE: 'policy',
@@ -102,6 +127,7 @@ export class RiderOrdersService {
     private readonly distance: DistanceService,
     private readonly tracks: CourseTrackService,
     private readonly notifications: NotificationService,
+    private readonly tracking: PublicTrackingService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -277,6 +303,14 @@ export class RiderOrdersService {
             ? this.office()
             : null,
         awaitingSupportValidation: awaiting.has(order.id),
+        arrivedDropoffAt: arrivedThisAttempt(order)
+          ? (order.arrivedDropoffAt?.toISOString() ?? null)
+          : null,
+        failureAllowedAt:
+          arrivedThisAttempt(order) && order.arrivedDropoffAt
+            ? new Date(order.arrivedDropoffAt.getTime() + DELIVERY_WAIT_MS).toISOString()
+            : null,
+        deliveryCodeResendsLeft: Math.max(0, DELIVERY_CODE_RESENDS - order.deliveryCodeResends),
         assignedAt: order.assignedAt?.toISOString() ?? null,
         arrivedPickupAt: order.arrivedPickupAt?.toISOString() ?? null,
         tourId: order.tourId,
@@ -542,9 +576,9 @@ export class RiderOrdersService {
   }
 
   /**
-   * Livraison (E4) : avec le code du destinataire, la commande est livrée. Sans code
-   * (destinataire qui l'a perdu, code bloqué), la preuve est enregistrée et le support
-   * valide après avoir appelé le destinataire.
+   * Livraison (E4) : toujours avec le code du destinataire, comme l'enlèvement (R3, décision
+   * du 08/12). Le destinataire qui n'a plus son code le reçoit de nouveau par SMS
+   * (`resendDeliveryCode`) ; il n'existe plus de remise sans code validée par le support.
    */
   async deliver(
     userId: string,
@@ -552,45 +586,12 @@ export class RiderOrdersService {
     body: z.output<typeof DeliverBody>,
   ): Promise<z.output<typeof RiderOrderDto>> {
     if (await this.replayed(orderId, body.clientEventId)) return this.get(userId, orderId);
-    const { rider, order } = await this.load(userId, orderId);
+    const { order } = await this.load(userId, orderId);
     await this.media.assertOwned(userId, body.photoKey, ['PROOF_PHOTO']);
     // L'argent d'abord (E5) : le colis n'est remis qu'une fois tout encaissé.
     const collection = await this.finance.collectionState(order);
     if (!collection.complete) {
       throw AppError.conflict('COLLECTION_REQUIRED', { amount: collection.due.total });
-    }
-    if (body.deliveryCode === undefined) {
-      if (order.status !== 'IN_DELIVERY') {
-        throw AppError.conflict('ORDER_TRANSITION_INVALID', {
-          from: order.status,
-          to: 'DELIVERED',
-        });
-      }
-      const proof = await this.prisma.deliveryProof.create({
-        data: {
-          orderId,
-          kind: 'DELIVERY',
-          photoKey: body.photoKey,
-          codeVerified: false,
-          receivedBy: body.receivedBy ?? null,
-          latitude: body.latitude,
-          longitude: body.longitude,
-          occurredAt: this.occurredAt(body),
-          clientEventId: body.clientEventId ?? null,
-        },
-      });
-      this.realtime.toOps('ops.delivery-validation', {
-        orderId,
-        reference: order.reference,
-        riderId: rider.id,
-        proofId: proof.id,
-        receivedBy: proof.receivedBy,
-        collectAtDelivery:
-          order.codAmount + (order.feePayer === 'RECIPIENT' ? order.totalPrice : 0),
-        at: proof.occurredAt.toISOString(),
-      });
-      await this.tracks.checkAction(order, 'DELIVERY', body, order.dropoffAddress);
-      return this.get(userId, orderId);
     }
     assertTransition(order, 'DELIVERED');
     await this.checkCode(order, 'delivery', body.deliveryCode);
@@ -600,6 +601,44 @@ export class RiderOrdersService {
       codeVerified: true,
     });
     await this.tracks.checkAction(order, 'DELIVERY', body, order.dropoffAddress);
+    return this.get(userId, orderId);
+  }
+
+  /**
+   * Arrivé chez le destinataire (R3) : sur place seulement (300 m au plus du point de
+   * livraison). L'attente avant « Livraison impossible » compte depuis là ; une nouvelle
+   * tentative repart de zéro. Faisable hors ligne (heure du téléphone).
+   */
+  async arrivedDropoff(
+    userId: string,
+    orderId: string,
+    body: z.output<typeof PositionActionBody>,
+  ): Promise<z.output<typeof RiderOrderDto>> {
+    const { order } = await this.load(userId, orderId);
+    if (order.status !== 'IN_DELIVERY' && order.status !== 'PICKED_UP') {
+      throw AppError.conflict('DROPOFF_ARRIVAL_NOT_EXPECTED');
+    }
+    if (arrivedThisAttempt(order)) return this.get(userId, orderId);
+    const meters = Math.round(haversineMeters(body, order.dropoffAddress));
+    if (meters > ARRIVAL_MAX_METERS) throw AppError.unprocessable('NOT_AT_DROPOFF', { meters });
+    await this.prisma.order.update({
+      where: { id: order.id },
+      data: { arrivedDropoffAt: this.occurredAt(body) },
+    });
+    return this.get(userId, orderId);
+  }
+
+  /**
+   * Le destinataire n'a pas (ou plus) son code : le livreur en fait renvoyer un nouveau par
+   * SMS au numéro du destinataire (R3). 3 renvois au plus par course, page de suivi
+   * comprise ; le code n'est jamais montré au livreur.
+   */
+  async resendDeliveryCode(
+    userId: string,
+    orderId: string,
+  ): Promise<z.output<typeof RiderOrderDto>> {
+    const { order } = await this.load(userId, orderId);
+    await this.tracking.resendCode(order);
     return this.get(userId, orderId);
   }
 
@@ -613,6 +652,7 @@ export class RiderOrdersService {
     const { order } = await this.load(userId, orderId);
     await this.media.assertOwned(userId, body.photoKey, ['PROOF_PHOTO']);
     this.checkFailure(order, body);
+    this.checkWaited(order, body);
     await this.act(
       userId,
       order,
@@ -724,6 +764,24 @@ export class RiderOrdersService {
    * Preuve d'appel exigée selon le motif (E6) : un faux « client absent » coûte une course
    * au client ; un refus sur place n'a pas besoin d'appel.
    */
+  /**
+   * Client absent, injoignable, adresse introuvable ou autre motif : « Livraison
+   * impossible » seulement après DELIVERY_WAIT_MS sur place, comptés depuis l'arrivée
+   * signalée chez le destinataire pour cette tentative (R3).
+   */
+  private checkWaited(order: Order, body: z.output<typeof FailBody>): void {
+    if (!WAIT_REQUIRED[body.reason]) return;
+    if (!arrivedThisAttempt(order) || !order.arrivedDropoffAt) {
+      throw AppError.unprocessable('ARRIVAL_AT_DROPOFF_REQUIRED');
+    }
+    const allowedAt = order.arrivedDropoffAt.getTime() + DELIVERY_WAIT_MS;
+    if (this.occurredAt(body).getTime() < allowedAt) {
+      throw AppError.unprocessable('DELIVERY_WAIT_REQUIRED', {
+        allowedAt: new Date(allowedAt).toISOString(),
+      });
+    }
+  }
+
   private checkFailure(order: Order, body: z.output<typeof FailBody>): void {
     if (body.reason === 'OTHER' && !body.note) {
       throw AppError.badRequest('VALIDATION_FAILED', {}, [{ path: 'note', message: 'requis' }]);

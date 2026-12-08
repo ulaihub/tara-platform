@@ -9,11 +9,12 @@ import 'active_order.dart';
 /// Livraison préparée à l'écran 09, envoyée juste après l'encaissement (12).
 @immutable
 class DeliveryDraft {
-  const DeliveryDraft({required this.photoPath, this.code, this.receivedBy, this.retryActionId});
+  const DeliveryDraft({required this.photoPath, required this.code, this.retryActionId});
 
   final String photoPath;
-  final String? code;
-  final String? receivedBy;
+
+  /// Code du destinataire : la remise se fait toujours avec lui (R3).
+  final String code;
 
   /// Livraison refusée à corriger (code faux).
   final String? retryActionId;
@@ -157,12 +158,10 @@ class CourseActions {
   /// Sorte de l'action « colis non conforme » dans la file (aussi le chemin de l'API).
   static const refuseParcelKind = 'refuse-parcel';
 
-  /// Livraison (E4) : code du destinataire, ou sans code le nom de la personne qui reçoit
-  /// (le support appelle le client avant de valider) ; photo de remise dans les deux cas.
+  /// Livraison (E4) : toujours avec le code du destinataire (R3), et la photo de remise.
   Future<ActionResult> deliver(
     RiderOrder order, {
-    String? code,
-    String? receivedBy,
+    required String code,
     required String photoPath,
     required GeoPoint at,
     String? retryActionId,
@@ -170,26 +169,41 @@ class CourseActions {
     final action = await _send(
       order,
       kind: 'deliver',
-      body: {'deliveryCode': ?code, 'receivedBy': ?receivedBy, 'latitude': at.latitude, 'longitude': at.longitude},
+      body: {'deliveryCode': code, 'latitude': at.latitude, 'longitude': at.longitude},
       photoPath: photoPath,
       retryActionId: retryActionId,
-      // Passage avec ou sans code : la nouvelle action remplace l'ancienne.
-      sameMode: (previous) => previous.body.containsKey('deliveryCode') == (code != null),
     );
     if (action != null && action.failed) return _refusal(action);
-    if (action == null && code != null) {
+    if (action == null) {
       // Reçue avec le code : la course est livrée et quitte le téléphone.
       await activeOrder.update(order.withStatus('DELIVERED'));
       return const ActionResult(ActionOutcome.sent);
     }
+    await activeOrder.update(order.withChanges({RiderOrder.deliveryQueuedKey: true}));
+    return const ActionResult(ActionOutcome.queued);
+  }
+
+  /// Arrivé chez le destinataire (R3) : l'attente de 10 min avant « Livraison impossible »
+  /// compte depuis là. Une fois par tentative ; part aussi hors réseau (heure du téléphone).
+  Future<void> arrivedAtDropoff(RiderOrder order, {required GeoPoint at, DateTime? now}) async {
+    if (order.arrivedDropoffAt != null) return;
+    final when = now ?? DateTime.now();
+    await queue.enqueue(
+      orderId: order.id,
+      kind: arrivedDropoffKind,
+      body: {'latitude': at.latitude, 'longitude': at.longitude},
+      now: when,
+    );
     await activeOrder.update(
       order.withChanges({
-        if (code == null) 'awaitingSupportValidation': true,
-        if (action != null) RiderOrder.deliveryQueuedKey: true,
+        'arrivedDropoffAt': isoUtc(when),
+        'failureAllowedAt': isoUtc(when.add(RiderOrder.deliveryWait)),
       }),
     );
-    return ActionResult(action == null ? ActionOutcome.sent : ActionOutcome.queued);
   }
+
+  /// Sorte de l'arrivée chez le destinataire dans la file (aussi le chemin de l'API).
+  static const arrivedDropoffKind = 'arrived-dropoff';
 
   /// Encaissement en espèces puis livraison, dans cet ordre : le serveur refuse une livraison
   /// tant que tout n'est pas encaissé. Sans réseau, les deux partent ensemble au retour du
@@ -213,14 +227,8 @@ class CourseActions {
   }
 
   /// Livraison préparée (après un encaissement Mobile Money confirmé, ou sans argent dû).
-  Future<ActionResult> deliverDraft(RiderOrder order, DeliveryDraft draft, {required GeoPoint at}) => deliver(
-    order,
-    code: draft.code,
-    receivedBy: draft.receivedBy,
-    photoPath: draft.photoPath,
-    at: at,
-    retryActionId: draft.retryActionId,
-  );
+  Future<ActionResult> deliverDraft(RiderOrder order, DeliveryDraft draft, {required GeoPoint at}) =>
+      deliver(order, code: draft.code, photoPath: draft.photoPath, at: at, retryActionId: draft.retryActionId);
 
   /// Échec de livraison (E6) : motif, photo du lieu et journal des appels. L'expéditeur
   /// choisit ensuite nouvelle tentative ou retour ; sans réponse, retour automatique.
@@ -250,6 +258,9 @@ class CourseActions {
         'failureDecision': null,
         'failedAt': isoUtc(now),
         'failureDecisionDueAt': isoUtc(now.add(decisionTimeout)),
+        // Nouvelle tentative éventuelle : l'attente chez le client repartira de zéro.
+        'arrivedDropoffAt': null,
+        'failureAllowedAt': null,
       }),
     );
     return ActionResult(action == null ? ActionOutcome.sent : ActionOutcome.queued);
@@ -264,7 +275,14 @@ class CourseActions {
     );
     final settled = await _settle(action.id);
     if (settled != null && settled.failed) return _refusal(settled);
-    await activeOrder.update(order.withChanges({'status': 'IN_DELIVERY', 'failureDecision': null}));
+    await activeOrder.update(
+      order.withChanges({
+        'status': 'IN_DELIVERY',
+        'failureDecision': null,
+        'arrivedDropoffAt': null,
+        'failureAllowedAt': null,
+      }),
+    );
     return ActionResult(settled == null ? ActionOutcome.sent : ActionOutcome.queued);
   }
 

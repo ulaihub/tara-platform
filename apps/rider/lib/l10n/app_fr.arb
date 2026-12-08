@@ -519,20 +519,12 @@
   "farFromAddress": "Vous êtes à {distance} de l’adresse : une livraison confirmée d’ici sera signalée au support.",
   "deliveryCodeLabel": "Code du destinataire",
   "deliveryCodeHint": "reçu par SMS",
-  "noCodeLink": "Le client n’a pas de code",
-  "hasCodeLink": "Le client a un code",
-  "noCodeTitle": "Livraison sans code",
-  "noCodeBody": "La photo de remise est obligatoire. Le support appelle le client pour confirmer avant de clôturer la course.",
-  "receivedByLabel": "Nom de la personne qui reçoit",
-  "receivedByHint": "Ex. sa sœur, le gardien…",
   "photoHandover": "Photographier la remise",
   "photoHandoverHint": "Colis et lieu de remise visibles",
   "photoHandoverTaken": "Photo de remise · prise à {time}",
   "confirmDelivery": "Confirmer la livraison",
   "deliveryQueuedTitle": "Livraison enregistrée",
   "deliveryQueuedBody": "Pas de réseau : la livraison part automatiquement dès son retour.",
-  "awaitingSupportTitle": "Livraison déclarée",
-  "awaitingSupportBody": "Le support appelle le client pour confirmer la remise. Vous serez prévenu dès la validation.",
   "orderDeliveredNotice": "Course livrée. Merci !",
   "backHome": "Retour à l’accueil",
   "@toDropoffMinutes": {
@@ -2030,5 +2022,35 @@
   "landmarkNoPosition": "Position introuvable. Activez la localisation puis réessayez.",
   "landmarkSent": "Merci ! L'équipe Tara va vérifier ce repère.",
   "landmarkAlreadyKnown": "Ce repère est déjà connu ici. Merci !",
-  "landmarkOffline": "Pas de réseau. Réessayez dans un instant."
+  "landmarkOffline": "Pas de réseau. Réessayez dans un instant.",
+  "noCodeHelpTitle": "Le client n’a pas le code ?",
+  "noCodeHelpBody": "Renvoyez-le par SMS à son numéro, ou appelez-le. Le code n’est jamais affiché ici.",
+  "resendCodeAction": "Renvoyer le code par SMS ({count} restants)",
+  "@resendCodeAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resendCodeOneLeft": "Renvoyer le code par SMS (dernier envoi)",
+  "resendCodeNoneLeft": "Code déjà renvoyé 3 fois : appelez le client.",
+  "resendCodeSent": "Nouveau code envoyé par SMS au client. L’ancien ne marche plus.",
+  "resendCodeNeedsNetwork": "Renvoi du code impossible sans réseau : appelez le client.",
+  "callCustomerAction": "Appeler le client",
+  "deliveryWaitHint": "Client absent ? Attendez-le sur place : « Livraison impossible » apparaîtra à {time}.",
+  "@deliveryWaitHint": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryWaitNotArrived": "Client absent ? Signalez « Je suis arrivé » une fois devant chez lui, puis attendez 10 minutes.",
+  "customerRefusesLink": "Le client refuse le colis ou de payer",
+  "paymentInsufficientFunds": "Solde Mobile Money insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara).",
+  "momoInsufficientFunds": "Solde Mobile Money du client insuffisant. Il recharge son compte Orange Money ou MTN MoMo, puis renvoyez la demande, ou encaissez en espèces.",
+  "customerRefusalTitle": "Refus du client",
+  "paymentOperatorRefused": "Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect ou demande refusée. Vérifiez votre solde Orange Money ou MTN MoMo et votre code, puis réessayez (ou rechargez au bureau Tara).",
+  "momoOperatorRefused": "Paiement refusé par l’opérateur du client : solde insuffisant, code secret incorrect ou demande refusée. Il vérifie son solde et son code, puis renvoyez la demande, ou encaissez en espèces."
 }
