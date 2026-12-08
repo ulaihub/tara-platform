@@ -443,6 +443,28 @@ le cas de **plusieurs** boutons et écrans.
    et leurs hauteurs ; fixer **une** hauteur pour le bouton principal et une pour le secondaire,
    d'après les maquettes (`python3 tools/design/body.py <Maquette>`), puis les appliquer
    partout. Montrer au porteur une planche avant/après pour qu'il choisisse.
+   **Relevé fait dans le code le 08/12 (tous les écrans des deux apps et de `tara_ui`) :**
+   - Bouton principal (`PrimaryButton`, dégradé, défaut 50 px) : 43 appels à 50 px ;
+     48 px (`course/pickup_screen.dart:531`, `course/course_banner.dart:44`) ; 54 px
+     (`course/collection_screen.dart:466`, `support_flow.dart:212`) ; 56 px
+     (`home/rate_sender_screen.dart:191,193`, `home/course_done_screen.dart:305`,
+     `course/delivery_screen.dart:602`, `money.dart:312`) ; 58 px (`activity/withdraw_screen.dart:399,400`,
+     expéditeur `bulk/paste_screen.dart:138`, `bulk/bulk_screen.dart:332`,
+     `bulk/contacts_screen.dart:238`, et `MoneyActionButton` de `money.dart`, utilisé par
+     Recharger/Déposer). Soit **5 hauteurs différentes** (48, 50, 54, 56, 58).
+   - Bouton secondaire (`GlassButton`, verre, défaut 44 px) : 33 appels à 44 px, 10 à 44
+     explicite, et 36 (`order_chat.dart:230`), 38 (`order/address_editor.dart:346`), 54
+     (`home/ask_address_screen.dart:206`).
+   - Boutons faits à la main (hors composants) : `PhonePrefixButton` (R8), `intro.dart`
+     `_IntroButton` et `_BackButton` (R7), `WhatsAppButton` 54 px, `CallButton` 48 px.
+   - « Continuer » de Nouvelle livraison (`order/new_order_flow.dart:625`) est à 50 px : s'il
+     paraît gros, c'est sans doute **le cadre clair autour** (bord de verre du pied de page) qui
+     l'épaissit ; le comparer à la maquette.
+   **Proposition (à valider par le porteur sur une planche) :** principal **52 px** partout
+   (`PrimaryButton` et `MoneyActionButton`, retirer les `height:` locaux), secondaire **44 px**,
+   petit bouton dans une carte **36 px** ; même arrondi (pilule) ; pas de cadre autour du bouton
+   du pied de page si la maquette n'en a pas. Vérifier la valeur de la maquette
+   (`python3 tools/design/body.py <Maquette>`) avant de fixer 52.
 2. **Écrans de l'app expéditeur pas retouchés** : même méthode que R4 (planche de tous les
    écrans, le porteur coche ceux à refaire). Pour « Où récupérer le colis ? » : comparer avec la
    maquette de Nouvelle livraison (PR 80) ; meubler l'écran (ex. adresses récentes, carte en
