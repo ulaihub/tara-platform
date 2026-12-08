@@ -528,6 +528,66 @@ avant de passer en ligne (écran court, une seule fois). Plaque déjà demandée
 **Vérifier :** tests du serveur (marque libre acceptée seulement avec « Autre »), tests et
 captures de Ma moto et de l'inscription, suivi côté expéditeur.
 
+### R12 · Livreurs en voiture, fourgon, camionnette, cargo
+
+**Demande du porteur (08/12)** : un livreur doit pouvoir travailler avec une **voiture**, un
+**fourgon**, une **camionnette** ou un **cargo**, en plus de la moto et du tricycle.
+
+**Aujourd'hui :** `VehicleType` = `MOTORBIKE`, `TRICYCLE`, `CAR` (`apps/api/prisma/schema.prisma`
+vers la ligne 118 ; `riders.schemas.ts` ligne 23 et listes recopiées dans `users.schemas.ts`,
+`orders.schemas.ts`, `dispatch.schemas.ts`, `dispatch/rider-scoring.ts`). Le prix ne connaît que
+moto et tricycle : `pricing/pricing.engine.ts` vers la ligne 186 (`vehicleForParcel` : « Gros
+objet » → tricycle, sinon moto) ; décision « Gros objets : attribution par véhicule, grille
+tricycle + manutention » (`DECISIONS.md`). L'écran « Ma moto » et les couleurs et marques
+(R11) sont pensés pour la moto.
+
+**À faire (après les réponses du porteur) :**
+
+1. Ajouter les types (ex. `VAN` fourgon, `PICKUP` camionnette, `CARGO`) : enum Prisma +
+   migration, une seule liste côté serveur réutilisée partout, `docs/API.md`, openapi.
+2. Inscription et « Ma moto » → **« Mon véhicule »** : choix du type, puis marque (liste par
+   type + « Autre » avec saisie, R11), couleur, plaque ; pièces demandées selon le type
+   (permis B pour voiture et plus, carte grise, assurance…) : `riders.schemas.ts` vers la
+   ligne 70 (pièces par type).
+3. **Attribution** (`dispatch/`) : quelles tailles de colis chaque véhicule peut prendre, et
+   ordre de préférence (ex. petit colis → moto d'abord).
+4. **Prix** (`pricing/`) : grille par type de véhicule. **Règle d'argent : rien sans l'accord
+   du porteur** ; `docs/juridique/` (conditions) si les prix changent.
+5. Affichage : suivi expéditeur et page web (« camionnette blanche Toyota · LT 456 CC »),
+   back-office (carte, livreurs, commandes), icônes par type.
+
+**Réponses du porteur (08/12) :** « cargo » = **petit camion** (le tricycle existe déjà) ;
+**une nouvelle taille de colis** est nécessaire ; **une grille de prix par véhicule** ; pour les
+montants et les pièces, il a demandé l'avis de Claude (propositions ci-dessous, **à valider par
+lui avant de coder**).
+
+**Propositions (à valider) :**
+
+- Types : `CAR` voiture ; `VAN` utilitaire (fourgon et camionnette, même usage, jusqu'à
+  3,5 t) ; `TRUCK` petit camion (plus de 3,5 t). Garder `MOTORBIKE` et `TRICYCLE`.
+- Nouvelle taille `FREIGHT` « Fret / déménagement » (plus de 300 kg ou plus de 2 m³ : meubles
+  de toute une pièce, stock de boutique). Qui prend quoi : S à XL → moto (puis voiture si
+  aucune moto) ; « Gros objet » → tricycle ou utilitaire ; « Fret » → petit camion seulement.
+  La voiture sert aussi aux colis fragiles ou nombreux.
+- Prix de départ (à confirmer auprès de transporteurs de Douala ; grilles réglables dans le
+  back-office, onglet Tarifs, comme la grille tricycle déjà prête et inactive) :
+  - voiture : 2 000 F jusqu'à 5 km, 3 000 F jusqu'à 10 km, puis +200 F/km ;
+  - utilitaire : 5 000 F / 7 500 F / 10 000 F (5 / 10 / 15 km), puis +400 F/km, manutention
+    2 500 F ;
+  - petit camion : 15 000 F / 20 000 F / 25 000 F, puis +800 F/km, manutention 5 000 F
+    (par aide) ;
+  - partage : 70 % livreur pour la voiture (comme la moto) ; **75 %** pour l'utilitaire et le
+    camion (carburant et entretien plus chers ; la part de Tara reste plus forte en francs).
+- Pièces : pour tous, comme aujourd'hui (CNI recto-verso, photo du visage, casier judiciaire,
+  garant) ; véhicule : carte grise (ou contrat de location) et assurance pour tous ; **permis A**
+  moto et tricycle, **permis B** voiture et utilitaire, **permis C** petit camion ; **visite
+  technique** à jour pour voiture, utilitaire, camion ; pour le camion, **autorisation de
+  transport** si la loi l'exige (à vérifier par l'avocat) ; assurance des marchandises
+  transportées conseillée pour utilitaire et camion.
+
+**Vérifier :** tests du serveur (`test:db` : attribution et prix par véhicule), tests et captures
+de l'inscription et de « Mon véhicule », back-office.
+
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara
