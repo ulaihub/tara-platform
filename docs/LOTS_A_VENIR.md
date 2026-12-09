@@ -170,32 +170,9 @@ Utile pour les lots suivants (appris à la PR 103) :
 
 ## 1. Lots qui ne dépendent pas du porteur (ordre fixé le 09/12)
 
-Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). Le porteur traite les
+Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L1 fait (PR 124). Le porteur traite les
 lots ci-dessous **dans cet ordre, une conversation par lot**. Chacun suit le déroulé commun
 (explication et plan, accord, tests d'abord, tous les tests, mémoire, « ouvre et fusionne »).
-
-### L1 · Réparer le test « le compte de l'API ne peut pas modifier un point de trajet »
-
-**Constat** : `apps/api/test/tracking.db-spec.ts` (vers la ligne 394) échoue sur `main` depuis
-au moins la PR 118 : l'`UPDATE` sur `course_track_points` réussit au lieu d'être refusé
-(« permission denied » attendu). Ce test protège le trajet enregistré des courses (litiges,
-fraude) : personne, pas même l'API, ne doit pouvoir le réécrire.
-
-**À faire :**
-
-1. Comprendre pourquoi : chercher dans `apps/api/prisma/migrations` le `REVOKE UPDATE` (ou
-   le déclencheur) sur `course_track_points`, et avec quel rôle tournent les tests (le compte
-   de `DATABASE_URL` de `.env.example` est peut-être propriétaire de la table ou superutilisateur
-   dans le Docker local : un propriétaire passe outre un simple `REVOKE`).
-2. Dire au porteur si c'est **le test** (mauvais rôle) ou **la protection** (absente en
-   production aussi) ; vérifier le rôle utilisé en production (`infra/production`,
-   `docs/DEPLOIEMENT.md`) sans lire de secret.
-3. Corriger au bon endroit : de préférence un **déclencheur** qui refuse `UPDATE` et `DELETE`
-   sur la table (vaut même pour le propriétaire), nouvelle migration ; garder le test.
-4. `docs/SECURITE.md` (nouvelle protection), `docs/ARCHITECTURE.md` si décision technique.
-
-**Vérifier** : `pnpm --filter @tara/api test:db` entièrement au vert (hors L2), migration
-appliquée sur une base vide (`pnpm db:deploy`).
 
 ### L2 · Rendre fiables deux tests qui échouent parfois
 

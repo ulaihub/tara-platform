@@ -391,10 +391,21 @@ describe('Trajet des courses (sécurité, litiges, fraude)', () => {
     expect(await course(Array.from({ length: 10 }, () => akwa))).toContain('APPROACH_BONUS');
   });
 
+  // « permission denied » : droit retiré à tara_app (production) ; « interdit » : déclencheur
+  // qui vaut pour tous les comptes, propriétaire de la table compris (tests, migrations).
   it('le compte de l’API ne peut pas modifier un point de trajet', async () => {
+    expect(await ctx.prisma.courseTrackPoint.count()).toBeGreaterThan(0);
     await expect(
       ctx.prisma
         .$executeRaw`UPDATE course_track_points SET latitude = 0 WHERE id = (SELECT min(id) FROM course_track_points)`,
-    ).rejects.toThrow(/permission denied/i);
+    ).rejects.toThrow(/permission denied|interdit/i);
+  });
+
+  it('personne ne peut vider d’un coup la table des points de trajet', async () => {
+    const before = await ctx.prisma.courseTrackPoint.count();
+    await expect(ctx.prisma.$executeRaw`TRUNCATE course_track_points`).rejects.toThrow(
+      /permission denied|interdit/i,
+    );
+    expect(await ctx.prisma.courseTrackPoint.count()).toBe(before);
   });
 });

@@ -101,7 +101,10 @@ tara-platform/
    `(provider, event_id)` sur les webhooks. Rejouer un appel ne crée jamais de doublon.
 9. **Historique et audit en ajout seul.** `order_events` et `audit_logs` ne peuvent être ni
    modifiés ni supprimés. Le journal d'audit n'a pas de clé étrangère vers `users`, pour survivre à
-   l'anonymisation d'un compte (`users.deleted_at`, loi n° 2024/017).
+   l'anonymisation d'un compte (`users.deleted_at`, loi n° 2024/017). Les points de trajet
+   (`course_track_points`) ne peuvent être ni modifiés ni vidés d'un coup, par aucun compte
+   (déclencheur, PR 124) ; seule la purge de fin de conservation les efface, ligne par ligne.
+   Un simple retrait de droit ne suffit pas : le propriétaire d'une table y échappe.
 10. **Prestataires derrière des interfaces** (`PaymentProvider`, `SmsProvider`, `WhatsAppProvider`,
     `PushProvider`, `StorageProvider`), chacune avec une implémentation factice pour le
     développement et les tests. Elles arrivent avec les phases qui en ont besoin.
