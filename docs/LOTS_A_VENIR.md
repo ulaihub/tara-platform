@@ -170,23 +170,9 @@ Utile pour les lots suivants (appris à la PR 103) :
 
 ## 1. Lots qui ne dépendent pas du porteur (ordre fixé le 09/12)
 
-Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L1 fait (PR 124), L2 fait (PR 125), L3 fait (PR 127, `docs/RECETTE.md`), L4 fait (PR 126). Le porteur traite les
+Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L1 fait (PR 124), L2 fait (PR 125), L3 fait (PR 127, `docs/RECETTE.md`), L4 fait (PR 126), L5 fait (PR 128, `tara aab`, `docs/PLAY_STORE.md`). Le porteur traite les
 lots ci-dessous **dans cet ordre, une conversation par lot**. Chacun suit le déroulé commun
 (explication et plan, accord, tests d'abord, tous les tests, mémoire, « ouvre et fusionne »).
-
-### L5 · Préparer Google Play en test fermé
-
-**But** (phase 7) : test fermé sur Google Play (30 marchands, 40 livreurs). Préparer tout ce
-qui ne dépend pas du porteur :
-
-1. Signature « release » des deux apps pour le Play Store (clé d'envoi gardée **hors du
-   dépôt**, sur le serveur, comme la clé de test actuelle ; `infra/production/apk/`), format
-   `.aab` ; numéro de version qui monte à chaque envoi. `docs/DEPLOIEMENT.md` et
-   `docs/SECURITE.md` (nouveau secret, emplacement seulement).
-2. Textes de la fiche (titre, description courte et longue, en français) dans un nouveau
-   `docs/PLAY_STORE.md`, à faire relire au porteur ; captures prises dans les captures de test.
-3. Rappeler au porteur ce qui dépend de lui : compte Google Play, envoi, liste des testeurs ;
-   désinstaller les APK de test avant (signature différente, `docs/DEPLOIEMENT.md`).
 
 ### L6 · Sauvegardes gardées 30 jours et restauration testée
 
@@ -244,6 +230,14 @@ manquent (tests seulement, aucune règle changée), puis imposer le seuil en CI 
 sessions dans le stockage chiffré du téléphone (les deux apps), contrôle Google Play Integrity
 côté serveur, refus des téléphones modifiés (« rootés ») pour l'app livreur avec un message
 clair. Dépend du compte Google Play (L5). Tests des deux apps et de l'API.
+
+### L12 · Page web de la politique de confidentialité (pour Google Play)
+
+**But** : Google Play exige une adresse web publique pour la politique de confidentialité
+(`docs/PLAY_STORE.md`, point 6). Afficher `docs/juridique/politique-confidentialite.md` sur la
+page de suivi (`apps/tracking`, par ex. `/confidentialite`, français et anglais si l'avocat
+fournit la traduction), sans donnée personnelle, avec test. À faire relire par l'avocat avant
+l'envoi au Play Store.
 
 ### L11 · Position du livreur toutes les 60 s à l'arrêt
 
