@@ -190,3 +190,7 @@ Les listes d'écarts ci-dessous datent du premier passage (25 nov.).
 
 - **Finance › Recettes Tara** (H11a, PR 131) : pas de maquette ; écran construit sur le modèle
   de « Reversements » (mêmes cartes, tableau, pastilles). À dessiner si le porteur le souhaite.
+- **Boutiques › Agences** et bloc « Agence » des fiches livreur et boutique (H11-1, PR 132) :
+  pas de maquette ; construits sur « Codes promo » (formulaire, tableau, interrupteur).
+- **App livreur, `03_profil`** (H11-1, PR 132) : bloc « Agence partenaire » ajouté (absent de
+  la maquette Livreur-Inscription), mêmes cartes et boutons ; capture `agence_*`.

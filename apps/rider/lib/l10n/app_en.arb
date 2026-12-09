@@ -894,5 +894,17 @@
   "vehicleCarDocs": "By car or van: send your B licence and roadworthiness test. You get rides again once they are approved.",
   "vehicleVanInsurance": "Advised: goods-in-transit insurance.",
   "documentAdvised": "Advised",
-  "countryLabel": "Country"
+  "countryLabel": "Country",
+  "agencyTitle": "Partner agency",
+  "agencyHelp": "Do you work for a Tara partner agency? Type the code it gave you. Otherwise, leave this empty.",
+  "agencyCodeLabel": "Agency code (optional)",
+  "agencyCheck": "Check the code",
+  "agencyFound": "Agency found: {name}",
+  "agencyConfirmQuestion": "Is this your agency?",
+  "agencyConfirmYes": "Yes, it’s mine",
+  "agencyConfirmNo": "No, correct it",
+  "agencyConfirmed": "Your agency: {name}",
+  "agencyConfirmedNote": "Tara will check your agency at the interview.",
+  "agencyChange": "Change",
+  "agencyNotConfirmed": "Check and confirm your agency code, or clear it."
 }

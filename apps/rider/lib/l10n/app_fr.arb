@@ -2065,5 +2065,31 @@
   "vehicleCarDocs": "En voiture ou en utilitaire : permis B et visite technique à envoyer. Vous reprenez les courses dès qu'ils sont validés.",
   "vehicleVanInsurance": "Conseillé : une assurance des marchandises transportées.",
   "documentAdvised": "Conseillé",
-  "countryLabel": "Pays"
+  "countryLabel": "Pays",
+  "agencyTitle": "Agence partenaire",
+  "agencyHelp": "Vous travaillez pour une agence partenaire de Tara ? Tapez le code qu’elle vous a donné. Sinon, laissez vide.",
+  "agencyCodeLabel": "Code de l’agence (facultatif)",
+  "agencyCheck": "Vérifier le code",
+  "agencyFound": "Agence trouvée : {name}",
+  "@agencyFound": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agencyConfirmQuestion": "C’est bien votre agence ?",
+  "agencyConfirmYes": "Oui, c’est la mienne",
+  "agencyConfirmNo": "Non, corriger",
+  "agencyConfirmed": "Votre agence : {name}",
+  "@agencyConfirmed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "agencyConfirmedNote": "Tara vérifiera votre agence à l’entretien.",
+  "agencyChange": "Changer",
+  "agencyNotConfirmed": "Vérifiez et confirmez le code de votre agence, ou effacez-le."
 }

@@ -95,6 +95,16 @@ Les informations sur la société, à renseigner, sont marquées **[À COMPLÉTE
 | Base légale | obligation de sécurité ; intérêt légitime                                                                                              |
 | Durée       | journal d'audit non modifiable, conservé 5 ans (prescription commerciale) ; purge à programmer avant la fin 2031                       |
 
+### 9. Agences partenaires (H11-1)
+
+| Rubrique      | Contenu                                                                                                                                  |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Données       | nom et téléphone du responsable de l'agence ; RCCM, NIU et adresse de l'agence (facultatifs) ; agence de chaque livreur et boutique     |
+| Finalité      | gérer le partenariat : alertes de solde par SMS, accès à l'espace agence, contrat et factures ; rattacher les livreurs et les boutiques |
+| Base légale   | exécution du contrat « agence partenaire » (à faire relire par l'avocat)                                                                 |
+| Destinataires | équipe Tara (administrateurs, opérations, finance) ; jamais montrées aux expéditeurs ni aux destinataires                               |
+| Durée         | durée du partenariat, puis 5 ans (prescription commerciale)                                                                             |
+
 ## Transferts hors du Cameroun
 
 | Prestataire                        | Pays                                           | Données                                                | Pourquoi                                                                        |

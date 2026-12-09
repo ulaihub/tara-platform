@@ -5119,6 +5119,78 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Pays'**
   String get countryLabel;
+
+  /// No description provided for @agencyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agence partenaire'**
+  String get agencyTitle;
+
+  /// No description provided for @agencyHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous travaillez pour une agence partenaire de Tara ? Tapez le code qu’elle vous a donné. Sinon, laissez vide.'**
+  String get agencyHelp;
+
+  /// No description provided for @agencyCodeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code de l’agence (facultatif)'**
+  String get agencyCodeLabel;
+
+  /// No description provided for @agencyCheck.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier le code'**
+  String get agencyCheck;
+
+  /// No description provided for @agencyFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agence trouvée : {name}'**
+  String agencyFound(String name);
+
+  /// No description provided for @agencyConfirmQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'C’est bien votre agence ?'**
+  String get agencyConfirmQuestion;
+
+  /// No description provided for @agencyConfirmYes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui, c’est la mienne'**
+  String get agencyConfirmYes;
+
+  /// No description provided for @agencyConfirmNo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non, corriger'**
+  String get agencyConfirmNo;
+
+  /// No description provided for @agencyConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre agence : {name}'**
+  String agencyConfirmed(String name);
+
+  /// No description provided for @agencyConfirmedNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tara vérifiera votre agence à l’entretien.'**
+  String get agencyConfirmedNote;
+
+  /// No description provided for @agencyChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer'**
+  String get agencyChange;
+
+  /// No description provided for @agencyNotConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez et confirmez le code de votre agence, ou effacez-le.'**
+  String get agencyNotConfirmed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

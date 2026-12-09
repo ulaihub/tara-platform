@@ -332,6 +332,31 @@ Routes `ADMIN` (double authentification) :
 - `DELETE /admin/team/{userId}` : retire l'accès (rôles d'équipe, sessions, double authentification). Il reste toujours un administrateur (`422 TEAM_LAST_ADMIN`) et personne ne retire ses propres droits d'administrateur (`422 TEAM_SELF_DEMOTION`).
 - `GET /admin/audit-log?entityType&entityId&actorId&cursor&limit` : journal des actions sensibles, les plus récentes d'abord, avec l'auteur, l'avant et l'après ; `entityTypes` liste les types d'objets présents pour le filtre. Le journal ne peut être ni modifié ni effacé (règle de la base de données).
 
+## Agences partenaires (H11-1)
+
+Seule la marque Tara est visible : rien de ces routes n'est renvoyé aux expéditeurs, aux
+destinataires ni à la page de suivi.
+
+- `GET /riders/agency?code=` (compte connecté) : agence d'un code tapé à l'inscription,
+  `{ code, name }` ; saisie souple (minuscules, espaces, sans tiret). Code inconnu ou agence
+  suspendue : même réponse `404 AGENCY_CODE_UNKNOWN`. Après 5 erreurs en une heure (ici ou à
+  l'inscription), `429 AGENCY_CODE_LOCKED` pendant une heure, même pour un bon code.
+- `POST /riders/apply` accepte `agencyCode` (facultatif, mêmes vérifications, compte comme
+  essai) ; `RiderProfile.agency` donne `{ name }` ou `null`.
+- `GET /admin/agencies` (ADMIN, DISPATCHER, FINANCE) : agences avec code, part de Tara
+  (`taraShareBps`, 2000 = 20 %), état, nombre de livreurs et de boutiques.
+- `POST /admin/agencies` `{ name, managerName, managerPhone, rccm?, niu?, address?, taraShareBps? }`
+  (ADMIN) : responsable obligatoire (mobile camerounais, renvoyé en `+237…`), RCCM, NIU et
+  adresse facultatifs (texte vide : non renseigné) ; code tiré au hasard
+  (« ABC-2345 », sans O, 0, I ni 1) ; 20 % par défaut.
+- `PATCH /admin/agencies/{id}` `{ name?, taraShareBps?, status?, managerName?, managerPhone?,
+  rccm?, niu?, address? }` (ADMIN) : journalisé (avant et après).
+- `PUT /admin/riders/{riderId}/agency` `{ agencyId | null }` (ADMIN, DISPATCHER) : correction
+  par l'équipe ; `409 AGENCY_SUSPENDED` vers une agence suspendue. Journalisé
+  (`rider.agency_changed`). `AdminRider.agency` : `{ id, name, code }` ou `null`.
+- `PUT /admin/merchants/{merchantId}/agency` `{ agencyId | null }` (ADMIN) : journalisé
+  (`merchant.agency_changed`). `AdminMerchant(Row).agency` comme ci-dessus.
+
 ## Gros objets (frigo, cuisinière, matelas…)
 
 - Taille `BULKY` (« Gros objet ») : la course se fait en tricycle ou en voiture, jamais à moto. Le prix vient de la grille **tricycle** de la ville (`vehicleType: TRICYCLE` dans `POST /admin/pricing-grids`), distincte de la grille moto ; le devis renvoie `vehicleType`.

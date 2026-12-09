@@ -2958,4 +2958,45 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get countryLabel => 'Pays';
+
+  @override
+  String get agencyTitle => 'Agence partenaire';
+
+  @override
+  String get agencyHelp =>
+      'Vous travaillez pour une agence partenaire de Tara ? Tapez le code qu’elle vous a donné. Sinon, laissez vide.';
+
+  @override
+  String get agencyCodeLabel => 'Code de l’agence (facultatif)';
+
+  @override
+  String get agencyCheck => 'Vérifier le code';
+
+  @override
+  String agencyFound(String name) {
+    return 'Agence trouvée : $name';
+  }
+
+  @override
+  String get agencyConfirmQuestion => 'C’est bien votre agence ?';
+
+  @override
+  String get agencyConfirmYes => 'Oui, c’est la mienne';
+
+  @override
+  String get agencyConfirmNo => 'Non, corriger';
+
+  @override
+  String agencyConfirmed(String name) {
+    return 'Votre agence : $name';
+  }
+
+  @override
+  String get agencyConfirmedNote => 'Tara vérifiera votre agence à l’entretien.';
+
+  @override
+  String get agencyChange => 'Changer';
+
+  @override
+  String get agencyNotConfirmed => 'Vérifiez et confirmez le code de votre agence, ou effacez-le.';
 }

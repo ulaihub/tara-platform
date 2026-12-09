@@ -52,12 +52,31 @@ import {
 } from './riders.schemas.js';
 import { RiderReliabilityService } from './rider-reliability.service.js';
 import { RidersService } from './riders.service.js';
+import { AgencyLookupDto, AgencyLookupQuery, SetAgencyBody } from '../agencies/agencies.schemas.js';
+import { AgenciesService } from '../agencies/agencies.service.js';
 
 @ApiTags('Livreurs')
 @ApiBearerAuth()
 @Controller('riders')
 export class RidersController {
-  constructor(private readonly riders: RidersService) {}
+  constructor(
+    private readonly riders: RidersService,
+    private readonly agencies: AgenciesService,
+  ) {}
+
+  /**
+   * Agence d'un code tapé à l'inscription (H11-1) : le livreur voit son nom et confirme.
+   * Code inconnu ou agence suspendue : même refus ; 5 erreurs, blocage d'une heure.
+   */
+  @Get('agency')
+  @ApiZodQuery(AgencyLookupQuery)
+  @ApiZodResponse(AgencyLookupDto)
+  agency(
+    @CurrentUser() user: AuthUser,
+    @ValidQuery(AgencyLookupQuery) query: z.output<typeof AgencyLookupQuery>,
+  ): Promise<z.output<typeof AgencyLookupDto>> {
+    return this.agencies.lookup(user.id, query.code);
+  }
 
   /** Candidature livreur (A3). */
   @Post('apply')
@@ -197,6 +216,19 @@ export class AdminRidersController {
   @ApiZodResponse(AdminRiderDto)
   get(@Param('riderId', ParseUUIDPipe) riderId: string): Promise<z.output<typeof AdminRiderDto>> {
     return this.riders.get(riderId);
+  }
+
+  /** Agence du livreur, corrigée par l'équipe (H11-1) ; null : livreur de Tara. */
+  @Put('riders/:riderId/agency')
+  @ApiZodBody(SetAgencyBody)
+  @ApiZodResponse(AdminRiderDto)
+  setAgency(
+    @CurrentUser() user: AuthUser,
+    @Param('riderId', ParseUUIDPipe) riderId: string,
+    @ValidBody(SetAgencyBody) body: z.output<typeof SetAgencyBody>,
+    @Req() request: Request,
+  ): Promise<z.output<typeof AdminRiderDto>> {
+    return this.riders.setAgency(user, riderId, body.agencyId, request);
   }
 
   @Post('riders/:riderId/decision')

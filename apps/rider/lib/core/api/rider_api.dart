@@ -44,6 +44,7 @@ class RiderApi {
     String? vehicleColor,
     ({String name, String phone})? guarantor,
     ({String name, String phone})? emergencyContact,
+    String? agencyCode,
   }) async => RiderProfile.fromJson(
     await _api.post(
       '/riders/apply',
@@ -56,9 +57,17 @@ class RiderApi {
         if (guarantor != null) ...{'guarantorName': guarantor.name, 'guarantorPhone': guarantor.phone},
         if (emergencyContact != null)
           'emergencyContact': {'name': emergencyContact.name, 'phone': emergencyContact.phone},
+        'agencyCode': ?agencyCode,
       },
     ) as Json,
   );
+
+  /// Agence d'un code tapé à l'inscription (H11-1) : son nom, que le livreur confirme.
+  /// Code inconnu : AGENCY_CODE_UNKNOWN ; 5 erreurs : AGENCY_CODE_LOCKED pendant une heure.
+  Future<({String code, String name})> agencyByCode(String code) async {
+    final json = await _api.get('/riders/agency', query: {'code': code}) as Json;
+    return (code: json['code']! as String, name: json['name']! as String);
+  }
 
   /// Pièce justificative (photo compressée ou PDF, 5 Mo au plus côté serveur).
   Future<void> uploadDocument({

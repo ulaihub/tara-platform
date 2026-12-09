@@ -340,6 +340,70 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/admin/agencies': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminAgencies_list'];
+    put?: never;
+    post: operations['AdminAgencies_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/agencies/{agencyId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['AdminAgencies_update'];
+    trace?: never;
+  };
+  '/v1/admin/merchants/{merchantId}/agency': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminAgencies_setMerchantAgency'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/riders/agency': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Riders_agency'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/riders/apply': {
     parameters: {
       query?: never;
@@ -477,6 +541,22 @@ export interface paths {
     };
     get: operations['AdminRiders_get'];
     put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/riders/{riderId}/agency': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminRiders_setAgency'];
     post?: never;
     delete?: never;
     options?: never;
@@ -3244,6 +3324,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       shopName: string;
+      agency: components['schemas']['AgencyRef'] | null;
       ownerName: string | null;
       phone: string;
       category: string | null;
@@ -3301,6 +3382,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       shopName: string;
+      agency: components['schemas']['AgencyRef'] | null;
       ownerName: string | null;
       phone: string;
       category: string | null;
@@ -3563,6 +3645,7 @@ export interface components {
       suspendedReason: string | null;
       documents: components['schemas']['KycDocument'][];
       missingDocuments: components['schemas']['KycDocumentType'][];
+      agency: components['schemas']['AgencyRef'] | null;
       user: {
         /** Format: uuid */
         id: string;
@@ -3724,6 +3807,38 @@ export interface components {
         };
       }[];
     };
+    Agency: {
+      /** Format: uuid */
+      id: string;
+      name: string;
+      code: string;
+      taraShareBps: number;
+      status: components['schemas']['AgencyStatus'];
+      managerName: string;
+      managerPhone: string;
+      rccm: string | null;
+      niu: string | null;
+      address: string | null;
+      riders: number;
+      merchants: number;
+      /** Format: date-time */
+      createdAt: string;
+    };
+    AgencyList: {
+      items: components['schemas']['Agency'][];
+    };
+    AgencyLookup: {
+      code: string;
+      name: string;
+    };
+    AgencyRef: {
+      /** Format: uuid */
+      id: string;
+      name: string;
+      code: string;
+    };
+    /** @enum {string} */
+    AgencyStatus: 'ACTIVE' | 'SUSPENDED';
     AppConfig: {
       country: {
         code: string;
@@ -4059,6 +4174,10 @@ export interface components {
           | 'ACCOUNT_SUSPENDED'
           | 'REFRESH_TOKEN_INVALID'
           | 'RIDER_ALREADY_APPLIED'
+          | 'AGENCY_NOT_FOUND'
+          | 'AGENCY_SUSPENDED'
+          | 'AGENCY_CODE_UNKNOWN'
+          | 'AGENCY_CODE_LOCKED'
           | 'TICKET_NOT_FOUND'
           | 'TICKET_LIMIT_REACHED'
           | 'TICKET_CLOSED'
@@ -5415,6 +5534,9 @@ export interface components {
       suspendedReason: string | null;
       documents: components['schemas']['KycDocument'][];
       missingDocuments: components['schemas']['KycDocumentType'][];
+      agency: {
+        name: string;
+      } | null;
     };
     RiderReliability: {
       last30Days: {
@@ -6338,6 +6460,150 @@ export interface operations {
       };
     };
   };
+  AdminAgencies_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyList'];
+        };
+      };
+    };
+  };
+  AdminAgencies_create: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          name: string;
+          /** @default 2000 */
+          taraShareBps?: number;
+          managerName: string;
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          managerPhone: string;
+          rccm?: string;
+          niu?: string;
+          address?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Agency'];
+        };
+      };
+    };
+  };
+  AdminAgencies_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        agencyId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          name?: string;
+          taraShareBps?: number;
+          status?: components['schemas']['AgencyStatus'];
+          managerName?: string;
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          managerPhone?: string;
+          rccm?: string;
+          niu?: string;
+          address?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Agency'];
+        };
+      };
+    };
+  };
+  AdminAgencies_setMerchantAgency: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        merchantId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** Format: uuid */
+          agencyId: string | null;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  Riders_agency: {
+    parameters: {
+      query: {
+        code: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyLookup'];
+        };
+      };
+    };
+  };
   Riders_apply: {
     parameters: {
       query?: never;
@@ -6368,6 +6634,7 @@ export interface operations {
              */
             phone: string;
           };
+          agencyCode?: string;
         };
       };
     };
@@ -6594,6 +6861,35 @@ export interface operations {
       cookie?: never;
     };
     requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminRider'];
+        };
+      };
+    };
+  };
+  AdminRiders_setAgency: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        riderId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** Format: uuid */
+          agencyId: string | null;
+        };
+      };
+    };
     responses: {
       /** @description Succès */
       200: {

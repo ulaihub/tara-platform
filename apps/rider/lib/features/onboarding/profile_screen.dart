@@ -15,6 +15,7 @@ import '../../app/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../account/vehicle_fields.dart';
 import '../common/error_text.dart';
+import 'agency_code_field.dart';
 import 'onboarding_header.dart';
 
 /// 03 · Inscription — profil. Pas de vélo au lancement ; garant facultatif (solde prépayé,
@@ -42,6 +43,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   String _vehicle = 'MOTORBIKE';
   String? _color;
   String? _brand;
+
+  /// Code d'agence tapé (H11-1), et agence confirmée par le livreur.
+  bool _agencyTyped = false;
+  ConfirmedAgency? _agency;
   bool _saving = false;
   bool _tried = false;
   String? _error;
@@ -85,7 +90,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool get _guarantorStarted => _guarantorName.text.trim().isNotEmpty || _guarantorPhone.text.trim().isNotEmpty;
   bool get _guarantorValid => !_guarantorStarted || (_name(_guarantorName) && _phone(_guarantorPhone));
   VehicleLook get _look => VehicleLook(color: _color, brand: _brand, other: _brandOther.text);
-  bool get _valid => _name(_first) && _name(_last) && _look.complete && _guarantorValid && _contactValid;
+  bool get _agencyValid => !_agencyTyped || _agency != null;
+  bool get _valid =>
+      _name(_first) && _name(_last) && _look.complete && _guarantorValid && _contactValid && _agencyValid;
 
   Future<void> _submit() async {
     setState(() => _tried = true);
@@ -106,6 +113,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         emergencyContact: _contactStarted
             ? (name: _contactName.text.trim(), phone: '+237${digitsOf(_contactPhone.text)}')
             : null,
+        agencyCode: _agency?.code,
       );
       if (mounted) widget.onDone();
     } catch (error) {
@@ -220,6 +228,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 _Field(label: l.plateNumber, hint: l.plateHint, controller: _plate, caps: true),
               ],
             ),
+          ),
+          const SizedBox(height: 14),
+          AgencyCodeCard(
+            showErrors: _tried,
+            onChanged: ({required typed, confirmed}) => setState(() {
+              _agencyTyped = typed;
+              _agency = confirmed;
+              _error = null;
+            }),
           ),
           const SizedBox(height: 14),
           GlassCard(

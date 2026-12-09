@@ -364,6 +364,34 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   double). Coûts déduits : frais Mobile Money, promotions, avoirs, primes des livreurs, retours
   non payés. Le contrôle « Sebpay couvre tout » se fait avec le grand livre (Sebpay ne donne
   pas son solde).
+- **Inscription du livreur d'agence** (accord du 09/12, lot H11-1) : le livreur tape le
+  **code de son agence** (« ABC-2345 », sans O, 0, I ni 1, donné par l'agence) ; l'app montre
+  le nom de l'agence et demande **« C'est bien votre agence ? »**. Code inconnu : message
+  clair ; **5 erreurs : blocage d'une heure**. Sans code : livreur de Tara. **Tara vérifie
+  l'agence à l'entretien** ; ensuite seule l'équipe Tara la change (journal). Le menu
+  déroulant (façon Yango) a été écarté : la liste des agences resterait visible à tous.
+  Les **expéditeurs** d'une agence sont rattachés **par l'équipe Tara** dans le back-office.
+- **Fiche d'une agence** (accord du 09/12) : nom, **responsable (nom et téléphone,
+  obligatoires)** : ce numéro recevra les alertes de solde (H11-2) et ouvrira l'espace agence
+  (H11-4) ; **RCCM, NIU et adresse** facultatifs. Le numéro Mobile Money de l'agence viendra
+  avec son portefeuille (H11-2).
+- **Vérification des agences** (accord du 09/12, lot H11-1b) : pièces de l'agence
+  vérifiées par Tara, en **deux niveaux** : « démarrage encadré » (CNI du gérant, plan de
+  localisation, contrat signé, 1 à 2 livreurs ; plafonné, RCCM et NIU sous 30 jours) puis
+  « agence vérifiée » (RCCM, NIU, ACF ou patente, justificatif du siège, compte bancaire ou
+  Mobile Money marchand au nom de l'entreprise). Pièces chiffrées, date et nom de
+  l'administrateur qui valide gardés. Autorisations d'exercer : selon l'avis de l'avocat.
+- **Niveau 1 des agences et délai des papiers** (accord du 09/12, lot H11-1b) : au plus
+  **5 livreurs**, **10 boutiques**, **150 000 F d'espèces par jour** pour toute l'agence,
+  **retraits une fois par semaine**. RCCM et NIU sous **30 jours** : rappels aux jours 20 et
+  27 ; au jour 30 **mode restreint** (pas de nouveaux livreurs ni boutiques, retraits gelés,
+  l'activité continue) ; au jour 60, **l'équipe décide**, jamais de suspension automatique ;
+  en cas de suspension, livreurs et boutiques passent chez Tara. Une prolongation de
+  30 jours possible, avec motif.
+- **Validation des livreurs d'agence** (accord du 09/12, lot H11-4) : **l'agence valide
+  d'abord** dans son espace (« c'est mon livreur, j'ai vu ses pièces et son véhicule »,
+  attestation datée), **puis Tara confirme** (identité, photo, casier, permis) avant la
+  première course. Un livreur non reconnu par l'agence est refusé ou rendu à Tara.
 - **Tableaux de bord** (lot H11b) : évolution de Tara (gains, coûts, croissance mensuelle,
   agences) et, pour chaque agence, l'évolution de son activité avec Tara.
 - Contrat « agence partenaire » et conditions à faire relire par l'avocat.

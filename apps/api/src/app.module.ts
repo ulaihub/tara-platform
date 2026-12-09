@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { AgenciesModule } from './agencies/agencies.module.js';
 import { AuditModule } from './audit/audit.module.js';
 import { AuthGuard } from './auth/auth.guard.js';
 import { AuthModule } from './auth/auth.module.js';
@@ -65,6 +66,7 @@ import { UsersModule } from './users/users.module.js';
     HealthModule,
     LegalModule,
     UsersModule,
+    AgenciesModule,
     RidersModule,
     GeoModule,
     PricingModule,

@@ -959,6 +959,264 @@
         ]
       }
     },
+    "/v1/admin/agencies": {
+      "get": {
+        "operationId": "AdminAgencies_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyList"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · agences"
+        ]
+      },
+      "post": {
+        "operationId": "AdminAgencies_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "taraShareBps": {
+                    "default": 2000,
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  },
+                  "managerName": {
+                    "type": "string"
+                  },
+                  "managerPhone": {
+                    "description": "Mobile camerounais ; toutes les écritures courantes sont acceptées",
+                    "example": "+237690000000",
+                    "type": "string",
+                    "maxLength": 32
+                  },
+                  "rccm": {
+                    "type": "string"
+                  },
+                  "niu": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "managerName",
+                  "managerPhone"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Agency"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · agences"
+        ]
+      }
+    },
+    "/v1/admin/agencies/{agencyId}": {
+      "patch": {
+        "operationId": "AdminAgencies_update",
+        "parameters": [
+          {
+            "name": "agencyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "taraShareBps": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  },
+                  "status": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/AgencyStatus"
+                      }
+                    ]
+                  },
+                  "managerName": {
+                    "type": "string"
+                  },
+                  "managerPhone": {
+                    "description": "Mobile camerounais ; toutes les écritures courantes sont acceptées",
+                    "example": "+237690000000",
+                    "type": "string",
+                    "maxLength": 32
+                  },
+                  "rccm": {
+                    "type": "string"
+                  },
+                  "niu": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Agency"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · agences"
+        ]
+      }
+    },
+    "/v1/admin/merchants/{merchantId}/agency": {
+      "put": {
+        "operationId": "AdminAgencies_setMerchantAgency",
+        "parameters": [
+          {
+            "name": "merchantId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "agencyId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "agencyId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · agences"
+        ]
+      }
+    },
+    "/v1/riders/agency": {
+      "get": {
+        "operationId": "Riders_agency",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyLookup"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Livreurs"
+        ]
+      }
+    },
     "/v1/riders/apply": {
       "post": {
         "operationId": "Riders_apply",
@@ -1030,6 +1288,10 @@
                       "name",
                       "phone"
                     ]
+                  },
+                  "agencyCode": {
+                    "type": "string",
+                    "maxLength": 40
                   }
                 }
               }
@@ -1451,6 +1713,61 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminRider"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · livreurs"
+        ]
+      }
+    },
+    "/v1/admin/riders/{riderId}/agency": {
+      "put": {
+        "operationId": "AdminRiders_setAgency",
+        "parameters": [
+          {
+            "name": "riderId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "agencyId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "agencyId"
+                ]
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Succès",
@@ -11492,6 +11809,14 @@
           "shopName": {
             "type": "string"
           },
+          "agency": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgencyRef"
+              }
+            ]
+          },
           "ownerName": {
             "nullable": true,
             "type": "string"
@@ -11657,6 +11982,7 @@
         "required": [
           "id",
           "shopName",
+          "agency",
           "ownerName",
           "phone",
           "category",
@@ -11720,6 +12046,14 @@
           "shopName": {
             "type": "string"
           },
+          "agency": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgencyRef"
+              }
+            ]
+          },
           "ownerName": {
             "nullable": true,
             "type": "string"
@@ -11761,6 +12095,7 @@
         "required": [
           "id",
           "shopName",
+          "agency",
           "ownerName",
           "phone",
           "category",
@@ -12813,6 +13148,14 @@
               "$ref": "#/components/schemas/KycDocumentType"
             }
           },
+          "agency": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AgencyRef"
+              }
+            ]
+          },
           "user": {
             "type": "object",
             "properties": {
@@ -12914,6 +13257,7 @@
           "suspendedReason",
           "documents",
           "missingDocuments",
+          "agency",
           "user",
           "createdAt",
           "documentHistory",
@@ -13462,6 +13806,130 @@
           "features"
         ],
         "additionalProperties": false
+      },
+      "Agency": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "taraShareBps": {
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AgencyStatus"
+          },
+          "managerName": {
+            "type": "string"
+          },
+          "managerPhone": {
+            "type": "string"
+          },
+          "rccm": {
+            "nullable": true,
+            "type": "string"
+          },
+          "niu": {
+            "nullable": true,
+            "type": "string"
+          },
+          "address": {
+            "nullable": true,
+            "type": "string"
+          },
+          "riders": {
+            "type": "integer"
+          },
+          "merchants": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "code",
+          "taraShareBps",
+          "status",
+          "managerName",
+          "managerPhone",
+          "rccm",
+          "niu",
+          "address",
+          "riders",
+          "merchants",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "AgencyList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Agency"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "AgencyLookup": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "AgencyRef": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "code"
+        ],
+        "additionalProperties": false
+      },
+      "AgencyStatus": {
+        "type": "string",
+        "enum": [
+          "ACTIVE",
+          "SUSPENDED"
+        ]
       },
       "AppConfig": {
         "type": "object",
@@ -14623,6 +15091,10 @@
                   "ACCOUNT_SUSPENDED",
                   "REFRESH_TOKEN_INVALID",
                   "RIDER_ALREADY_APPLIED",
+                  "AGENCY_NOT_FOUND",
+                  "AGENCY_SUSPENDED",
+                  "AGENCY_CODE_UNKNOWN",
+                  "AGENCY_CODE_LOCKED",
                   "TICKET_NOT_FOUND",
                   "TICKET_LIMIT_REACHED",
                   "TICKET_CLOSED",
@@ -19507,6 +19979,19 @@
             "items": {
               "$ref": "#/components/schemas/KycDocumentType"
             }
+          },
+          "agency": {
+            "nullable": true,
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -19524,7 +20009,8 @@
           "approvedAt",
           "suspendedReason",
           "documents",
-          "missingDocuments"
+          "missingDocuments",
+          "agency"
         ],
         "additionalProperties": false
       },

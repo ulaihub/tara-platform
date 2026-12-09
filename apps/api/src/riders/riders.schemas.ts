@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { CameroonMobile } from '../common/phone.js';
+import { AgencyRefDto } from '../agencies/agencies.schemas.js';
 import { PageQuery } from '../common/pagination.js';
 import type { KycDocumentType, VehicleType } from '../generated/prisma/enums.js';
 
@@ -271,6 +272,11 @@ export const ApplyRiderBody = z
     guarantorName: z.string().trim().min(2).max(80).optional(),
     guarantorPhone: CameroonMobile.optional(),
     emergencyContact: EmergencyContactBody.optional(),
+    /**
+     * Code de l'agence partenaire (H11-1), tapé par le livreur et confirmé par le nom de
+     * l'agence ; absent : livreur de Tara.
+     */
+    agencyCode: z.string().max(40).optional(),
   })
   .refine((body) => body.vehicleBrandOther === undefined || body.vehicleBrand === 'OTHER', {
     message: 'Nom de la marque avec « Autre » seulement',
@@ -319,10 +325,14 @@ export const RiderProfileDto = z
     documents: z.array(KycDocumentDto),
     /** Types de pièces encore à envoyer (absentes, refusées ou expirées). */
     missingDocuments: z.array(KycDocumentTypeEnum),
+    /** Agence partenaire du livreur (H11-1), son nom seulement ; null : livreur de Tara. */
+    agency: z.object({ name: z.string() }).nullable(),
   })
   .meta({ id: 'RiderProfile' });
 
 export const AdminRiderDto = RiderProfileDto.extend({
+  /** Agence partenaire avec son code, pour l'équipe (H11-1) ; null : livreur de Tara. */
+  agency: AgencyRefDto.nullable(),
   user: z.object({
     id: z.uuid(),
     phone: z.string(),

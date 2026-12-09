@@ -149,8 +149,10 @@ class FakeRiderApi extends RiderApi {
     String? vehicleColor,
     ({String name, String phone})? guarantor,
     ({String name, String phone})? emergencyContact,
+    String? agencyCode,
   }) async {
     applications.add({
+      'agencyCode': agencyCode,
       'vehicleType': vehicleType,
       'plateNumber': plateNumber,
       'vehicleBrand': vehicleBrand,
@@ -164,6 +166,24 @@ class FakeRiderApi extends RiderApi {
       missingDocuments: const [],
       emergencyContactName: null,
       emergencyContactPhone: null,
+    );
+  }
+
+  /// Agences connues par code (H11-1) ; un autre code est refusé comme par le serveur.
+  final agencies = <String, String>{'KMR-4825': 'Express Douala'};
+  final agencyLookups = <String>[];
+
+  @override
+  Future<({String code, String name})> agencyByCode(String code) async {
+    agencyLookups.add(code);
+    final normalized = code.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
+    for (final MapEntry(key: known, value: name) in agencies.entries) {
+      if (known.replaceAll('-', '') == normalized) return (code: known, name: name);
+    }
+    throw const ApiException(
+      code: 'AGENCY_CODE_UNKNOWN',
+      message: 'Ce code d’agence n’existe pas. Vérifiez-le auprès de votre agence.',
+      status: 404,
     );
   }
 

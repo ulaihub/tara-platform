@@ -7,11 +7,12 @@ const TABS = [
   { href: '/marchands/promotions', label: 'Codes promo', title: 'Codes promo' },
   { href: '/marchands/zones', label: 'Zones', title: 'Zones' },
   { href: '/marchands/reperes', label: 'Repères', title: 'Repères de la carte' },
+  { href: '/marchands/agences', label: 'Agences', title: 'Agences partenaires' },
 ] as const;
 
 /**
  * En-tête commun des pages « Boutiques, tarifs et zones » (H4, maquettes BO-Boutiques et
- * BO-Tarifs) : barre du haut, puis les quatre pages en pastilles.
+ * BO-Tarifs) : barre du haut, puis les pages en pastilles.
  */
 export function MerchantsHeader({
   current,
@@ -23,7 +24,10 @@ export function MerchantsHeader({
   const tab = TABS.find((item) => item.href === current) ?? TABS[0];
   return (
     <>
-      <TopBar title={tab.title} subtitle={aside ?? 'Boutiques, tarifs, promotions et zones'} />
+      <TopBar
+        title={tab.title}
+        subtitle={aside ?? 'Boutiques, tarifs, promotions, zones et agences'}
+      />
       <Pills
         label="Boutiques, tarifs et zones"
         items={TABS.map((item) => ({
