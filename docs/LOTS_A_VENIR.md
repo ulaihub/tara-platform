@@ -170,27 +170,9 @@ Utile pour les lots suivants (appris à la PR 103) :
 
 ## 1. Lots qui ne dépendent pas du porteur (ordre fixé le 09/12)
 
-Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L1 fait (PR 124). Le porteur traite les
+Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L1 fait (PR 124), L2 fait (PR 125). Le porteur traite les
 lots ci-dessous **dans cet ordre, une conversation par lot**. Chacun suit le déroulé commun
 (explication et plan, accord, tests d'abord, tous les tests, mémoire, « ouvre et fusionne »).
-
-### L2 · Rendre fiables deux tests qui échouent parfois
-
-**Constat** (relevé les 09/12, PR 120 et 122) : échouent une fois sur plusieurs dans la suite
-complète, passent relancés seuls :
-
-- `test/notifications.db-spec.ts` « bascule sur SMS quand le numéro n'a pas WhatsApp » :
-  3 notifications trouvées au lieu de 2 (`WHATSAPP FAILED`, `SMS SENT`) ; sans doute une autre
-  notification de la même commande (envoi en tâche de fond qui arrive en retard, ou numéro
-  réutilisé par un autre test). Lire les lignes en trop avant de corriger (filtrer par modèle
-  de message ou attendre la fin des envois, pas d'attente fixe).
-- `test/simulator.db-spec.ts` « attribue au moins 95 % des courses en moins de 2 minutes » :
-  dépend de la vitesse de la machine quand toute la suite tourne. Trouver ce qui ralentit
-  (horloge réelle ? attente fixe ?) ; ne **jamais** baisser le seuil de 95 % ni désactiver le test
-  sans l'accord du porteur.
-
-**Vérifier** : lancer la suite complète **trois fois de suite** au vert (jamais deux lancements
-en même temps).
 
 ### L3 · Liste de recette du cahier des charges
 

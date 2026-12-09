@@ -142,3 +142,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [122](historique/PR-122.md) | 2026-12-09 | Bouton retour rond et champ téléphone avec drapeau, partout (R7 et R8)                                                         |
 | [123](historique/PR-123.md) | 2026-12-09 | Mémoire : ordre des lots qui ne dépendent pas du porteur (L1 à L5)                                                             |
 | [124](historique/PR-124.md) | 2026-12-09 | Trajet des courses : points non modifiables, même par le propriétaire de la table (L1)                                         |
+| [125](historique/PR-125.md) | 2026-12-09 | Trois tests qui échouaient parfois rendus fiables (L2)                                                                         |

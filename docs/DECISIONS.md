@@ -297,6 +297,17 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   (90 jours, sauf litige ou incident ouvert). Option plus stricte (effacement réservé aux points
   anciens) écartée pour l'instant.
 
+## Tests qui échouent parfois (décision du 09/12, L2, PR 125)
+
+- Simulateur de 50 livreurs : temps accéléré **20 fois** au lieu de 40 (la suite dure environ
+  1 min de plus) ; le seuil de **95 % en moins de 2 minutes ne change pas**. L'horloge propre
+  au simulateur est écartée pour l'instant (plus long à faire).
+- Notifications : le test ne compte que les messages du destinataire et démarre sans livreur
+  en ligne ; un nouveau test vérifie le cas « un livreur proche reçoit la course ».
+- Troisième test fragile trouvé en route (Mobile Money, « trop de demandes ») corrigé dans le
+  même lot : un numéro neuf à chaque lancement. La protection (5 invites sans réponse par
+  numéro en 10 min) ne change pas. Aucune règle d'argent changée.
+
 ## Minutes GitHub (décision du 08/12)
 
 - Économiser les minutes GitHub Actions (forfait gratuit, dépôt privé) : contrôles une seule

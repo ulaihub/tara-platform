@@ -11,6 +11,7 @@ import { cameroonDate } from '../src/common/time.js';
 import { type FakePaymentProvider, PAYMENT_PROVIDER } from '../src/payments/payment.provider.js';
 import {
   createTestApp,
+  randomPhone,
   type SignedIn,
   signIn,
   staffUser,
@@ -156,7 +157,7 @@ describe('Frais Mobile Money payés par le client', () => {
     const asked = await request(ctx.http)
       .post(`/v1/rider/orders/${placed.id}/collect`)
       .set(rider.auth)
-      .send({ method: 'MOBILE_MONEY', phone: '677001122', operator: 'MTN' })
+      .send({ method: 'MOBILE_MONEY', phone: randomPhone(), operator: 'MTN' }) // Numéro neuf : au plus 5 invites sans réponse par numéro en 10 min.
       .expect(200);
     expect(asked.body.payment).toMatchObject({ amount: 10_000, total: 10_639 });
     const pending = await request(ctx.http).get(`/v1/public/tracking/${token}`).expect(200);
