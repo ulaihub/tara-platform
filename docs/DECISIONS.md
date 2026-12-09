@@ -278,6 +278,8 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   écrans), même forme en pilule, **dans le socle de verre arrondi qui flotte** (la barre
   pleine du bas des maquettes n'est pas reprise ; maquettes : 58 px, écart voulu). Ne pas
   descendre plus bas (taille d'un doigt).
+- **R4 et R9, écrans à retoucher (09/12)** : **tous les écrans** des deux apps (réponse du
+  porteur à la planche de la PR 120), dans le style de la refonte.
 - **R4 et R9** : d'abord une planche (tous les écrans des deux apps, écrans touchés par R12
   marqués « change avec R12 ») et une planche des boutons du bas, avec une proposition de
   hauteur ; pas de code avant le choix du porteur.

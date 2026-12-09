@@ -202,8 +202,9 @@ dépôt au bureau (`11_depot_bureau`, PR 94). Les écrans avec maquette sont lis
    maquette » refaits), aucun changement du serveur ni de règle d'argent.
 
 **Planche faite (PR 120, 09/12)** : point 1 fait (écrans sans maquette marqués ; Ma moto,
-inscription et pièces marqués « change avec R12 »). **En attente des écrans cochés par le
-porteur** ; ne rien refaire sur l'app livreur avant la fusion de R12.
+inscription et pièces marqués « change avec R12 »). **Choix du porteur
+(09/12) : tous les écrans des deux apps.** Proposer un découpage en lots (par parcours) avant
+de coder ; écrans sans maquette d'abord.
 
 ### R7 · Un seul bouton « retour », rond, partout
 
@@ -309,8 +310,8 @@ le cas de **plusieurs** boutons et écrans.
 
 **Fait (PR 120, 09/12)** : bouton principal à 40 px partout (`PrimaryButton.height`, plus
 de hauteur réglée écran par écran ; aussi `MoneyActionButton`, « Suivant » de la
-présentation, bouton gris des conditions), socle de verre flottant gardé. **Reste** : les
-écrans à refaire, que le porteur coche sur la planche de tous les écrans (PR 120).
+présentation, bouton gris des conditions), socle de verre flottant gardé. **Reste** : retoucher
+**tous les écrans** des deux apps (choix du porteur du 09/12), en plusieurs lots, avec R4.
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 

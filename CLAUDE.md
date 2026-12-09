@@ -69,8 +69,8 @@ captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter 
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`, section 1) :
 
-1. **Finitions d'apparence** : R7 (retour rond), R8 (code pays avec drapeau), puis R4 et la
-   suite de R9 selon les écrans cochés par le porteur sur les planches.
+1. **Finitions d'apparence** : R7 (retour rond), R8 (code pays avec drapeau), puis R4 et R9 :
+   retoucher **tous les écrans** des deux apps (son choix du 09/12), découpage à lui proposer.
 2. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
    soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
    nouvelle validation).
