@@ -186,7 +186,7 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
             child: Row(
               children: [
-                GlassIconButton(icon: TaraIcons.chevronLeft, label: l.back, onPressed: widget.onBack),
+                BackButtonRound(label: l.back, onPressed: widget.onBack),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Semantics(

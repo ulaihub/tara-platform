@@ -157,7 +157,7 @@ class _OrderChatScreenState extends State<OrderChatScreen> {
         content: [
           Row(
             children: [
-              GlassIconButton(icon: TaraIcons.chevronLeft, label: s.back, onPressed: widget.onBack),
+              BackButtonRound(label: s.back, onPressed: widget.onBack),
               const SizedBox(width: 12),
               Expanded(
                 child: Semantics(

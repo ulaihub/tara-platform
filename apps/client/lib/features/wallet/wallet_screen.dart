@@ -379,7 +379,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
             if (onBack != null) ...[
               Align(
                 alignment: Alignment.centerLeft,
-                child: GlassIconButton(icon: TaraIcons.chevronLeft, label: l.back, onPressed: onBack),
+                child: BackButtonRound(label: l.back, onPressed: onBack),
               ),
               const SizedBox(height: 16),
             ],
@@ -950,13 +950,13 @@ class _BalanceCardState extends ConsumerState<_BalanceCard> {
             onSelected: pending ? (_) {} : (operator) => setState(() => _operator = operator),
           ),
           const SizedBox(height: 10),
-          TaraTextField(
+          PhoneField(
             label: l.payerPhoneLabel,
+            countryLabel: l.countryLabel,
+            countrySemanticLabel: l.countryCodeLabel('+237'),
             hint: l.phoneHint,
             controller: _payer,
-            keyboardType: TextInputType.phone,
             inputFormatters: [PhoneInputFormatter()],
-            leading: PhonePrefixButton(prefix: '+237', semanticLabel: l.countryCodeLabel('+237')),
           ),
           if (pending) ...[
             const SizedBox(height: 10),

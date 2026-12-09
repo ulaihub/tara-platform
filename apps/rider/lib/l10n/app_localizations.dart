@@ -5113,6 +5113,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Conseillé'**
   String get documentAdvised;
+
+  /// No description provided for @countryLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pays'**
+  String get countryLabel;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

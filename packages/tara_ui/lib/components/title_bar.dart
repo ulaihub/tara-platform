@@ -1,11 +1,10 @@
 import 'package:flutter/widgets.dart';
 
 import '../tara_colors.dart';
-import '../tara_icons.dart';
 import '../tara_typography.dart';
 import 'buttons.dart';
 
-/// En-tête des maquettes : bouton retour carré (44, coins 14), titre 18 et sous-titre 12
+/// En-tête des maquettes : bouton retour rond (`BackButtonRound`, R7), titre 18 et sous-titre 12
 /// dessous, action facultative à droite (« Vider »).
 class TitleBar extends StatelessWidget {
   const TitleBar({
@@ -14,7 +13,6 @@ class TitleBar extends StatelessWidget {
     required this.backLabel,
     required this.onBack,
     this.subtitle,
-    this.backIcon = TaraIcons.chevronLeft,
     this.trailing,
   });
 
@@ -22,7 +20,6 @@ class TitleBar extends StatelessWidget {
   final String? subtitle;
   final String backLabel;
   final VoidCallback? onBack;
-  final TaraIconData backIcon;
   final Widget? trailing;
 
   @override
@@ -32,7 +29,7 @@ class TitleBar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
       child: Row(
         children: [
-          GlassIconButton(icon: backIcon, label: backLabel, onPressed: onBack, size: 44, radius: 14),
+          BackButtonRound(label: backLabel, onPressed: onBack),
           const SizedBox(width: 10),
           Expanded(
             child: MergeSemantics(

@@ -318,11 +318,12 @@ class _DepositScreenState extends ConsumerState<DepositScreen> {
                   onSelected: (value) => setState(() => _operator = value),
                 ),
                 const SizedBox(height: 12),
-                BoxedField(
+                PhoneField(
                   label: l.depositNumber,
+                  countryLabel: l.countryLabel,
+                  countrySemanticLabel: l.countryCodeLabel('+237'),
                   hint: l.phoneHint,
                   controller: _phone,
-                  keyboardType: TextInputType.phone,
                   inputFormatters: [PhoneInputFormatter()],
                 ),
               ],

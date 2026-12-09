@@ -144,16 +144,17 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                TaraTextField(
+                PhoneField(
                   label: l.phoneLabel,
+                  countryLabel: l.countryLabel,
+                  countrySemanticLabel: l.countryCodeLabel(dialCode),
+                  dialCode: dialCode,
                   hint: l.phoneHint,
                   controller: _phone,
-                  keyboardType: TextInputType.phone,
-                  textInputAction: TextInputAction.done,
-                  autofillHints: const [AutofillHints.telephoneNumberNational],
                   inputFormatters: [PhoneInputFormatter()],
                   onSubmitted: (_) => _submit(),
-                  leading: PhonePrefixButton(prefix: dialCode, semanticLabel: l.countryCodeLabel(dialCode)),
+                  textInputAction: TextInputAction.done,
+                  autofillHints: const [AutofillHints.telephoneNumberNational],
                 ),
                 const SizedBox(height: 12),
                 if (_error != null) ...[ErrorLine(_error!), const SizedBox(height: 10)],

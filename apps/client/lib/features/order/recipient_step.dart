@@ -218,14 +218,15 @@ class _RecipientStepState extends ConsumerState<RecipientStep> {
           ErrorLine(l.recipientNameRequired),
         ],
         const SizedBox(height: 10),
-        BoxedField(
+        PhoneField(
           label: l.recipientPhone,
+          countryLabel: l.countryLabel,
+          countrySemanticLabel: l.countryCodeLabel('+237'),
           hint: l.phoneHint,
           controller: _phone,
-          keyboardType: TextInputType.phone,
+          inputFormatters: [PhoneInputFormatter()],
           textInputAction: TextInputAction.done,
           autofillHints: const [AutofillHints.telephoneNumberNational],
-          inputFormatters: [PhoneInputFormatter()],
           trailing: Semantics(
             button: true,
             label: l.pickFromContacts,

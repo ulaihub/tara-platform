@@ -147,46 +147,78 @@ class _TaraTextFieldState extends State<TaraTextField> {
   }
 }
 
-/// Indicatif pays (« +237 » et chevron) devant le numéro de téléphone.
-class PhonePrefixButton extends StatelessWidget {
-  const PhonePrefixButton({super.key, required this.prefix, required this.semanticLabel, this.onPressed});
+/// Champ téléphone, le même partout (décision du 08/12, R8) : case « Pays » fixe avec le
+/// drapeau du Cameroun et « +237 » (92 de large, comme à la connexion expéditeur), puis la
+/// case du numéro, tapé sans l'indicatif. Seul le Cameroun est proposé : pas de menu.
+class PhoneField extends StatelessWidget {
+  const PhoneField({
+    super.key,
+    required this.label,
+    required this.countryLabel,
+    required this.countrySemanticLabel,
+    this.dialCode = '+237',
+    this.controller,
+    this.hint,
+    this.textInputAction,
+    this.autofillHints,
+    this.inputFormatters,
+    this.onSubmitted,
+    this.onChanged,
+    this.trailing,
+    this.helper,
+  });
 
-  final String prefix;
-  final String semanticLabel;
-  final VoidCallback? onPressed;
+  /// Libellé de la case du numéro (« Numéro de téléphone »).
+  final String label;
+
+  /// Libellé de la case du pays (« Pays »).
+  final String countryLabel;
+
+  /// Lu par le lecteur d'écran sur la case du pays (« Indicatif du pays +237 »).
+  final String countrySemanticLabel;
+  final String dialCode;
+  final TextEditingController? controller;
+  final String? hint;
+  final TextInputAction? textInputAction;
+  final Iterable<String>? autofillHints;
+  final List<TextInputFormatter>? inputFormatters;
+  final ValueChanged<String>? onSubmitted;
+  final ValueChanged<String>? onChanged;
+  final Widget? trailing;
+  final String? helper;
+
+  static const countryWidth = 92.0;
 
   @override
-  Widget build(BuildContext context) {
-    final c = TaraColors.of(context);
-    return Semantics(
-      button: true,
-      label: semanticLabel,
-      excludeSemantics: true,
-      child: GestureDetector(
-        onTap: onPressed,
-        child: Container(
-          constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          decoration: BoxDecoration(
-            color: c.isDark ? const Color.fromRGBO(255, 255, 255, 0.08) : c.inputBg,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: c.chipBorder),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                prefix,
-                style: TaraText.bodyStrong.copyWith(color: c.textPrimary, fontSize: 16, fontFeatures: TaraText.tabular),
-              ),
-              const SizedBox(width: 6),
-              TaraIcon(TaraIcons.chevronDown, size: 16, color: c.textSecondary),
-            ],
-          ),
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      SizedBox(
+        width: countryWidth,
+        child: Semantics(
+          label: countrySemanticLabel,
+          excludeSemantics: true,
+          child: BoxedField(label: countryLabel, value: dialCode, valueLeading: const CameroonFlag(width: 16)),
         ),
       ),
-    );
-  }
+      const SizedBox(width: 8),
+      Expanded(
+        child: BoxedField(
+          label: label,
+          hint: hint,
+          controller: controller,
+          keyboardType: TextInputType.phone,
+          textInputAction: textInputAction,
+          autofillHints: autofillHints ?? const [AutofillHints.telephoneNumberNational],
+          inputFormatters: inputFormatters,
+          onSubmitted: onSubmitted,
+          onChanged: onChanged,
+          trailing: trailing,
+          helper: helper,
+        ),
+      ),
+    ],
+  );
 }
 
 /// Cases de code (6 pour le SMS, 4 pour les codes de course). La case active a une bordure

@@ -218,10 +218,9 @@ class _ScanCodeScreenState extends ConsumerState<ScanCodeScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
                 child: Row(
                   children: [
-                    IconButton(
-                      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                    BackButtonRound(
+                      label: MaterialLocalizations.of(context).backButtonTooltip,
                       onPressed: () => Navigator.of(context).pop(),
-                      icon: const TaraIcon(TaraIcons.chevronLeft, size: 22, color: white),
                     ),
                     Expanded(
                       child: Text(

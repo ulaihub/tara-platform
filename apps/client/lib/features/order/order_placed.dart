@@ -79,7 +79,7 @@ class PaymentPending extends StatelessWidget {
           child: Row(
             children: [
               if (onBack != null) ...[
-                GlassIconButton(icon: TaraIcons.chevronLeft, label: l.back, onPressed: busy ? null : onBack),
+                BackButtonRound(label: l.back, onPressed: busy ? null : onBack),
                 const SizedBox(width: 10),
               ],
               Expanded(

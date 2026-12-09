@@ -120,13 +120,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TaraTextField(
+        PhoneField(
           label: label,
+          countryLabel: l.countryLabel,
+          countrySemanticLabel: l.countryCodeLabel('+237'),
           hint: l.phoneHint,
           controller: controller,
-          keyboardType: TextInputType.phone,
           inputFormatters: [PhoneInputFormatter()],
-          leading: PhonePrefixButton(prefix: '+237', semanticLabel: l.countryCodeLabel('+237')),
         ),
         if (error != null) ...[const SizedBox(height: 6), ErrorLine(error)],
       ],

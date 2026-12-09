@@ -494,3 +494,19 @@ class WhatsAppButton extends StatelessWidget {
     );
   }
 }
+
+/// Bouton retour, le même sur tous les écrans des deux apps (décision du 08/12, R7) : rond de
+/// 44, verre, chevron ; les maquettes le dessinent carré (écart voulu).
+class BackButtonRound extends StatelessWidget {
+  const BackButtonRound({super.key, required this.label, required this.onPressed});
+
+  /// Libellé lu par le lecteur d'écran (« Retour »).
+  final String label;
+  final VoidCallback? onPressed;
+
+  static const size = 44.0;
+
+  @override
+  Widget build(BuildContext context) =>
+      GlassIconButton(icon: TaraIcons.chevronLeft, label: label, onPressed: onPressed, size: size);
+}

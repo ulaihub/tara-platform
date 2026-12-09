@@ -440,13 +440,13 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
               height: 52,
             ),
             const SizedBox(height: 14),
-            TaraTextField(
+            PhoneField(
               label: l.customerMomoNumber,
+              countryLabel: l.countryLabel,
+              countrySemanticLabel: l.countryCodeLabel('+237'),
               hint: l.phoneHint,
               controller: _phone,
-              keyboardType: TextInputType.phone,
               inputFormatters: [PhoneInputFormatter()],
-              leading: PhonePrefixButton(prefix: '+237', semanticLabel: l.countryCodeLabel('+237')),
             ),
             const SizedBox(height: 12),
             _MomoNote(

@@ -579,7 +579,7 @@ class _ProfilePage extends StatelessWidget {
         children: [
           Align(
             alignment: Alignment.centerLeft,
-            child: GlassIconButton(icon: TaraIcons.chevronLeft, label: l.back, onPressed: onBack),
+            child: BackButtonRound(label: l.back, onPressed: onBack),
           ),
           const SizedBox(height: 16),
           Semantics(

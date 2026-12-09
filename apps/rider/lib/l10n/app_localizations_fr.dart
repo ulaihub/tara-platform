@@ -2955,4 +2955,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get documentAdvised => 'Conseillé';
+
+  @override
+  String get countryLabel => 'Pays';
 }

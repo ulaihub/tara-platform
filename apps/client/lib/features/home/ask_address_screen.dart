@@ -160,39 +160,24 @@ class _AskAddressScreenState extends ConsumerState<AskAddressScreen> {
                 children: [
                   Text(l.askIntro, style: TaraText.label.copyWith(color: c.textSecondary, height: 1.5)),
                   const SizedBox(height: 12),
-                  // Maquette : nom et numéro côte à côte ; le +237 est ajouté à l'envoi.
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      final name = BoxedField(
-                        label: l.askClientName,
-                        hint: l.recipientNameHint,
-                        controller: _name,
-                        textInputAction: TextInputAction.next,
-                        textCapitalization: TextCapitalization.words,
-                        autofillHints: const [AutofillHints.name],
-                      );
-                      final phone = BoxedField(
-                        label: l.recipientPhone,
-                        hint: l.phoneHint,
-                        controller: _phone,
-                        keyboardType: TextInputType.phone,
-                        inputFormatters: [PhoneInputFormatter()],
-                      );
-                      if (_narrow(context, constraints.maxWidth)) {
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [name, const SizedBox(height: 8), phone],
-                        );
-                      }
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: name),
-                          const SizedBox(width: 8),
-                          Expanded(child: phone),
-                        ],
-                      );
-                    },
+                  // Nom, puis numéro avec la case « Pays » (R8 : trop serré côte à côte) ; le +237
+                  // est ajouté à l'envoi.
+                  BoxedField(
+                    label: l.askClientName,
+                    hint: l.recipientNameHint,
+                    controller: _name,
+                    textInputAction: TextInputAction.next,
+                    textCapitalization: TextCapitalization.words,
+                    autofillHints: const [AutofillHints.name],
+                  ),
+                  const SizedBox(height: 8),
+                  PhoneField(
+                    label: l.recipientPhone,
+                    countryLabel: l.countryLabel,
+                    countrySemanticLabel: l.countryCodeLabel('+237'),
+                    hint: l.phoneHint,
+                    controller: _phone,
+                    inputFormatters: [PhoneInputFormatter()],
                   ),
                   if (_error != null) ...[const SizedBox(height: 10), ErrorLine(_error!)],
                   const SizedBox(height: 12),

@@ -495,13 +495,13 @@ class _BulkSendScreenState extends ConsumerState<BulkSendScreen> {
                   ),
                   if (draft.momo) ...[
                     const SizedBox(height: 10),
-                    TaraTextField(
+                    PhoneField(
                       label: l.payerPhoneLabel,
+                      countryLabel: l.countryLabel,
+                      countrySemanticLabel: l.countryCodeLabel('+237'),
                       hint: l.phoneHint,
                       controller: _phone,
-                      keyboardType: TextInputType.phone,
                       inputFormatters: [PhoneInputFormatter()],
-                      leading: PhonePrefixButton(prefix: '+237', semanticLabel: l.countryCodeLabel('+237')),
                     ),
                     if (_tried && !isCameroonMobile(draft.payerPhone)) ...[
                       const SizedBox(height: 6),

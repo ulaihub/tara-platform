@@ -191,7 +191,7 @@ class _TermsAcceptScreenState extends State<TermsAcceptScreen> {
                   if (widget.onBack != null)
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: GlassIconButton(icon: TaraIcons.chevronLeft, label: s.back, onPressed: widget.onBack),
+                      child: BackButtonRound(label: s.back, onPressed: widget.onBack),
                     ),
                   const Spacer(),
                   _ErrorLine(s.errorText(snapshot.error!)),
@@ -229,7 +229,7 @@ class _TermsAcceptScreenState extends State<TermsAcceptScreen> {
                   child: Row(
                     children: [
                       if (widget.onBack != null) ...[
-                        GlassIconButton(icon: TaraIcons.chevronLeft, label: s.back, onPressed: widget.onBack),
+                        BackButtonRound(label: s.back, onPressed: widget.onBack),
                         const SizedBox(width: 10),
                       ],
                       Expanded(
@@ -432,11 +432,7 @@ class _LegalDocumentScreenState extends State<LegalDocumentScreen> {
           children: [
             Align(
               alignment: Alignment.centerLeft,
-              child: GlassIconButton(
-                icon: TaraIcons.chevronLeft,
-                label: s.back,
-                onPressed: () => Navigator.of(context).maybePop(),
-              ),
+              child: BackButtonRound(label: s.back, onPressed: () => Navigator.of(context).maybePop()),
             ),
             const SizedBox(height: 20),
             if (snapshot.data case final text?) ...[
