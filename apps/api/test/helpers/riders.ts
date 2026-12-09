@@ -21,7 +21,12 @@ export interface TestRider extends SignedIn {
  */
 export async function activeRider(
   ctx: TestContext,
-  options: { cashLimit?: number; expiredDocuments?: boolean; balance?: number } = {},
+  options: {
+    cashLimit?: number;
+    expiredDocuments?: boolean;
+    balance?: number;
+    vehicle?: boolean;
+  } = {},
 ): Promise<TestRider> {
   const user = await signIn(ctx);
   await ctx.prisma.user.update({
@@ -47,6 +52,8 @@ export async function activeRider(
       cashLimit: options.cashLimit ?? 50_000,
       guarantorName: 'Garant Test',
       guarantorPhone: '+237699000111',
+      // Moto décrite (R11) ; `vehicle: false` : livreur inscrit avant que ce soit obligatoire.
+      ...(options.vehicle === false ? {} : { vehicleBrand: 'HAOJUE', vehicleColor: 'RED' }),
       documents: {
         create: REQUIRED_DOCUMENTS.map((group) => ({
           type: group[0] ?? 'SELFIE',

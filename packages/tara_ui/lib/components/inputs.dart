@@ -504,29 +504,65 @@ class ChoiceChips<T> extends StatelessWidget {
         ],
       );
     }
-    final rows = <Widget>[];
-    for (var i = 0; i < options.length; i += columns) {
-      final slice = options.skip(i).take(columns).toList();
-      rows.add(
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (var j = 0; j < columns; j++) ...[
-                if (j > 0) const SizedBox(width: 10),
-                Expanded(child: j < slice.length ? chip(slice[j]) : const SizedBox.shrink()),
-              ],
-            ],
-          ),
-        ),
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        for (var i = 0; i < rows.length; i++) ...[if (i > 0) const SizedBox(height: 10), rows[i]],
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final columns = fittingColumns(context, constraints.maxWidth);
+        final rows = <Widget>[];
+        for (var i = 0; i < options.length; i += columns) {
+          final slice = options.skip(i).take(columns).toList();
+          rows.add(
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var j = 0; j < columns; j++) ...[
+                    if (j > 0) const SizedBox(width: 10),
+                    Expanded(child: j < slice.length ? chip(slice[j]) : const SizedBox.shrink()),
+                  ],
+                ],
+              ),
+            ),
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < rows.length; i++) ...[if (i > 0) const SizedBox(height: 10), rows[i]],
+          ],
+        );
+      },
     );
+  }
+
+  /// Colonnes de la grille sans couper un mot (R11) : moins de colonnes quand le mot le plus
+  /// long d'une pastille ne tient pas entier dans sa case (petit écran, texte agrandi).
+  @visibleForTesting
+  int fittingColumns(BuildContext context, double width) {
+    if (!width.isFinite) return columns;
+    final scaler = MediaQuery.textScalerOf(context);
+    final style = TaraText.text.copyWith(fontWeight: FontWeight.w700, fontFeatures: TaraText.tabular);
+    double widest(ChoiceOption<T> option) {
+      var max = 0.0;
+      // Coupure possible aux espaces ordinaires seulement : « 10 000 » (espace insécable) est un mot.
+      for (final word in option.label.split(RegExp('[ \t\n]+'))) {
+        final painter = TextPainter(
+          text: TextSpan(text: word, style: style),
+          textDirection: TextDirection.ltr,
+          textScaler: scaler,
+        )..layout();
+        if (painter.width > max) max = painter.width;
+        painter.dispose();
+      }
+      // Marges intérieures (2 × 14), bordure choisie, puce ou icône et son espace.
+      final leading = option.leading != null ? 22.0 : (option.icon != null ? 26.0 : 0.0);
+      return max + 28 + 4 + leading;
+    }
+
+    final needed = options.fold(0.0, (max, option) => math.max(max, widest(option)));
+    for (var n = columns; n > 1; n--) {
+      if ((width - 10 * (n - 1)) / n >= needed) return n;
+    }
+    return 1;
   }
 }
 

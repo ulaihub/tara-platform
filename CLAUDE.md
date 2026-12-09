@@ -57,26 +57,25 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 08/12/2026, PR 116)
+## État et suite (mis à jour le 08/12/2026, PR 118)
 
-Fait récemment : **portefeuille de l'app expéditeur** (PR 116, R5 : Recharger, Retirer
-et Recevoir s'ouvrent de nouveau après une feuille fermée ; à revérifier sur téléphone),
-**contrôles GitHub au vert et économes** (PR 115 : failles de paquets
-corrigées, fausses alertes de secrets ; contrôles sur la PR seulement, APK sur demande), **argent et courses bloquées** (PR 114 : R1 « solde insuffisant »
-ou « refusé par l'opérateur », R2 argent mis de côté rendu, R3 remise toujours avec le code ;
-conditions livreurs et destinataires 2026-12.1), **remarques des essais sur téléphone** notées
-(PR 110 à 113 : R4 à R12 dans `docs/LOTS_A_VENIR.md`). Sous Windows, captures de référence
-dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
+Fait récemment : **app livreur R11 et R10** (PR 118 : pastilles sans mot coupé dans les deux
+apps, « Autre » avec saisie, marque et couleur obligatoires avec blocage clair `VEHICLE`,
+photo validée à la place des initiales), **portefeuille de l'app expéditeur** (PR 116, R5),
+**contrôles GitHub au vert et économes** (PR 115), **argent et courses bloquées** (PR 114 :
+R1 à R3 ; conditions livreurs et destinataires 2026-12.1), **remarques des essais sur
+téléphone** notées (PR 110 à 113 : R4 à R12 dans `docs/LOTS_A_VENIR.md`). Sous Windows,
+captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`, section 1) :
 
-1. **Livreur** : R11 (Ma moto) et R10 (photo du profil).
-   Puis R12 (voiture et utilitaire ; prix et pièces validés le 08/12 ; camion et
-   déménagement en V2).
+1. **Livreur** : R12 (voiture et utilitaire ; prix et pièces validés le 08/12 ; camion et
+   déménagement en V2) ; réutiliser `VehicleLookFields` de la PR 118.
 2. **Finitions d'apparence** : R7 (retour rond), R8 (code pays avec drapeau), R9 et R4
    (boutons, écrans pas retouchés : planche à montrer au porteur), R6 (chevauchement).
 3. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
-   soldes) ; code de livraison aussi par WhatsApp.
+   soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
+   nouvelle validation).
 
 À lui rappeler : faire relire par l'avocat les conditions 2026-11.12 (expéditeurs) et 2026-12.1
 (livreurs et destinataires) et donner l'adresse définitive du bureau ; restreindre les deux
@@ -85,4 +84,5 @@ prochain refus Sebpay réel, regarder dans le journal du serveur où arrive la r
 le compte Meta puis brancher le webhook WhatsApp ; `tara update` et `tara apk` après les
 fusions (les livreurs acceptent de nouveau leurs conditions) ; ajouter ses lieux dans l'onglet
 « Repères » ; régler la course d'essai TR-7C3335 (« Valider la remise » du back-office, ou le
-livreur saisit le code).
+livreur saisit le code) ; après la PR 118, les livreurs sans marque ni couleur les donnent avant
+de passer en ligne.

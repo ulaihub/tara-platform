@@ -2068,6 +2068,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/rider/me/photo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['RiderApp_myPhoto'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/rider/orders/{id}/parcel-photo': {
     parameters: {
       query?: never;
@@ -3467,6 +3483,7 @@ export interface components {
       vehicleType: components['schemas']['VehicleType'];
       plateNumber: string | null;
       vehicleBrand: components['schemas']['VehicleBrand'] | null;
+      vehicleBrandOther: string | null;
       vehicleColor: components['schemas']['VehicleColor'] | null;
       /** @description Plafond d’espèces détenues, en FCFA */
       cashLimit: number;
@@ -4591,6 +4608,7 @@ export interface components {
         vehicleType: 'MOTORBIKE' | 'TRICYCLE' | 'CAR';
         plateNumber: string | null;
         vehicleBrand: components['schemas']['VehicleBrand'] | null;
+        vehicleBrandOther: string | null;
         vehicleColor: components['schemas']['VehicleColor'] | null;
         hasPhoto: boolean;
         rating: number | null;
@@ -5275,6 +5293,7 @@ export interface components {
       vehicleType: components['schemas']['VehicleType'];
       plateNumber: string | null;
       vehicleBrand: components['schemas']['VehicleBrand'] | null;
+      vehicleBrandOther: string | null;
       vehicleColor: components['schemas']['VehicleColor'] | null;
       /** @description Plafond d’espèces détenues, en FCFA */
       cashLimit: number;
@@ -5535,6 +5554,7 @@ export interface components {
       | 'SUZUKI'
       | 'TVS'
       | 'BAJAJ'
+      | 'ZONGSHEN'
       | 'OTHER';
     /** @enum {string} */
     VehicleColor:
@@ -6212,6 +6232,9 @@ export interface operations {
           /** @default MOTORBIKE */
           vehicleType?: components['schemas']['VehicleType'];
           plateNumber?: string;
+          vehicleBrand?: components['schemas']['VehicleBrand'];
+          vehicleBrandOther?: string;
+          vehicleColor?: components['schemas']['VehicleColor'];
           guarantorName?: string;
           /**
            * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
@@ -6342,8 +6365,9 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': {
-          brand: components['schemas']['VehicleBrand'] | null;
-          color: components['schemas']['VehicleColor'] | null;
+          brand: components['schemas']['VehicleBrand'];
+          brandOther?: string;
+          color: components['schemas']['VehicleColor'];
           plateNumber?: string | null;
         };
       };
@@ -9522,6 +9546,28 @@ export interface operations {
           'audio/mp4': string;
           'audio/aac': string;
           'audio/mpeg': string;
+        };
+      };
+    };
+  };
+  RiderApp_myPhoto: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Photo du livreur */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/jpeg': string;
+          'image/png': string;
+          'image/webp': string;
         };
       };
     };

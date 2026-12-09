@@ -40,6 +40,7 @@ export const VehicleBrandEnum = z
     'SUZUKI',
     'TVS',
     'BAJAJ',
+    'ZONGSHEN',
     'OTHER',
   ])
   .meta({ id: 'VehicleBrand' });
@@ -49,12 +50,48 @@ export const VehicleColorEnum = z
   .enum(['BLACK', 'RED', 'BLUE', 'WHITE', 'GREY', 'GREEN', 'YELLOW', 'ORANGE', 'BROWN', 'VIOLET'])
   .meta({ id: 'VehicleColor' });
 
-/** Véhicule déclaré par le livreur : marque, couleur, plaque. */
-export const VehicleBody = z.object({
-  brand: VehicleBrandEnum.nullable(),
-  color: VehicleColorEnum.nullable(),
-  plateNumber: z.string().trim().toUpperCase().min(3).max(20).nullable().optional(),
-});
+/**
+ * Marque tapée à la main (« Autre ») : sans caractère de contrôle, espaces resserrés,
+ * 30 caractères au plus.
+ */
+export const VehicleBrandOther = z
+  .string()
+  .transform((text) =>
+    text
+      .split('')
+      .filter((char) => char >= ' ' && char !== '\u007f')
+      .join('')
+      .replace(/\s+/g, ' ')
+      .trim(),
+  )
+  .pipe(z.string().min(2).max(30));
+
+/** Marque et couleur complètes : sinon le livreur ne peut pas passer en ligne (R11). */
+export function vehicleComplete(rider: {
+  vehicleBrand: string | null;
+  vehicleBrandOther: string | null;
+  vehicleColor: string | null;
+}): boolean {
+  const brand = VehicleBrandEnum.safeParse(rider.vehicleBrand).data;
+  if (!brand || !VehicleColorEnum.safeParse(rider.vehicleColor).success) return false;
+  return brand !== 'OTHER' || Boolean(rider.vehicleBrandOther);
+}
+
+/**
+ * Véhicule déclaré par le livreur : marque et couleur obligatoires (R11), nom tapé
+ * seulement avec « Autre », plaque.
+ */
+export const VehicleBody = z
+  .object({
+    brand: VehicleBrandEnum,
+    brandOther: VehicleBrandOther.optional(),
+    color: VehicleColorEnum,
+    plateNumber: z.string().trim().toUpperCase().min(3).max(20).nullable().optional(),
+  })
+  .refine((body) => (body.brand === 'OTHER') === (body.brandOther !== undefined), {
+    message: 'Nom de la marque avec « Autre » seulement',
+    path: ['brandOther'],
+  });
 
 /**
  * Pièces exigées (A3). Chaque groupe doit être couvert par une pièce validée et non expirée ;
@@ -111,14 +148,26 @@ export const EmergencyContactBody = z.object({
   phone: CameroonMobile,
 });
 
-export const ApplyRiderBody = z.object({
-  vehicleType: VehicleTypeEnum.default('MOTORBIKE'),
-  plateNumber: z.string().trim().min(3).max(20).optional(),
-  /** Garant facultatif : le solde prépayé (décision 36) couvre l'argent encaissé. */
-  guarantorName: z.string().trim().min(2).max(80).optional(),
-  guarantorPhone: CameroonMobile.optional(),
-  emergencyContact: EmergencyContactBody.optional(),
-});
+export const ApplyRiderBody = z
+  .object({
+    vehicleType: VehicleTypeEnum.default('MOTORBIKE'),
+    plateNumber: z.string().trim().min(3).max(20).optional(),
+    /**
+     * Marque et couleur (R11) : demandées par l'app ; facultatives ici pour les anciennes
+     * versions, le livreur les donne alors avant de passer en ligne.
+     */
+    vehicleBrand: VehicleBrandEnum.optional(),
+    vehicleBrandOther: VehicleBrandOther.optional(),
+    vehicleColor: VehicleColorEnum.optional(),
+    /** Garant facultatif : le solde prépayé (décision 36) couvre l'argent encaissé. */
+    guarantorName: z.string().trim().min(2).max(80).optional(),
+    guarantorPhone: CameroonMobile.optional(),
+    emergencyContact: EmergencyContactBody.optional(),
+  })
+  .refine((body) => body.vehicleBrandOther === undefined || body.vehicleBrand === 'OTHER', {
+    message: 'Nom de la marque avec « Autre » seulement',
+    path: ['vehicleBrandOther'],
+  });
 
 export const UploadDocumentBody = z.object({
   type: KycDocumentTypeEnum,
@@ -145,6 +194,8 @@ export const RiderProfileDto = z
     vehicleType: VehicleTypeEnum,
     plateNumber: z.string().nullable(),
     vehicleBrand: VehicleBrandEnum.nullable(),
+    /** Marque tapée quand `vehicleBrand` vaut « OTHER ». */
+    vehicleBrandOther: z.string().nullable(),
     vehicleColor: VehicleColorEnum.nullable(),
     cashLimit: z.int().meta({ description: 'Plafond d’espèces détenues, en FCFA' }),
     guarantorName: z.string().nullable(),

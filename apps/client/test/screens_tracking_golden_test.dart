@@ -40,6 +40,8 @@ TrackedOrder tracked(
   DateTime? riderArrivedAt,
   bool senderAbsent = false,
   bool officePaid = false,
+  String riderBrand = 'NANFANG',
+  String? riderBrandOther,
 }) {
   DateTime at(int h, int m) => DateTime(2026, 11, 4, h, m);
   const ridden = [
@@ -97,7 +99,8 @@ TrackedOrder tracked(
             phone: status == 'DELIVERED' ? null : '+237677445566',
             vehicleType: 'MOTORBIKE',
             plateNumber: 'LT 482 KQ',
-            vehicleBrand: 'NANFANG',
+            vehicleBrand: riderBrand,
+            vehicleBrandOther: riderBrandOther,
             vehicleColor: 'RED',
             rating: 4.8,
           )
@@ -398,6 +401,15 @@ void main() {
 
     await tester.pumpWidget(const SizedBox());
     expect(realtime.subscribed, isEmpty);
+  });
+
+  testWidgets('marque « Autre » : l’expéditeur lit la marque tapée par le livreur (R11)', (tester) async {
+    final api = apiAt('ASSIGNED')
+      ..tracked[orderId] = tracked('ASSIGNED', riderBrand: 'OTHER', riderBrandOther: 'Zongshen');
+    await pumpVariant(tester, Variant.matrix.first, screen(api, FakeRealtime()));
+    await settle(tester);
+    expect(find.text('Zongshen · rouge · LT 482 KQ'), findsOneWidget);
+    expect(find.textContaining('Autre'), findsNothing);
   });
 
   testWidgets('livré : noter le livreur, avec un mot pour l’équipe (F4)', (tester) async {

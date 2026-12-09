@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -158,8 +159,11 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                 children: [
                   FutureBuilder<Json>(
                     future: _me,
-                    builder: (context, snapshot) =>
-                        _ProfileHeader(name: snapshot.data?['fullName'] as String?, profile: profile),
+                    builder: (context, snapshot) => _ProfileHeader(
+                      name: snapshot.data?['fullName'] as String?,
+                      profile: profile,
+                      photo: ref.watch(riderPhotoProvider).value,
+                    ),
                   ),
                   const SizedBox(height: 14),
                   _DisplayCard(settings: settings, onLanguage: (code) => _setLanguage(settings, code)),
@@ -181,7 +185,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                     title: l.vehicleTitle,
                     subtitle: switch ((profile?.vehicleBrand, profile?.vehicleColor)) {
                       (final brand?, final color?) =>
-                        '${vehicleBrandName(brand, Localizations.localeOf(context))} · '
+                        '${vehicleBrandName(brand, Localizations.localeOf(context), other: profile?.vehicleBrandOther)} · '
                             '${vehicleColorName(color, Localizations.localeOf(context))}'
                             '${profile?.plateNumber == null ? '' : ' · ${profile!.plateNumber}'}',
                       _ => l.vehicleRowEmpty,
@@ -427,9 +431,12 @@ class _DocumentsSummary extends StatelessWidget {
 /// En-tête de la maquette : avatar dans un anneau dégradé qui tourne (6 s), nom,
 /// véhicule et plaque, état du compte.
 class _ProfileHeader extends StatelessWidget {
-  const _ProfileHeader({required this.name, required this.profile});
+  const _ProfileHeader({required this.name, required this.profile, this.photo});
   final String? name;
   final RiderProfile? profile;
+
+  /// Photo du livreur (R10) ; null : initiales.
+  final Uint8List? photo;
 
   @override
   Widget build(BuildContext context) {
@@ -481,7 +488,7 @@ class _ProfileHeader extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.all(8),
-                child: RiderAvatar(name: name ?? '', size: 56),
+                child: RiderAvatar(name: name ?? '', photo: photo, size: 56),
               ),
             ],
           ),

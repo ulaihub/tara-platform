@@ -211,7 +211,22 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 
 - **Couleur et marque obligatoires** (« Autre » ouvre une saisie libre de la marque), à
   l'inscription et dans Ma moto ; les livreurs déjà inscrits les remplissent une fois avant de
-  passer en ligne. Mise en œuvre : `LOTS_A_VENIR.md`, R11.
+  passer en ligne. Fait à la PR 118.
+- **Livreur bloqué avec un message clair** (réponse du 08/12) : sans marque ni couleur, le
+  passage en ligne est refusé avec « Indiquez la marque et la couleur de votre moto… » et un
+  bouton « Compléter ma moto » ; de même, conditions non acceptées : message et bouton « Lire
+  et accepter » (déjà en place).
+- **Marques proposées** : Nanfang, Haojue, Sanya, Lifan, Dayun, Jialing, Kymco, Honda, Yamaha,
+  Suzuki, TVS, Bajaj, **Zongshen** (ajoutée le 08/12), et « Autre » avec saisie.
+- **Aucun mot coupé** dans les pastilles : la grille passe à moins de colonnes plutôt que de
+  couper un mot (toutes les grilles des deux apps).
+
+## Photo du profil du livreur (décision du 08/12)
+
+- La photo du profil est la **photo du visage validée par l'équipe** (la même que voit
+  l'expéditeur) ; sans photo validée, les initiales restent. Même design (anneau dégradé).
+- Le livreur **ne change pas sa photo depuis son profil** : une nouvelle photo passe par une
+  nouvelle validation de l'équipe (lot à part si le porteur le demande).
 
 ## Véhicules (décision du 08/12)
 

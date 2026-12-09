@@ -6,6 +6,7 @@ import { GeoModule } from '../geo/geo.module.js';
 import { LegalModule } from '../legal/legal.module.js';
 import { OrdersModule } from '../orders/orders.module.js';
 import { PricingModule } from '../pricing/pricing.module.js';
+import { RidersModule } from '../riders/riders.module.js';
 import { TrackingModule } from '../tracking/tracking.module.js';
 import { RealtimeGateway } from '../realtime/realtime.gateway.js';
 import { OrderSupportService } from './order-support.service.js';
@@ -25,6 +26,7 @@ import { SafetyAlertsService } from './safety-alerts.service.js';
     GeoModule,
     FinanceModule,
     PricingModule,
+    RidersModule,
     TrackingModule,
     LegalModule,
     PublicTrackingModule,

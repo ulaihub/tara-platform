@@ -7,6 +7,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { CourseTrackService } from '../tracking/course-track.service.js';
 import { RealtimeService } from '../realtime/realtime.service.js';
 import { uncoveredDocuments } from '../riders/riders.service.js';
+import { vehicleComplete } from '../riders/riders.schemas.js';
 import { ACTIVE_RIDER_STATUSES, DispatchService } from './dispatch.service.js';
 import { OnlineTimeService } from './online-time.service.js';
 import { PresenceService, type RiderPosition } from './presence.service.js';
@@ -66,6 +67,8 @@ export class RiderLocationService {
     if (!termsAccepted('rider', accepted)) reasons.push('TERMS');
     // Espèces non déposées dans le délai (G5) : plus de courses jusqu'au dépôt.
     if (rider.cashOverdueSince) reasons.push('CASH_OVERDUE');
+    // Marque et couleur obligatoires (R11) : les livreurs inscrits avant les donnent une fois.
+    if (!vehicleComplete(rider)) reasons.push('VEHICLE');
     const missing = uncoveredDocuments(rider.documents, ['APPROVED'], cameroonDate(new Date()));
     reasons.push(...missing.map((type) => `DOCUMENT_${type}`));
     return reasons;

@@ -983,6 +983,23 @@
                     "minLength": 3,
                     "maxLength": 20
                   },
+                  "vehicleBrand": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/VehicleBrand"
+                      }
+                    ]
+                  },
+                  "vehicleBrandOther": {
+                    "type": "string"
+                  },
+                  "vehicleColor": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/VehicleColor"
+                      }
+                    ]
+                  },
                   "guarantorName": {
                     "type": "string",
                     "minLength": 2,
@@ -1185,20 +1202,13 @@
                 "type": "object",
                 "properties": {
                   "brand": {
-                    "nullable": true,
-                    "allOf": [
-                      {
-                        "$ref": "#/components/schemas/VehicleBrand"
-                      }
-                    ]
+                    "$ref": "#/components/schemas/VehicleBrand"
+                  },
+                  "brandOther": {
+                    "type": "string"
                   },
                   "color": {
-                    "nullable": true,
-                    "allOf": [
-                      {
-                        "$ref": "#/components/schemas/VehicleColor"
-                      }
-                    ]
+                    "$ref": "#/components/schemas/VehicleColor"
                   },
                   "plateNumber": {
                     "nullable": true,
@@ -7453,6 +7463,45 @@
         ]
       }
     },
+    "/v1/rider/me/photo": {
+      "get": {
+        "operationId": "RiderApp_myPhoto",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Photo du livreur",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Livreur"
+        ]
+      }
+    },
     "/v1/rider/orders/{id}/parcel-photo": {
       "get": {
         "operationId": "RiderApp_parcelPhoto",
@@ -12526,6 +12575,10 @@
               }
             ]
           },
+          "vehicleBrandOther": {
+            "nullable": true,
+            "type": "string"
+          },
           "vehicleColor": {
             "nullable": true,
             "allOf": [
@@ -12675,6 +12728,7 @@
           "vehicleType",
           "plateNumber",
           "vehicleBrand",
+          "vehicleBrandOther",
           "vehicleColor",
           "cashLimit",
           "guarantorName",
@@ -16403,6 +16457,10 @@
                   }
                 ]
               },
+              "vehicleBrandOther": {
+                "nullable": true,
+                "type": "string"
+              },
               "vehicleColor": {
                 "nullable": true,
                 "allOf": [
@@ -16425,6 +16483,7 @@
               "vehicleType",
               "plateNumber",
               "vehicleBrand",
+              "vehicleBrandOther",
               "vehicleColor",
               "hasPhoto",
               "rating"
@@ -19075,6 +19134,10 @@
               }
             ]
           },
+          "vehicleBrandOther": {
+            "nullable": true,
+            "type": "string"
+          },
           "vehicleColor": {
             "nullable": true,
             "allOf": [
@@ -19140,6 +19203,7 @@
           "vehicleType",
           "plateNumber",
           "vehicleBrand",
+          "vehicleBrandOther",
           "vehicleColor",
           "cashLimit",
           "guarantorName",
@@ -20121,6 +20185,7 @@
           "SUZUKI",
           "TVS",
           "BAJAJ",
+          "ZONGSHEN",
           "OTHER"
         ]
       },

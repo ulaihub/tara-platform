@@ -2052,5 +2052,11 @@
   "momoInsufficientFunds": "Solde Mobile Money du client insuffisant. Il recharge son compte Orange Money ou MTN MoMo, puis renvoyez la demande, ou encaissez en espèces.",
   "customerRefusalTitle": "Refus du client",
   "paymentOperatorRefused": "Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect ou demande refusée. Vérifiez votre solde Orange Money ou MTN MoMo et votre code, puis réessayez (ou rechargez au bureau Tara).",
-  "momoOperatorRefused": "Paiement refusé par l’opérateur du client : solde insuffisant, code secret incorrect ou demande refusée. Il vérifie son solde et son code, puis renvoyez la demande, ou encaissez en espèces."
+  "momoOperatorRefused": "Paiement refusé par l’opérateur du client : solde insuffisant, code secret incorrect ou demande refusée. Il vérifie son solde et son code, puis renvoyez la demande, ou encaissez en espèces.",
+  "vehicleBrandOther": "Nom de la marque",
+  "vehicleColorMissing": "Choisissez la couleur de votre moto.",
+  "vehicleBrandMissing": "Choisissez la marque de votre moto.",
+  "vehicleBrandOtherMissing": "Tapez la marque de votre moto (2 lettres au moins).",
+  "blockerVehicle": "Indiquez la marque et la couleur de votre moto : l'expéditeur s'en sert pour vous reconnaître. Vous pourrez ensuite passer en ligne.",
+  "completeVehicle": "Compléter ma moto"
 }

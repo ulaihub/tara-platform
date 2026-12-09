@@ -277,6 +277,8 @@ export const OrderDto = z
         vehicleType: z.enum(['MOTORBIKE', 'TRICYCLE', 'CAR']),
         plateNumber: z.string().nullable(),
         vehicleBrand: VehicleBrandEnum.nullable(),
+        /** Marque tapée par le livreur, à montrer à la place de « Autre ». */
+        vehicleBrandOther: z.string().nullable(),
         vehicleColor: VehicleColorEnum.nullable(),
         /** Photo de visage validée : `GET /orders/:id/rider-photo`. */
         hasPhoto: z.boolean(),

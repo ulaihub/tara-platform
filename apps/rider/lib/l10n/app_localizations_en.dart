@@ -2894,4 +2894,23 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get momoOperatorRefused =>
       'Payment refused by the customer’s operator: insufficient balance, wrong PIN or request declined. They check their balance and PIN, then send the request again, or collect cash.';
+
+  @override
+  String get vehicleBrandOther => 'Brand name';
+
+  @override
+  String get vehicleColorMissing => 'Choose the colour of your motorbike.';
+
+  @override
+  String get vehicleBrandMissing => 'Choose the brand of your motorbike.';
+
+  @override
+  String get vehicleBrandOtherMissing => 'Type the brand of your motorbike (at least 2 letters).';
+
+  @override
+  String get blockerVehicle =>
+      'Add the brand and colour of your motorbike: senders use them to recognise you. You can then go online.';
+
+  @override
+  String get completeVehicle => 'Complete my motorbike';
 }

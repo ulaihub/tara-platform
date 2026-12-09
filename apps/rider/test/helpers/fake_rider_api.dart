@@ -134,6 +134,75 @@ class FakeRiderApi extends RiderApi {
     return profileAfter!(name, phone);
   }
 
+  /// Candidatures envoyées (inscription), avec le nom choisi.
+  final applications = <Map<String, Object?>>[];
+
+  @override
+  Future<void> updateName(String fullName) async => applications.add({'fullName': fullName});
+
+  @override
+  Future<RiderProfile> apply({
+    required String vehicleType,
+    String? plateNumber,
+    String? vehicleBrand,
+    String? vehicleBrandOther,
+    String? vehicleColor,
+    ({String name, String phone})? guarantor,
+    ({String name, String phone})? emergencyContact,
+  }) async {
+    applications.add({
+      'vehicleType': vehicleType,
+      'plateNumber': plateNumber,
+      'vehicleBrand': vehicleBrand,
+      'vehicleBrandOther': vehicleBrandOther,
+      'vehicleColor': vehicleColor,
+    });
+    return RiderProfile(
+      status: 'PENDING',
+      vehicleType: vehicleType,
+      documents: const [],
+      missingDocuments: const [],
+      emergencyContactName: null,
+      emergencyContactPhone: null,
+    );
+  }
+
+  /// Motos enregistrées : (marque, nom tapé, couleur, plaque).
+  final vehicles = <(String brand, String? other, String color, String? plate)>[];
+
+  @override
+  Future<RiderProfile> setVehicle({
+    required String brand,
+    String? brandOther,
+    required String color,
+    String? plateNumber,
+  }) async {
+    vehicles.add((brand, brandOther, color, plateNumber));
+    return RiderProfile(
+      status: 'ACTIVE',
+      vehicleType: 'MOTORBIKE',
+      plateNumber: plateNumber,
+      vehicleBrand: brand,
+      vehicleBrandOther: brandOther,
+      vehicleColor: color,
+      documents: const [],
+      missingDocuments: const [],
+      emergencyContactName: null,
+      emergencyContactPhone: null,
+    );
+  }
+
+  /// Photo du profil renvoyée par le serveur ; null : pas de photo validée (404).
+  Uint8List? photo;
+  int photoRequests = 0;
+
+  @override
+  Future<Uint8List> myPhoto() async {
+    photoRequests++;
+    if (photo case final bytes?) return bytes;
+    throw const ApiException(code: 'MEDIA_NOT_FOUND', message: '', status: 404);
+  }
+
   /// Dépôts demandés, et états successifs du paiement (le dernier est répété).
   final deposits = <(int amount, String phone, String operator, String key)>[];
   List<String> paymentStatuses = ['PENDING'];

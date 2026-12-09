@@ -881,5 +881,11 @@
   "momoInsufficientFunds": "The customer’s Mobile Money balance is too low. They top up their Orange Money or MTN MoMo account, then resend the request, or collect cash.",
   "customerRefusalTitle": "Customer refusal",
   "paymentOperatorRefused": "Payment refused by the operator: insufficient balance, wrong PIN or request declined. Check your Orange Money or MTN MoMo balance and PIN, then try again (or top up at the Tara office).",
-  "momoOperatorRefused": "Payment refused by the customer’s operator: insufficient balance, wrong PIN or request declined. They check their balance and PIN, then send the request again, or collect cash."
+  "momoOperatorRefused": "Payment refused by the customer’s operator: insufficient balance, wrong PIN or request declined. They check their balance and PIN, then send the request again, or collect cash.",
+  "vehicleBrandOther": "Brand name",
+  "vehicleColorMissing": "Choose the colour of your motorbike.",
+  "vehicleBrandMissing": "Choose the brand of your motorbike.",
+  "vehicleBrandOtherMissing": "Type the brand of your motorbike (at least 2 letters).",
+  "blockerVehicle": "Add the brand and colour of your motorbike: senders use them to recognise you. You can then go online.",
+  "completeVehicle": "Complete my motorbike"
 }

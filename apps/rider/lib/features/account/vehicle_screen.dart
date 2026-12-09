@@ -4,16 +4,14 @@ import 'package:tara_ui/components/buttons.dart';
 import 'package:tara_ui/components/inputs.dart';
 import 'package:tara_ui/components/layout.dart';
 import 'package:tara_ui/motion/liquid_background.dart';
-import 'package:tara_ui/tara_colors.dart';
 import 'package:tara_ui/tara_icons.dart';
-import 'package:tara_ui/tara_typography.dart';
-import 'package:tara_ui/vehicle_labels.dart';
 
 import '../../app/providers.dart';
 import '../../core/api/models.dart';
 import '../../l10n/app_localizations.dart';
 import '../common/error_text.dart';
 import '../course/course_page.dart';
+import 'vehicle_fields.dart';
 
 /// « Ma moto » (profil) : marque, couleur et plaque, montrées à l'expéditeur avec la photo
 /// du livreur pour qu'il le reconnaisse à l'arrivée.
@@ -34,25 +32,38 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
   late String? _brand = widget.profile.vehicleBrand;
   late String? _color = widget.profile.vehicleColor;
   late final _plate = TextEditingController(text: widget.profile.plateNumber ?? '');
+  late final _other = TextEditingController(text: widget.profile.vehicleBrandOther ?? '')
+    ..addListener(() => setState(() {}));
   bool _busy = false;
+  bool _tried = false;
   String? _error;
 
   @override
   void dispose() {
     _plate.dispose();
+    _other.dispose();
     super.dispose();
   }
 
   Future<void> _save() async {
+    final look = VehicleLook(color: _color, brand: _brand, other: _other.text);
     setState(() {
-      _busy = true;
+      _tried = true;
       _error = null;
     });
+    // Marque et couleur obligatoires (R11) : l'erreur s'affiche sous la pastille concernée.
+    if (!look.complete) return;
+    setState(() => _busy = true);
     try {
       final plate = _plate.text.trim();
       final profile = await ref
           .read(riderApiProvider)
-          .setVehicle(brand: _brand, color: _color, plateNumber: plate.length >= 3 ? plate : null);
+          .setVehicle(
+            brand: look.brand!,
+            brandOther: look.brandOther,
+            color: look.color!,
+            plateNumber: plate.length >= 3 ? plate : null,
+          );
       if (mounted) widget.onSaved(profile);
     } catch (error) {
       if (mounted) setState(() => _error = errorMessage(context, error));
@@ -64,8 +75,6 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final c = TaraColors.of(context);
-    final locale = Localizations.localeOf(context);
     return TaraScreen(
       safeBottom: false,
       blobs: _blobs,
@@ -82,45 +91,13 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
           const SizedBox(height: 18),
           InfoNote(text: l.vehicleHelp, icon: TaraIcons.moto),
           const SizedBox(height: 18),
-          Text(
-            l.vehicleColor,
-            style: TaraText.label.copyWith(color: c.textSecondary, fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 8),
-          ChoiceChips<String>(
-            columns: 3,
-            height: 44,
-            selected: _color,
-            onSelected: (value) => setState(() => _color = value),
-            options: [
-              for (final MapEntry(key: code, value: tint) in vehicleColors.entries)
-                ChoiceOption(
-                  code,
-                  vehicleColorName(code, locale),
-                  leading: Container(
-                    width: 14,
-                    height: 14,
-                    decoration: BoxDecoration(
-                      color: tint,
-                      shape: BoxShape.circle,
-                      border: Border.all(color: c.textPrimary.withValues(alpha: .3)),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 18),
-          Text(
-            l.vehicleBrand,
-            style: TaraText.label.copyWith(color: c.textSecondary, fontWeight: FontWeight.w700),
-          ),
-          const SizedBox(height: 8),
-          ChoiceChips<String>(
-            columns: 3,
-            height: 44,
-            selected: _brand,
-            onSelected: (value) => setState(() => _brand = value),
-            options: [for (final code in vehicleBrands) ChoiceOption(code, vehicleBrandName(code, locale))],
+          VehicleLookFields(
+            color: _color,
+            brand: _brand,
+            otherController: _other,
+            showErrors: _tried,
+            onColor: (value) => setState(() => _color = value),
+            onBrand: (value) => setState(() => _brand = value),
           ),
           const SizedBox(height: 18),
           TaraTextField(
