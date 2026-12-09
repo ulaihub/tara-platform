@@ -10,31 +10,48 @@ import 'package:tara_ui/tara_typography.dart';
 // Petits éléments communs aux accueils du livreur (maquettes Livreur-Hors-Ligne et
 // Livreur-En-Ligne) : avatar dégradé, pastille d'état, carte en verre, boutons compacts.
 
-/// Avatar rond aux initiales, en dégradé de marque (46 px).
+/// Avatar rond (46 px) : la photo du livreur (R10) recadrée au centre, sinon ses initiales
+/// sur le dégradé de marque (pas de photo validée, ou pas encore reçue).
 class RiderAvatar extends StatelessWidget {
-  const RiderAvatar({super.key, required this.name, this.size = 46});
+  const RiderAvatar({super.key, required this.name, this.photo, this.size = 46});
 
   final String name;
+  final Uint8List? photo;
   final double size;
 
   @override
   Widget build(BuildContext context) {
-    return ExcludeSemantics(
-      child: Container(
-        width: size,
-        height: size,
-        decoration: const BoxDecoration(shape: BoxShape.circle, gradient: TaraBrand.gradient),
-        alignment: Alignment.center,
-        child: Text(
-          InitialsAvatar.initials(name),
-          style: TextStyle(
-            fontFamily: TaraText.sora,
-            fontWeight: FontWeight.w800,
-            fontSize: size * 16 / 46,
-            color: const Color(0xFF140800),
-          ),
+    final initials = Container(
+      width: size,
+      height: size,
+      decoration: const BoxDecoration(shape: BoxShape.circle, gradient: TaraBrand.gradient),
+      alignment: Alignment.center,
+      child: Text(
+        InitialsAvatar.initials(name),
+        style: TextStyle(
+          fontFamily: TaraText.sora,
+          fontWeight: FontWeight.w800,
+          fontSize: size * 16 / 46,
+          color: const Color(0xFF140800),
         ),
       ),
+    );
+    final bytes = photo;
+    return ExcludeSemantics(
+      child: bytes == null
+          ? initials
+          : ClipOval(
+              child: Image.memory(
+                bytes,
+                width: size,
+                height: size,
+                fit: BoxFit.cover,
+                gaplessPlayback: true,
+                // Décodée à la taille affichée : légère en mémoire.
+                cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
+                errorBuilder: (_, _, _) => initials,
+              ),
+            ),
     );
   }
 }

@@ -16,12 +16,15 @@ import 'package:tara_ui/tara_icons.dart';
 import 'package:tara_ui/tara_typography.dart';
 
 import '../../app/providers.dart';
+import '../../core/api/models.dart';
 import '../../core/location/online_controller.dart';
 import '../../l10n/app_localizations.dart';
+import '../account/vehicle_screen.dart';
 import '../activity/deposit_screen.dart';
 import '../common/error_text.dart';
 import '../common/pin.dart';
 import '../legal/terms_screen.dart';
+import '../onboarding/documents_controller.dart';
 import 'home_summary.dart';
 import 'home_widgets.dart';
 
@@ -57,6 +60,13 @@ class _HomeOfflineScreenState extends ConsumerState<HomeOfflineScreen> {
 
   /// Recharge du solde prépayé ouverte par-dessus l'accueil.
   bool _toppingUp = false;
+
+  /// Dossier ouvert dans « Ma moto » depuis le blocage « VEHICLE » (R11).
+  RiderProfile? _vehicleProfile;
+  bool _openingVehicle = false;
+
+  /// Blocages avec leur propre carte et un bouton pour les lever ; les autres sont listés.
+  static const _actionable = {'TERMS', 'VEHICLE'};
 
   // Formes liquides de la maquette : orange en haut à gauche, crème à droite, orange en bas.
   static const _blobs = [
@@ -115,6 +125,23 @@ class _HomeOfflineScreenState extends ConsumerState<HomeOfflineScreen> {
   Future<void> _openTerms() async {
     await openTermsUpdate(context, ref);
     if (mounted) setState(() => _blockers = _blockers.where((blocker) => blocker != 'TERMS').toList());
+  }
+
+  /// Marque ou couleur manquante : « Ma moto » s'ouvre, puis le livreur repasse en ligne.
+  Future<void> _openVehicle() async {
+    if (_openingVehicle) return;
+    setState(() {
+      _openingVehicle = true;
+      _error = null;
+    });
+    try {
+      final documents = await ref.read(documentsControllerProvider.future);
+      if (mounted) setState(() => _vehicleProfile = documents.profile);
+    } catch (error) {
+      if (mounted) setState(() => _error = errorMessage(context, error));
+    } finally {
+      if (mounted) setState(() => _openingVehicle = false);
+    }
   }
 
   @override
@@ -194,7 +221,7 @@ class _HomeOfflineScreenState extends ConsumerState<HomeOfflineScreen> {
               children: [
                 Row(
                   children: [
-                    RiderAvatar(name: summary?.fullName ?? ''),
+                    RiderAvatar(name: summary?.fullName ?? '', photo: ref.watch(riderPhotoProvider).value),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -258,7 +285,24 @@ class _HomeOfflineScreenState extends ConsumerState<HomeOfflineScreen> {
                     ),
                   ),
                 ],
-                if (_blockers.any((blocker) => blocker != 'TERMS')) ...[
+                if (_blockers.contains('VEHICLE')) ...[
+                  const SizedBox(height: 14),
+                  TintBox(
+                    tone: TintTone.accent,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(l.blockerVehicle, style: TaraText.text.copyWith(color: c.textPrimary)),
+                        const SizedBox(height: 10),
+                        GlassButton(
+                          label: l.completeVehicle,
+                          onPressed: _openingVehicle ? null : () => unawaited(_openVehicle()),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+                if (_blockers.any((blocker) => !_actionable.contains(blocker))) ...[
                   const SizedBox(height: 14),
                   TintBox(
                     tone: TintTone.danger,
@@ -267,7 +311,7 @@ class _HomeOfflineScreenState extends ConsumerState<HomeOfflineScreen> {
                       children: [
                         Text(l.blockersTitle, style: TaraText.text.copyWith(color: c.dangerTextStrong)),
                         const SizedBox(height: 6),
-                        for (final blocker in _blockers.where((blocker) => blocker != 'TERMS'))
+                        for (final blocker in _blockers.where((blocker) => !_actionable.contains(blocker)))
                           Text(
                             '• ${switch (blocker) {
                               'CASH_OVERDUE' => l.blockerCashOverdue,
@@ -311,6 +355,22 @@ class _HomeOfflineScreenState extends ConsumerState<HomeOfflineScreen> {
                 onDone: () {
                   ref.invalidate(homeSummaryProvider);
                   setState(() => _toppingUp = false);
+                },
+              ),
+            ),
+          ),
+        if (_vehicleProfile case final profile?)
+          Positioned.fill(
+            child: HideTabBar(
+              child: VehicleScreen(
+                profile: profile,
+                onBack: () => setState(() => _vehicleProfile = null),
+                onSaved: (updated) {
+                  ref.read(documentsControllerProvider.notifier).replaceProfile(updated);
+                  setState(() {
+                    _vehicleProfile = null;
+                    _blockers = _blockers.where((blocker) => blocker != 'VEHICLE').toList();
+                  });
                 },
               ),
             ),

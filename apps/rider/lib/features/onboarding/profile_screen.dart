@@ -12,6 +12,7 @@ import 'package:tara_ui/tara_typography.dart';
 
 import '../../app/providers.dart';
 import '../../l10n/app_localizations.dart';
+import '../account/vehicle_fields.dart';
 import '../common/error_text.dart';
 import 'onboarding_header.dart';
 
@@ -38,7 +39,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   final _guarantorPhone = TextEditingController();
   final _contactName = TextEditingController();
   final _contactPhone = TextEditingController();
+  final _brandOther = TextEditingController();
   _Vehicle _vehicle = _Vehicle.motorbike;
+  String? _color;
+  String? _brand;
   bool _saving = false;
   bool _tried = false;
   String? _error;
@@ -56,6 +60,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     _guarantorPhone,
     _contactName,
     _contactPhone,
+    _brandOther,
   ];
 
   @override
@@ -80,7 +85,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool get _contactValid => !_contactStarted || (_name(_contactName) && _phone(_contactPhone));
   bool get _guarantorStarted => _guarantorName.text.trim().isNotEmpty || _guarantorPhone.text.trim().isNotEmpty;
   bool get _guarantorValid => !_guarantorStarted || (_name(_guarantorName) && _phone(_guarantorPhone));
-  bool get _valid => _name(_first) && _name(_last) && _guarantorValid && _contactValid;
+  VehicleLook get _look => VehicleLook(color: _color, brand: _brand, other: _brandOther.text);
+  bool get _valid => _name(_first) && _name(_last) && _look.complete && _guarantorValid && _contactValid;
 
   Future<void> _submit() async {
     setState(() => _tried = true);
@@ -96,6 +102,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           _Vehicle.tricycle => 'TRICYCLE',
         },
         plateNumber: _plate.text.trim().isEmpty ? null : _plate.text.trim(),
+        vehicleBrand: _look.brand,
+        vehicleBrandOther: _look.brandOther,
+        vehicleColor: _look.color,
         guarantor: _guarantorStarted
             ? (name: _guarantorName.text.trim(), phone: '+237${digitsOf(_guarantorPhone.text)}')
             : null,
@@ -204,6 +213,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ],
                   selected: _vehicle,
                   onSelected: (value) => setState(() => _vehicle = value),
+                ),
+                const SizedBox(height: 18),
+                // Marque et couleur obligatoires (R11) : l'expéditeur reconnaît le livreur.
+                VehicleLookFields(
+                  color: _color,
+                  brand: _brand,
+                  otherController: _brandOther,
+                  showErrors: _tried,
+                  onColor: (value) => setState(() => _color = value),
+                  onBrand: (value) => setState(() => _brand = value),
                 ),
                 const SizedBox(height: 18),
                 _Field(label: l.plateNumber, hint: l.plateHint, controller: _plate, caps: true),

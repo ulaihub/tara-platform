@@ -5041,6 +5041,42 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Paiement refusé par l’opérateur du client : solde insuffisant, code secret incorrect ou demande refusée. Il vérifie son solde et son code, puis renvoyez la demande, ou encaissez en espèces.'**
   String get momoOperatorRefused;
+
+  /// No description provided for @vehicleBrandOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la marque'**
+  String get vehicleBrandOther;
+
+  /// No description provided for @vehicleColorMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez la couleur de votre moto.'**
+  String get vehicleColorMissing;
+
+  /// No description provided for @vehicleBrandMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez la marque de votre moto.'**
+  String get vehicleBrandMissing;
+
+  /// No description provided for @vehicleBrandOtherMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tapez la marque de votre moto (2 lettres au moins).'**
+  String get vehicleBrandOtherMissing;
+
+  /// No description provided for @blockerVehicle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez la marque et la couleur de votre moto : l\'expéditeur s\'en sert pour vous reconnaître. Vous pourrez ensuite passer en ligne.'**
+  String get blockerVehicle;
+
+  /// No description provided for @completeVehicle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compléter ma moto'**
+  String get completeVehicle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

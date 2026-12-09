@@ -947,6 +947,7 @@ class OrderRider {
     required this.vehicleType,
     required this.plateNumber,
     this.vehicleBrand,
+    this.vehicleBrandOther,
     this.vehicleColor,
     this.hasPhoto = false,
     this.rating,
@@ -958,6 +959,7 @@ class OrderRider {
     plateNumber: _field(json, 'plateNumber'),
     // Serveur d'avant : ni marque, ni couleur, ni photo.
     vehicleBrand: json['vehicleBrand'] as String?,
+    vehicleBrandOther: json['vehicleBrandOther'] as String?,
     vehicleColor: json['vehicleColor'] as String?,
     hasPhoto: json['hasPhoto'] as bool? ?? false,
     rating: (json['rating'] as num?)?.toDouble(),
@@ -968,6 +970,7 @@ class OrderRider {
     'vehicleType',
     'plateNumber',
     'vehicleBrand',
+    'vehicleBrandOther',
     'vehicleColor',
     'hasPhoto',
     'rating',
@@ -978,6 +981,9 @@ class OrderRider {
 
   /// Marque et couleur (codes du serveur : NANFANG, RED…), pour reconnaître le livreur.
   final String? vehicleBrand;
+
+  /// Marque tapée par le livreur (« Autre ») : montrée à la place de « Autre ».
+  final String? vehicleBrandOther;
   final String? vehicleColor;
 
   /// Photo de visage validée par Tara : `ClientApi.riderPhoto`.

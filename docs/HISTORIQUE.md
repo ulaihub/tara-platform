@@ -135,3 +135,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [114](historique/PR-114.md) | 2026-12-08 | Argent et courses bloquées : remise toujours avec le code, argent mis de côté rendu, « solde insuffisant » (R1 à R3)           |
 | [115](historique/PR-115.md) | 2026-12-08 | Contrôles GitHub au vert et économes : failles de paquets corrigées, fausses alertes de secrets, contrôles sur la PR seulement |
 | [116](historique/PR-116.md) | 2026-12-08 | Portefeuille de l'app expéditeur : Recharger, Retirer et Recevoir s'ouvrent de nouveau (R5)                                    |
+| [118](historique/PR-118.md) | 2026-12-08 | App livreur : Ma moto sans mot coupé, « Autre » avec saisie, marque et couleur obligatoires (R11) ; sa photo au profil (R10)   |

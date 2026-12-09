@@ -375,6 +375,7 @@ class RiderProfile {
     required this.emergencyContactPhone,
     this.plateNumber,
     this.vehicleBrand,
+    this.vehicleBrandOther,
     this.vehicleColor,
   });
   factory RiderProfile.fromJson(Json json) {
@@ -395,6 +396,7 @@ class RiderProfile {
       emergencyContactPhone: contact?['phone'] as String?,
       plateNumber: json['plateNumber'] as String?,
       vehicleBrand: json['vehicleBrand'] as String?,
+      vehicleBrandOther: json['vehicleBrandOther'] as String?,
       vehicleColor: json['vehicleColor'] as String?,
     );
   }
@@ -403,6 +405,7 @@ class RiderProfile {
     'vehicleType',
     'plateNumber',
     'vehicleBrand',
+    'vehicleBrandOther',
     'vehicleColor',
     'documents',
     'missingDocuments',
@@ -411,6 +414,9 @@ class RiderProfile {
 
   /// Marque et couleur du véhicule (codes du serveur), montrées à l'expéditeur.
   final String? vehicleBrand;
+
+  /// Marque tapée par le livreur quand il a choisi « Autre » (OTHER).
+  final String? vehicleBrandOther;
   final String? vehicleColor;
 
   /// PENDING (en attente de validation), ACTIVE, SUSPENDED ou REJECTED.

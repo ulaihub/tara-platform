@@ -68,6 +68,7 @@ const ORDER_INCLUDE = {
       vehicleType: true,
       plateNumber: true,
       vehicleBrand: true,
+      vehicleBrandOther: true,
       vehicleColor: true,
       ratingSum: true,
       ratingCount: true,
@@ -281,6 +282,7 @@ export class OrdersService implements OnModuleInit {
             vehicleType: order.rider.vehicleType,
             plateNumber: order.rider.plateNumber,
             vehicleBrand: VehicleBrandEnum.safeParse(order.rider.vehicleBrand).data ?? null,
+            vehicleBrandOther: order.rider.vehicleBrandOther,
             vehicleColor: VehicleColorEnum.safeParse(order.rider.vehicleColor).data ?? null,
             hasPhoto: order.rider.documents.length > 0,
             // Moyenne des notes dès 3 notes ; avant, rien (un nouveau livreur n'est pas jugé sur une note).

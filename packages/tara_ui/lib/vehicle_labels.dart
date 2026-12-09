@@ -56,6 +56,7 @@ const vehicleBrands = [
   'SUZUKI',
   'TVS',
   'BAJAJ',
+  'ZONGSHEN',
   'OTHER',
 ];
 
@@ -63,9 +64,9 @@ const vehicleBrands = [
 String vehicleColorName(String code, Locale locale) =>
     (_colorNames[locale.languageCode] ?? _colorNames['fr']!)[code] ?? code;
 
-/// « Nanfang », « TVS » ; « Autre » pour OTHER.
-String vehicleBrandName(String code, Locale locale) {
-  if (code == 'OTHER') return locale.languageCode == 'en' ? 'Other' : 'Autre';
+/// « Nanfang », « TVS » ; pour OTHER, la marque tapée par le livreur ([other]), sinon « Autre ».
+String vehicleBrandName(String code, Locale locale, {String? other}) {
+  if (code == 'OTHER') return other ?? (locale.languageCode == 'en' ? 'Other' : 'Autre');
   if (code.length <= 3) return code;
   return code[0] + code.substring(1).toLowerCase();
 }

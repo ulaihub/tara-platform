@@ -47,7 +47,11 @@ export const PresenceBody = PositionBody.extend({ online: z.boolean() });
 export const PresenceDto = z
   .object({
     online: z.boolean(),
-    /** Raisons qui empêchent de recevoir des courses (pièces expirées…), vide sinon. */
+    /**
+     * Raisons qui empêchent de recevoir des courses, vide sinon : `TERMS` (conditions à
+     * signer), `VEHICLE` (marque ou couleur à donner), `CASH_OVERDUE`, `STATUS_*`,
+     * `DOCUMENT_*` (pièce manquante ou expirée).
+     */
     blockers: z.array(z.string()),
   })
   .meta({ id: 'RiderPresence' });

@@ -75,6 +75,7 @@ import {
   ValidateDeliveryBody,
 } from './rider-app.schemas.js';
 import { RiderOrdersService } from './rider-orders.service.js';
+import { RidersService } from '../riders/riders.service.js';
 import { SafetyAlertsService } from './safety-alerts.service.js';
 import { waitingFeeMax } from '../orders/waiting-fee.js';
 
@@ -105,6 +106,7 @@ export class RiderAppController {
     private readonly alerts: SafetyAlertsService,
     private readonly ratings: RatingsService,
     private readonly legal: LegalService,
+    private readonly riders: RidersService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -257,6 +259,23 @@ export class RiderAppController {
     response.setHeader('Content-Type', media.mimeType);
     response.setHeader('Cache-Control', 'private, max-age=3600');
     return new StreamableFile(media.buffer);
+  }
+
+  /**
+   * Photo du profil (R10) : la dernière photo du visage du livreur validée par l'équipe,
+   * à lui seul (404 sans photo validée ; l'app garde alors les initiales).
+   */
+  @Get('me/photo')
+  @ApiProduces('image/jpeg', 'image/png', 'image/webp')
+  @ApiOkResponse({ description: 'Photo du livreur', schema: { type: 'string', format: 'binary' } })
+  async myPhoto(
+    @CurrentUser() user: AuthUser,
+    @Res({ passthrough: true }) response: Response,
+  ): Promise<StreamableFile> {
+    const photo = await this.riders.ownPhoto(user.id);
+    response.setHeader('Content-Type', photo.mimeType);
+    response.setHeader('Cache-Control', 'private, max-age=3600');
+    return new StreamableFile(photo.buffer);
   }
 
   /** Photo du colis prise par l'expéditeur, tant que la course est en cours. */

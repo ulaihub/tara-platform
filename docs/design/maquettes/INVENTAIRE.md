@@ -17,6 +17,14 @@ Décisions à garder (prises par l'utilisateur, différentes des maquettes) :
 - Pages web : vraie carte, code de livraison : PR 88 (le reste des pages web et le back-office ne sont pas refaits : choix du porteur)
 - Livreur lot A : enlèvement (scan QR + 4 chiffres), en route : PR 89
 - Livreur lot B : livraison impossible, retour du colis : PR 90
+- Livreur R11 et R10 (PR 118), **sans maquette** pour Ma moto (écran du profil, style des autres
+  sous-écrans) : `16_ma_moto` (grille, « Autre » avec saisie et message d'erreur) ; inscription
+  `03_profil` : couleur et marque ajoutées (absentes de la maquette Livreur-Inscription, mêmes
+  pastilles que Ma moto) ; accueil `05_accueil_hors_ligne/moto_*` (blocage « Compléter
+  ma moto », même carte que les conditions) ; photo du livreur à la place des initiales,
+  **même design** que la maquette Profil (anneau dégradé qui tourne) : `16_profil/photo_*`,
+  `05_accueil_hors_ligne/photo_*`. Pastilles sans mot coupé dans les deux apps (grille à moins
+  de colonnes) : `13_recharger` (livreur), `05_adresse_carte` (expéditeur) à 130 %.
 - Livreur « Proposer un repère » (PR 105) : **sans maquette**, feuille en verre du style des autres feuilles (`19_proposer_un_repere`)
 - Retour sans dette (PR 94), écrans **sans maquette**, dans le style des écrans Échec et Retour :
   expéditeur `06_suivi_retour_a_payer`, `06_suivi_vers_bureau`, `06_suivi_bureau`,

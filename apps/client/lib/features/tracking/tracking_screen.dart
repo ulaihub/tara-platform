@@ -1439,7 +1439,10 @@ class _RiderCard extends StatelessWidget {
     };
     final color = rider.vehicleColor;
     final model = [
-      if (rider.vehicleBrand case final brand?) vehicleBrandName(brand, locale) else vehicle,
+      if (rider.vehicleBrand case final brand?)
+        vehicleBrandName(brand, locale, other: rider.vehicleBrandOther)
+      else
+        vehicle,
       if (color != null) vehicleColorName(color, locale).toLowerCase(),
       ?rider.plateNumber,
     ].join(' · ');

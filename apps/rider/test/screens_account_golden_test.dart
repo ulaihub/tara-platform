@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -22,6 +24,7 @@ import 'helpers/fake_rider_api.dart';
 import 'helpers/fonts.dart';
 import 'helpers/harness.dart';
 import 'screens_auth_golden_test.dart' show settle;
+import 'screens_home_golden_test.dart' show decodeImages;
 import 'screens_onboarding_golden_test.dart' show FakeDocuments, requirement;
 
 final accountRequirements = [
@@ -88,8 +91,12 @@ class AccountHarness {
     hasPendingActions: (id) => queue.forOrder(id).any((a) => !a.failed),
   );
 
+  /// Photo du profil (R10) ; null : initiales.
+  Uint8List? photo;
+
   List<Override> get overrides => [
     keyValueStoreProvider.overrideWithValue(store),
+    riderPhotoProvider.overrideWith((ref) => Stream.value(photo)),
     riderApiProvider.overrideWithValue(api),
     documentsControllerProvider.overrideWith(() => FakeDocuments(documents)),
     appVersionProvider.overrideWith((ref) async => '1.0.0 (12)'),
@@ -258,6 +265,17 @@ void main() {
       expect(find.text('1 pièce à renvoyer'), findsNothing);
       expect(find.text('Compte actif'), findsOneWidget);
       await expectLater(capture, matchesGoldenFile('goldens/16_profil/complet_${brightness.name}.png'));
+    });
+
+    goldenTest('16 profil avec la photo du livreur ${brightness.name}', (tester) async {
+      final harness = AccountHarness(rejected: false)..photo = File('test/fixtures/visage.jpg').readAsBytesSync();
+      await pumpVariant(tester, Variant(brightness, ScreenSize.regular, 1), harness.screen());
+      await decodeImages(tester);
+      expect(tester.takeException(), isNull);
+      // La photo remplace les initiales, dans le même anneau.
+      expect(find.text('AN'), findsNothing);
+      expect(find.byType(Image), findsWidgets);
+      await expectLater(capture, matchesGoldenFile('goldens/16_profil/photo_${brightness.name}.png'));
     });
   }
 }

@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:tara_core/api/api_client.dart';
 import 'package:tara_core/api/auth_api.dart';
@@ -32,6 +33,7 @@ import '../core/env.dart';
 import '../core/location/location_tracker.dart';
 import '../core/location/online_controller.dart';
 import '../core/offline/action_queue.dart';
+import '../core/profile/rider_photo.dart';
 import '../core/safety/safety_alert.dart';
 
 /// Stockage chiffré du téléphone (remplacé par un stockage en mémoire dans les tests).
@@ -80,6 +82,14 @@ final authApiProvider = Provider<AuthApi>(
 );
 
 final riderApiProvider = Provider<RiderApi>((ref) => RiderApi(ref.watch(apiClientProvider)));
+
+/// Photo du profil gardée sur le téléphone (R10).
+final riderPhotoCacheProvider = Provider<RiderPhotoCache>(
+  (ref) => RiderPhotoCache(fetch: ref.watch(riderApiProvider).myPhoto, folder: getApplicationSupportDirectory),
+);
+
+/// Photo du profil (null : initiales), redemandée à chaque ouverture de l'app.
+final riderPhotoProvider = StreamProvider<Uint8List?>((ref) => ref.watch(riderPhotoCacheProvider).watch());
 
 /// Service client : demandes du livreur et réponses de l'équipe Tara (H6).
 final supportBackendProvider = Provider<SupportBackend>((ref) => SupportApi(ref.watch(apiClientProvider)));
@@ -207,6 +217,9 @@ class AuthController extends AsyncNotifier<AuthStatus> {
       // Adresses, contacts et trajet de la course : rien ne reste sur le téléphone.
       await ref.read(activeOrderProvider).clear();
       await ref.read(trackBufferProvider).clear();
+      // Photo du profil gardée : effacée aussi ; un échec ne bloque jamais la déconnexion.
+      await ref.read(riderPhotoCacheProvider).clear().catchError((Object _) {});
+      ref.invalidate(riderPhotoProvider);
       state = const AsyncData(AuthStatus.signedOut);
     }
   }

@@ -321,60 +321,6 @@ le cas de **plusieurs** boutons et écrans.
 **Question au porteur :** quels écrans et boutons a-t-il remarqués ? (sinon, la planche sert à
 choisir.)
 
-### R10 · Profil du livreur : sa vraie photo à la place des initiales
-
-**Constat** (app livreur, onglet Profil) : l'en-tête montre les initiales (« RK ») dans l'anneau
-dégradé. Le porteur veut **la photo du livreur**, en gardant exactement le même design
-(anneau dégradé qui tourne, nom, véhicule, « Compte actif »).
-
-**Où :**
-
-- La photo existe déjà : pièce **« Photo du visage »** (`KycDocumentType.SELFIE`) du dossier du
-  livreur. Le serveur la sert déjà à l'expéditeur quand elle est validée (`APPROVED`) :
-  `apps/api/src/orders/orders.service.ts`, `riderPhoto` (vers la ligne 462), lue par
-  `this.media.read(photo.storageKey)`.
-- Ajouter une route pour le livreur lui-même (ex. `GET /rider-app/me/photo`, dans
-  `apps/api/src/rider-app/`) qui renvoie sa dernière photo du visage validée (sinon 404) ;
-  `docs/API.md`, `pnpm --filter @tara/api openapi`, test dans `route-guards.db-spec.ts`
-  (route protégée, pas publique).
-- App : `RiderAvatar` (`apps/rider/lib/features/home/home_widgets.dart` vers la ligne 14),
-  utilisé dans `account/account_screen.dart` vers la ligne 484 (et ailleurs : accueil ?) :
-  afficher la photo (ronde, recadrée au centre) dans le même anneau ; **garder les initiales**
-  si pas de photo validée ou hors ligne ; mettre la photo en cache.
-- Données personnelles : la photo est déjà traitée (pièces du livreur) ; vérifier
-  `docs/SECURITE.md` et `docs/juridique/registre-des-traitements.md` (nouvel usage : affichage
-  au livreur lui-même, rien de plus).
-
-**Vérifier :** test du serveur (photo validée → image ; sans photo → 404 ; un autre livreur ne
-peut pas la lire), test de l'écran (photo ou initiales), captures sous Linux. Aucun
-changement de règle d'argent.
-
-### R11 · Ma moto : pas de mot coupé, « Autre » avec saisie libre, marque et couleur obligatoires ?
-
-**Constat** (app livreur, Profil › Ma moto, `account/vehicle_screen.dart`) :
-
-1. Pastilles de couleur sur 3 colonnes : « Blanche » et « Violette » sont coupées en
-   « Blanch / e », « Violett / e ». **Aucun mot ne doit être coupé** : pastilles à largeur
-   libre qui passent à la ligne entières (`Wrap`), ou texte réduit d'un cran, jamais de césure.
-   Vérifier toutes les grilles de pastilles des deux apps (taille, motifs, Noter…) à 360 px de
-   large et texte à 130 %.
-2. Marque « Autre » : **ouvrir un champ pour taper la marque**. Aujourd'hui la marque est un
-   code de liste (`VehicleBrandEnum`, `apps/api/src/riders/riders.schemas.ts` vers la ligne 29 ;
-   colonne `vehicle_brand`) : ajouter un texte libre (ex. `vehicleBrandOther`, 30 caractères
-   au plus, nettoyé), migration Prisma, `docs/API.md`, openapi ; l'afficher à l'expéditeur
-   (`orders.service.ts` vers la ligne 283, `tracking_screen.dart`) à la place de « Autre ».
-3. Marque et couleur servent à **reconnaître le livreur** : l'expéditeur et le client voient
-   « moto rouge Haojue · LT 456 CC » au suivi. Aujourd'hui elles sont **facultatives** : sans
-   elles, on ne montre que la plaque.
-
-**Décision du porteur (08/12, dans `DECISIONS.md`) :** couleur et marque
-**obligatoires** (avec « Autre » + saisie) à l'inscription (`onboarding/profile_screen.dart`)
-et dans Ma moto ; les livreurs déjà inscrits sans ces informations sont invités à les remplir
-avant de passer en ligne (écran court, une seule fois). Plaque déjà demandée.
-
-**Vérifier :** tests du serveur (marque libre acceptée seulement avec « Autre »), tests et
-captures de Ma moto et de l'inscription, suivi côté expéditeur.
-
 ### R12 · Livreurs en voiture et en utilitaire (fourgon, camionnette)
 
 **Décision du porteur (08/12, dans `DECISIONS.md`) :** Tara ajoute la **voiture** et
@@ -388,14 +334,15 @@ vers la ligne 118 ; `riders.schemas.ts` ligne 23 et listes recopiées dans `user
 moto et tricycle : `pricing/pricing.engine.ts` vers la ligne 186 (`vehicleForParcel` : « Gros
 objet » → tricycle ; `vehicleCarries`). Grilles par véhicule déjà possibles en base
 (`PricingGrid.vehicleType` ; grille tricycle créée inactive par `prisma/seed.ts`, réglable au
-back-office, onglet Tarifs). « Ma moto » et couleurs / marques (R11) sont pensés pour la moto.
+back-office, onglet Tarifs). « Ma moto » et couleurs / marques (R11, PR 118) sont pensés pour la
+moto.
 
 **À faire :**
 
 1. Ajouter `VAN` (utilitaire) ; garder `CAR`. Une seule liste côté serveur réutilisée partout,
    migration, `docs/API.md`, openapi.
 2. Inscription et « Ma moto » → **« Mon véhicule »** : type, puis marque (liste par type +
-   « Autre » avec saisie, R11), couleur, plaque ; pièces selon le type (`riders.schemas.ts`
+   « Autre » avec saisie, fait pour la moto à la PR 118), couleur, plaque ; pièces selon le type (`riders.schemas.ts`
    vers la ligne 70).
 3. **Attribution** (`dispatch/`) : tailles S à XL → moto d'abord, puis voiture si aucune moto ;
    colis fragiles ou nombreux : voiture possible ; « Gros objet » (taille existante) →

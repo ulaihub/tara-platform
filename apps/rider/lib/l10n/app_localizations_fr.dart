@@ -2917,4 +2917,23 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get momoOperatorRefused =>
       'Paiement refusé par l’opérateur du client : solde insuffisant, code secret incorrect ou demande refusée. Il vérifie son solde et son code, puis renvoyez la demande, ou encaissez en espèces.';
+
+  @override
+  String get vehicleBrandOther => 'Nom de la marque';
+
+  @override
+  String get vehicleColorMissing => 'Choisissez la couleur de votre moto.';
+
+  @override
+  String get vehicleBrandMissing => 'Choisissez la marque de votre moto.';
+
+  @override
+  String get vehicleBrandOtherMissing => 'Tapez la marque de votre moto (2 lettres au moins).';
+
+  @override
+  String get blockerVehicle =>
+      'Indiquez la marque et la couleur de votre moto : l\'expéditeur s\'en sert pour vous reconnaître. Vous pourrez ensuite passer en ligne.';
+
+  @override
+  String get completeVehicle => 'Compléter ma moto';
 }

@@ -8,6 +8,7 @@ import 'package:tara_rider/features/onboarding/documents_controller.dart';
 import 'package:tara_rider/features/onboarding/documents_screen.dart';
 import 'package:tara_rider/features/onboarding/profile_screen.dart';
 
+import 'helpers/fake_rider_api.dart';
 import 'helpers/fonts.dart';
 import 'helpers/harness.dart';
 import 'screens_auth_golden_test.dart' show scoped, settle;
@@ -15,6 +16,8 @@ import 'screens_auth_golden_test.dart' show scoped, settle;
 void main() {
   setUpAll(loadAppFonts);
   documentsGoldens();
+
+  profileBehaviour();
 
   for (final variant in Variant.matrix) {
     goldenTest('03 profil ${variant.name}', (tester) async {
@@ -33,16 +36,61 @@ void main() {
         tester,
         variant,
         scoped(ProfileScreen(onDone: () {}, onBack: () {})),
-        surface: const Size(390, 1560),
+        surface: const Size(390, 2080),
       );
       await tester.enterText(find.byType(EditableText).at(0), 'Awa');
       await tester.enterText(find.byType(EditableText).at(5), 'Mama');
       await tester.tap(find.text('Continuer'));
       await settle(tester);
       expect(find.text('Obligatoire'), findsWidgets);
+      // Marque et couleur obligatoires (R11).
+      expect(find.text('Choisissez la couleur de votre moto.'), findsOneWidget);
+      expect(find.text('Choisissez la marque de votre moto.'), findsOneWidget);
       await expectLater(capture, matchesGoldenFile('goldens/03_profil/complet_erreurs_${brightness.name}.png'));
     });
   }
+}
+
+void profileBehaviour() {
+  testWidgets('inscription : la couleur et la marque tapée (« Autre ») partent avec la candidature', (tester) async {
+    final api = FakeRiderApi();
+    var done = false;
+    await pumpVariant(
+      tester,
+      Variant.matrix.first,
+      ProviderScope(
+        overrides: [
+          keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+          riderApiProvider.overrideWithValue(api),
+        ],
+        child: ProfileScreen(onDone: () => done = true, onBack: () {}),
+      ),
+    );
+    await settle(tester);
+    await tester.enterText(find.byType(EditableText).at(0), 'Awa');
+    await tester.enterText(find.byType(EditableText).at(1), 'Ngono');
+    await tester.ensureVisible(find.text('Continuer'));
+    await tester.tap(find.text('Continuer'));
+    await settle(tester);
+    // Sans couleur ni marque : rien n'est envoyé.
+    expect(api.applications, isEmpty);
+    await tester.ensureVisible(find.text('Violette'));
+    await tester.tap(find.text('Violette'));
+    await tester.ensureVisible(find.text('Autre'));
+    await tester.tap(find.text('Autre'));
+    await settle(tester);
+    await tester.enterText(
+      find.descendant(of: find.byKey(const ValueKey('vehicle-brand-other')), matching: find.byType(EditableText)),
+      'Zongshen',
+    );
+    await tester.ensureVisible(find.text('Continuer'));
+    await tester.tap(find.text('Continuer'));
+    await settle(tester);
+    expect(done, isTrue);
+    expect(api.applications.last, containsPair('vehicleBrand', 'OTHER'));
+    expect(api.applications.last, containsPair('vehicleBrandOther', 'Zongshen'));
+    expect(api.applications.last, containsPair('vehicleColor', 'VIOLET'));
+  });
 }
 
 class FakeDocuments extends DocumentsController {

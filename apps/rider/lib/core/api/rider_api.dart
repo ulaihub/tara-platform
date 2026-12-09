@@ -38,6 +38,9 @@ class RiderApi {
   Future<RiderProfile> apply({
     required String vehicleType,
     String? plateNumber,
+    String? vehicleBrand,
+    String? vehicleBrandOther,
+    String? vehicleColor,
     ({String name, String phone})? guarantor,
     ({String name, String phone})? emergencyContact,
   }) async => RiderProfile.fromJson(
@@ -46,6 +49,9 @@ class RiderApi {
       body: {
         'vehicleType': vehicleType,
         'plateNumber': ?plateNumber,
+        'vehicleBrand': ?vehicleBrand,
+        'vehicleBrandOther': ?vehicleBrandOther,
+        'vehicleColor': ?vehicleColor,
         if (guarantor != null) ...{'guarantorName': guarantor.name, 'guarantorPhone': guarantor.phone},
         if (emergencyContact != null)
           'emergencyContact': {'name': emergencyContact.name, 'phone': emergencyContact.phone},
@@ -75,10 +81,22 @@ class RiderApi {
     await _api.put('/riders/me/emergency-contact', body: {'name': name, 'phone': phone}) as Json,
   );
 
-  /// Marque, couleur et plaque, montrées à l'expéditeur pour reconnaître le livreur.
-  Future<RiderProfile> setVehicle({String? brand, String? color, String? plateNumber}) async => RiderProfile.fromJson(
-    await _api.put('/riders/me/vehicle', body: {'brand': brand, 'color': color, 'plateNumber': ?plateNumber}) as Json,
+  /// Marque (et nom tapé avec « Autre »), couleur et plaque, montrées à l'expéditeur pour
+  /// reconnaître le livreur.
+  Future<RiderProfile> setVehicle({
+    required String brand,
+    String? brandOther,
+    required String color,
+    String? plateNumber,
+  }) async => RiderProfile.fromJson(
+    await _api.put(
+      '/riders/me/vehicle',
+      body: {'brand': brand, 'brandOther': ?brandOther, 'color': color, 'plateNumber': ?plateNumber},
+    ) as Json,
   );
+
+  /// Photo du profil (R10) : la photo du visage validée par l'équipe ; 404 sans elle.
+  Future<Uint8List> myPhoto() => _api.getBytes('/rider/me/photo');
 
   Future<RiderProfile> removeEmergencyContact() async =>
       RiderProfile.fromJson(await _api.delete('/riders/me/emergency-contact') as Json);

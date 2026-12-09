@@ -133,6 +133,7 @@ export class RidersService {
       vehicleType: rider.vehicleType,
       plateNumber: rider.plateNumber,
       vehicleBrand: VehicleBrandEnum.safeParse(rider.vehicleBrand).data ?? null,
+      vehicleBrandOther: rider.vehicleBrandOther,
       vehicleColor: VehicleColorEnum.safeParse(rider.vehicleColor).data ?? null,
       cashLimit: rider.cashLimit,
       guarantorName: rider.guarantorName,
@@ -199,6 +200,7 @@ export class RidersService {
         where: { id: before.id },
         data: {
           vehicleBrand: body.brand,
+          vehicleBrandOther: body.brandOther ?? null,
           vehicleColor: body.color,
           ...(body.plateNumber === undefined ? {} : { plateNumber: body.plateNumber }),
         },
@@ -212,11 +214,13 @@ export class RidersService {
           entityId: before.id,
           before: {
             vehicleBrand: before.vehicleBrand,
+            vehicleBrandOther: before.vehicleBrandOther,
             vehicleColor: before.vehicleColor,
             plateNumber: before.plateNumber,
           },
           after: {
             vehicleBrand: updated.vehicleBrand,
+            vehicleBrandOther: updated.vehicleBrandOther,
             vehicleColor: updated.vehicleColor,
             plateNumber: updated.plateNumber,
           },
@@ -227,6 +231,16 @@ export class RidersService {
       return updated;
     });
     return this.toProfileDto(rider);
+  }
+
+  /** Photo du profil (R10) : dernière photo du visage validée du livreur lui-même. */
+  async ownPhoto(userId: string): Promise<{ buffer: Buffer; mimeType: string }> {
+    const photo = await this.prisma.kycDocument.findFirst({
+      where: { rider: { userId }, type: 'SELFIE', status: 'APPROVED' },
+      orderBy: { createdAt: 'desc' },
+    });
+    if (!photo) throw AppError.notFound('MEDIA_NOT_FOUND');
+    return this.media.read(photo.storageKey);
   }
 
   private async load(where: { id: string } | { userId: string }): Promise<RiderWithDocuments> {
@@ -254,6 +268,9 @@ export class RidersService {
           userId: actor.id,
           vehicleType: body.vehicleType,
           plateNumber: body.plateNumber ?? null,
+          vehicleBrand: body.vehicleBrand ?? null,
+          vehicleBrandOther: body.vehicleBrandOther ?? null,
+          vehicleColor: body.vehicleColor ?? null,
           guarantorName: body.guarantorName,
           guarantorPhone: body.guarantorPhone,
           emergencyContactName: body.emergencyContact?.name ?? null,

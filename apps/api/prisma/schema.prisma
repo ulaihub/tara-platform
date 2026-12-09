@@ -683,6 +683,8 @@ model RiderProfile {
   plateNumber           String?     @map("plate_number")
   /// Marque et couleur du véhicule (liste fixe dans l'API), montrées à l'expéditeur.
   vehicleBrand          String?     @map("vehicle_brand")
+  /// Marque tapée par le livreur quand il choisit « Autre » (R11), 30 caractères au plus.
+  vehicleBrandOther     String?     @map("vehicle_brand_other")
   vehicleColor          String?     @map("vehicle_color")
   /// Plafond d'espèces détenues, en FCFA (G5, D4).
   cashLimit             Int         @default(25000) @map("cash_limit")
