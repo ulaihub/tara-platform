@@ -57,7 +57,7 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 09/12/2026, PR 129)
+## État et suite (mis à jour le 09/12/2026, PR 130)
 
 Fait récemment : **agences partenaires cadrées** (PR 129 : décisions H11, lots H11a, H11 et H11b), **Google Play préparé** (PR 128, L5 : `tara aab` fabrique les deux apps
 signées avec la clé d'envoi, version qui monte ; fiche `docs/PLAY_STORE.md`), **liste de recette** (PR 127, L3 : `docs/RECETTE.md`, 9 faits, 4 pas
