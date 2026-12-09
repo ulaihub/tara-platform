@@ -9,7 +9,9 @@ import { dateTime, money } from '@/lib/format';
 import { percent, PRICING_ROLES } from '@/lib/merchants';
 import { statusLabel } from '@/lib/orders';
 import { displayPhone } from '@/lib/phone';
-import type { AdminMerchant } from '@/lib/schemas';
+import { agencyChoices } from '@/lib/agencies';
+import type { AdminMerchant, AgencyList } from '@/lib/schemas';
+import { AgencyPicker } from '../agences/agency-forms';
 
 export const metadata: Metadata = { title: 'Boutique' };
 
@@ -27,6 +29,7 @@ export default async function MerchantPage({ params }: { params: Promise<{ id: s
     if (error instanceof ApiError && error.status === 404) notFound();
     throw error;
   }
+  const { items: agencies } = await staffApi<AgencyList>('/admin/agencies');
   const toNext = shop.nextTier ? shop.nextTier.fromDeliveries - shop.deliveriesThisMonth : 0;
 
   return (
@@ -150,6 +153,14 @@ export default async function MerchantPage({ params }: { params: Promise<{ id: s
           >
             Tous les reversements →
           </Link>
+          <div className="mt-5 border-t border-line pt-4">
+            <AgencyPicker
+              kind="merchant"
+              ownerId={shop.id}
+              currentId={shop.agency?.id ?? null}
+              choices={agencyChoices(agencies, shop.agency?.id ?? null)}
+            />
+          </div>
           {shop.rccm || shop.niu ? (
             <p className="mt-4 text-[12px] text-faint">
               {shop.rccm ? `RCCM ${shop.rccm}` : ''}

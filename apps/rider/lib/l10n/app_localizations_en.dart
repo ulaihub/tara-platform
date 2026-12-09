@@ -2935,4 +2935,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get countryLabel => 'Country';
+
+  @override
+  String get agencyTitle => 'Partner agency';
+
+  @override
+  String get agencyHelp =>
+      'Do you work for a Tara partner agency? Type the code it gave you. Otherwise, leave this empty.';
+
+  @override
+  String get agencyCodeLabel => 'Agency code (optional)';
+
+  @override
+  String get agencyCheck => 'Check the code';
+
+  @override
+  String agencyFound(String name) {
+    return 'Agency found: $name';
+  }
+
+  @override
+  String get agencyConfirmQuestion => 'Is this your agency?';
+
+  @override
+  String get agencyConfirmYes => 'Yes, it’s mine';
+
+  @override
+  String get agencyConfirmNo => 'No, correct it';
+
+  @override
+  String agencyConfirmed(String name) {
+    return 'Your agency: $name';
+  }
+
+  @override
+  String get agencyConfirmedNote => 'Tara will check your agency at the interview.';
+
+  @override
+  String get agencyChange => 'Change';
+
+  @override
+  String get agencyNotConfirmed => 'Check and confirm your agency code, or clear it.';
 }

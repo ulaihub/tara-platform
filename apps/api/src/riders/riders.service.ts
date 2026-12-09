@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import type { Request } from 'express';
 import type { z } from 'zod';
+import { AgenciesService, toAgencyRef } from '../agencies/agencies.service.js';
 import { AuditService } from '../audit/audit.service.js';
 import type { AuthUser } from '../auth/auth.types.js';
 import { addRole } from '../auth/roles.js';
@@ -32,10 +33,14 @@ import {
   VehicleColorEnum,
 } from './riders.schemas.js';
 
-type RiderWithDocuments = RiderProfile & { documents: KycDocument[] };
+type AgencyRow = { id: string; name: string; code: string };
+type RiderWithDocuments = RiderProfile & { documents: KycDocument[]; agency: AgencyRow | null };
+
+const AGENCY_SELECT = { select: { id: true, name: true, code: true } } as const;
 
 const ADMIN_INCLUDE = {
   documents: true,
+  agency: AGENCY_SELECT,
   user: { select: { id: true, phone: true, fullName: true, status: true } },
 } as const;
 
@@ -125,6 +130,7 @@ export class RidersService {
     private readonly media: MediaService,
     private readonly audit: AuditService,
     private readonly notifications: NotificationService,
+    private readonly agencies: AgenciesService,
   ) {}
 
   private toProfileDto(rider: RiderWithDocuments): z.output<typeof RiderProfileDto> {
@@ -153,6 +159,7 @@ export class RidersService {
         ['PENDING', 'APPROVED'],
         today,
       ),
+      agency: rider.agency ? { name: rider.agency.name } : null,
     };
   }
 
@@ -176,7 +183,7 @@ export class RidersService {
           emergencyContactName: contact?.name ?? null,
           emergencyContactPhone: contact?.phone ?? null,
         },
-        include: { documents: true },
+        include: { documents: true, agency: AGENCY_SELECT },
       });
       await this.audit.record(
         {
@@ -218,7 +225,7 @@ export class RidersService {
           vehicleColor: body.color,
           ...(body.plateNumber === undefined ? {} : { plateNumber: body.plateNumber }),
         },
-        include: { documents: true },
+        include: { documents: true, agency: AGENCY_SELECT },
       });
       await this.audit.record(
         {
@@ -262,7 +269,7 @@ export class RidersService {
   private async load(where: { id: string } | { userId: string }): Promise<RiderWithDocuments> {
     const rider = await this.prisma.riderProfile.findUnique({
       where,
-      include: { documents: true },
+      include: { documents: true, agency: AGENCY_SELECT },
     });
     if (!rider) throw AppError.notFound('RIDER_NOT_FOUND');
     return rider;
@@ -277,6 +284,10 @@ export class RidersService {
     const existing = await this.prisma.riderProfile.findUnique({ where: { userId: actor.id } });
     if (existing) throw AppError.conflict('RIDER_ALREADY_APPLIED');
     if (body.emergencyContact) this.checkEmergencyContact(actor, body.emergencyContact.phone);
+    // Code d'agence vérifié avant toute création (erreur comptée, blocage après 5).
+    const agency = body.agencyCode
+      ? await this.agencies.findByCode(actor.id, body.agencyCode)
+      : null;
 
     const rider = await this.prisma.$transaction(async (tx) => {
       const created = await tx.riderProfile.create({
@@ -291,8 +302,9 @@ export class RidersService {
           guarantorPhone: body.guarantorPhone,
           emergencyContactName: body.emergencyContact?.name ?? null,
           emergencyContactPhone: body.emergencyContact?.phone ?? null,
+          agencyId: agency?.id ?? null,
         },
-        include: { documents: true },
+        include: { documents: true, agency: AGENCY_SELECT },
       });
       // Rôle ajouté aux rôles en base : ceux de la session sont filtrés (rôles de l'équipe
       // sans second facteur) et ne doivent jamais remplacer les rôles du compte.
@@ -418,6 +430,7 @@ export class RidersService {
     const latest = [...latestByType(rider.documents).values()];
     return {
       ...this.toProfileDto(rider),
+      agency: toAgencyRef(rider.agency),
       user: {
         id: rider.user.id,
         phone: rider.user.phone,
@@ -526,6 +539,36 @@ export class RidersService {
     } catch (error) {
       this.logger.warn(`Pièce ${doc.id} refusée, livreur non prévenu : ${String(error)}`);
     }
+  }
+
+  /**
+   * Agence du livreur corrigée par l'équipe Tara (H11-1) : le livreur ne la change jamais
+   * lui-même. Journalisée.
+   */
+  async setAgency(
+    actor: AuthUser,
+    riderId: string,
+    agencyId: string | null,
+    request: Request,
+  ): Promise<z.output<typeof AdminRiderDto>> {
+    const before = await this.load({ id: riderId });
+    await this.agencies.activeForAssignment(agencyId);
+    await this.prisma.$transaction(async (tx) => {
+      await tx.riderProfile.update({ where: { id: riderId }, data: { agencyId } });
+      await this.audit.record(
+        {
+          actor,
+          action: 'rider.agency_changed',
+          entityType: 'rider_profile',
+          entityId: riderId,
+          before: { agencyId: before.agencyId },
+          after: { agencyId },
+          request,
+        },
+        tx,
+      );
+    });
+    return this.get(riderId);
   }
 
   /** Décision sur le livreur : validation, refus, suspension ou réactivation (H3). */

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { AgencyRefDto } from '../agencies/agencies.schemas.js';
 import { OrderStatusEnum } from '../orders/orders.schemas.js';
 
 export const AdminMerchantListQuery = z.object({
@@ -11,6 +12,8 @@ export const AdminMerchantRowDto = z
   .object({
     id: z.uuid(),
     shopName: z.string(),
+    /** Agence partenaire (H11-1) ; null : boutique de Tara. */
+    agency: AgencyRefDto.nullable(),
     ownerName: z.string().nullable(),
     phone: z.string(),
     category: z.string().nullable(),

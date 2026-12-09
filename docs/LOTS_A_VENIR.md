@@ -173,7 +173,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | N° | Lot | Contenu en bref | Dépend de |
 | --- | --- | --- | --- |
 | 1 | ~~H11a~~ ✓ | Compte « Recettes Tara » : fait (PR 131) ; le porteur règle le numéro par `tara config` | — |
-| 2 | H11-1 | Agences en base, livreur rattaché à son agence à l'inscription, validation par Tara | rien |
+| 2 | ~~H11-1~~ ✓ | Agences en base, code d'agence à l'inscription, validation par Tara : fait (PR 132) | — |
 | 3 | H11-2 | Compte de l'agence : code PIN, recharge, historique, part de Tara mise de côté | H11-1 |
 | 4 | H11-3 | Répartition : 2 min aux livreurs de l'agence, puis à tous ; bascule si solde trop bas | H11-2 |
 | 5 | H11-4 | Espace agence du back-office et alertes de solde | H11-3 |
@@ -273,8 +273,7 @@ d'abord que rien côté serveur ne considère un livreur hors ligne avant 60 s (
 
 **But** : appliquer les décisions « Agences partenaires » du 09/12 (`docs/DECISIONS.md`).
 À découper en plusieurs PR :
-1. (H11-1) Agences en base (nom, taux, statut), rattachement du livreur à l'inscription (choix ou
-   code de l'agence), validation par Tara ; rattachement des expéditeurs de l'agence.
+1. ~~(H11-1)~~ fait (PR 132) : agences, code d'agence à l'inscription, correction par l'équipe.
 2. (H11-2) Compte de l'agence : portefeuille, code PIN, recharge Mobile Money, historique ;
    mise de côté de la part de Tara pour les courses en espèces, versement des 80 % pour
    les courses payées en ligne, aucun solde négatif possible (déclencheur en base).

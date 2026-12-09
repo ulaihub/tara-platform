@@ -27,7 +27,9 @@ import {
   ratingText,
   reactivationBlockers,
 } from '@/lib/riders';
-import type { AdminRider, FreePayout, RiderReliability } from '@/lib/schemas';
+import { agencyChoices } from '@/lib/agencies';
+import type { AdminRider, AgencyList, FreePayout, RiderReliability } from '@/lib/schemas';
+import { AgencyPicker } from '../../marchands/agences/agency-forms';
 import {
   CloseAccountButton,
   DecisionButton,
@@ -65,6 +67,7 @@ export default async function RiderPage({ params }: { params: Promise<{ id: stri
   const { id } = await params;
   const rider = await load(id);
   const reliability = await staffApi<RiderReliability>(`/admin/riders/${id}/reliability`);
+  const { items: agencies } = await staffApi<AgencyList>('/admin/agencies');
   const payout = canSetFreePayout(session.roles)
     ? await staffApi<FreePayout>(`/admin/finance/riders/${id}/free-payout`)
     : null;
@@ -265,6 +268,29 @@ export default async function RiderPage({ params }: { params: Promise<{ id: stri
 
         <div className="space-y-5">
           <Decision rider={rider} />
+
+          <Section title="Agence" aside={rider.agency ? rider.agency.code : 'Tara'}>
+            <p className="text-[14px]">
+              {rider.agency ? (
+                <>
+                  Rattaché à <strong>{rider.agency.name}</strong>
+                  {rider.status === 'PENDING'
+                    ? ' (code tapé à l’inscription) : à vérifier à l’entretien.'
+                    : '.'}
+                </>
+              ) : (
+                'Livreur de Tara, sans agence partenaire.'
+              )}
+            </p>
+            <div className="mt-3">
+              <AgencyPicker
+                kind="rider"
+                ownerId={rider.id}
+                currentId={rider.agency?.id ?? null}
+                choices={agencyChoices(agencies, rider.agency?.id ?? null)}
+              />
+            </div>
+          </Section>
 
           <Section title="Contacts">
             <Facts

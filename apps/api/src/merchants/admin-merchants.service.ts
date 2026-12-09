@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import type { z } from 'zod';
+import { toAgencyRef } from '../agencies/agencies.service.js';
 import { AppError } from '../common/errors/app-error.js';
 import { addDays, periodStart } from '../common/time.js';
 import { merchantPayable } from '../finance/ledger.accounts.js';
@@ -20,7 +21,10 @@ const PAGE_SIZE = 30;
 const CITY = 'Douala';
 
 type Profile = Prisma.MerchantProfileGetPayload<{
-  include: { user: { select: { fullName: true; phone: true } } };
+  include: {
+    user: { select: { fullName: true; phone: true } };
+    agency: { select: { id: true; name: true; code: true } };
+  };
 }>;
 
 /**
@@ -52,7 +56,10 @@ export class AdminMerchantsService {
       : {};
     const profiles = await this.prisma.merchantProfile.findMany({
       where,
-      include: { user: { select: { fullName: true, phone: true } } },
+      include: {
+        user: { select: { fullName: true, phone: true } },
+        agency: { select: { id: true, name: true, code: true } },
+      },
       orderBy: { createdAt: 'desc' },
       take: 2000,
     });
@@ -82,7 +89,10 @@ export class AdminMerchantsService {
   async detail(id: string, now = new Date()): Promise<z.output<typeof AdminMerchantDto>> {
     const profile = await this.prisma.merchantProfile.findUnique({
       where: { id },
-      include: { user: { select: { fullName: true, phone: true } } },
+      include: {
+        user: { select: { fullName: true, phone: true } },
+        agency: { select: { id: true, name: true, code: true } },
+      },
     });
     if (!profile) throw AppError.notFound('MERCHANT_NOT_FOUND');
     const monthly = await this.monthlyDeliveries([id], now);
@@ -170,6 +180,7 @@ export class AdminMerchantsService {
       return {
         id: profile.id,
         shopName: profile.shopName,
+        agency: toAgencyRef(profile.agency),
         ownerName: profile.user.fullName,
         phone: profile.user.phone,
         category: profile.category,

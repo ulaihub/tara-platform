@@ -364,6 +364,13 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   double). Coûts déduits : frais Mobile Money, promotions, avoirs, primes des livreurs, retours
   non payés. Le contrôle « Sebpay couvre tout » se fait avec le grand livre (Sebpay ne donne
   pas son solde).
+- **Inscription du livreur d'agence** (accord du 09/12, lot H11-1) : le livreur tape le
+  **code de son agence** (« ABC-2345 », sans O, 0, I ni 1, donné par l'agence) ; l'app montre
+  le nom de l'agence et demande **« C'est bien votre agence ? »**. Code inconnu : message
+  clair ; **5 erreurs : blocage d'une heure**. Sans code : livreur de Tara. **Tara vérifie
+  l'agence à l'entretien** ; ensuite seule l'équipe Tara la change (journal). Le menu
+  déroulant (façon Yango) a été écarté : la liste des agences resterait visible à tous.
+  Les **expéditeurs** d'une agence sont rattachés **par l'équipe Tara** dans le back-office.
 - **Tableaux de bord** (lot H11b) : évolution de Tara (gains, coûts, croissance mensuelle,
   agences) et, pour chaque agence, l'évolution de son activité avec Tara.
 - Contrat « agence partenaire » et conditions à faire relire par l'avocat.

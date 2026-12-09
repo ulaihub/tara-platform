@@ -678,11 +678,16 @@ model MerchantProfile {
   createdAt            DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt            DateTime            @updatedAt @map("updated_at") @db.Timestamptz(3)
 
+  /// Agence partenaire de la boutique (H11), rattachée par l'équipe Tara ; null : Tara.
+  agencyId String? @map("agency_id") @db.Uuid
+
   user          User           @relation(fields: [userId], references: [id])
+  agency        Agency?        @relation(fields: [agencyId], references: [id], onDelete: Restrict)
   orders        Order[]
   payouts       Payout[]
   locationLinks LocationLink[]
 
+  @@index([agencyId])
   @@map("merchant_profiles")
 }
 
@@ -720,10 +725,14 @@ model RiderProfile {
   approvedAt            DateTime?   @map("approved_at") @db.Timestamptz(3)
   approvedById          String?     @map("approved_by_id") @db.Uuid
   suspendedReason       String?     @map("suspended_reason")
+  /// Agence partenaire du livreur (H11), donnée par son code à l'inscription ou corrigée par
+  /// l'équipe Tara ; null : livreur de Tara.
+  agencyId              String?     @map("agency_id") @db.Uuid
   createdAt             DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt             DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   user           User                 @relation("RiderUser", fields: [userId], references: [id])
+  agency         Agency?              @relation(fields: [agencyId], references: [id], onDelete: Restrict)
   approvedBy     User?                @relation("RiderApprovedBy", fields: [approvedById], references: [id])
   documents      KycDocument[]
   orders         Order[]
@@ -739,6 +748,7 @@ model RiderProfile {
   courseAlerts   CourseAlert[]
 
   @@index([status])
+  @@index([agencyId])
   @@map("rider_profiles")
 }
 
@@ -1655,6 +1665,33 @@ model RevenueSweep {
   payout Payout? @relation(fields: [payoutId], references: [id])
 
   @@map("revenue_sweeps")
+}
+
+enum AgencyStatus {
+  ACTIVE
+  SUSPENDED
+
+  @@map("agency_status")
+}
+
+/// Agence de livraison partenaire (H11) : garde ses expéditeurs et ses livreurs, utilise Tara
+/// comme outil. Jamais montrée aux expéditeurs ni aux destinataires (seule la marque Tara).
+model Agency {
+  id           String       @id @default(uuid(7)) @db.Uuid
+  name         String
+  /// Code donné par l'agence à ses livreurs (« KMR-4825 ») : sans O, 0, I ni 1.
+  code         String       @unique
+  /// Part de Tara sur chaque course, en points de base (2000 = 20 %, décision du 09/12).
+  taraShareBps Int          @default(2000) @map("tara_share_bps")
+  /// Suspendue : son code ne permet plus l'inscription.
+  status       AgencyStatus @default(ACTIVE)
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  riders    RiderProfile[]
+  merchants MerchantProfile[]
+
+  @@map("agencies")
 }
 
 /// Réglage unique (id = 1) des virements « Recettes Tara » : suspendus ou non.

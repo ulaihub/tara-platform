@@ -135,6 +135,21 @@ export const ERROR_MESSAGES = {
     fr: 'Une candidature livreur existe déjà pour ce compte.',
     en: 'A rider application already exists for this account.',
   },
+
+  // Agences partenaires (H11-1)
+  AGENCY_NOT_FOUND: { fr: 'Agence introuvable.', en: 'Agency not found.' },
+  AGENCY_SUSPENDED: {
+    fr: 'Cette agence est suspendue.',
+    en: 'This agency is suspended.',
+  },
+  AGENCY_CODE_UNKNOWN: {
+    fr: 'Ce code d’agence n’existe pas. Vérifiez-le auprès de votre agence.',
+    en: 'This agency code does not exist. Please check it with your agency.',
+  },
+  AGENCY_CODE_LOCKED: {
+    fr: 'Trop de codes erronés. Réessayez dans {minutes} min, ou continuez sans agence.',
+    en: 'Too many wrong codes. Try again in {minutes} min, or continue without an agency.',
+  },
   // Service client (H6)
   TICKET_NOT_FOUND: { fr: 'Demande introuvable.', en: 'Request not found.' },
   TICKET_LIMIT_REACHED: {

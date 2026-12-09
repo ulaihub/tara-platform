@@ -38,6 +38,7 @@ function rider(overrides: Partial<AdminRider> = {}): AdminRider {
     id: 'r1',
     status: 'PENDING',
     vehicleType: 'MOTORBIKE',
+    agency: null,
     plateNumber: 'LT 123 AB',
     vehicleBrand: null,
     vehicleBrandOther: null,
