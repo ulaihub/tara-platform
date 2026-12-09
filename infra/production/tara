@@ -7,6 +7,7 @@
 #   tara status    état des services        tara logs [service]   journaux en direct
 #   tara backup    sauvegarde de la base et des fichiers (aussi chaque nuit à 2 h)
 #   tara apk       construit les apps Android pour les téléphones de test
+#   tara aab       construit les apps pour Google Play (.aab signés avec la clé d'envoi)
 #   tara testeur [numéro | retirer numéro]   téléphones de test, sans SMS payant
 #   tara sms       derniers SMS des téléphones de test (codes de connexion, de livraison…)
 #   tara paiements derniers paiements Mobile Money et motif d'un échec (réponse du prestataire)
@@ -398,6 +399,52 @@ cmd_apk() {
   fi
 }
 
+# Apps pour Google Play : fichiers .aab signés avec la clé d'envoi de chaque app. Les clés
+# sont créées au premier passage dans $TARA_HOME/play/cles (root seulement, jamais dans le
+# dépôt ni dans les sauvegardes du serveur : à copier hors du serveur, docs/DEPLOIEMENT.md).
+# Le numéro de version monte de 1 à chaque passage (Google Play refuse un numéro déjà envoyé).
+cmd_aab() {
+  need_root
+  local domain keys out counter number app password
+  domain=$(get_var "$COMPOSE_ENV" TARA_DOMAIN)
+  keys="$TARA_HOME/play/cles"
+  out="$TARA_HOME/play"
+  install -d -m 700 "$TARA_HOME/play" "$keys"
+  docker build -t tara-flutter "$SRC/infra/production/apk"
+  docker volume create tara_flutter_cache >/dev/null
+  for app in rider client; do
+    if [[ ! -f $keys/$app.jks ]]; then
+      say "Création de la clé d'envoi de l'app $app (une seule fois)"
+      password=$(secret 24)
+      docker run --rm -v "$keys:/cles" -e STOREPASS="$password" tara-flutter \
+        keytool -genkeypair -keystore "/cles/$app.jks" -storetype PKCS12 -alias upload \
+        -keyalg RSA -keysize 4096 -validity 10000 -storepass:env STOREPASS \
+        -dname "CN=Tara $app, O=Tara, C=CM" >/dev/null
+      printf '%s\n' "$password" >"$keys/$app.pass"
+      chmod 600 "$keys/$app.jks" "$keys/$app.pass"
+      ok "Clé créée : $keys/$app.jks (à copier hors du serveur, avec $app.pass)"
+    fi
+  done
+  counter="$out/numero-de-version"
+  number=$(($(cat "$counter" 2>/dev/null || echo 1) + 1))
+  say "Construction des apps pour Google Play, version $number (20 à 60 minutes la première fois)"
+  for app in rider client; do
+    password=$(cat "$keys/$app.pass")
+    local up=${app^^}
+    # Clé et mots de passe passés par l'environnement (ni sur la ligne de commande, ni en
+    # fichier dans le conteneur) ; le conteneur est supprimé à la fin.
+    env "TARA_${up}_KEYSTORE_BASE64=$(base64 -w0 "$keys/$app.jks")" \
+      "TARA_${up}_KEYSTORE_PASSWORD=$password" "TARA_${up}_KEY_PASSWORD=$password" \
+      "TARA_${up}_KEY_ALIAS=upload" \
+      docker run --rm -v "$SRC:/src:ro" -v tara_flutter_cache:/cache -v "$out:/out" \
+      -e APP="$app" -e API_URL="https://api.$domain" -e FORMAT=aab -e BUILD_NUMBER="$number" \
+      -e "TARA_${up}_KEYSTORE_BASE64" -e "TARA_${up}_KEYSTORE_PASSWORD" \
+      -e "TARA_${up}_KEY_PASSWORD" -e "TARA_${up}_KEY_ALIAS" tara-flutter
+  done
+  printf '%s\n' "$number" >"$counter"
+  ok "Fichiers pour Google Play (version $number) dans $out : à envoyer dans la Play Console"
+}
+
 # Mobile camerounais au format +2376XXXXXXXX (« 640 11 40 64 », « +237640114064 »…).
 phone_e164() {
   local digits
@@ -530,6 +577,7 @@ case "${1:-}" in
     ;;
   backup) cmd_backup ;;
   apk) cmd_apk ;;
+  aab) cmd_aab ;;
   osrm) cmd_osrm ;;
   testeur)
     shift

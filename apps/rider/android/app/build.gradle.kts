@@ -32,7 +32,7 @@ android {
     }
 
     // Clé de signature de l'app (clé d'envoi Google Play), fournie par l'environnement :
-    // en CI par les secrets du dépôt, jamais versionnée. Sans elle, clé de débogage
+    // par `tara aab` sur le serveur (docs/DEPLOIEMENT.md), jamais versionnée. Sans elle, clé de débogage
     // (APK de test seulement : les mises à jour entre deux machines sont refusées).
     val keystoreBase64 = System.getenv("TARA_RIDER_KEYSTORE_BASE64")
     signingConfigs {

@@ -72,6 +72,27 @@ Ces apps sont signées avec une clé de test, gardée sur le serveur : après `t
 
 **Lecture automatique du code SMS** : `tara apk` calcule l'empreinte de chaque app (11 caractères, tirée de sa clé de signature) et la donne à l'API (`SMS_APP_HASHES` dans `/opt/tara/api.env`), qui l'ajoute en dernière ligne des SMS de code. Sur Android, le téléphone remet alors le code à l'app : rien à taper. Sans empreinte connue, Android affiche le SMS et demande « Autoriser » (un geste). Pour les apps de Google Play, ajouter leur empreinte (calculée depuis le certificat de signature de la Play Console) à la même ligne, séparée par une virgule.
 
+## Apps pour Google Play (test fermé)
+
+```bash
+tara aab
+```
+
+Fabrique les deux fichiers à envoyer dans la Play Console : `/opt/tara/play/tara-livreur-N.aab`
+et `/opt/tara/play/tara-expediteur-N.aab` (N : numéro de version, qui monte de 1 à chaque
+passage ; Google Play refuse un numéro déjà envoyé). Les récupérer sur l'ordinateur avec
+`scp root@<serveur>:/opt/tara/play/*.aab .` (ou le gestionnaire de fichiers de Hostinger).
+
+Au premier passage, `tara aab` crée la **clé d'envoi** de chaque app dans `/opt/tara/play/cles`
+(`rider.jks`, `client.jks` et leur mot de passe `.pass`, lisibles par root seulement). **Copier
+ce dossier hors du serveur, en lieu sûr** (clé USB, coffre de mots de passe) : il n'est pas dans
+les sauvegardes du serveur. Perdue, la clé se remplace sur demande dans la Play Console (signature
+par Google Play activée), ce qui prend quelques jours. Ne jamais l'envoyer par message.
+
+`tara apk` (téléphones de test) ne change pas. Les deux versions ne s'installent pas l'une
+par-dessus l'autre : désinstaller l'app de test avant d'installer celle du Play Store. Fiche et
+étapes du porteur : [`PLAY_STORE.md`](PLAY_STORE.md).
+
 ## Codes de connexion par WhatsApp (facultatif)
 
 Moins chers que le SMS. Le SMS reste en secours : numéro sans WhatsApp, échec signalé par Meta, ou « Recevoir par SMS » dans l'app.
@@ -111,6 +132,7 @@ Ne jamais y mettre le numéro d'un vrai client : il ne recevrait plus aucun SMS.
 | `tara config`              | change les clés des prestataires                                                      |
 | `tara backup`              | sauvegarde immédiate (automatique chaque nuit)                                        |
 | `tara apk`                 | reconstruit les apps après une mise à jour                                            |
+| `tara aab`                 | fabrique les apps pour Google Play (voir plus haut)                                   |
 | `tara testeur`             | téléphones de test (voir plus haut)                                                   |
 | `tara whatsapp`            | derniers messages WhatsApp : remis ou non, SMS de secours (voir plus haut)            |
 | `tara sms`                 | derniers SMS des téléphones de test                                                   |
