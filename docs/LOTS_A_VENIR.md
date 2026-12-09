@@ -172,13 +172,13 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 
 | N° | Lot | Contenu en bref | Dépend de |
 | --- | --- | --- | --- |
-| 1 | L12 | Page web de la politique de confidentialité (bloque Google Play) | rien |
-| 2 | H11a | Compte « Recettes Tara » : virement Mobile Money chaque semaine | numéro du compte (sur le serveur) |
-| 3 | H11-1 | Agences en base, livreur rattaché à son agence à l'inscription, validation par Tara | H11a |
-| 4 | H11-2 | Compte de l'agence : code PIN, recharge, historique, part de Tara mise de côté | H11-1 |
-| 5 | H11-3 | Répartition : 2 min aux livreurs de l'agence, puis à tous ; bascule si solde trop bas | H11-2 |
-| 6 | H11-4 | Espace agence du back-office et alertes de solde | H11-3 |
-| 7 | H11b | Tableaux de bord : évolution de Tara et de chaque agence | H11-4 |
+| 1 | H11a | Compte « Recettes Tara » : virement Mobile Money chaque semaine | numéro du compte (sur le serveur) |
+| 2 | H11-1 | Agences en base, livreur rattaché à son agence à l'inscription, validation par Tara | H11a |
+| 3 | H11-2 | Compte de l'agence : code PIN, recharge, historique, part de Tara mise de côté | H11-1 |
+| 4 | H11-3 | Répartition : 2 min aux livreurs de l'agence, puis à tous ; bascule si solde trop bas | H11-2 |
+| 5 | H11-4 | Espace agence du back-office et alertes de solde | H11-3 |
+| 6 | H11b | Tableaux de bord : évolution de Tara et de chaque agence | H11-4 |
+| 7 | L12 | Page web de la politique de confidentialité (bloque Google Play) | rien |
 | 8 | L11 | Position du livreur toutes les 60 s à l'arrêt | rien |
 | 9 | L6 | Sauvegardes 30 jours et restauration testée | rien |
 | 10 | L7 | Plantages, alertes, surveillance du serveur | rien |

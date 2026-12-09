@@ -74,8 +74,8 @@ expéditeur** (PR 116, R5), **argent et courses bloquées** (PR 114 : R1 à R3).
 captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
 
 À faire : **suivre le tableau « Ordre de travail » en tête de `docs/LOTS_A_VENIR.md`**, une
-conversation par ligne : L12, H11a, H11-1 à H11-4 (agences partenaires), H11b (tableaux de
-bord), puis L11, L6, L7, L8, L9, L10. Phase 7 finie quand `docs/RECETTE.md` est tout coché.
+conversation par ligne : H11a, H11-1 à H11-4 (agences partenaires), H11b (tableaux de
+bord), puis L12, L11, L6, L7, L8, L9, L10. Phase 7 finie quand `docs/RECETTE.md` est tout coché.
 
 Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
    soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
