@@ -3814,6 +3814,11 @@ export interface components {
       code: string;
       taraShareBps: number;
       status: components['schemas']['AgencyStatus'];
+      managerName: string;
+      managerPhone: string;
+      rccm: string | null;
+      niu: string | null;
+      address: string | null;
       riders: number;
       merchants: number;
       /** Format: date-time */
@@ -6488,6 +6493,15 @@ export interface operations {
           name: string;
           /** @default 2000 */
           taraShareBps?: number;
+          managerName: string;
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          managerPhone: string;
+          rccm?: string;
+          niu?: string;
+          address?: string;
         };
       };
     };
@@ -6518,6 +6532,15 @@ export interface operations {
           name?: string;
           taraShareBps?: number;
           status?: components['schemas']['AgencyStatus'];
+          managerName?: string;
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          managerPhone?: string;
+          rccm?: string;
+          niu?: string;
+          address?: string;
         };
       };
     };

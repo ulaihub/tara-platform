@@ -1002,10 +1002,30 @@
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 10000
+                  },
+                  "managerName": {
+                    "type": "string"
+                  },
+                  "managerPhone": {
+                    "description": "Mobile camerounais ; toutes les écritures courantes sont acceptées",
+                    "example": "+237690000000",
+                    "type": "string",
+                    "maxLength": 32
+                  },
+                  "rccm": {
+                    "type": "string"
+                  },
+                  "niu": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
                   }
                 },
                 "required": [
-                  "name"
+                  "name",
+                  "managerName",
+                  "managerPhone"
                 ]
               }
             }
@@ -1067,6 +1087,24 @@
                         "$ref": "#/components/schemas/AgencyStatus"
                       }
                     ]
+                  },
+                  "managerName": {
+                    "type": "string"
+                  },
+                  "managerPhone": {
+                    "description": "Mobile camerounais ; toutes les écritures courantes sont acceptées",
+                    "example": "+237690000000",
+                    "type": "string",
+                    "maxLength": 32
+                  },
+                  "rccm": {
+                    "type": "string"
+                  },
+                  "niu": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
                   }
                 }
               }
@@ -13788,6 +13826,24 @@
           "status": {
             "$ref": "#/components/schemas/AgencyStatus"
           },
+          "managerName": {
+            "type": "string"
+          },
+          "managerPhone": {
+            "type": "string"
+          },
+          "rccm": {
+            "nullable": true,
+            "type": "string"
+          },
+          "niu": {
+            "nullable": true,
+            "type": "string"
+          },
+          "address": {
+            "nullable": true,
+            "type": "string"
+          },
           "riders": {
             "type": "integer"
           },
@@ -13805,6 +13861,11 @@
           "code",
           "taraShareBps",
           "status",
+          "managerName",
+          "managerPhone",
+          "rccm",
+          "niu",
+          "address",
           "riders",
           "merchants",
           "createdAt"

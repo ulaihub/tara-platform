@@ -2,12 +2,14 @@
 
 import { useActionState } from 'react';
 import { cx } from '@/components/ui';
+import { displayPhone } from '@/lib/phone';
 import type { Agency } from '@/lib/schemas';
 import {
   type ActionState,
   createAgency,
   setAgencyShare,
   setAgencyStatus,
+  updateAgencyDetails,
   setMerchantAgency,
   setRiderAgency,
 } from './actions';
@@ -34,27 +36,114 @@ function Feedback({ state, done }: { state: ActionState; done?: string }) {
   ) : null;
 }
 
-/** Nouvelle agence : nom et part de Tara (20 % si vide). */
+function Field({
+  label,
+  name,
+  value,
+  placeholder,
+  required,
+  inputMode,
+}: {
+  label: string;
+  name: string;
+  value?: string | null;
+  placeholder?: string;
+  required?: boolean;
+  inputMode?: 'tel' | 'decimal';
+}) {
+  return (
+    <label className="block">
+      <span className="text-[12px] font-bold text-muted">
+        {label}
+        {required ? null : <span className="font-normal text-faint"> (facultatif)</span>}
+      </span>
+      <input
+        name={name}
+        required={required}
+        defaultValue={value ?? ''}
+        placeholder={placeholder}
+        inputMode={inputMode}
+        className={cx(INPUT, 'mt-1')}
+      />
+    </label>
+  );
+}
+
+/** Nom, responsable (obligatoires), RCCM, NIU et adresse (facultatifs). */
+function DetailsFields({ agency }: { agency?: Agency }) {
+  return (
+    <>
+      <Field
+        label="Nom de l’agence"
+        name="name"
+        value={agency?.name}
+        placeholder="Express Douala"
+        required
+      />
+      <Field
+        label="Responsable"
+        name="managerName"
+        value={agency?.managerName}
+        placeholder="Prénom et nom"
+        required
+      />
+      <Field
+        label="Téléphone du responsable"
+        name="managerPhone"
+        value={agency ? displayPhone(agency.managerPhone) : null}
+        placeholder="6XX XX XX XX"
+        inputMode="tel"
+        required
+      />
+      <Field label="RCCM" name="rccm" value={agency?.rccm} placeholder="RC/DLA/2026/B/123" />
+      <Field label="NIU" name="niu" value={agency?.niu} placeholder="M012600012345A" />
+      <Field
+        label="Adresse ou quartier"
+        name="address"
+        value={agency?.address}
+        placeholder="Akwa, rue Joss"
+      />
+    </>
+  );
+}
+
+/**
+ * Nouvelle agence : nom, responsable (alertes de solde, espace agence), RCCM, NIU, adresse
+ * et part de Tara (20 % si vide).
+ */
 export function AgencyForm() {
   const [state, action, pending] = useActionState(createAgency, IDLE);
   return (
     <form action={action}>
-      <div className="grid gap-3 md:grid-cols-[1fr_160px_auto]">
-        <label className="block">
-          <span className="text-[12px] font-bold text-muted">Nom de l’agence</span>
-          <input name="name" required placeholder="Express Douala" className={cx(INPUT, 'mt-1')} />
-        </label>
-        <label className="block">
-          <span className="text-[12px] font-bold text-muted">Part de Tara (%)</span>
-          <input name="share" inputMode="decimal" placeholder="20" className={cx(INPUT, 'mt-1')} />
-        </label>
-        <div className="flex items-end">
+      <div className="grid gap-3 md:grid-cols-3">
+        <DetailsFields />
+        <Field label="Part de Tara (%)" name="share" placeholder="20" inputMode="decimal" />
+        <div className="flex items-end justify-end md:col-span-2">
           <button type="submit" disabled={pending} className={BUTTON}>
             {pending ? 'Création…' : 'Créer l’agence'}
           </button>
         </div>
       </div>
       <Feedback state={state} done="Agence créée : donnez son code à ses livreurs." />
+    </form>
+  );
+}
+
+/** Fiche d'une agence : nom, responsable, RCCM, NIU et adresse modifiables. */
+export function AgencyDetailsForm({ agency }: { agency: Agency }) {
+  const [state, action, pending] = useActionState(updateAgencyDetails, IDLE);
+  return (
+    <form action={action}>
+      <input type="hidden" name="agencyId" value={agency.id} />
+      <div className="grid gap-3 md:grid-cols-2">
+        <DetailsFields agency={agency} />
+      </div>
+      <div className="mt-4 flex justify-end">
+        <button type="submit" disabled={pending} className={BUTTON}>
+          {pending ? 'Enregistrement…' : 'Enregistrer'}
+        </button>
+      </div>
+      <Feedback state={state} done="Informations enregistrées." />
     </form>
   );
 }

@@ -345,9 +345,12 @@ destinataires ni à la page de suivi.
   essai) ; `RiderProfile.agency` donne `{ name }` ou `null`.
 - `GET /admin/agencies` (ADMIN, DISPATCHER, FINANCE) : agences avec code, part de Tara
   (`taraShareBps`, 2000 = 20 %), état, nombre de livreurs et de boutiques.
-- `POST /admin/agencies` `{ name, taraShareBps? }` (ADMIN) : code tiré au hasard
+- `POST /admin/agencies` `{ name, managerName, managerPhone, rccm?, niu?, address?, taraShareBps? }`
+  (ADMIN) : responsable obligatoire (mobile camerounais, renvoyé en `+237…`), RCCM, NIU et
+  adresse facultatifs (texte vide : non renseigné) ; code tiré au hasard
   (« ABC-2345 », sans O, 0, I ni 1) ; 20 % par défaut.
-- `PATCH /admin/agencies/{id}` `{ name?, taraShareBps?, status? }` (ADMIN) : journalisé.
+- `PATCH /admin/agencies/{id}` `{ name?, taraShareBps?, status?, managerName?, managerPhone?,
+  rccm?, niu?, address? }` (ADMIN) : journalisé (avant et après).
 - `PUT /admin/riders/{riderId}/agency` `{ agencyId | null }` (ADMIN, DISPATCHER) : correction
   par l'équipe ; `409 AGENCY_SUSPENDED` vers une agence suspendue. Journalisé
   (`rider.agency_changed`). `AdminRider.agency` : `{ id, name, code }` ou `null`.

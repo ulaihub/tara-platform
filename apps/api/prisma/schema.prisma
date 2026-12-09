@@ -1685,6 +1685,15 @@ model Agency {
   taraShareBps Int          @default(2000) @map("tara_share_bps")
   /// Suspendue : son code ne permet plus l'inscription.
   status       AgencyStatus @default(ACTIVE)
+  /// Responsable de l'agence (H11-1) : alertes de solde par SMS (H11-2), accès à l'espace
+  /// agence (H11-4). Données personnelles : registre des traitements.
+  managerName  String       @map("manager_name")
+  /// Mobile camerounais au format international (+237…).
+  managerPhone String       @map("manager_phone")
+  rccm         String?
+  niu          String?
+  /// Adresse ou quartier du bureau de l'agence.
+  address      String?
   createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
 

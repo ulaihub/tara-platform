@@ -25,6 +25,18 @@ const LOCK_SECONDS = 3600;
 /** Clé Redis des erreurs de code d'un compte. */
 export const agencyCodeFailuresKey = (userId: string): string => `agency-code-failures:${userId}`;
 
+/** Champs modifiables, pour le journal (avant et après). */
+const pick = (agency: Agency) => ({
+  name: agency.name,
+  taraShareBps: agency.taraShareBps,
+  status: agency.status,
+  managerName: agency.managerName,
+  managerPhone: agency.managerPhone,
+  rccm: agency.rccm,
+  niu: agency.niu,
+  address: agency.address,
+});
+
 export function toAgencyRef(agency: Pick<Agency, 'id' | 'name' | 'code'> | null) {
   return agency ? { id: agency.id, name: agency.name, code: agency.code } : null;
 }
@@ -56,7 +68,16 @@ export class AgenciesService {
       try {
         const agency = await this.prisma.$transaction(async (tx) => {
           const created = await tx.agency.create({
-            data: { name: body.name, taraShareBps: body.taraShareBps, code: newAgencyCode() },
+            data: {
+              name: body.name,
+              taraShareBps: body.taraShareBps,
+              managerName: body.managerName,
+              managerPhone: body.managerPhone,
+              rccm: body.rccm ?? null,
+              niu: body.niu ?? null,
+              address: body.address ?? null,
+              code: newAgencyCode(),
+            },
           });
           await this.audit.record(
             {
@@ -96,8 +117,8 @@ export class AgenciesService {
           action: 'agency.updated',
           entityType: 'agency',
           entityId: id,
-          before: { name: before.name, taraShareBps: before.taraShareBps, status: before.status },
-          after: { name: updated.name, taraShareBps: updated.taraShareBps, status: updated.status },
+          before: pick(before),
+          after: pick(updated),
           request,
         },
         tx,
@@ -193,6 +214,11 @@ export class AgenciesService {
       code: agency.code,
       taraShareBps: agency.taraShareBps,
       status: agency.status,
+      managerName: agency.managerName,
+      managerPhone: agency.managerPhone,
+      rccm: agency.rccm,
+      niu: agency.niu,
+      address: agency.address,
       riders: counts.riders,
       merchants: counts.merchants,
       createdAt: agency.createdAt.toISOString(),

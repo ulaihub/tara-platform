@@ -36,7 +36,7 @@ describe('Agences partenaires (H11-1)', () => {
     const res = await request(ctx.http)
       .post('/v1/admin/agencies')
       .set(admin.auth)
-      .send({ name, ...body })
+      .send({ name, managerName: 'Jean Mbarga', managerPhone: '677 00 00 21', ...body })
       .expect(201);
     return res.body as {
       id: string;
@@ -51,6 +51,24 @@ describe('Agences partenaires (H11-1)', () => {
     const agency = await createAgency('  Express   Douala ');
     expect(agency).toMatchObject({ name: 'Express Douala', taraShareBps: 2000, status: 'ACTIVE' });
     expect(agency.code).toMatch(/^[A-HJ-NP-Z]{3}-[2-9]{4}$/);
+    // Responsable au format international ; RCCM, NIU et adresse facultatifs.
+    expect(agency).toMatchObject({
+      managerName: 'Jean Mbarga',
+      managerPhone: '+237677000021',
+      rccm: null,
+      niu: null,
+      address: null,
+    });
+    const full = await createAgency('Agence Complète', {
+      rccm: ' RC/DLA/2026/B/123 ',
+      niu: 'M012600012345A',
+      address: 'Akwa, rue Joss',
+    });
+    expect(full).toMatchObject({
+      rccm: 'RC/DLA/2026/B/123',
+      niu: 'M012600012345A',
+      address: 'Akwa, rue Joss',
+    });
 
     await request(ctx.http)
       .post('/v1/admin/agencies')
@@ -60,7 +78,18 @@ describe('Agences partenaires (H11-1)', () => {
     await request(ctx.http)
       .post('/v1/admin/agencies')
       .set(admin.auth)
-      .send({ name: ' ' })
+      .send({ name: ' ', managerName: 'Jean Mbarga', managerPhone: '677000021' })
+      .expect(400);
+    // Responsable obligatoire, avec un mobile camerounais valide.
+    await request(ctx.http)
+      .post('/v1/admin/agencies')
+      .set(admin.auth)
+      .send({ name: 'Sans responsable' })
+      .expect(400);
+    await request(ctx.http)
+      .post('/v1/admin/agencies')
+      .set(admin.auth)
+      .send({ name: 'Mauvais numéro', managerName: 'Jean Mbarga', managerPhone: '12345' })
       .expect(400);
     await request(ctx.http)
       .post('/v1/admin/agencies')
@@ -83,9 +112,28 @@ describe('Agences partenaires (H11-1)', () => {
     const changed = await request(ctx.http)
       .patch(`/v1/admin/agencies/${agency.id}`)
       .set(admin.auth)
-      .send({ taraShareBps: 2500, name: 'Express Douala Centre' })
+      .send({
+        taraShareBps: 2500,
+        name: 'Express Douala Centre',
+        managerName: 'Awa Ndzi',
+        managerPhone: '+237 699 00 00 22',
+        address: 'Bonapriso',
+      })
       .expect(200);
-    expect(changed.body).toMatchObject({ taraShareBps: 2500, name: 'Express Douala Centre' });
+    expect(changed.body).toMatchObject({
+      taraShareBps: 2500,
+      name: 'Express Douala Centre',
+      managerName: 'Awa Ndzi',
+      managerPhone: '+237699000022',
+      address: 'Bonapriso',
+    });
+    // Champ facultatif vidé : non renseigné.
+    const cleared = await request(ctx.http)
+      .patch(`/v1/admin/agencies/${agency.id}`)
+      .set(admin.auth)
+      .send({ address: '  ' })
+      .expect(200);
+    expect(cleared.body.address).toBeNull();
     const log = await ctx.prisma.auditLog.findFirst({
       where: { entityId: agency.id, action: 'agency.updated' },
     });

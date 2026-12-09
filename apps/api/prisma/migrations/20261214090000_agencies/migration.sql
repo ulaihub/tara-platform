@@ -14,6 +14,11 @@ CREATE TABLE "agencies" (
     "code" TEXT NOT NULL,
     "tara_share_bps" INTEGER NOT NULL DEFAULT 2000,
     "status" "agency_status" NOT NULL DEFAULT 'ACTIVE',
+    "manager_name" TEXT NOT NULL,
+    "manager_phone" TEXT NOT NULL,
+    "rccm" TEXT,
+    "niu" TEXT,
+    "address" TEXT,
     "created_at" TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ(3) NOT NULL,
 
@@ -44,3 +49,6 @@ ALTER TABLE "agencies" ADD CONSTRAINT agencies_tara_share_range
   CHECK (tara_share_bps BETWEEN 0 AND 10000);
 -- Nom non vide.
 ALTER TABLE "agencies" ADD CONSTRAINT agencies_name_not_blank CHECK (length(btrim(name)) > 0);
+-- Téléphone du responsable au format international camerounais.
+ALTER TABLE "agencies" ADD CONSTRAINT agencies_manager_phone_format
+  CHECK (manager_phone ~ '^\+237[0-9]{9}$');
