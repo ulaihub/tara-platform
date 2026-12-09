@@ -73,16 +73,11 @@ expéditeurs 2026-12.1), **app livreur R11 et R10** (PR 118), **portefeuille de 
 expéditeur** (PR 116, R5), **argent et courses bloquées** (PR 114 : R1 à R3). Sous Windows,
 captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
 
-À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`, section 1) :
+À faire : **suivre le tableau « Ordre de travail » en tête de `docs/LOTS_A_VENIR.md`**, une
+conversation par ligne : L12, H11a, H11-1 à H11-4 (agences partenaires), H11b (tableaux de
+bord), puis L11, L6, L7, L8, L9, L10. Phase 7 finie quand `docs/RECETTE.md` est tout coché.
 
-1. Lots qui ne dépendent pas de lui, **dans cet ordre, une conversation par lot** :
-   L12 (page de la politique de confidentialité), L11 (position à 60 s à l'arrêt), L6 (sauvegardes 30 jours et
-   restauration), L7 (plantages et alertes), L8 (mesures), L9 (couverture des tests), L10
-   (protections du téléphone). Phase 7 finie quand `docs/RECETTE.md` est tout coché.
-   Remarques des essais R1 à R12 toutes traitées.
-   Puis V2 lancée par le porteur : **H11a** (compte « Recettes Tara », virement Mobile Money
-   chaque semaine), **H11** (agences partenaires, 4 PR), **H11b** (tableaux de bord).
-2. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
+Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
    soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
    nouvelle validation).
 

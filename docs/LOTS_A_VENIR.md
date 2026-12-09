@@ -166,6 +166,29 @@ Utile pour les lots suivants (appris à la PR 103) :
   `finance-reports` (accents du relevé PDF) et `tracking` (droits de la base locale) ; à
   vérifier sous Linux quand la CI sera rechargée.
 
+## Ordre de travail : une conversation par ligne (fixé le 09/12)
+
+Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fusion.
+
+| N° | Lot | Contenu en bref | Dépend de |
+| --- | --- | --- | --- |
+| 1 | L12 | Page web de la politique de confidentialité (bloque Google Play) | rien |
+| 2 | H11a | Compte « Recettes Tara » : virement Mobile Money chaque semaine | numéro du compte (sur le serveur) |
+| 3 | H11-1 | Agences en base, livreur rattaché à son agence à l'inscription, validation par Tara | H11a |
+| 4 | H11-2 | Compte de l'agence : code PIN, recharge, historique, part de Tara mise de côté | H11-1 |
+| 5 | H11-3 | Répartition : 2 min aux livreurs de l'agence, puis à tous ; bascule si solde trop bas | H11-2 |
+| 6 | H11-4 | Espace agence du back-office et alertes de solde | H11-3 |
+| 7 | H11b | Tableaux de bord : évolution de Tara et de chaque agence | H11-4 |
+| 8 | L11 | Position du livreur toutes les 60 s à l'arrêt | rien |
+| 9 | L6 | Sauvegardes 30 jours et restauration testée | rien |
+| 10 | L7 | Plantages, alertes, surveillance du serveur | rien |
+| 11 | L8 | Mesures : poids, photos, ouverture, data, batterie | rien |
+| 12 | L9 | Couverture des règles importantes par les tests | rien |
+| 13 | L10 | Protections du téléphone | rien |
+
+En parallèle, côté porteur : contrat « agence partenaire » chez l'avocat (avant la mise en
+service de H11-2), compte Mobile Money de la société (avant H11a), tâches de `CLAUDE.md`.
+
 ---
 
 ## 1. Lots qui ne dépendent pas du porteur (ordre fixé le 09/12)
@@ -259,14 +282,14 @@ configuration sur le serveur (`docs/DEPLOIEMENT.md`), jamais dans le dépôt. Te
 
 **But** : appliquer les décisions « Agences partenaires » du 09/12 (`docs/DECISIONS.md`).
 À découper en plusieurs PR :
-1. Agences en base (nom, taux, statut), rattachement du livreur à l'inscription (choix ou
+1. (H11-1) Agences en base (nom, taux, statut), rattachement du livreur à l'inscription (choix ou
    code de l'agence), validation par Tara ; rattachement des expéditeurs de l'agence.
-2. Compte de l'agence : portefeuille, code PIN, recharge Mobile Money, historique ;
+2. (H11-2) Compte de l'agence : portefeuille, code PIN, recharge Mobile Money, historique ;
    mise de côté de la part de Tara pour les courses en espèces, versement des 80 % pour
    les courses payées en ligne, aucun solde négatif possible (déclencheur en base).
-3. Répartition : 2 minutes réservées aux livreurs de l'agence, puis tous ; bascule
+3. (H11-3) Répartition : 2 minutes réservées aux livreurs de l'agence, puis tous ; bascule
    directe vers Tara si le solde ne suffit pas ; livreurs d'agence sur les courses Tara.
-4. Espace agence du back-office (rôle limité à ses données) et alertes de solde.
+4. (H11-4) Espace agence du back-office (rôle limité à ses données) et alertes de solde.
 Mettre à jour `docs/API.md`, `docs/ARCHITECTURE.md`, `docs/SECURITE.md`, conditions et
 contrat agence (avocat). Seule la marque Tara est visible.
 
