@@ -79,7 +79,7 @@ class DocumentsScreen extends ConsumerWidget {
     final c = TaraColors.of(context);
     final state = ref.watch(documentsControllerProvider);
     final data = state.value;
-    final total = data?.requirements.length ?? 0;
+    final total = data?.requiredCount ?? 0;
     final done = data?.doneCount ?? 0;
     return TaraScreen(
       safeBottom: false,
@@ -157,8 +157,12 @@ class _DocumentRow extends StatelessWidget {
 
   static TaraIconData _icon(String type) => switch (type) {
     'SELFIE' => TaraIcons.selfie,
-    'DRIVING_LICENSE' || 'VEHICLE_REGISTRATION' || 'VEHICLE_RENTAL_CONTRACT' => TaraIcons.license,
-    'INSURANCE' || 'CRIMINAL_RECORD' => TaraIcons.shieldCheck,
+    'DRIVING_LICENSE' ||
+    'DRIVING_LICENSE_B' ||
+    'TECHNICAL_INSPECTION' ||
+    'VEHICLE_REGISTRATION' ||
+    'VEHICLE_RENTAL_CONTRACT' => TaraIcons.license,
+    'INSURANCE' || 'GOODS_INSURANCE' || 'CRIMINAL_RECORD' => TaraIcons.shieldCheck,
     _ => TaraIcons.idCard,
   };
 
@@ -176,7 +180,8 @@ class _DocumentRow extends StatelessWidget {
     final reason = item.rejectionReason;
     final refusedInk = c.isDark ? _refused : c.dangerText;
     final (statusText, statusColor) = switch (status) {
-      DocumentStatus.toDo => (l.docToDo, c.textSecondary),
+      // Pièce conseillée (assurance des marchandises, R12) : jamais « à fournir ».
+      DocumentStatus.toDo => (item.requirement.optional ? l.documentAdvised : l.docToDo, c.textSecondary),
       DocumentStatus.uploading => (l.docUploading((item.progress * 100).round()), c.accentText),
       DocumentStatus.sent => (l.docSentChecking, c.accentText),
       DocumentStatus.approved => (l.docApproved, c.success),

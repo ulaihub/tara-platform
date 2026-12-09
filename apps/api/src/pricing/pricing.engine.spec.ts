@@ -4,7 +4,9 @@ import {
   computePrice,
   discountFor,
   type GridRules,
-  vehicleCarries,
+  vehicleFits,
+  isBackupVehicle,
+  vehiclesForSize,
   vehicleForParcel,
   valueFeeFor,
   volumeDiscountFor,
@@ -230,13 +232,39 @@ describe('gros objets (tricycle)', () => {
     ).toBe(0);
   });
 
-  it('choisit le véhicule selon le colis et refuse un gros objet sur une moto', () => {
-    expect(vehicleForParcel('XL')).toBe('MOTORBIKE');
-    expect(vehicleForParcel('BULKY')).toBe('TRICYCLE');
-    expect(vehicleCarries('MOTORBIKE', 'BULKY')).toBe(false);
-    expect(vehicleCarries('TRICYCLE', 'BULKY')).toBe(true);
-    expect(vehicleCarries('CAR', 'BULKY')).toBe(true);
-    expect(vehicleCarries('MOTORBIKE', 'XL')).toBe(true);
+  it('choisit le véhicule selon le colis et le choix de l’expéditeur (R12)', () => {
+    const all = ['MOTORBIKE', 'TRICYCLE', 'CAR', 'VAN'] as const;
+    expect(vehiclesForSize('XL')).toEqual(['MOTORBIKE', 'CAR']);
+    expect(vehiclesForSize('BULKY')).toEqual(['TRICYCLE', 'VAN']);
+    // Sans choix : le moins cher ouvert.
+    expect(vehicleForParcel('XL', [])).toEqual({ vehicle: 'MOTORBIKE' });
+    expect(vehicleForParcel('BULKY', all)).toEqual({ vehicle: 'TRICYCLE' });
+    expect(vehicleForParcel('BULKY', ['MOTORBIKE', 'VAN'])).toEqual({ vehicle: 'VAN' });
+    expect(vehicleForParcel('BULKY', ['MOTORBIKE'])).toEqual({ error: 'BULKY_UNAVAILABLE' });
+    // Choix de l'expéditeur : seulement un véhicule qui convient au colis et ouvert.
+    expect(vehicleForParcel('M', all, 'CAR')).toEqual({ vehicle: 'CAR' });
+    expect(vehicleForParcel('M', ['MOTORBIKE'], 'CAR')).toEqual({ error: 'VEHICLE_UNAVAILABLE' });
+    expect(vehicleForParcel('M', all, 'VAN')).toEqual({ error: 'VEHICLE_NOT_FOR_SIZE' });
+    expect(vehicleForParcel('BULKY', all, 'CAR')).toEqual({ error: 'VEHICLE_NOT_FOR_SIZE' });
+    expect(vehicleForParcel('BULKY', all, 'VAN')).toEqual({ vehicle: 'VAN' });
+    expect(vehicleForParcel('BULKY', ['TRICYCLE'], 'VAN')).toEqual({ error: 'BULKY_UNAVAILABLE' });
+  });
+
+  it('moto d’abord, voiture en renfort ; jamais un gros objet sur une moto (R12)', () => {
+    expect(vehicleFits('MOTORBIKE', 'MOTORBIKE', false)).toBe(true);
+    expect(vehicleFits('TRICYCLE', 'MOTORBIKE', false)).toBe(true);
+    expect(vehicleFits('CAR', 'MOTORBIKE', false)).toBe(false);
+    expect(vehicleFits('CAR', 'MOTORBIKE', true)).toBe(true);
+    expect(vehicleFits('VAN', 'MOTORBIKE', true)).toBe(false);
+    expect(vehicleFits('MOTORBIKE', 'CAR', true)).toBe(false);
+    expect(vehicleFits('MOTORBIKE', 'TRICYCLE', true)).toBe(false);
+    expect(vehicleFits('CAR', 'TRICYCLE', true)).toBe(false);
+    expect(vehicleFits('VAN', 'TRICYCLE', false)).toBe(false);
+    expect(vehicleFits('VAN', 'TRICYCLE', true)).toBe(true);
+    expect(vehicleFits('TRICYCLE', 'VAN', true)).toBe(false);
+    expect(isBackupVehicle('CAR', 'MOTORBIKE')).toBe(true);
+    expect(isBackupVehicle('TRICYCLE', 'MOTORBIKE')).toBe(false);
+    expect(isBackupVehicle('VAN', 'TRICYCLE')).toBe(true);
   });
 });
 

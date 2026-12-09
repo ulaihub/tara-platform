@@ -181,13 +181,17 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                     onTap: documents.value == null ? null : () => setState(() => _sub = _Sub.documents),
                   ),
                   _MenuLine(
-                    icon: TaraIcons.moto,
+                    icon: TaraIcons.vehicle(profile?.vehicleType ?? 'MOTORBIKE'),
                     title: l.vehicleTitle,
                     subtitle: switch ((profile?.vehicleBrand, profile?.vehicleColor)) {
-                      (final brand?, final color?) =>
-                        '${vehicleBrandName(brand, Localizations.localeOf(context), other: profile?.vehicleBrandOther)} · '
-                            '${vehicleColorName(color, Localizations.localeOf(context))}'
-                            '${profile?.plateNumber == null ? '' : ' · ${profile!.plateNumber}'}',
+                      (final brand?, final color?) => vehicleDescription(
+                        profile!.vehicleType,
+                        Localizations.localeOf(context),
+                        brand: brand,
+                        brandOther: profile.vehicleBrandOther,
+                        color: color,
+                        plate: profile.plateNumber,
+                      ),
                       _ => l.vehicleRowEmpty,
                     },
                     onTap: profile == null ? null : () => setState(() => _sub = _Sub.vehicle),
@@ -420,7 +424,7 @@ class _DocumentsSummary extends StatelessWidget {
       child: ListRow(
         leading: IconTile(icon: icon, tone: tone),
         title: text,
-        subtitle: l.progressCount(state.doneCount, state.requirements.length),
+        subtitle: l.progressCount(state.doneCount, state.requiredCount),
         trailing: TaraIcon(TaraIcons.chevronRight, size: 20, color: c.textTertiary),
         onTap: onOpen,
       ),
@@ -447,6 +451,7 @@ class _ProfileHeader extends StatelessWidget {
       'MOTORBIKE' => l.vehicleMotorbike,
       'CAR' => l.vehicleCar,
       'TRICYCLE' => l.vehicleTricycle,
+      'VAN' => l.vehicleVan,
       _ => null,
     };
     final ok = c.isDark ? const Color(0xFF4ADE9B) : const Color(0xFF0E7F57);

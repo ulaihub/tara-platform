@@ -105,6 +105,19 @@ liste efface l'ancien nom tapé. `POST /riders/apply` accepte aussi `vehicleBran
 eux, blocage `VEHICLE`). Le livreur lit sa propre photo validée avec `GET /rider/me/photo`
 (`404` sans photo validée ; `Cache-Control: private`).
 
+**Véhicules** (PR 119) — `vehicleType` : `MOTORBIKE`, `TRICYCLE`, `CAR`, `VAN` (utilitaire).
+`PUT /riders/me/vehicle` accepte `type` (facultatif) ; la marque doit aller avec le type
+(`VEHICLE_BRAND_MISMATCH`). `GET /riders/requirements?vehicleType=` donne les pièces de ce
+véhicule (par défaut celui du livreur), puis les pièces conseillées avec `optional: true`
+(assurance des marchandises de l'utilitaire, `GOODS_INSURANCE`). Nouvelles pièces :
+`DRIVING_LICENSE_B`, `TECHNICAL_INSPECTION`. `POST /orders/quote` et chaque livraison de
+`POST /orders` acceptent `vehicleType` (facultatif : sans lui, moto, ou tricycle pour un gros
+objet) ; le devis renvoie `vehicleOptions` (véhicules ouverts pour cette taille). Erreurs :
+`VEHICLE_UNAVAILABLE` (grille en pause), `VEHICLE_NOT_FOR_SIZE` (utilitaire hors gros objet,
+voiture pour un gros objet). Le suivi public (`rider`) donne aussi `vehicleBrand`,
+`vehicleBrandOther` et `vehicleColor` ; la commande du back-office donne `parcel.vehicleType`
+(véhicule prévu). Activer une grille : `POST /admin/pricing-grids/{id}/activate`.
+
 **Preuves montrées à l'expéditeur** — Colis livré : `OrderDto.delivery` (`hasPhoto`,
 `codeVerified`, `at`). Livraison impossible : `failure.hasPhoto` et `failure.calls` (appels
 au destinataire). La photo de remise ou du lieu : `GET /orders/:id/proof-photo`, pour

@@ -1061,7 +1061,21 @@
     "/v1/riders/requirements": {
       "get": {
         "operationId": "Riders_requirements",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "vehicleType",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "MOTORBIKE",
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/VehicleType"
+                }
+              ]
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Succès",
@@ -1201,6 +1215,13 @@
               "schema": {
                 "type": "object",
                 "properties": {
+                  "type": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/VehicleType"
+                      }
+                    ]
+                  },
                   "brand": {
                     "$ref": "#/components/schemas/VehicleBrand"
                   },
@@ -2730,6 +2751,13 @@
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 500000
+                  },
+                  "vehicleType": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/VehicleType"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -2808,6 +2836,13 @@
                           "type": "integer",
                           "minimum": 0,
                           "maximum": 500000
+                        },
+                        "vehicleType": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/VehicleType"
+                            }
+                          ]
                         }
                       },
                       "required": [
@@ -3674,6 +3709,13 @@
                     "default": false,
                     "type": "boolean"
                   },
+                  "vehicleType": {
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/VehicleType"
+                      }
+                    ]
+                  },
                   "declaredValue": {
                     "type": "integer",
                     "minimum": 0,
@@ -3931,6 +3973,13 @@
                         "loadingHelp": {
                           "default": false,
                           "type": "boolean"
+                        },
+                        "vehicleType": {
+                          "allOf": [
+                            {
+                              "$ref": "#/components/schemas/VehicleType"
+                            }
+                          ]
                         },
                         "declaredValue": {
                           "type": "integer",
@@ -11677,6 +11726,9 @@
               "loadingHelp": {
                 "type": "boolean"
               },
+              "vehicleType": {
+                "$ref": "#/components/schemas/VehicleType"
+              },
               "hasPhoto": {
                 "type": "boolean"
               },
@@ -11707,6 +11759,7 @@
               "description",
               "fragile",
               "loadingHelp",
+              "vehicleType",
               "hasPhoto",
               "aiWarning",
               "declaredValue",
@@ -14005,12 +14058,7 @@
             "type": "string"
           },
           "vehicleType": {
-            "type": "string",
-            "enum": [
-              "MOTORBIKE",
-              "TRICYCLE",
-              "CAR"
-            ]
+            "$ref": "#/components/schemas/VehicleType"
           },
           "distanceMeters": {
             "type": "integer"
@@ -14396,10 +14444,14 @@
               ],
               "additionalProperties": false
             }
+          },
+          "optional": {
+            "type": "boolean"
           }
         },
         "required": [
-          "types"
+          "types",
+          "optional"
         ],
         "additionalProperties": false
       },
@@ -14471,6 +14523,9 @@
                   "PRICING_UNAVAILABLE",
                   "PARCEL_ANALYSIS_UNAVAILABLE",
                   "PARCEL_ANALYSIS_LIMIT",
+                  "VEHICLE_BRAND_MISMATCH",
+                  "VEHICLE_UNAVAILABLE",
+                  "VEHICLE_NOT_FOR_SIZE",
                   "BULKY_UNAVAILABLE",
                   "PRICING_GRID_NOT_FOUND",
                   "TEAM_MEMBER_NOT_FOUND",
@@ -14832,6 +14887,9 @@
           "NATIONAL_ID_FRONT",
           "NATIONAL_ID_BACK",
           "DRIVING_LICENSE",
+          "DRIVING_LICENSE_B",
+          "TECHNICAL_INSPECTION",
+          "GOODS_INSURANCE",
           "VEHICLE_REGISTRATION",
           "VEHICLE_RENTAL_CONTRACT",
           "INSURANCE",
@@ -15452,12 +15510,7 @@
                 ]
               },
               "vehicleType": {
-                "type": "string",
-                "enum": [
-                  "MOTORBIKE",
-                  "TRICYCLE",
-                  "CAR"
-                ]
+                "$ref": "#/components/schemas/VehicleType"
               }
             },
             "required": [
@@ -16438,12 +16491,7 @@
                 "type": "string"
               },
               "vehicleType": {
-                "type": "string",
-                "enum": [
-                  "MOTORBIKE",
-                  "TRICYCLE",
-                  "CAR"
-                ]
+                "$ref": "#/components/schemas/VehicleType"
               },
               "plateNumber": {
                 "nullable": true,
@@ -18030,16 +18078,31 @@
                 "type": "string"
               },
               "vehicleType": {
-                "type": "string",
-                "enum": [
-                  "MOTORBIKE",
-                  "TRICYCLE",
-                  "CAR"
-                ]
+                "$ref": "#/components/schemas/VehicleType"
               },
               "plateNumber": {
                 "nullable": true,
                 "type": "string"
+              },
+              "vehicleBrand": {
+                "nullable": true,
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/VehicleBrand"
+                  }
+                ]
+              },
+              "vehicleBrandOther": {
+                "nullable": true,
+                "type": "string"
+              },
+              "vehicleColor": {
+                "nullable": true,
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/VehicleColor"
+                  }
+                ]
               },
               "phone": {
                 "nullable": true,
@@ -18050,6 +18113,9 @@
               "name",
               "vehicleType",
               "plateNumber",
+              "vehicleBrand",
+              "vehicleBrandOther",
+              "vehicleColor",
               "phone"
             ],
             "additionalProperties": false
@@ -18274,6 +18340,12 @@
           "vehicleType": {
             "$ref": "#/components/schemas/VehicleType"
           },
+          "vehicleOptions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleType"
+            }
+          },
           "basePrice": {
             "type": "integer"
           },
@@ -18334,6 +18406,7 @@
           "distanceSource",
           "estimatedMinutes",
           "vehicleType",
+          "vehicleOptions",
           "basePrice",
           "surcharges",
           "discountTotal",
@@ -20186,6 +20259,18 @@
           "TVS",
           "BAJAJ",
           "ZONGSHEN",
+          "TOYOTA",
+          "HYUNDAI",
+          "KIA",
+          "NISSAN",
+          "MERCEDES",
+          "PEUGEOT",
+          "RENAULT",
+          "MITSUBISHI",
+          "VOLKSWAGEN",
+          "ISUZU",
+          "FORD",
+          "FOTON",
           "OTHER"
         ]
       },
@@ -20209,7 +20294,8 @@
         "enum": [
           "MOTORBIKE",
           "TRICYCLE",
-          "CAR"
+          "CAR",
+          "VAN"
         ]
       },
       "Wallet": {

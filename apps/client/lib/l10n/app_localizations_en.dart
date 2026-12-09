@@ -1095,7 +1095,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sizeBulkyBody => 'Fridge, cooker, mattress, furniture · delivered by tricycle';
 
   @override
-  String get sizeHelpBulky => 'Too big or too heavy for a motorbike. Tricycle rate, shown before you order.';
+  String get sizeHelpBulky => 'Too big or too heavy for a motorbike: tricycle or van rate, shown before you order.';
 
   @override
   String get loadingHelpTitle => 'Help with loading';
@@ -3637,4 +3637,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paymentOperatorRefused =>
       'Payment refused by the operator: insufficient balance, wrong PIN or request declined. Check your Orange Money or MTN MoMo balance and PIN, then try again (or top up at the Tara office).';
+
+  @override
+  String get vehicleVan => 'Van';
+
+  @override
+  String get vehicleChoiceTitle => 'Vehicle';
+
+  @override
+  String get vehicleChoiceMotorbike => 'Fastest and cheapest.';
+
+  @override
+  String get vehicleChoiceCar => 'For a fragile parcel or several parcels: sheltered and well secured.';
+
+  @override
+  String get vehicleChoiceTricycle => 'The cheapest for a bulky item.';
+
+  @override
+  String get vehicleChoiceVan => 'Panel van or light van: furniture, appliances, large loads.';
+
+  @override
+  String get priceBaseCar => 'Delivery by car';
+
+  @override
+  String get priceBaseVan => 'Delivery by van';
 }

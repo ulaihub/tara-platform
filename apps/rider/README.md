@@ -38,11 +38,18 @@ message « solde insuffisant », ou « refusé par l'opérateur » avec ses troi
 (`failureCode` / `lastFailureCode` du serveur). Captures :
 `test/goldens/09_livraison`, `09_client_sans_code`.
 
+**Mon véhicule** (PR 119, R12) : « Ma moto » devient « Mon véhicule » : type (moto, tricycle,
+voiture, utilitaire), puis marque selon le type, couleur, plaque (`vehicle_screen.dart`,
+`VehicleTypeChips` et `VehicleDocsNote` dans `vehicle_fields.dart`). Pièces demandées selon le
+véhicule du profil (`GET /riders/requirements?vehicleType=`) ; une pièce conseillée
+(assurance des marchandises) est écrite « Conseillé » et ne bloque pas. Captures :
+`test/goldens/16_mon_vehicule`, `04_pieces/utilitaire_*`.
+
 **Ma moto et photo du profil** (PR 118, R11 et R10) : couleur et marque obligatoires, à
 l'inscription et dans « Ma moto » (`features/account/vehicle_fields.dart`, réutilisé par les
 deux écrans) ; « Autre » ouvre « Nom de la marque » (`brandOther`). Livreur sans elles : blocage
 `VEHICLE` au passage en ligne, carte « Compléter ma moto » qui ouvre Ma moto. Photo du profil :
 photo du visage validée (`GET /rider/me/photo`), gardée dans le dossier privé de l'app
 (`core/profile/rider_photo.dart`, effacée à la déconnexion), dans l'avatar de l'accueil et du
-profil ; initiales sans photo. Captures : `test/goldens/16_ma_moto`, `16_profil/photo_*`,
+profil ; initiales sans photo. Captures : `test/goldens/16_mon_vehicule` (ex-`16_ma_moto`), `16_profil/photo_*`,
 `05_accueil_hors_ligne/moto_*` et `photo_*`.

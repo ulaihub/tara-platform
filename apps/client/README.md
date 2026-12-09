@@ -30,6 +30,12 @@ solde, reste à payer) ; le reste se paie par Mobile Money dans l'app. Non payé
 colis part au bureau Tara ; l'écran « Colis gardé au bureau Tara » montre l'adresse, les
 horaires, les jours restants et le paiement, puis le code de retrait.
 
+**Choix du véhicule** (PR 119, R12) : au récapitulatif d'une livraison seule, « Véhicule »
+(Moto, Voiture, ou Tricycle et Camionnette pour un gros objet) apparaît quand le devis
+propose plus d'une option (`vehicleOptions`) ; le choix relance le devis et part avec la
+commande (`vehicleType`). Au suivi, le véhicule s'écrit « Camionnette blanche Toyota · LT 456
+CC » (`vehicleDescription` de `tara_ui`). Capture : `05_recapitulatif/camionnette_*`.
+
 **Paiement refusé faute de solde** (PR 114, R1) : commande, recharge du portefeuille et
 paiements du suivi disent « Solde Mobile Money insuffisant. Rechargez votre compte Orange Money
 ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara). » quand le serveur renvoie

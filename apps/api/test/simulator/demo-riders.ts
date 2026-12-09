@@ -11,7 +11,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import request from 'supertest';
 import type { KycDocumentType } from '../../src/generated/prisma/enums.js';
-import { REQUIRED_DOCUMENTS } from '../../src/riders/riders.schemas.js';
+import { requiredDocuments } from '../../src/riders/riders.schemas.js';
 import { createTestApp, type SignedIn, signIn, staffUser } from '../helpers/app.js';
 import { merchant, placeOrder } from '../helpers/orders.js';
 
@@ -72,7 +72,7 @@ async function decide(staff: SignedIn, riderId: string, decision: string, reason
     .expect(200);
 }
 
-const firstTypes = REQUIRED_DOCUMENTS.map((group) => group[0] as KycDocumentType);
+const firstTypes = requiredDocuments('MOTORBIKE').map((group) => group[0] as KycDocumentType);
 const expiryOf = (type: KycDocumentType, days = 400): string | undefined =>
   ['NATIONAL_ID_FRONT', 'DRIVING_LICENSE', 'INSURANCE'].includes(type) ? inDays(days) : undefined;
 

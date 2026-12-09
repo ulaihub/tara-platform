@@ -136,3 +136,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [115](historique/PR-115.md) | 2026-12-08 | Contrôles GitHub au vert et économes : failles de paquets corrigées, fausses alertes de secrets, contrôles sur la PR seulement |
 | [116](historique/PR-116.md) | 2026-12-08 | Portefeuille de l'app expéditeur : Recharger, Retirer et Recevoir s'ouvrent de nouveau (R5)                                    |
 | [118](historique/PR-118.md) | 2026-12-09 | App livreur : Ma moto sans mot coupé, « Autre » avec saisie, marque et couleur obligatoires (R11) ; sa photo au profil (R10)   |
+| [119](historique/PR-119.md) | 2026-12-09 | Livreurs en voiture et en utilitaire : Mon véhicule, pièces selon le véhicule, choix du véhicule, renfort (R12)                |

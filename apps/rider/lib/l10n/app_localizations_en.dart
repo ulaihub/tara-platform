@@ -2342,14 +2342,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emergencyContactSubtitle => 'Someone close, to be told if needed';
 
   @override
-  String get vehicleTitle => 'My motorbike';
+  String get vehicleTitle => 'My vehicle';
 
   @override
   String get vehicleSubtitle => 'Shown to the sender so they recognise you';
 
   @override
   String get vehicleHelp =>
-      'The sender sees your photo, brand, colour and plate: they recognise you at once, even among other motorbikes.';
+      'The sender sees your photo, vehicle type, brand, colour and plate: they recognise you at once.';
 
   @override
   String get vehicleBrand => 'Brand';
@@ -2899,18 +2899,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vehicleBrandOther => 'Brand name';
 
   @override
-  String get vehicleColorMissing => 'Choose the colour of your motorbike.';
+  String get vehicleColorMissing => 'Choose the colour of your vehicle.';
 
   @override
-  String get vehicleBrandMissing => 'Choose the brand of your motorbike.';
+  String get vehicleBrandMissing => 'Choose the brand of your vehicle.';
 
   @override
-  String get vehicleBrandOtherMissing => 'Type the brand of your motorbike (at least 2 letters).';
+  String get vehicleBrandOtherMissing => 'Type the brand of your vehicle (at least 2 letters).';
 
   @override
   String get blockerVehicle =>
-      'Add the brand and colour of your motorbike: senders use them to recognise you. You can then go online.';
+      'Add the brand and colour of your vehicle: senders use them to recognise you. You can then go online.';
 
   @override
-  String get completeVehicle => 'Complete my motorbike';
+  String get completeVehicle => 'Complete my vehicle';
+
+  @override
+  String get vehicleVan => 'Van';
+
+  @override
+  String get vehicleVanHint => 'Panel van, light van (3.5 t max)';
+
+  @override
+  String get vehicleTypeLabel => 'Vehicle type';
+
+  @override
+  String get vehicleCarDocs =>
+      'By car or van: send your B licence and roadworthiness test. You get rides again once they are approved.';
+
+  @override
+  String get vehicleVanInsurance => 'Advised: goods-in-transit insurance.';
+
+  @override
+  String get documentAdvised => 'Advised';
 }

@@ -154,6 +154,73 @@ async function seedBulkyPricing(): Promise<void> {
   console.log('Grille tricycle (gros objets) créée, inactive');
 }
 
+/**
+ * Grilles voiture et utilitaire (R12) : créées INACTIVES, activées par l'équipe au
+ * back-office (onglet Tarifs) une fois des livreurs recrutés. Montants validés par le porteur
+ * le 08/12 (à confirmer auprès de transporteurs de Douala) ; suppléments comme la moto
+ * (sans « colis lourd », sans objet en voiture), retour à 50 %.
+ */
+async function seedCarAndVanPricing(): Promise<void> {
+  const common = [
+    { code: 'EXPRESS' as const, amount: 500 },
+    { code: 'NIGHT' as const, amount: 500 },
+    { code: 'WEATHER' as const, amount: 300, active: false },
+    { code: 'FAILED_ATTEMPT' as const, amount: 500 },
+    { code: 'RETURN' as const, percentBps: 5000 },
+  ];
+  const grids = [
+    {
+      name: 'Douala voiture',
+      vehicleType: 'CAR' as const,
+      // 70 % au livreur ; 2 000 F jusqu'à 5 km, 3 000 F jusqu'à 10 km, puis +200 F par km.
+      riderShareBps: 7000,
+      perKmBeyondLastTier: 200,
+      tiers: [
+        { upToMeters: 5_000, price: 2000 },
+        { upToMeters: 10_000, price: 3000 },
+      ],
+      surcharges: common,
+    },
+    {
+      name: 'Douala utilitaire — fourgon, camionnette',
+      vehicleType: 'VAN' as const,
+      // 75 % au livreur (carburant et entretien plus chers) ; 5 000 / 7 500 / 10 000 F
+      // (5 / 10 / 15 km), puis +400 F par km ; manutention 2 500 F.
+      riderShareBps: 7500,
+      perKmBeyondLastTier: 400,
+      tiers: [
+        { upToMeters: 5_000, price: 5000 },
+        { upToMeters: 10_000, price: 7500 },
+        { upToMeters: 15_000, price: 10_000 },
+      ],
+      surcharges: [{ code: 'HANDLING' as const, amount: 2500 }, ...common],
+    },
+  ];
+  for (const grid of grids) {
+    const existing = await prisma.pricingGrid.findFirst({
+      where: { city: 'Douala', vehicleType: grid.vehicleType },
+    });
+    if (existing) {
+      console.log(`Grille ${grid.name} déjà présente`);
+      continue;
+    }
+    await prisma.pricingGrid.create({
+      data: {
+        name: grid.name,
+        city: 'Douala',
+        vehicleType: grid.vehicleType,
+        riderShareBps: grid.riderShareBps,
+        perKmBeyondLastTier: grid.perKmBeyondLastTier,
+        active: false,
+        validFrom: new Date(),
+        tiers: { create: grid.tiers },
+        surcharges: { create: grid.surcharges },
+      },
+    });
+    console.log(`Grille ${grid.name} créée, inactive`);
+  }
+}
+
 async function seedWelcomeOffer(): Promise<void> {
   await prisma.promoCode.upsert({
     where: { code: 'BIENVENUE' },
@@ -191,6 +258,7 @@ try {
   await seedNeighborhoods();
   await seedPricing();
   await seedBulkyPricing();
+  await seedCarAndVanPricing();
   await seedWelcomeOffer();
   await seedAdmin();
 } finally {

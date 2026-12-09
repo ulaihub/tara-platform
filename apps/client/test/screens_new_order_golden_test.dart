@@ -276,7 +276,9 @@ void main() {
       await tester.tap(find.text('Gros'));
       await settle(tester);
       expect(
-        find.text('Frigo, cuisinière, matelas, meuble : livré en tricycle. Tarif affiché avant de commander.'),
+        find.text(
+          'Frigo, cuisinière, matelas, meuble : livré en tricycle ou en camionnette. Tarif affiché avant de commander.',
+        ),
         findsOne,
       );
       await tester.tap(find.text('Aide pour charger'));
@@ -296,6 +298,25 @@ void main() {
       expect(orderFor('4\u00a0500\u00a0F'), findsOneWidget);
       expect(find.textContaining('son déplacement (1\u00a0500 F) reste à votre charge'), findsOneWidget);
       await expectLater(capture, matchesGoldenFile('goldens/05_recapitulatif/gros_objet_${brightness.name}.png'));
+    });
+
+    goldenTest('05 récapitulatif gros objet en camionnette ${brightness.name}', (tester) async {
+      final api = orderApi()..openVehicles = {'TRICYCLE', 'VAN'};
+      await pumpVariant(tester, variant, flow(api), surface: const Size(390, 2000));
+      await toPackage(tester);
+      await tester.tap(find.text('Cuisine, maison'));
+      await tester.enterText(find.byType(TextField).at(0), 'Armoire 3 portes');
+      await tester.tap(find.text('Gros'));
+      FocusManager.instance.primaryFocus?.unfocus();
+      await settle(tester);
+      await tester.tap(find.text('Continuer'));
+      await settle(tester);
+      await tester.tap(find.text('Continuer'));
+      await settle(tester);
+      await tapVisible(tester, 'Camionnette');
+      expect(api.quotes.last, containsPair('vehicle', 'VAN'));
+      expect(find.text('Course en camionnette'), findsOneWidget);
+      await expectLater(capture, matchesGoldenFile('goldens/05_recapitulatif/camionnette_${brightness.name}.png'));
     });
 
     goldenTest('05 colis photo analysée ${brightness.name}', (tester) async {
@@ -787,6 +808,7 @@ void main() {
       await toSummary(tester);
       await tapVisible(tester, 'MTN Mobile Money');
       expect(api.quotes.single, {
+        'vehicle': null,
         'dropoff': '00000000-0000-4000-8000-000000000204',
         'size': 'S',
         'promo': null,
@@ -890,6 +912,34 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Renvoyer la demande'), findsOneWidget);
+    });
+
+    testWidgets('voiture choisie (colis fragile) : prix voiture, véhicule envoyé avec la commande (R12)', (
+      tester,
+    ) async {
+      final api = orderApi()..openVehicles = {'CAR'};
+      await pumpVariant(tester, Variant.matrix.first, flow(api), surface: const Size(390, 1900));
+      await toSummary(tester);
+      // Moto par défaut, voiture proposée.
+      expect(find.text('Véhicule'), findsOneWidget);
+      expect(orderFor('1 200 F'), findsOneWidget);
+      await tapVisible(tester, 'Voiture');
+      expect(api.quotes.last, containsPair('vehicle', 'CAR'));
+      expect(find.text('Course en voiture'), findsOneWidget);
+      expect(orderFor('2 000 F'), findsOneWidget);
+      await tapVisible(tester, 'Espèces à l’enlèvement');
+      await slideToOrder(tester);
+      expect(api.created.single.body['vehicleType'], 'CAR');
+    });
+
+    testWidgets('aucune autre grille ouverte : pas de choix du véhicule, rien envoyé', (tester) async {
+      final api = orderApi();
+      await pumpVariant(tester, Variant.matrix.first, flow(api), surface: const Size(390, 1500));
+      await toSummary(tester);
+      expect(find.text('Véhicule'), findsNothing);
+      await tapVisible(tester, 'Espèces à l’enlèvement');
+      await slideToOrder(tester);
+      expect(api.created.single.body.containsKey('vehicleType'), isFalse);
     });
 
     testWidgets('espèces à l’enlèvement : commande envoyée sans paiement en ligne', (tester) async {

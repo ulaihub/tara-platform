@@ -31,8 +31,16 @@ class DeliveryDraft {
   String? contents;
   String description = '';
 
-  /// S, M, L, XL, ou BULKY (gros objet : tricycle ou voiture, jamais à moto).
+  /// S, M, L, XL, ou BULKY (gros objet : tricycle ou camionnette, jamais à moto).
   String size = 'S';
+
+  /// Véhicule choisi au récapitulatif (R12) ; null : le moins cher (moto, tricycle). Gardé
+  /// seulement s'il convient à la taille du colis.
+  String? vehicle;
+  String? get chosenVehicle => switch ((vehicle, bulky)) {
+    ('CAR', false) || ('VAN', true) => vehicle,
+    _ => null,
+  };
   bool fragile = false;
 
   /// Gros objet : l'expéditeur demande deux personnes pour charger (supplément manutention).
@@ -96,6 +104,7 @@ class DeliveryDraft {
     if (description.trim().isNotEmpty) 'packageDescription': description.trim(),
     'isFragile': fragile,
     if (bulky) 'loadingHelp': loadingHelp,
+    'vehicleType': ?chosenVehicle,
     'parcelPhotoKey': ?parcelPhotoKey,
     'declaredValue': ?declaredValue,
     'codAmount': codAmount,

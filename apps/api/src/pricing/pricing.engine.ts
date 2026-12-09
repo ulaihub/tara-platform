@@ -179,20 +179,56 @@ export function computePrice(rules: GridRules, input: PriceInput): PriceBreakdow
   };
 }
 
+type Vehicle = 'MOTORBIKE' | 'TRICYCLE' | 'CAR' | 'VAN';
+
 /**
- * Véhicule de la course selon le colis : moto jusqu'au XL (20 kg), tricycle au-delà (gros
- * objet). La grille tarifaire suit le véhicule.
+ * Véhicules possibles pour une taille de colis, le moins cher d'abord (R12) : moto ou voiture
+ * jusqu'au XL (20 kg) ; tricycle ou utilitaire pour un gros objet. Pas de nouvelle taille.
  */
-export function vehicleForParcel(packageSize: PackageSize): 'MOTORBIKE' | 'TRICYCLE' {
-  return packageSize === 'BULKY' ? 'TRICYCLE' : 'MOTORBIKE';
+export function vehiclesForSize(size: PackageSize): Vehicle[] {
+  return size === 'BULKY' ? ['TRICYCLE', 'VAN'] : ['MOTORBIKE', 'CAR'];
 }
 
-/** Le véhicule peut-il porter ce colis ? Un gros objet ne monte pas sur une moto. */
-export function vehicleCarries(
-  vehicle: 'MOTORBIKE' | 'TRICYCLE' | 'CAR',
+/**
+ * Véhicule de la course, dont la grille fixe le prix (R12). Sans choix de l'expéditeur : le
+ * moins cher dont la grille est active (moto ; tricycle, sinon utilitaire, pour un gros
+ * objet). La moto n'est jamais écartée : sans grille moto, l'erreur habituelle s'affiche.
+ * Renvoie un code d'erreur si le choix ne convient pas au colis ou n'est pas ouvert.
+ */
+export function vehicleForParcel(
   size: PackageSize,
-): boolean {
-  return size !== 'BULKY' || vehicle !== 'MOTORBIKE';
+  offered: readonly Vehicle[],
+  requested?: Vehicle,
+):
+  | { vehicle: Vehicle }
+  | { error: 'VEHICLE_NOT_FOR_SIZE' | 'VEHICLE_UNAVAILABLE' | 'BULKY_UNAVAILABLE' } {
+  const fitting = vehiclesForSize(size);
+  if (requested) {
+    if (!fitting.includes(requested)) return { error: 'VEHICLE_NOT_FOR_SIZE' };
+    if (requested === 'MOTORBIKE' || offered.includes(requested)) return { vehicle: requested };
+    return { error: size === 'BULKY' ? 'BULKY_UNAVAILABLE' : 'VEHICLE_UNAVAILABLE' };
+  }
+  if (size !== 'BULKY') return { vehicle: 'MOTORBIKE' };
+  const open = fitting.find((vehicle) => offered.includes(vehicle));
+  return open ? { vehicle: open } : { error: 'BULKY_UNAVAILABLE' };
+}
+
+/**
+ * Le livreur peut-il faire une course prévue pour ce véhicule (R12) ? Même véhicule, ou plus
+ * grand en renfort : le tricycle prend aussi les courses moto ; la voiture les prend quand
+ * aucune moto n'a accepté (`backup`), au prix moto ; l'utilitaire prend de même les courses
+ * tricycle. Un gros objet ne monte jamais sur une moto ni dans une voiture.
+ */
+export function vehicleFits(rider: Vehicle, wanted: Vehicle, backup: boolean): boolean {
+  if (rider === wanted) return true;
+  if (wanted === 'MOTORBIKE') return rider === 'TRICYCLE' || (backup && rider === 'CAR');
+  if (wanted === 'TRICYCLE') return backup && rider === 'VAN';
+  return false;
+}
+
+/** Livreur en renfort (voiture sur une course moto…) : proposé après les autres. */
+export function isBackupVehicle(rider: Vehicle, wanted: Vehicle): boolean {
+  return rider !== wanted && !(wanted === 'MOTORBIKE' && rider === 'TRICYCLE');
 }
 
 /** Tarif pro d'une boutique : le palier le plus haut atteint par ses livraisons du mois. */

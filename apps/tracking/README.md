@@ -20,6 +20,8 @@ payer à la porte et demande Mobile Money en cours, confirmation de disponibilit
   `MAP_GLYPHS_URL` (OpenFreeMap par défaut, comme les apps). Repères de Douala (carrefours,
   marchés, écoles… © contributeurs OpenStreetMap et équipe Tara) : `/carte/reperes.json`,
   lu dans l'API (`GET /v1/public/landmarks`) et gardé 10 minutes ; API en panne : liste vide.
+- **Véhicule du livreur** (PR 119) : « Camionnette blanche Toyota · LT 456 CC »
+  (`vehicleLine`, `format.ts`), avec marque et couleur.
 - **Code de livraison** : jamais affiché (le lien peut circuler) ; la page dit à quel numéro
   (masqué) et à quelle heure il est parti, et « Je n'ai pas reçu le code » en renvoie un
   nouveau au même numéro (3 fois au plus par course, renvois du livreur compris, 2 minutes

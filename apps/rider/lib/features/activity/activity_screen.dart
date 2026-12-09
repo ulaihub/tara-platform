@@ -282,6 +282,7 @@ class _GainsHeader extends ConsumerWidget {
       'MOTORBIKE' => l.vehicleMotorbike,
       'CAR' => l.vehicleCar,
       'TRICYCLE' => l.vehicleTricycle,
+      'VAN' => l.vehicleVan,
       _ => null,
     };
     final online = ref.watch(onlineControllerProvider);

@@ -3274,6 +3274,7 @@ export interface components {
         description: string | null;
         fragile: boolean;
         loadingHelp: boolean;
+        vehicleType: components['schemas']['VehicleType'];
         hasPhoto: boolean;
         aiWarning: string | null;
         declaredValue: number | null;
@@ -3850,8 +3851,7 @@ export interface components {
       riderId: string;
       name: string | null;
       phone: string;
-      /** @enum {string} */
-      vehicleType: 'MOTORBIKE' | 'TRICYCLE' | 'CAR';
+      vehicleType: components['schemas']['VehicleType'];
       distanceMeters: number;
       score: number;
       activeOrders: number;
@@ -3952,6 +3952,7 @@ export interface components {
         };
         asksExpiry: boolean;
       }[];
+      optional: boolean;
     };
     /** @description Format unique des erreurs de l’API */
     ErrorBody: {
@@ -4017,6 +4018,9 @@ export interface components {
           | 'PRICING_UNAVAILABLE'
           | 'PARCEL_ANALYSIS_UNAVAILABLE'
           | 'PARCEL_ANALYSIS_LIMIT'
+          | 'VEHICLE_BRAND_MISMATCH'
+          | 'VEHICLE_UNAVAILABLE'
+          | 'VEHICLE_NOT_FOR_SIZE'
           | 'BULKY_UNAVAILABLE'
           | 'PRICING_GRID_NOT_FOUND'
           | 'TEAM_MEMBER_NOT_FOUND'
@@ -4196,6 +4200,9 @@ export interface components {
       | 'NATIONAL_ID_FRONT'
       | 'NATIONAL_ID_BACK'
       | 'DRIVING_LICENSE'
+      | 'DRIVING_LICENSE_B'
+      | 'TECHNICAL_INSPECTION'
+      | 'GOODS_INSURANCE'
       | 'VEHICLE_REGISTRATION'
       | 'VEHICLE_RENTAL_CONTRACT'
       | 'INSURANCE'
@@ -4361,8 +4368,7 @@ export interface components {
         id: string;
         /** @enum {string} */
         status: 'PENDING' | 'ACTIVE' | 'SUSPENDED' | 'REJECTED';
-        /** @enum {string} */
-        vehicleType: 'MOTORBIKE' | 'TRICYCLE' | 'CAR';
+        vehicleType: components['schemas']['VehicleType'];
       } | null;
       staff: {
         mfaEnrolled: boolean;
@@ -4604,8 +4610,7 @@ export interface components {
       rider: {
         name: string;
         phone: string | null;
-        /** @enum {string} */
-        vehicleType: 'MOTORBIKE' | 'TRICYCLE' | 'CAR';
+        vehicleType: components['schemas']['VehicleType'];
         plateNumber: string | null;
         vehicleBrand: components['schemas']['VehicleBrand'] | null;
         vehicleBrandOther: string | null;
@@ -5019,9 +5024,11 @@ export interface components {
       }[];
       rider: {
         name: string;
-        /** @enum {string} */
-        vehicleType: 'MOTORBIKE' | 'TRICYCLE' | 'CAR';
+        vehicleType: components['schemas']['VehicleType'];
         plateNumber: string | null;
+        vehicleBrand: components['schemas']['VehicleBrand'] | null;
+        vehicleBrandOther: string | null;
+        vehicleColor: components['schemas']['VehicleColor'] | null;
         phone: string | null;
       } | null;
       eta: {
@@ -5072,6 +5079,7 @@ export interface components {
       distanceSource: 'osrm' | 'estimate';
       estimatedMinutes: number | null;
       vehicleType: components['schemas']['VehicleType'];
+      vehicleOptions: components['schemas']['VehicleType'][];
       basePrice: number;
       surcharges: {
         code: components['schemas']['SurchargeCode'];
@@ -5555,6 +5563,18 @@ export interface components {
       | 'TVS'
       | 'BAJAJ'
       | 'ZONGSHEN'
+      | 'TOYOTA'
+      | 'HYUNDAI'
+      | 'KIA'
+      | 'NISSAN'
+      | 'MERCEDES'
+      | 'PEUGEOT'
+      | 'RENAULT'
+      | 'MITSUBISHI'
+      | 'VOLKSWAGEN'
+      | 'ISUZU'
+      | 'FORD'
+      | 'FOTON'
       | 'OTHER';
     /** @enum {string} */
     VehicleColor:
@@ -5569,7 +5589,7 @@ export interface components {
       | 'BROWN'
       | 'VIOLET';
     /** @enum {string} */
-    VehicleType: 'MOTORBIKE' | 'TRICYCLE' | 'CAR';
+    VehicleType: 'MOTORBIKE' | 'TRICYCLE' | 'CAR' | 'VAN';
     Wallet: {
       /** @enum {string} */
       currency: 'XAF';
@@ -6266,7 +6286,9 @@ export interface operations {
   };
   Riders_requirements: {
     parameters: {
-      query?: never;
+      query?: {
+        vehicleType?: components['schemas']['VehicleType'];
+      };
       header?: never;
       path?: never;
       cookie?: never;
@@ -6365,6 +6387,7 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': {
+          type?: components['schemas']['VehicleType'];
           brand: components['schemas']['VehicleBrand'];
           brandOther?: string;
           color: components['schemas']['VehicleColor'];
@@ -7199,6 +7222,7 @@ export interface operations {
           scheduledFor?: string;
           promoCode?: string;
           declaredValue?: number;
+          vehicleType?: components['schemas']['VehicleType'];
         };
       };
     };
@@ -7237,6 +7261,7 @@ export interface operations {
             /** @default false */
             loadingHelp?: boolean;
             declaredValue?: number;
+            vehicleType?: components['schemas']['VehicleType'];
           }[];
         };
       };
@@ -7679,6 +7704,7 @@ export interface operations {
           isFragile?: boolean;
           /** @default false */
           loadingHelp?: boolean;
+          vehicleType?: components['schemas']['VehicleType'];
           declaredValue?: number;
           parcelPhotoKey?: string;
           /** @default 0 */
@@ -7748,6 +7774,7 @@ export interface operations {
             isFragile?: boolean;
             /** @default false */
             loadingHelp?: boolean;
+            vehicleType?: components['schemas']['VehicleType'];
             declaredValue?: number;
             parcelPhotoKey?: string;
             /** @default 0 */

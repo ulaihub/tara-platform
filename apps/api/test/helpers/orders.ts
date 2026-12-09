@@ -45,6 +45,43 @@ export const DOUALA_TRICYCLE_GRID = {
   activate: true,
 };
 
+/** Grilles voiture et utilitaire (R12), montants validés par le porteur le 08/12. */
+export const DOUALA_CAR_GRID = {
+  name: 'Douala voiture',
+  city: 'Douala',
+  vehicleType: 'CAR',
+  riderShareBps: 7000,
+  perKmBeyondLastTier: 200,
+  tiers: [
+    { upToMeters: 5_000, price: 2000 },
+    { upToMeters: 10_000, price: 3000 },
+  ],
+  surcharges: [
+    { code: 'FAILED_ATTEMPT', amount: 1000 },
+    { code: 'RETURN', percentBps: 5000 },
+  ],
+  activate: true,
+};
+
+export const DOUALA_VAN_GRID = {
+  name: 'Douala utilitaire',
+  city: 'Douala',
+  vehicleType: 'VAN',
+  riderShareBps: 7500,
+  perKmBeyondLastTier: 400,
+  tiers: [
+    { upToMeters: 5_000, price: 5000 },
+    { upToMeters: 10_000, price: 7500 },
+    { upToMeters: 15_000, price: 10_000 },
+  ],
+  surcharges: [
+    { code: 'HANDLING', amount: 2500 },
+    { code: 'FAILED_ATTEMPT', amount: 1000 },
+    { code: 'RETURN', percentBps: 5000 },
+  ],
+  activate: true,
+};
+
 /** Zone de service de Douala et grille active. */
 export async function setupDouala(ctx: TestContext, admin: SignedIn): Promise<void> {
   await ensureDoualaServiceArea(ctx, admin);

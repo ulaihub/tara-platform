@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
-import { REQUIRED_DOCUMENTS } from '../src/riders/riders.schemas.js';
+import { requiredDocuments } from '../src/riders/riders.schemas.js';
 import {
   createTestApp,
   signIn,
@@ -49,7 +49,7 @@ describe('Back-office · livreurs (H3)', () => {
       .set(session.auth)
       .send({ plateNumber: plate })
       .expect(201);
-    for (const group of REQUIRED_DOCUMENTS) {
+    for (const group of requiredDocuments('MOTORBIKE')) {
       await request(ctx.http)
         .post('/v1/riders/me/documents')
         .set(session.auth)
@@ -94,7 +94,7 @@ describe('Back-office · livreurs (H3)', () => {
     const row = toReview.body.items.find((r: { id: string }) => r.id === pending.riderId);
     expect(row).toMatchObject({
       status: 'PENDING',
-      pendingDocuments: REQUIRED_DOCUMENTS.length,
+      pendingDocuments: requiredDocuments('MOTORBIKE').length,
       rating: { average: null, count: 0 },
       deliveredLast30Days: 0,
     });
@@ -343,7 +343,7 @@ describe('Back-office · livreurs (H3)', () => {
       },
     ]);
     expect(history.filter((item) => item.action === 'DOCUMENT_APPROVED')).toHaveLength(
-      REQUIRED_DOCUMENTS.length + 1,
+      requiredDocuments('MOTORBIKE').length + 1,
     );
     expect(history.at(-1)).toMatchObject({ action: 'APPLIED', by: null });
 

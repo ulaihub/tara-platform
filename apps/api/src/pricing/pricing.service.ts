@@ -19,7 +19,12 @@ import { AddressesService } from '../geo/addresses.service.js';
 import { ZonesRepository } from '../geo/zones.repository.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { DistanceService, type RouteEstimate } from '../routing/distance.service.js';
-import { computePrice, type PriceBreakdown, vehicleForParcel } from './pricing.engine.js';
+import {
+  computePrice,
+  type PriceBreakdown,
+  vehicleForParcel,
+  vehiclesForSize,
+} from './pricing.engine.js';
 import type {
   BatchQuoteBody,
   BatchQuoteDto,
@@ -50,6 +55,8 @@ export interface QuoteInput {
   scheduledFor?: string | undefined;
   promoCode?: string | undefined;
   declaredValue?: number | null | undefined;
+  /** Véhicule choisi par l'expéditeur (R12) ; sans choix, le moins cher ouvert. */
+  vehicleType?: VehicleType | undefined;
 }
 
 export interface FullQuote {
@@ -60,6 +67,8 @@ export interface FullQuote {
   promo: PromoCode | null;
   price: PriceBreakdown;
   scheduledFor: Date | null;
+  /** Véhicules que l'expéditeur peut choisir pour ce colis dans cette ville (R12). */
+  vehicleOptions: VehicleType[];
 }
 
 export const MIN_SCHEDULE_DELAY_MINUTES = 30;
@@ -118,6 +127,21 @@ export class PricingService {
     return grid;
   }
 
+  /** Véhicules dont une grille est active dans la ville à cette heure (R12). */
+  async offeredVehicles(city: string, at: Date): Promise<VehicleType[]> {
+    const grids = await this.prisma.pricingGrid.findMany({
+      where: {
+        city,
+        active: true,
+        validFrom: { lte: at },
+        OR: [{ validTo: null }, { validTo: { gt: at } }],
+      },
+      select: { vehicleType: true },
+      distinct: ['vehicleType'],
+    });
+    return grids.map((grid) => grid.vehicleType);
+  }
+
   async resolvePoint(user: AuthUser, ref: z.output<typeof PointRef>): Promise<ResolvedPoint> {
     if ('addressId' in ref) {
       const address = await this.addresses.usableBy(user, ref.addressId);
@@ -157,14 +181,14 @@ export class PricingService {
       throw AppError.unprocessable('SAME_PICKUP_AND_DROPOFF');
     }
     const at = scheduledFor ?? now;
-    const vehicle = vehicleForParcel(input.packageSize);
-    const grid = await this.activeGrid(pickup.city, vehicle, at).catch((error: unknown) => {
-      // Pas de grille tricycle active : l'offre gros objet n'est pas encore ouverte.
-      if (vehicle !== 'MOTORBIKE' && error instanceof AppError) {
-        throw AppError.unprocessable('BULKY_UNAVAILABLE', { city: pickup.city });
-      }
-      throw error;
-    });
+    // Véhicule choisi par l'expéditeur, sinon le moins cher ouvert (R12) : sa grille fait le prix.
+    const offered = await this.offeredVehicles(pickup.city, at);
+    const choice = vehicleForParcel(input.packageSize, offered, input.vehicleType);
+    if ('error' in choice) throw AppError.unprocessable(choice.error, { city: pickup.city });
+    const vehicleOptions = vehiclesForSize(input.packageSize).filter(
+      (vehicle) => vehicle === 'MOTORBIKE' || offered.includes(vehicle),
+    );
+    const grid = await this.activeGrid(pickup.city, choice.vehicle, at);
     const route = await this.distance.route(pickup, dropoff);
     const promo = input.promoCode
       ? await this.promos.validate(input.promoCode, user.id, now, tx)
@@ -189,7 +213,16 @@ export class PricingService {
     });
     // Le tarif pro l'emporte : le code promo n'est pas consommé.
     const usedPromo = price.discountSource === 'PROMO' ? promo : null;
-    return { grid, pickup, dropoff, route, promo: usedPromo, price, scheduledFor };
+    return {
+      grid,
+      pickup,
+      dropoff,
+      route,
+      promo: usedPromo,
+      price,
+      scheduledFor,
+      vehicleOptions,
+    };
   }
 
   toQuoteDto(quote: FullQuote): z.output<typeof QuoteDto> {
@@ -200,6 +233,7 @@ export class PricingService {
       distanceSource: quote.route.source,
       estimatedMinutes: quote.route.seconds === null ? null : Math.ceil(quote.route.seconds / 60),
       vehicleType: quote.grid.vehicleType,
+      vehicleOptions: quote.vehicleOptions,
       basePrice: quote.price.basePrice,
       surcharges: quote.price.surcharges,
       discountTotal: quote.price.discountTotal,
@@ -239,6 +273,7 @@ export class PricingService {
           loadingHelp: item.loadingHelp,
           scheduledFor: body.scheduledFor,
           declaredValue: item.declaredValue,
+          vehicleType: item.vehicleType,
         });
         return { quote: this.toQuoteDto(quote), error: null };
       } catch (error) {

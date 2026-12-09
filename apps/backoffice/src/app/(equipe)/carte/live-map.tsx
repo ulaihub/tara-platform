@@ -1,5 +1,6 @@
 'use client';
 
+import { VEHICLE_LABELS } from '@/lib/riders';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
 import { Icon, type IconName } from '@/components/icon';
@@ -739,7 +740,11 @@ function Details({
     lines = [
       `${RIDER_STATE_LABELS[rider.state]}${rider.signalLost ? ' · sans signal' : ''}`,
       rider.position ? `Dernière position ${ago(rider.position.at, now)}` : 'Position inconnue',
-      [rider.plateNumber, rider.rating !== null ? `★ ${rider.rating.toFixed(1)}` : null]
+      [
+        VEHICLE_LABELS[rider.vehicleType],
+        rider.plateNumber,
+        rider.rating !== null ? `★ ${rider.rating.toFixed(1)}` : null,
+      ]
         .filter(Boolean)
         .join(' · ') || null,
       remainingLine(trail, trail?.riderId === rider.id ? trail.order?.id : undefined),

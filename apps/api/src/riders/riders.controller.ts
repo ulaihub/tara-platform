@@ -19,6 +19,7 @@ import { ApiBearerAuth, ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
 import type { Request, Response } from 'express';
 import { z } from 'zod';
 import type { AuthUser } from '../auth/auth.types.js';
+import type { KycDocumentType } from '../generated/prisma/enums.js';
 import { CurrentUser, Roles } from '../auth/decorators.js';
 import { AppError } from '../common/errors/app-error.js';
 import {
@@ -39,7 +40,9 @@ import {
   EmergencyContactBody,
   EXPIRING_DOCUMENTS,
   KycDocumentDto,
-  REQUIRED_DOCUMENTS,
+  requiredDocuments,
+  advisedDocuments,
+  RequirementsQuery,
   ReviewDocumentBody,
   RiderDecisionBody,
   RiderProfileDto,
@@ -70,15 +73,23 @@ export class RidersController {
 
   /** Pièces à fournir, dans l'ordre d'affichage : l'app n'en code aucune en dur (A3). */
   @Get('requirements')
+  @ApiZodQuery(RequirementsQuery)
   @ApiZodResponse(z.array(DocumentRequirementDto))
-  requirements(): z.output<typeof DocumentRequirementDto>[] {
-    return REQUIRED_DOCUMENTS.map((group) => ({
+  requirements(
+    @ValidQuery(RequirementsQuery) query: z.output<typeof RequirementsQuery>,
+  ): z.output<typeof DocumentRequirementDto>[] {
+    const describe = (group: KycDocumentType[], optional: boolean) => ({
       types: group.map((type) => ({
         type,
         label: DOCUMENT_LABELS[type],
         asksExpiry: EXPIRING_DOCUMENTS.includes(type),
       })),
-    }));
+      optional,
+    });
+    return [
+      ...requiredDocuments(query.vehicleType).map((group) => describe(group, false)),
+      ...advisedDocuments(query.vehicleType).map((group) => describe(group, true)),
+    ];
   }
 
   @Get('me')

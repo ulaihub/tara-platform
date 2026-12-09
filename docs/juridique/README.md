@@ -155,3 +155,12 @@ consommateur et de l'Acte uniforme OHADA portant organisation des sûretés (201
     code reçu par SMS comme seule preuve de remise (valeur de preuve, contestation par un
     destinataire qui dit ne rien avoir reçu), ce qui se passe si le destinataire refuse de
     donner le code alors qu'il a le colis en main, et la durée d'attente imposée au livreur.
+16. Voitures et utilitaires (versions 2026-12.1 expéditeurs, 2026-12.2 livreurs) : livreurs en
+    voiture et en utilitaire (jusqu'à 3,5 t), permis B et visite technique exigés, assurance des
+    marchandises conseillée (facultative) pour l'utilitaire ; l'expéditeur peut demander une
+    voiture ou une camionnette, à un tarif propre affiché avant de commander (part du livreur
+    70 % en voiture, 75 % en utilitaire) ; sans demande, la course reste au prix moto, même si
+    une voiture vient en renfort (refus sans effet sur sa fiabilité). **À faire valider par
+    l'avocat** : responsabilité de Tara pour un objet lourd ou fragile cassé au chargement
+    (manutention), plafond de remboursement d'un gros objet, et s'il faut rendre l'assurance des
+    marchandises obligatoire pour l'utilitaire.

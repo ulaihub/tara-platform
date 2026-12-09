@@ -44,12 +44,28 @@ describe('choix du livreur (D1, D4)', () => {
     expect(ineligibilities({ ...base, cashOverdue: true }, need(0))).toEqual(['CASH_OVERDUE']);
   });
 
-  it('réserve les gros objets aux tricycles et camionnettes', () => {
+  it('réserve les gros objets aux tricycles et utilitaires', () => {
     expect(ineligibilities(base, need(0, 'BULKY'))).toEqual(['VEHICLE']);
     expect(ineligibilities({ ...base, vehicleType: 'TRICYCLE' }, need(0, 'BULKY'))).toEqual([]);
-    expect(ineligibilities({ ...base, vehicleType: 'CAR' }, need(0, 'BULKY'))).toEqual([]);
+    expect(ineligibilities({ ...base, vehicleType: 'CAR' }, need(0, 'BULKY'))).toEqual(['VEHICLE']);
+    const vanOnTricycle = { ...need(0, 'BULKY'), vehicle: 'TRICYCLE' as const };
+    expect(ineligibilities({ ...base, vehicleType: 'VAN' }, vanOnTricycle)).toEqual(['VEHICLE']);
+    expect(
+      ineligibilities({ ...base, vehicleType: 'VAN' }, { ...vanOnTricycle, backup: true }),
+    ).toEqual([]);
     // Un tricycle prend aussi les petits colis.
     expect(ineligibilities({ ...base, vehicleType: 'TRICYCLE' }, need(0))).toEqual([]);
+  });
+
+  it('propose les courses moto aux voitures seulement en renfort (R12)', () => {
+    const car = { ...base, vehicleType: 'CAR' as const };
+    expect(ineligibilities(car, need(0))).toEqual(['VEHICLE']);
+    expect(ineligibilities(car, { ...need(0), backup: true })).toEqual([]);
+    // Course voiture choisie par l'expéditeur : jamais à une moto.
+    expect(ineligibilities(base, { ...need(0), vehicle: 'CAR', backup: true })).toEqual([
+      'VEHICLE',
+    ]);
+    expect(ineligibilities(car, { ...need(0), vehicle: 'CAR' })).toEqual([]);
   });
 
   it('ne propose rien à un livreur dont le SOS n’est pas clos', () => {

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { Redis } from 'ioredis';
 import request from 'supertest';
-import { REQUIRED_DOCUMENTS } from '../../src/riders/riders.schemas.js';
+import { requiredDocuments } from '../../src/riders/riders.schemas.js';
 import { type SignedIn, signIn, type TestContext } from './app.js';
 import { PLATFORM_ACCOUNTS, riderPayable } from '../../src/finance/ledger.accounts.js';
 import { LedgerService } from '../../src/finance/ledger.service.js';
@@ -26,6 +26,8 @@ export async function activeRider(
     expiredDocuments?: boolean;
     balance?: number;
     vehicle?: boolean;
+    /** Véhicule (R12) : pièces et marque de ce véhicule. */
+    vehicleType?: 'MOTORBIKE' | 'TRICYCLE' | 'CAR' | 'VAN';
   } = {},
 ): Promise<TestRider> {
   const user = await signIn(ctx);
@@ -42,6 +44,8 @@ export async function activeRider(
       granted: true,
     },
   });
+  const vehicleType = options.vehicleType ?? 'MOTORBIKE';
+  const carLike = vehicleType === 'CAR' || vehicleType === 'VAN';
   const expiresOn = new Date(Date.now() + (options.expiredDocuments ? -2 : 365) * 86_400_000);
   const rider = await ctx.prisma.riderProfile.create({
     data: {
@@ -53,9 +57,12 @@ export async function activeRider(
       guarantorName: 'Garant Test',
       guarantorPhone: '+237699000111',
       // Moto décrite (R11) ; `vehicle: false` : livreur inscrit avant que ce soit obligatoire.
-      ...(options.vehicle === false ? {} : { vehicleBrand: 'HAOJUE', vehicleColor: 'RED' }),
+      vehicleType,
+      ...(options.vehicle === false
+        ? {}
+        : { vehicleBrand: carLike ? 'TOYOTA' : 'HAOJUE', vehicleColor: 'RED' }),
       documents: {
-        create: REQUIRED_DOCUMENTS.map((group) => ({
+        create: requiredDocuments(vehicleType).map((group) => ({
           type: group[0] ?? 'SELFIE',
           storageKey: `test/${randomUUID()}`,
           status: 'APPROVED' as const,

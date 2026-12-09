@@ -213,6 +213,18 @@ export const ERROR_MESSAGES = {
     fr: 'Trop de photos analysées en une heure. Choisissez la taille et la nature vous-même.',
     en: 'Too many photos analysed within an hour. Choose the size and contents yourself.',
   },
+  VEHICLE_BRAND_MISMATCH: {
+    fr: 'Cette marque n’est pas proposée pour ce véhicule.',
+    en: 'This brand is not offered for this vehicle.',
+  },
+  VEHICLE_UNAVAILABLE: {
+    fr: 'Ce véhicule n’est pas encore proposé à {city}.',
+    en: 'This vehicle is not offered in {city} yet.',
+  },
+  VEHICLE_NOT_FOR_SIZE: {
+    fr: 'Ce véhicule ne convient pas à cette taille de colis.',
+    en: 'This vehicle does not suit this parcel size.',
+  },
   BULKY_UNAVAILABLE: {
     fr: 'Les gros objets (électroménager, meubles) ne sont pas encore livrés à {city}.',
     en: 'Bulky items (appliances, furniture) are not delivered in {city} yet.',

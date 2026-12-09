@@ -1,6 +1,6 @@
 # Conditions générales d'utilisation de Tara — expéditeurs
 
-Version 2026-11.12 · Rédigé au regard du droit camerounais et du droit OHADA (sources et points
+Version 2026-12.1 · Rédigé au regard du droit camerounais et du droit OHADA (sources et points
 à faire confirmer par un avocat : `docs/juridique/README.md`). Les informations marquées
 **[À COMPLÉTER]** sont à renseigner avant la publication.
 
@@ -48,8 +48,12 @@ qui lui est confié**, de l'enlèvement à la remise (article 13).
 - **Paiement par Mobile Money** (MTN MoMo, Orange Money) : des frais Mobile Money s'ajoutent
   au montant, affichés avant que vous validiez. En espèces, vous ne payez rien de plus. Ces
   frais couvrent ceux de l'opérateur ; ils ne sont pas rendus si la commande est annulée.
+- **Véhicule** : la course se fait à moto par défaut, au prix moto, même si un livreur en
+  voiture vient en renfort. Quand l'option est ouverte, vous pouvez demander une **voiture**
+  (colis fragile ou plusieurs colis) à un tarif propre, affiché avant de commander.
 - **Gros objets** (réfrigérateur, cuisinière, matelas, meuble…) : choisissez « Gros objet ».
-  La course se fait en tricycle ou en voiture, à un tarif propre affiché avant de commander.
+  La course se fait en tricycle ou, à votre choix, en **camionnette** (utilitaire), chacun à un
+  tarif propre affiché avant de commander.
   Si vous demandez de l'aide pour charger (deux personnes), un supplément de manutention
   s'ajoute, lui aussi affiché avant de commander.
 - **Envoi de plusieurs colis** : jusqu'à 100 colis par envoi, depuis le même point. Chaque

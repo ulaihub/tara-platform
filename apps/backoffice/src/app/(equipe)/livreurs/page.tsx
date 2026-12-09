@@ -15,6 +15,7 @@ import {
   RIDER_STATUS_LABELS,
   RIDER_STATUS_TONE,
   RIDER_VIEWS,
+  VEHICLE_ICONS,
   VEHICLE_LABELS,
   documentSummary,
   ratingText,
@@ -252,7 +253,10 @@ function RiderRow({ rider }: { rider: AdminRider }) {
         </span>
       </td>
       <td className={cx(ROW_CELL, 'whitespace-nowrap')}>
-        {VEHICLE_LABELS[rider.vehicleType]}
+        <span className="inline-flex items-center gap-1.5">
+          <Icon name={VEHICLE_ICONS[rider.vehicleType]} size={16} />
+          {VEHICLE_LABELS[rider.vehicleType]}
+        </span>
         {rider.plateNumber ? (
           <span className="block text-[12px] text-muted">{rider.plateNumber}</span>
         ) : null}

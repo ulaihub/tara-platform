@@ -58,6 +58,13 @@ export function riderPoint(rider: LiveRider): Point | null {
 }
 
 /** Livreurs ayant une position connue. */
+const VEHICLE_SHORT: Record<LiveRider['vehicleType'], string> = {
+  MOTORBIKE: 'moto',
+  TRICYCLE: 'tricycle',
+  CAR: 'voiture',
+  VAN: 'utilitaire',
+};
+
 export function ridersData(map: LiveMap, selection: Selection): Collection<RiderProps> {
   const selectedRiders = new Set<string>();
   if (selection?.type === 'rider') selectedRiders.add(selection.id);
@@ -75,7 +82,11 @@ export function ridersData(map: LiveMap, selection: Selection): Collection<Rider
               id: rider.id,
               state: rider.state,
               signalLost: rider.signalLost,
-              label: firstName(rider.name, rider.phone),
+              // Véhicule écrit à côté du prénom, sauf la moto (le cas courant), R12.
+              label:
+                rider.vehicleType === 'MOTORBIKE'
+                  ? firstName(rider.name, rider.phone)
+                  : `${firstName(rider.name, rider.phone)} · ${VEHICLE_SHORT[rider.vehicleType]}`,
               selected: selectedRiders.has(rider.id),
             }),
           ]

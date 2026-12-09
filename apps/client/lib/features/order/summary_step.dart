@@ -133,6 +133,7 @@ class _SummaryStepState extends ConsumerState<SummaryStep> {
         scheduledFor: _draft.later ? _draft.scheduledFor : null,
         promoCode: promoCode,
         declaredValue: delivery.declaredValue,
+        vehicleType: delivery.chosenVehicle,
       );
 
   /// Prix de chaque livraison dont l'adresse est connue.
@@ -199,6 +200,15 @@ class _SummaryStepState extends ConsumerState<SummaryStep> {
     _draft
       ..feePayer = payer
       ..touch();
+  }
+
+  /// Autre véhicule : le prix est recalculé avec sa grille (R12).
+  void _setVehicle(String vehicle) {
+    final delivery = _draft.deliveries.first;
+    if (delivery.quote?.vehicleType == vehicle) return;
+    HapticFeedback.selectionClick();
+    delivery.vehicle = vehicle;
+    unawaited(_quoteAll());
   }
 
   void _setMethod(String method) {
@@ -271,6 +281,31 @@ class _SummaryStepState extends ConsumerState<SummaryStep> {
           const SizedBox(height: 10),
           ErrorLine(l.linkPendingBlock(pending.first.recipientName.trim().split(RegExp(r'\s+')).first)),
         ],
+        // Choix du véhicule (R12) : une livraison, et plus d'un véhicule ouvert pour ce colis.
+        if (!_batch && draft.deliveries.length == 1)
+          if (draft.deliveries.first.quote?.vehicleOptions case final options? when options.length > 1) ...[
+            const SizedBox(height: 18),
+            Text(
+              l.vehicleChoiceTitle,
+              style: TaraText.label.copyWith(color: c.textSecondary, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 8),
+            for (final option in options) ...[
+              AddressChoice(
+                icon: TaraIcons.vehicle(option),
+                title: vehicleName(l, option),
+                subtitle: switch (option) {
+                  'CAR' => l.vehicleChoiceCar,
+                  'TRICYCLE' => l.vehicleChoiceTricycle,
+                  'VAN' => l.vehicleChoiceVan,
+                  _ => l.vehicleChoiceMotorbike,
+                },
+                selected: draft.deliveries.first.quote?.vehicleType == option,
+                onTap: () => _setVehicle(option),
+              ),
+              const SizedBox(height: 10),
+            ],
+          ],
         const SizedBox(height: 18),
         _PriceCard(draft: draft),
         // Frais d'échec (E6), annoncés avant de commander : rien ne se découvre après. Plusieurs
@@ -688,7 +723,12 @@ class _PriceCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (single != null) ...[
-            line(single.vehicleType == 'TRICYCLE' ? l.priceBaseTricycle : l.priceBase, amount(single.basePrice)),
+            line(switch (single.vehicleType) {
+              'TRICYCLE' => l.priceBaseTricycle,
+              'CAR' => l.priceBaseCar,
+              'VAN' => l.priceBaseVan,
+              _ => l.priceBase,
+            }, amount(single.basePrice)),
             for (final surcharge in single.surcharges)
               line(switch (surcharge.code) {
                 'EXPRESS' => l.surchargeExpress,
@@ -741,3 +781,11 @@ String percent(int bps) {
   final value = whole ? '${bps ~/ 100}' : (bps / 100).toStringAsFixed(1).replaceAll('.', ',');
   return '$value %';
 }
+
+/// « Moto », « Voiture », « Tricycle », « Camionnette ».
+String vehicleName(AppLocalizations l, String type) => switch (type) {
+  'CAR' => l.vehicleCar,
+  'TRICYCLE' => l.vehicleTricycle,
+  'VAN' => l.vehicleVan,
+  _ => l.vehicleMotorbike,
+};

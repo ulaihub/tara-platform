@@ -87,6 +87,8 @@ export class RiderReliabilityService {
         riderId: rider.id,
         offeredAt: { gte: since },
         outcome: { in: ['ACCEPTED', 'DECLINED', 'EXPIRED'] },
+        // Course en renfort (R12) refusée ou laissée : sans effet sur la fiabilité.
+        OR: [{ backup: false }, { outcome: 'ACCEPTED' }],
       },
       _count: { _all: true },
     });

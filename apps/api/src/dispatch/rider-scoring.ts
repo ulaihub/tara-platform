@@ -1,3 +1,6 @@
+import type { VehicleType } from '../generated/prisma/enums.js';
+import { vehicleFits } from '../pricing/pricing.engine.js';
+
 /**
  * Choix du livreur à qui proposer une course (D1, D4). Fonctions pures, testées seules.
  *
@@ -16,8 +19,8 @@ export const MIN_RATINGS = 5;
 
 export interface RiderSnapshot {
   riderId: string;
-  /** Véhicule déclaré : un gros objet ne monte pas sur une moto. */
-  vehicleType: 'MOTORBIKE' | 'TRICYCLE' | 'CAR';
+  /** Véhicule déclaré : il doit convenir à la course (R12). */
+  vehicleType: VehicleType;
   /** Alerte de sécurité pas encore close par l'équipe : pas de nouvelle course. */
   safetyAlertOpen: boolean;
   /** Distance d'approche jusqu'au point d'enlèvement, en mètres. */
@@ -53,6 +56,16 @@ export type Ineligibility =
 export interface CourseNeeds {
   cash: number;
   packageSize: 'S' | 'M' | 'L' | 'XL' | 'BULKY';
+  /**
+   * Véhicule prévu par la grille de la commande (R12) ; à défaut, moto, ou tricycle pour un
+   * gros objet.
+   */
+  vehicle?: VehicleType;
+  /**
+   * Renfort ouvert (R12) : les voitures reçoivent aussi les courses moto (et les utilitaires
+   * les courses tricycle) quand les premiers tours n'ont rien donné.
+   */
+  backup?: boolean;
   /** Valeur déclarée par l'expéditeur (jamais montrée au livreur) ; null si non déclarée. */
   declaredValue?: number | null;
   /** Tournée : nombre de colis proposés ensemble ; seul un livreur libre la reçoit. */
@@ -109,7 +122,13 @@ export function ineligibilities(
   const reasons: Ineligibility[] = [];
   const orderCash = needs.cash;
   if (rider.safetyAlertOpen) reasons.push('SAFETY_ALERT');
-  if (needs.packageSize === 'BULKY' && rider.vehicleType === 'MOTORBIKE') reasons.push('VEHICLE');
+  const wanted = needs.vehicle ?? (needs.packageSize === 'BULKY' ? 'TRICYCLE' : 'MOTORBIKE');
+  const bulkyOnSmall =
+    needs.packageSize === 'BULKY' &&
+    (rider.vehicleType === 'MOTORBIKE' || rider.vehicleType === 'CAR');
+  if (bulkyOnSmall || !vehicleFits(rider.vehicleType, wanted, needs.backup ?? false)) {
+    reasons.push('VEHICLE');
+  }
   if (!rider.documentsValid) reasons.push('DOCUMENTS');
   if (!rider.termsAccepted) reasons.push('TERMS');
   // Solde prépayé : l'argent encaissé est pris sur le solde, qui doit donc le couvrir.

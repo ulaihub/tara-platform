@@ -119,6 +119,8 @@ enum VehicleType {
   MOTORBIKE
   TRICYCLE
   CAR
+  /// Utilitaire : fourgon ou camionnette jusqu'à 3,5 t (R12). Pas de camion (V2).
+  VAN
 
   @@map("vehicle_type")
 }
@@ -126,7 +128,14 @@ enum VehicleType {
 enum KycDocumentType {
   NATIONAL_ID_FRONT
   NATIONAL_ID_BACK
+  /// Permis A (moto, tricycle).
   DRIVING_LICENSE
+  /// Permis B (voiture, utilitaire), R12.
+  DRIVING_LICENSE_B
+  /// Visite technique à jour (voiture, utilitaire), R12.
+  TECHNICAL_INSPECTION
+  /// Assurance des marchandises transportées : conseillée pour l'utilitaire, jamais exigée.
+  GOODS_INSURANCE
   VEHICLE_REGISTRATION
   VEHICLE_RENTAL_CONTRACT
   INSURANCE
@@ -1219,6 +1228,9 @@ model DispatchOffer {
   /// Primes annoncées dans la proposition, reprises sur la commande si elle est acceptée.
   approachBonus  Int                  @default(0) @map("approach_bonus")
   boostBonus     Int                  @default(0) @map("boost_bonus")
+  /// Renfort (R12) : voiture sur une course moto, utilitaire sur une course tricycle. Refus
+  /// ou silence sans effet sur la fiabilité du livreur (moins bien payé que son véhicule).
+  backup         Boolean              @default(false)
   offeredAt      DateTime             @default(now()) @map("offered_at") @db.Timestamptz(3)
   expiresAt      DateTime             @map("expires_at") @db.Timestamptz(3)
   respondedAt    DateTime?            @map("responded_at") @db.Timestamptz(3)

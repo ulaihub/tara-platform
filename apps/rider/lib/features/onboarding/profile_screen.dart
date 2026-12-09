@@ -9,14 +9,13 @@ import 'package:tara_ui/motion/liquid_background.dart';
 import 'package:tara_ui/tara_colors.dart';
 import 'package:tara_ui/tara_icons.dart';
 import 'package:tara_ui/tara_typography.dart';
+import 'package:tara_ui/vehicle_labels.dart';
 
 import '../../app/providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../account/vehicle_fields.dart';
 import '../common/error_text.dart';
 import 'onboarding_header.dart';
-
-enum _Vehicle { motorbike, car, tricycle }
 
 /// 03 · Inscription — profil. Pas de vélo au lancement ; garant facultatif (solde prépayé,
 /// décision 36) ; contact d'urgence facultatif (prévenu par SMS en cas d'alerte). Chacun se
@@ -40,7 +39,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   final _contactName = TextEditingController();
   final _contactPhone = TextEditingController();
   final _brandOther = TextEditingController();
-  _Vehicle _vehicle = _Vehicle.motorbike;
+  String _vehicle = 'MOTORBIKE';
   String? _color;
   String? _brand;
   bool _saving = false;
@@ -96,11 +95,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     try {
       await api.updateName('${_first.text.trim()} ${_last.text.trim()}');
       await api.apply(
-        vehicleType: switch (_vehicle) {
-          _Vehicle.motorbike => 'MOTORBIKE',
-          _Vehicle.car => 'CAR',
-          _Vehicle.tricycle => 'TRICYCLE',
-        },
+        vehicleType: _vehicle,
         plateNumber: _plate.text.trim().isEmpty ? null : _plate.text.trim(),
         vehicleBrand: _look.brand,
         vehicleBrandOther: _look.brandOther,
@@ -201,22 +196,19 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 const SizedBox(height: 18),
                 Text(l.vehicle, style: TaraText.label.copyWith(color: c.textSecondary)),
                 const SizedBox(height: 8),
-                ChoiceChips<_Vehicle>(
-                  // Petit écran et grand texte : deux colonnes, sans couper « Voiture » en deux.
-                  columns: MediaQuery.sizeOf(context).width < 380 && MediaQuery.textScalerOf(context).scale(10) > 11
-                      ? 2
-                      : 3,
-                  options: [
-                    ChoiceOption(_Vehicle.motorbike, l.vehicleMotorbike),
-                    ChoiceOption(_Vehicle.car, l.vehicleCar),
-                    ChoiceOption(_Vehicle.tricycle, l.vehicleTricycle),
-                  ],
+                // Moto, tricycle, voiture, utilitaire (R12) : deux colonnes, aucun mot coupé.
+                VehicleTypeChips(
                   selected: _vehicle,
-                  onSelected: (value) => setState(() => _vehicle = value),
+                  onSelected: (value) => setState(() {
+                    _vehicle = value;
+                    if (_brand != null && !vehicleBrandsFor(value).contains(_brand)) _brand = null;
+                  }),
                 ),
+                VehicleDocsNote(vehicleType: _vehicle),
                 const SizedBox(height: 18),
                 // Marque et couleur obligatoires (R11) : l'expéditeur reconnaît le livreur.
                 VehicleLookFields(
+                  vehicleType: _vehicle,
                   color: _color,
                   brand: _brand,
                   otherController: _brandOther,

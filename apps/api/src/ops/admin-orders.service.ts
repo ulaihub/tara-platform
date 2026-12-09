@@ -206,6 +206,7 @@ export class AdminOrdersService {
         pickupAddress: STOP_SELECT,
         dropoffAddress: STOP_SELECT,
         batch: { select: { _count: { select: { orders: true } } } },
+        pricingGrid: { select: { vehicleType: true } },
         events: {
           orderBy: { occurredAt: 'asc' },
           include: { actor: { select: { fullName: true, phone: true } } },
@@ -258,6 +259,7 @@ export class AdminOrdersService {
         description: order.packageDescription,
         fragile: order.isFragile,
         loadingHelp: order.loadingHelp,
+        vehicleType: order.pricingGrid.vehicleType,
         hasPhoto: order.parcelPhotoKey !== null,
         aiWarning: order.parcelAiWarning,
         declaredValue: order.declaredValue,

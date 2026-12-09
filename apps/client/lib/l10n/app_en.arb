@@ -400,7 +400,7 @@
   "sizeBulkyShort": "Big",
   "sizeBulkyVehicle": "tricycle",
   "sizeBulkyBody": "Fridge, cooker, mattress, furniture · delivered by tricycle",
-  "sizeHelpBulky": "Too big or too heavy for a motorbike. Tricycle rate, shown before you order.",
+  "sizeHelpBulky": "Too big or too heavy for a motorbike: tricycle or van rate, shown before you order.",
   "loadingHelpTitle": "Help with loading",
   "loadingHelpBody": "The rider comes with a helper. Handling surcharge shown before you order.",
   "loadingHelpShort": "two-person loading",
@@ -1091,5 +1091,13 @@
   "walletThisWeek": "This week",
   "walletWeekCollected": "{amount} collected",
   "paymentInsufficientFunds": "Insufficient Mobile Money balance. Top up your Orange Money or MTN MoMo account, then try again (or top up at the Tara office).",
-  "paymentOperatorRefused": "Payment refused by the operator: insufficient balance, wrong PIN or request declined. Check your Orange Money or MTN MoMo balance and PIN, then try again (or top up at the Tara office)."
+  "paymentOperatorRefused": "Payment refused by the operator: insufficient balance, wrong PIN or request declined. Check your Orange Money or MTN MoMo balance and PIN, then try again (or top up at the Tara office).",
+  "vehicleVan": "Van",
+  "vehicleChoiceTitle": "Vehicle",
+  "vehicleChoiceMotorbike": "Fastest and cheapest.",
+  "vehicleChoiceCar": "For a fragile parcel or several parcels: sheltered and well secured.",
+  "vehicleChoiceTricycle": "The cheapest for a bulky item.",
+  "vehicleChoiceVan": "Panel van or light van: furniture, appliances, large loads.",
+  "priceBaseCar": "Delivery by car",
+  "priceBaseVan": "Delivery by van"
 }

@@ -4,17 +4,22 @@ import 'package:tara_ui/components/buttons.dart';
 import 'package:tara_ui/components/inputs.dart';
 import 'package:tara_ui/components/layout.dart';
 import 'package:tara_ui/motion/liquid_background.dart';
+import 'package:tara_ui/tara_colors.dart';
 import 'package:tara_ui/tara_icons.dart';
+import 'package:tara_ui/tara_typography.dart';
+import 'package:tara_ui/vehicle_labels.dart';
 
 import '../../app/providers.dart';
 import '../../core/api/models.dart';
 import '../../l10n/app_localizations.dart';
 import '../common/error_text.dart';
 import '../course/course_page.dart';
+import '../onboarding/documents_controller.dart';
 import 'vehicle_fields.dart';
 
-/// « Ma moto » (profil) : marque, couleur et plaque, montrées à l'expéditeur avec la photo
-/// du livreur pour qu'il le reconnaisse à l'arrivée.
+/// « Mon véhicule » (profil) : type (R12), marque, couleur et plaque, montrés à l'expéditeur
+/// avec la photo du livreur pour qu'il le reconnaisse à l'arrivée. Passer en voiture ou en
+/// utilitaire demande le permis B et la visite technique avant de reprendre les courses.
 class VehicleScreen extends ConsumerStatefulWidget {
   const VehicleScreen({super.key, required this.profile, required this.onBack, required this.onSaved});
 
@@ -29,6 +34,7 @@ class VehicleScreen extends ConsumerStatefulWidget {
 class _VehicleScreenState extends ConsumerState<VehicleScreen> {
   static const _blobs = [BlobSpec(alignment: Alignment(1.2, -1.05), size: 280, colors: BlobSpec.brand, blur: 70)];
 
+  late String _type = widget.profile.vehicleType;
   late String? _brand = widget.profile.vehicleBrand;
   late String? _color = widget.profile.vehicleColor;
   late final _plate = TextEditingController(text: widget.profile.plateNumber ?? '');
@@ -59,11 +65,14 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
       final profile = await ref
           .read(riderApiProvider)
           .setVehicle(
+            type: _type,
             brand: look.brand!,
             brandOther: look.brandOther,
             color: look.color!,
             plateNumber: plate.length >= 3 ? plate : null,
           );
+      // Autre véhicule : d'autres pièces à fournir (permis B, visite technique).
+      if (_type != widget.profile.vehicleType) ref.invalidate(documentsControllerProvider);
       if (mounted) widget.onSaved(profile);
     } catch (error) {
       if (mounted) setState(() => _error = errorMessage(context, error));
@@ -75,6 +84,7 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final c = TaraColors.of(context);
     return TaraScreen(
       safeBottom: false,
       blobs: _blobs,
@@ -89,9 +99,25 @@ class _VehicleScreenState extends ConsumerState<VehicleScreen> {
             onBack: _busy ? () {} : widget.onBack,
           ),
           const SizedBox(height: 18),
-          InfoNote(text: l.vehicleHelp, icon: TaraIcons.moto),
+          InfoNote(text: l.vehicleHelp, icon: TaraIcons.vehicle(_type)),
+          const SizedBox(height: 18),
+          Text(
+            l.vehicleTypeLabel,
+            style: TaraText.label.copyWith(color: c.textSecondary, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 8),
+          VehicleTypeChips(
+            selected: _type,
+            // Une marque de moto ne va pas avec une voiture : à choisir de nouveau.
+            onSelected: (value) => setState(() {
+              _type = value;
+              if (_brand != null && !vehicleBrandsFor(value).contains(_brand)) _brand = null;
+            }),
+          ),
+          if (_type != widget.profile.vehicleType) VehicleDocsNote(vehicleType: _type),
           const SizedBox(height: 18),
           VehicleLookFields(
+            vehicleType: _type,
             color: _color,
             brand: _brand,
             otherController: _other,

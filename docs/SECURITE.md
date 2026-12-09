@@ -96,6 +96,11 @@ Les clés d'API Firebase de `apps/rider/lib/firebase_options.dart` et `apps/clie
 4. **Notifier** : l'APDP et les personnes concernées selon la loi n° 2024/017 (délais et forme à faire préciser par le juriste).
 5. **Corriger et documenter** : correctif, test qui reproduit le problème, retour d'expérience écrit.
 
+Données des véhicules (PR 119) : les nouvelles pièces (permis B, visite technique, assurance
+des marchandises) sont des pièces KYC comme les autres (chiffrées, consultations auditées) ;
+la page de suivi publique montre en plus la marque et la couleur du véhicule, jamais le
+numéro du livreur hors course.
+
 ## Reste à faire, par phase
 
 | Phase | Mesure                                                                                                                                                                                                                                                                                                                                                                                           |
