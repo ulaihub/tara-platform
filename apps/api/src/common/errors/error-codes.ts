@@ -146,6 +146,48 @@ export const ERROR_MESSAGES = {
     fr: 'Ce code d’agence n’existe pas. Vérifiez-le auprès de votre agence.',
     en: 'This agency code does not exist. Please check it with your agency.',
   },
+  // Agences partenaires, niveaux et pièces (H11-1b)
+  AGENCY_FULL: {
+    fr: 'Cette agence ne peut plus ajouter de livreurs ou de boutiques pour le moment. Contactez votre agence.',
+    en: 'This agency cannot add more riders or shops for now. Please contact your agency.',
+  },
+  AGENCY_NOT_ACTIVE: {
+    fr: 'Cette agence n’est pas encore validée par Tara.',
+    en: 'This agency has not been approved by Tara yet.',
+  },
+  AGENCY_DOCUMENTS_MISSING: {
+    fr: 'Pièces manquantes ou non validées : {documents}.',
+    en: 'Missing or unapproved documents: {documents}.',
+  },
+  AGENCY_LEVEL_UNCHANGED: {
+    fr: 'L’agence est déjà à ce niveau.',
+    en: 'The agency is already at this level.',
+  },
+  AGENCY_EXTENSION_USED: {
+    fr: 'La prolongation de 30 jours a déjà été accordée.',
+    en: 'The 30-day extension has already been granted.',
+  },
+  AGENCY_EXTENSION_NOT_APPLICABLE: {
+    fr: 'Aucun délai de papiers en cours pour cette agence.',
+    en: 'This agency has no document deadline running.',
+  },
+  AGENCY_ALREADY_REGISTERED: {
+    fr: 'Une agence est déjà inscrite avec ce numéro.',
+    en: 'An agency is already registered with this number.',
+  },
+  AGENCY_TOO_MANY_DOCUMENTS: {
+    fr: 'Trop de pièces en attente de vérification. Attendez la réponse de Tara.',
+    en: 'Too many documents awaiting review. Please wait for Tara’s answer.',
+  },
+  AGENCY_DOCUMENT_NOT_FOUND: { fr: 'Pièce introuvable.', en: 'Document not found.' },
+  AGENCY_DOCUMENT_ALREADY_REVIEWED: {
+    fr: 'Cette pièce a déjà été vérifiée.',
+    en: 'This document has already been reviewed.',
+  },
+  AGENCY_PORTAL_SESSION_EXPIRED: {
+    fr: 'Votre session a expiré. Recevez un nouveau code par SMS.',
+    en: 'Your session has expired. Get a new code by SMS.',
+  },
   AGENCY_CODE_LOCKED: {
     fr: 'Trop de codes erronés. Réessayez dans {minutes} min, ou continuez sans agence.',
     en: 'Too many wrong codes. Try again in {minutes} min, or continue without an agency.',

@@ -63,6 +63,8 @@ enum OtpPurpose {
   TERMS
   /// Code secret oublié ou bloqué : le code reçu permet d'en choisir un nouveau.
   PIN_RESET
+  /// Page « Devenir agence partenaire » : le responsable confirme son numéro (H11-1b).
+  AGENCY_PORTAL
 
   @@map("otp_purpose")
 }
@@ -467,6 +469,8 @@ enum MediaKind {
   PROOF_PHOTO
   /// Photo du colis prise par l'expéditeur à la commande (analysée automatiquement).
   PARCEL_PHOTO
+  /// Pièce d'une agence (H11-1b), chiffrée ; sans compte propriétaire.
+  AGENCY_DOCUMENT
 
   @@map("media_kind")
 }
@@ -546,6 +550,9 @@ model User {
   ticketsRequested         Ticket[]               @relation("TicketRequester")
   ticketMessages           TicketMessage[]
   mediaFiles               MediaFile[]
+  agencyLevelChanges       Agency[]          @relation("AgencyLevelChangedBy")
+  agencyDocumentsUploaded  AgencyDocument[]  @relation("AgencyDocumentUploadedBy")
+  agencyDocumentsReviewed  AgencyDocument[]  @relation("AgencyDocumentReviewedBy")
   safetyAlertsHandled      SafetyAlert[]          @relation("SafetyAlertHandledBy")
   safetyAlertsPoliceCalled SafetyAlert[]          @relation("SafetyAlertPoliceCalledBy")
   payoutsReceived          Payout[]               @relation("PayoutUser")
@@ -1668,7 +1675,13 @@ model RevenueSweep {
 }
 
 enum AgencyStatus {
-  ACTIVE
+  /// Créée, pièces du niveau 1 pas encore validées : son code n'inscrit personne (H11-1b).
+  PENDING
+  /// Démarrage encadré (niveau 1) : limites de livreurs, de boutiques, d'espèces et de retraits.
+  STARTER
+  /// Vérifiée (niveau 2) : sans limite.
+  VERIFIED
+  /// Suspendue : son code ne permet plus l'inscription ; livreurs et boutiques rendus à Tara.
   SUSPENDED
 
   @@map("agency_status")
@@ -1683,8 +1696,8 @@ model Agency {
   code         String       @unique
   /// Part de Tara sur chaque course, en points de base (2000 = 20 %, décision du 09/12).
   taraShareBps Int          @default(2000) @map("tara_share_bps")
-  /// Suspendue : son code ne permet plus l'inscription.
-  status       AgencyStatus @default(ACTIVE)
+  /// En attente, démarrage encadré, vérifiée ou suspendue (H11-1b).
+  status       AgencyStatus @default(PENDING)
   /// Responsable de l'agence (H11-1) : alertes de solde par SMS (H11-2), accès à l'espace
   /// agence (H11-4). Données personnelles : registre des traitements.
   managerName  String       @map("manager_name")
@@ -1694,13 +1707,90 @@ model Agency {
   niu          String?
   /// Adresse ou quartier du bureau de l'agence.
   address      String?
+  /// Inscrite par son responsable sur la page « Devenir agence partenaire » (sinon par l'équipe).
+  selfRegistered Boolean   @default(false) @map("self_registered")
+  /// Passage au niveau 1 : départ des 30 jours pour le RCCM et le NIU.
+  starterAt      DateTime? @map("starter_at") @db.Timestamptz(3)
+  /// Date limite du RCCM et du NIU (30 jours, 60 après la prolongation unique).
+  papersDueAt    DateTime? @map("papers_due_at") @db.Timestamptz(3)
+  /// Dernière alerte envoyée : 0 aucune, 1 jour 20, 2 jour 27, 3 jour 30, 4 jour 60.
+  papersAlertStage Int     @default(0) @map("papers_alert_stage")
+  /// Prolongation unique de 30 jours accordée par l'équipe, avec son motif.
+  extendedAt      DateTime? @map("extended_at") @db.Timestamptz(3)
+  extensionReason String?   @map("extension_reason")
+  verifiedAt      DateTime? @map("verified_at") @db.Timestamptz(3)
+  /// Dernier administrateur qui a changé le niveau (le détail est au journal d'audit).
+  levelChangedById String?  @map("level_changed_by_id") @db.Uuid
+  levelChangedAt   DateTime? @map("level_changed_at") @db.Timestamptz(3)
   createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  riders    RiderProfile[]
-  merchants MerchantProfile[]
+  riders         RiderProfile[]
+  merchants      MerchantProfile[]
+  documents      AgencyDocument[]
+  levelChangedBy User?          @relation("AgencyLevelChangedBy", fields: [levelChangedById], references: [id])
 
+  @@index([managerPhone])
   @@map("agencies")
+}
+
+/// Pièces d'une agence (H11-1b).
+enum AgencyDocumentType {
+  /// Niveau 1.
+  MANAGER_ID
+  LOCATION_PLAN
+  PARTNERSHIP_CONTRACT
+  RIDER_LIST
+  /// Niveau 2.
+  RCCM
+  NIU
+  /// Attestation de conformité fiscale (ACF) ou patente : l'une des deux.
+  TAX_COMPLIANCE
+  BUSINESS_LICENSE
+  OFFICE_PROOF
+  /// RIB ou compte Mobile Money marchand au nom de l'entreprise : l'un des deux.
+  BANK_DETAILS
+  MERCHANT_MOBILE_MONEY
+
+  @@map("agency_document_type")
+}
+
+/// Pièce d'une agence, chiffrée comme celles des livreurs ; consultation tracée (H11-1b).
+model AgencyDocument {
+  id              String             @id @default(uuid(7)) @db.Uuid
+  agencyId        String             @map("agency_id") @db.Uuid
+  type            AgencyDocumentType
+  storageKey      String             @map("storage_key")
+  status          KycDocumentStatus  @default(PENDING)
+  expiresOn       DateTime?          @map("expires_on") @db.Date
+  /// Membre de l'équipe qui l'a déposée à la place de l'agence ; null : déposée par l'agence.
+  uploadedById    String?            @map("uploaded_by_id") @db.Uuid
+  reviewedById    String?            @map("reviewed_by_id") @db.Uuid
+  reviewedAt      DateTime?          @map("reviewed_at") @db.Timestamptz(3)
+  rejectionReason String?            @map("rejection_reason")
+  createdAt       DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  agency     Agency @relation(fields: [agencyId], references: [id])
+  uploadedBy User?  @relation("AgencyDocumentUploadedBy", fields: [uploadedById], references: [id])
+  reviewedBy User?  @relation("AgencyDocumentReviewedBy", fields: [reviewedById], references: [id])
+
+  @@index([agencyId, type])
+  @@index([status, expiresOn])
+  @@map("agency_documents")
+}
+
+/// Réglage unique (id = 1) des limites du démarrage encadré (niveau 1), validées le 09/12.
+model AgencySettings {
+  id                   Int      @id @default(1)
+  starterMaxRiders     Int      @default(5) @map("starter_max_riders")
+  starterMaxMerchants  Int      @default(10) @map("starter_max_merchants")
+  /// Espèces encaissées par jour par tous les livreurs de l'agence (appliqué avec H11-3).
+  starterDailyCashLimit Int     @default(150000) @map("starter_daily_cash_limit")
+  /// Retraits de l'agence par semaine (appliqué avec H11-2).
+  starterWithdrawalsPerWeek Int @default(1) @map("starter_withdrawals_per_week")
+  updatedAt            DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("agency_settings")
 }
 
 /// Réglage unique (id = 1) des virements « Recettes Tara » : suspendus ou non.
@@ -1897,7 +1987,8 @@ model TicketMessage {
 /// référencer que ses propres fichiers. Les pièces KYC sont chiffrées (AES-256-GCM).
 model MediaFile {
   id         String    @id @default(uuid(7)) @db.Uuid
-  ownerId    String    @map("owner_id") @db.Uuid
+  /// null pour les pièces d'agence, déposées sans compte (H11-1b).
+  ownerId    String?   @map("owner_id") @db.Uuid
   kind       MediaKind
   storageKey String    @unique @map("storage_key")
   mimeType   String    @map("mime_type")
@@ -1905,7 +1996,7 @@ model MediaFile {
   encrypted  Boolean   @default(false)
   createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
 
-  owner User @relation(fields: [ownerId], references: [id])
+  owner User? @relation(fields: [ownerId], references: [id], onDelete: Restrict)
 
   @@index([ownerId, kind])
   @@map("media_files")

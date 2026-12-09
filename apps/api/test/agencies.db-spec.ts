@@ -32,12 +32,16 @@ describe('Agences partenaires (H11-1)', () => {
     await ctx.app.close();
   });
 
-  async function createAgency(name: string, body: Record<string, unknown> = {}) {
+  /** Agence créée par l'équipe ; ouverte (vérifiée) sauf `pending` : pièces hors sujet ici. */
+  async function createAgency(name: string, body: Record<string, unknown> = {}, pending = false) {
     const res = await request(ctx.http)
       .post('/v1/admin/agencies')
       .set(admin.auth)
       .send({ name, managerName: 'Jean Mbarga', managerPhone: '677 00 00 21', ...body })
       .expect(201);
+    if (!pending) {
+      await ctx.prisma.agency.update({ where: { id: res.body.id }, data: { status: 'VERIFIED' } });
+    }
     return res.body as {
       id: string;
       name: string;
@@ -49,7 +53,8 @@ describe('Agences partenaires (H11-1)', () => {
 
   it('crée une agence avec un code lisible et 20 % pour Tara par défaut ; seul un administrateur', async () => {
     const agency = await createAgency('  Express   Douala ');
-    expect(agency).toMatchObject({ name: 'Express Douala', taraShareBps: 2000, status: 'ACTIVE' });
+    // Créée « en attente » : son code n'inscrit personne avant la validation du niveau 1.
+    expect(agency).toMatchObject({ name: 'Express Douala', taraShareBps: 2000, status: 'PENDING' });
     expect(agency.code).toMatch(/^[A-HJ-NP-Z]{3}-[2-9]{4}$/);
     // Responsable au format international ; RCCM, NIU et adresse facultatifs.
     expect(agency).toMatchObject({

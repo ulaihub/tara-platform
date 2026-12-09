@@ -58,8 +58,10 @@ function routes(ctx: TestContext): Route[] {
  * de 128 bits, signature du prestataire, ou information sans donnée personnelle.
  */
 const PUBLIC_ROUTES = [
+  'DELETE /public/agency-portal/session',
   'GET /health',
   'GET /legal/:document',
+  'GET /public/agency-portal/me',
   'GET /public/config',
   'GET /public/landmarks',
   'GET /public/location-links/:token',
@@ -71,6 +73,10 @@ const PUBLIC_ROUTES = [
   'POST /auth/otp',
   'POST /auth/otp/verify',
   'POST /auth/refresh',
+  'POST /public/agency-portal/agency',
+  'POST /public/agency-portal/code',
+  'POST /public/agency-portal/documents',
+  'POST /public/agency-portal/session',
   'POST /public/location-links/:token',
   'POST /public/tracking/:token/delivery-code',
   'POST /public/tracking/:token/response',

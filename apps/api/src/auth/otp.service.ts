@@ -38,6 +38,7 @@ const TEMPLATES: Record<OtpPurpose, SmsTemplate> = {
   ACCOUNT_DELETION: 'ACCOUNT_DELETION_OTP',
   TERMS: 'TERMS_OTP',
   PIN_RESET: 'PIN_RESET_OTP',
+  AGENCY_PORTAL: 'AGENCY_PORTAL_OTP',
 };
 
 /** Canal souhaité et empreinte de l'app Android, envoyés par l'app avec la demande. */
@@ -274,6 +275,26 @@ export class OtpService {
       data: { consumedAt: now },
     });
     if (consumed.count !== 1) throw AppError.badRequest('OTP_INVALID');
+  }
+
+  /**
+   * Consomme un code sans ouvrir de session de l'app : renvoie le numéro confirmé (page
+   * « Devenir agence partenaire », H11-1b).
+   */
+  async consume(challengeId: string, code: string, purpose: OtpPurpose): Promise<string> {
+    const now = new Date();
+    const challenge = await this.check(
+      await this.prisma.otpChallenge.findUnique({ where: { id: challengeId } }),
+      code,
+      purpose,
+      now,
+    );
+    const consumed = await this.prisma.otpChallenge.updateMany({
+      where: { id: challenge.id, consumedAt: null },
+      data: { consumedAt: now },
+    });
+    if (consumed.count !== 1) throw AppError.badRequest('OTP_INVALID');
+    return challenge.phone;
   }
 
   async verify(

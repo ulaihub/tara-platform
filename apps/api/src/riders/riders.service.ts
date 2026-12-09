@@ -552,7 +552,7 @@ export class RidersService {
     request: Request,
   ): Promise<z.output<typeof AdminRiderDto>> {
     const before = await this.load({ id: riderId });
-    await this.agencies.activeForAssignment(agencyId);
+    await this.agencies.activeForAssignment(agencyId, 'rider', before.agencyId);
     await this.prisma.$transaction(async (tx) => {
       await tx.riderProfile.update({ where: { id: riderId }, data: { agencyId } });
       await this.audit.record(

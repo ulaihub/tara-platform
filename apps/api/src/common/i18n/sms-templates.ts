@@ -26,6 +26,43 @@ const TEMPLATES = {
     fr: 'Tara : code pour SIGNER votre acceptation des nouvelles conditions : {code}. Ne le partagez avec personne.',
     en: 'Tara: code to SIGN your acceptance of the new terms: {code}. Do not share it with anyone.',
   },
+  AGENCY_PORTAL_OTP: {
+    fr: 'Tara : code pour votre espace AGENCE PARTENAIRE : {code}. Il expire dans {minutes} min. Ne le partagez avec personne.',
+    en: 'Tara: code for your PARTNER AGENCY space: {code}. It expires in {minutes} min. Do not share it with anyone.',
+  },
+  // Agences partenaires (H11-1b).
+  AGENCY_STARTER: {
+    fr: 'Tara : votre agence {agency} est validee (demarrage encadre). Code a donner a vos livreurs : {code}. RCCM et NIU a deposer avant le {due}.',
+    en: 'Tara: your agency {agency} is approved (supervised start). Code for your riders: {code}. Upload your RCCM and NIU before {due}.',
+  },
+  AGENCY_VERIFIED: {
+    fr: 'Tara : votre agence {agency} est verifiee. Les limites du demarrage sont levees.',
+    en: 'Tara: your agency {agency} is verified. The start-up limits are lifted.',
+  },
+  AGENCY_DOCUMENT_REJECTED: {
+    fr: 'Tara : piece refusee pour {agency} ({document}) : {reason}. Deposez-la de nouveau : {url}',
+    en: 'Tara: document rejected for {agency} ({document}): {reason}. Upload it again: {url}',
+  },
+  AGENCY_PAPERS_REMINDER: {
+    fr: 'Tara : il reste {days} jours a {agency} pour deposer RCCM et NIU (avant le {due}). Sinon, plus d ajout de livreurs ni de retraits : {url}',
+    en: 'Tara: {agency} has {days} days left to upload its RCCM and NIU (before {due}). Otherwise no new riders and no withdrawals: {url}',
+  },
+  AGENCY_PAPERS_RESTRICTED: {
+    fr: 'Tara : RCCM et NIU de {agency} non valides. Ajout de livreurs et de boutiques bloque, retraits geles. Vos livreurs continuent. Deposez-les : {url}',
+    en: 'Tara: {agency} RCCM and NIU not approved. Adding riders and shops is blocked, withdrawals frozen. Your riders keep working. Upload them: {url}',
+  },
+  AGENCY_DOCUMENT_EXPIRING: {
+    fr: 'Tara : la piece {document} de {agency} expire le {date}. Deposez la nouvelle : {url}',
+    en: 'Tara: the {document} document of {agency} expires on {date}. Upload the new one: {url}',
+  },
+  OPS_AGENCY_REGISTERED: {
+    fr: 'Tara equipe : nouvelle agence inscrite, {agency}. Pieces a verifier dans Boutiques > Agences.',
+    en: 'Tara team: new agency registered, {agency}. Documents to review in Shops > Agencies.',
+  },
+  OPS_AGENCY_PAPERS: {
+    fr: 'Tara equipe : {agency}, RCCM et NIU non valides, jour {day} du demarrage encadre. {action}',
+    en: 'Tara team: {agency}, RCCM and NIU not approved, day {day} of supervised start. {action}',
+  },
   MFA_ENABLED: {
     fr: 'Tara : la double authentification vient d etre activee sur votre compte. Si ce n est pas vous, prevenez immediatement un administrateur.',
     en: 'Tara: two-factor authentication was just enabled on your account. If this was not you, alert an administrator immediately.',

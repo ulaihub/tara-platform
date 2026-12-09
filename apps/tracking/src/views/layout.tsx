@@ -25,6 +25,8 @@ export const Layout: FC<{
   blobs?: boolean;
   /** Vraie carte dans le haut de page : feuille de style et script de MapLibre. */
   realMap?: boolean;
+  /** Styles propres à la page (page agence), ajoutés aux styles communs. */
+  extraCss?: string;
   children: Child;
 }> = ({
   t,
@@ -39,6 +41,7 @@ export const Layout: FC<{
   brandSub,
   blobs,
   realMap,
+  extraCss,
   children,
 }) => (
   <>
@@ -52,7 +55,7 @@ export const Layout: FC<{
         <meta name="theme-color" content="#0A0A0F" media="(prefers-color-scheme: dark)" />
         <title>{title ?? (reference ? `${t.title} · ${reference}` : t.title)}</title>
         <link rel="icon" href="/static/marque-clair.svg" type="image/svg+xml" />
-        <style nonce={nonce} dangerouslySetInnerHTML={{ __html: CSS }} />
+        <style nonce={nonce} dangerouslySetInnerHTML={{ __html: CSS + (extraCss ?? '') }} />
         {realMap ? (
           <link rel="stylesheet" href={`/carte/maplibre-gl.css?v=${MAP_VERSION}`} nonce={nonce} />
         ) : null}

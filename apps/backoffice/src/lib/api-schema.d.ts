@@ -356,7 +356,39 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/admin/agencies/settings': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminAgencies_getSettings'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['AdminAgencies_updateSettings'];
+    trace?: never;
+  };
   '/v1/admin/agencies/{agencyId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminAgencies_detail'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['AdminAgencies_update'];
+    trace?: never;
+  };
+  '/v1/admin/agencies/{agencyId}/level': {
     parameters: {
       query?: never;
       header?: never;
@@ -365,11 +397,75 @@ export interface paths {
     };
     get?: never;
     put?: never;
+    post: operations['AdminAgencies_setLevel'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/agencies/{agencyId}/extension': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminAgencies_extend'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/agencies/{agencyId}/documents': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminAgencies_upload'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/agency-documents/{documentId}/file': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminAgencies_documentFile'];
+    put?: never;
     post?: never;
     delete?: never;
     options?: never;
     head?: never;
-    patch: operations['AdminAgencies_update'];
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/agency-documents/{documentId}/review': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminAgencies_review'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
     trace?: never;
   };
   '/v1/admin/merchants/{merchantId}/agency': {
@@ -382,6 +478,86 @@ export interface paths {
     get?: never;
     put: operations['AdminAgencies_setMerchantAgency'];
     post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/agency-portal/code': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AgencyPortal_requestCode'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/agency-portal/session': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AgencyPortal_openSession'];
+    delete: operations['AgencyPortal_closeSession'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/agency-portal/me': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AgencyPortal_me'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/agency-portal/agency': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AgencyPortal_register'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/agency-portal/documents': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AgencyPortal_upload'];
     delete?: never;
     options?: never;
     head?: never;
@@ -3821,9 +3997,80 @@ export interface components {
       address: string | null;
       riders: number;
       merchants: number;
+      selfRegistered: boolean;
+      /** Format: date-time */
+      starterAt: string | null;
+      /** Format: date-time */
+      papersDueAt: string | null;
+      restricted: boolean;
+      pendingDocuments: number;
       /** Format: date-time */
       createdAt: string;
     };
+    AgencyDetail: {
+      /** Format: uuid */
+      id: string;
+      name: string;
+      code: string;
+      taraShareBps: number;
+      status: components['schemas']['AgencyStatus'];
+      managerName: string;
+      managerPhone: string;
+      rccm: string | null;
+      niu: string | null;
+      address: string | null;
+      riders: number;
+      merchants: number;
+      selfRegistered: boolean;
+      /** Format: date-time */
+      starterAt: string | null;
+      /** Format: date-time */
+      papersDueAt: string | null;
+      restricted: boolean;
+      pendingDocuments: number;
+      /** Format: date-time */
+      createdAt: string;
+      documents: components['schemas']['AgencyDocument'][];
+      requirements: components['schemas']['AgencyRequirement'][];
+      /** Format: date-time */
+      extendedAt: string | null;
+      extensionReason: string | null;
+      /** Format: date-time */
+      verifiedAt: string | null;
+      /** Format: date-time */
+      levelChangedAt: string | null;
+      levelChangedBy: string | null;
+    };
+    AgencyDocument: {
+      /** Format: uuid */
+      id: string;
+      type: components['schemas']['AgencyDocumentType'];
+      label: string;
+      /** @enum {string} */
+      status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'EXPIRED';
+      /** Format: date */
+      expiresOn: string | null;
+      uploadedBy: string | null;
+      reviewedBy: string | null;
+      /** Format: date-time */
+      reviewedAt: string | null;
+      rejectionReason: string | null;
+      /** Format: date-time */
+      createdAt: string;
+    };
+    /** @enum {string} */
+    AgencyDocumentType:
+      | 'MANAGER_ID'
+      | 'LOCATION_PLAN'
+      | 'PARTNERSHIP_CONTRACT'
+      | 'RIDER_LIST'
+      | 'RCCM'
+      | 'NIU'
+      | 'TAX_COMPLIANCE'
+      | 'BUSINESS_LICENSE'
+      | 'OFFICE_PROOF'
+      | 'BANK_DETAILS'
+      | 'MERCHANT_MOBILE_MONEY';
     AgencyList: {
       items: components['schemas']['Agency'][];
     };
@@ -3831,14 +4078,56 @@ export interface components {
       code: string;
       name: string;
     };
+    AgencyPortal: {
+      phone: string;
+      agency: {
+        name: string;
+        status: components['schemas']['AgencyStatus'];
+        code: string | null;
+        /** Format: date-time */
+        papersDueAt: string | null;
+        restricted: boolean;
+        documents: {
+          /** Format: uuid */
+          id: string;
+          type: components['schemas']['AgencyDocumentType'];
+          label: string;
+          /** @enum {string} */
+          status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'EXPIRED';
+          /** Format: date */
+          expiresOn: string | null;
+          rejectionReason: string | null;
+          /** Format: date-time */
+          createdAt: string;
+        }[];
+        requirements: components['schemas']['AgencyRequirement'][];
+      } | null;
+    };
+    AgencyPortalSession: {
+      token: string;
+      /** Format: date-time */
+      expiresAt: string;
+    };
     AgencyRef: {
       /** Format: uuid */
       id: string;
       name: string;
       code: string;
     };
+    AgencyRequirement: {
+      types: components['schemas']['AgencyDocumentType'][];
+      label: string;
+      level: 1 | 2;
+      met: boolean;
+    };
+    AgencySettings: {
+      starterMaxRiders: number;
+      starterMaxMerchants: number;
+      starterDailyCashLimit: number;
+      starterWithdrawalsPerWeek: number;
+    };
     /** @enum {string} */
-    AgencyStatus: 'ACTIVE' | 'SUSPENDED';
+    AgencyStatus: 'PENDING' | 'STARTER' | 'VERIFIED' | 'SUSPENDED';
     AppConfig: {
       country: {
         code: string;
@@ -4177,6 +4466,17 @@ export interface components {
           | 'AGENCY_NOT_FOUND'
           | 'AGENCY_SUSPENDED'
           | 'AGENCY_CODE_UNKNOWN'
+          | 'AGENCY_FULL'
+          | 'AGENCY_NOT_ACTIVE'
+          | 'AGENCY_DOCUMENTS_MISSING'
+          | 'AGENCY_LEVEL_UNCHANGED'
+          | 'AGENCY_EXTENSION_USED'
+          | 'AGENCY_EXTENSION_NOT_APPLICABLE'
+          | 'AGENCY_ALREADY_REGISTERED'
+          | 'AGENCY_TOO_MANY_DOCUMENTS'
+          | 'AGENCY_DOCUMENT_NOT_FOUND'
+          | 'AGENCY_DOCUMENT_ALREADY_REVIEWED'
+          | 'AGENCY_PORTAL_SESSION_EXPIRED'
           | 'AGENCY_CODE_LOCKED'
           | 'TICKET_NOT_FOUND'
           | 'TICKET_LIMIT_REACHED'
@@ -6517,6 +6817,77 @@ export interface operations {
       };
     };
   };
+  AdminAgencies_getSettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencySettings'];
+        };
+      };
+    };
+  };
+  AdminAgencies_updateSettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          starterMaxRiders?: number;
+          starterMaxMerchants?: number;
+          starterDailyCashLimit?: number;
+          starterWithdrawalsPerWeek?: number;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencySettings'];
+        };
+      };
+    };
+  };
+  AdminAgencies_detail: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        agencyId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyDetail'];
+        };
+      };
+    };
+  };
   AdminAgencies_update: {
     parameters: {
       query?: never;
@@ -6531,7 +6902,8 @@ export interface operations {
         'application/json': {
           name?: string;
           taraShareBps?: number;
-          status?: components['schemas']['AgencyStatus'];
+          /** @enum {string} */
+          status?: 'SUSPENDED';
           managerName?: string;
           /**
            * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
@@ -6552,6 +6924,146 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['Agency'];
+        };
+      };
+    };
+  };
+  AdminAgencies_setLevel: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        agencyId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** @enum {string} */
+          level: 'STARTER' | 'VERIFIED';
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyDetail'];
+        };
+      };
+    };
+  };
+  AdminAgencies_extend: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        agencyId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          reason: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyDetail'];
+        };
+      };
+    };
+  };
+  AdminAgencies_upload: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        agencyId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** Format: binary */
+          file: string;
+          type: components['schemas']['AgencyDocumentType'];
+          /** Format: date */
+          expiresOn?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyDocument'];
+        };
+      };
+    };
+  };
+  AdminAgencies_documentFile: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        documentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AdminAgencies_review: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        documentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** @enum {string} */
+          decision: 'APPROVED' | 'REJECTED';
+          rejectionReason?: string;
+          /** Format: date */
+          expiresOn?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyDocument'];
         };
       };
     };
@@ -6579,6 +7091,175 @@ export interface operations {
           [name: string]: unknown;
         };
         content?: never;
+      };
+    };
+  };
+  AgencyPortal_requestCode: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          phone: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OtpChallenge'];
+        };
+      };
+    };
+  };
+  AgencyPortal_openSession: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** Format: uuid */
+          challengeId: string;
+          code: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyPortalSession'];
+        };
+      };
+    };
+  };
+  AgencyPortal_closeSession: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AgencyPortal_me: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyPortal'];
+        };
+      };
+    };
+  };
+  AgencyPortal_register: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          name: string;
+          managerName: string;
+          address: string;
+          rccm?: string;
+          niu?: string;
+          /** @enum {boolean} */
+          acceptedNotice: true;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyPortal'];
+        };
+      };
+    };
+  };
+  AgencyPortal_upload: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** Format: binary */
+          file: string;
+          type: components['schemas']['AgencyDocumentType'];
+          /** Format: date */
+          expiresOn?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyDocument'];
+        };
       };
     };
   };

@@ -53,6 +53,14 @@ déjà utilisé (`409`) ou expiré (`410`). Après l'envoi : remerciement, et l'
 prévenu dans son app. Sans JavaScript, la page explique qu'il faut l'activer : la position
 ne peut pas être lue autrement.
 
+## Devenir agence partenaire (H11-1b)
+
+`/agence` : le responsable d'une agence confirme son numéro par un code SMS, inscrit son
+agence et dépose ses pièces (photo ou PDF, 5 Mo) ; il revient avec le même numéro pour suivre
+les vérifications. Session de l'API dans un cookie HttpOnly limité à `/agence`. En français
+seulement, aucun script. Code : `src/agency-routes.tsx`, `src/agency-api.ts`,
+`src/views/agency.tsx`.
+
 ## Lancer
 
 ```sh

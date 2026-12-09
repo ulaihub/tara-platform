@@ -1,6 +1,8 @@
 import {
+  Body,
   Controller,
   Get,
+  HttpCode,
   HttpStatus,
   Param,
   ParseUUIDPipe,
@@ -8,19 +10,37 @@ import {
   Post,
   Put,
   Req,
+  Res,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import type { Request } from 'express';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiBearerAuth, ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
+import type { Request, Response } from 'express';
 import type { z } from 'zod';
 import type { AuthUser } from '../auth/auth.types.js';
 import { CurrentUser, Roles } from '../auth/decorators.js';
-import { ApiZodBody, ApiZodResponse, ValidBody } from '../common/validation/zod.js';
+import { AppError } from '../common/errors/app-error.js';
 import {
+  ApiZodBody,
+  ApiZodResponse,
+  ValidBody,
+  ZodValidationPipe,
+} from '../common/validation/zod.js';
+import {
+  AgencyDetailDto,
+  AgencyDocumentDto,
   AgencyDto,
   AgencyListDto,
+  AgencySettingsDto,
   CreateAgencyBody,
+  ExtendAgencyBody,
+  ReviewAgencyDocumentBody,
   SetAgencyBody,
+  SetAgencyLevelBody,
   UpdateAgencyBody,
+  UpdateAgencySettingsBody,
+  UploadAgencyDocumentBody,
 } from './agencies.schemas.js';
 import { AgenciesService } from './agencies.service.js';
 
@@ -38,7 +58,130 @@ export class AdminAgenciesController {
     return this.agencies.list();
   }
 
-  /** Nouvelle agence : code tiré au hasard, 20 % pour Tara sauf autre taux. */
+  /** Limites du démarrage encadré (niveau 1). */
+  @Get('agencies/settings')
+  @ApiZodResponse(AgencySettingsDto)
+  getSettings(): Promise<z.output<typeof AgencySettingsDto>> {
+    return this.agencies.getSettings();
+  }
+
+  @Patch('agencies/settings')
+  @Roles('ADMIN')
+  @ApiZodBody(UpdateAgencySettingsBody)
+  @ApiZodResponse(AgencySettingsDto)
+  updateSettings(
+    @CurrentUser() user: AuthUser,
+    @ValidBody(UpdateAgencySettingsBody) body: z.output<typeof UpdateAgencySettingsBody>,
+    @Req() request: Request,
+  ): Promise<z.output<typeof AgencySettingsDto>> {
+    return this.agencies.updateSettings(user, body, request);
+  }
+
+  /** Fiche complète : pièces, exigences des deux niveaux, délai des papiers. */
+  @Get('agencies/:agencyId')
+  @ApiZodResponse(AgencyDetailDto)
+  detail(
+    @Param('agencyId', ParseUUIDPipe) agencyId: string,
+  ): Promise<z.output<typeof AgencyDetailDto>> {
+    return this.agencies.detail(agencyId);
+  }
+
+  /** Passage au niveau 1 (démarrage encadré) ou 2 (vérifiée), pièces validées. */
+  @Post('agencies/:agencyId/level')
+  @Roles('ADMIN')
+  @HttpCode(HttpStatus.OK)
+  @ApiZodBody(SetAgencyLevelBody)
+  @ApiZodResponse(AgencyDetailDto)
+  setLevel(
+    @CurrentUser() user: AuthUser,
+    @Param('agencyId', ParseUUIDPipe) agencyId: string,
+    @ValidBody(SetAgencyLevelBody) body: z.output<typeof SetAgencyLevelBody>,
+    @Req() request: Request,
+  ): Promise<z.output<typeof AgencyDetailDto>> {
+    return this.agencies.setLevel(user, agencyId, body.level, request);
+  }
+
+  /** Prolongation unique de 30 jours du délai du RCCM et du NIU, avec motif. */
+  @Post('agencies/:agencyId/extension')
+  @Roles('ADMIN')
+  @HttpCode(HttpStatus.OK)
+  @ApiZodBody(ExtendAgencyBody)
+  @ApiZodResponse(AgencyDetailDto)
+  extend(
+    @CurrentUser() user: AuthUser,
+    @Param('agencyId', ParseUUIDPipe) agencyId: string,
+    @ValidBody(ExtendAgencyBody) body: z.output<typeof ExtendAgencyBody>,
+    @Req() request: Request,
+  ): Promise<z.output<typeof AgencyDetailDto>> {
+    return this.agencies.extend(user, agencyId, body.reason, request);
+  }
+
+  /** Pièce déposée par l'équipe à la place de l'agence (secours) : photo ou PDF, 5 Mo. */
+  @Post('agencies/:agencyId/documents')
+  @Roles('ADMIN', 'DISPATCHER')
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5_000_000, files: 1 } }))
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({
+    schema: {
+      type: 'object',
+      required: ['file', 'type'],
+      properties: {
+        file: { type: 'string', format: 'binary' },
+        type: { $ref: '#/components/schemas/AgencyDocumentType' },
+        expiresOn: { type: 'string', format: 'date' },
+      },
+    },
+  })
+  @ApiZodResponse(AgencyDocumentDto, HttpStatus.CREATED)
+  upload(
+    @CurrentUser() user: AuthUser,
+    @Param('agencyId', ParseUUIDPipe) agencyId: string,
+    @UploadedFile() file: Express.Multer.File | undefined,
+    @Body(new ZodValidationPipe(UploadAgencyDocumentBody))
+    body: z.output<typeof UploadAgencyDocumentBody>,
+    @Req() request: Request,
+  ): Promise<z.output<typeof AgencyDocumentDto>> {
+    if (!file)
+      throw AppError.badRequest('VALIDATION_FAILED', {}, [{ path: 'file', message: 'requis' }]);
+    return this.agencies.uploadByTeam(user, agencyId, body, file, request);
+  }
+
+  /** Fichier déchiffré d'une pièce ; la consultation est inscrite au journal d'audit. */
+  @Get('agency-documents/:documentId/file')
+  @Roles('ADMIN', 'DISPATCHER')
+  async documentFile(
+    @CurrentUser() user: AuthUser,
+    @Param('documentId', ParseUUIDPipe) documentId: string,
+    @Req() request: Request,
+    @Res() response: Response,
+  ): Promise<void> {
+    const file = await this.agencies.documentFile(user, documentId, request);
+    response
+      .status(HttpStatus.OK)
+      .set({
+        'Content-Type': file.mimeType,
+        'Cache-Control': 'no-store',
+        'Content-Disposition': `attachment; filename="piece-agence-${documentId}"`,
+      })
+      .send(file.buffer);
+  }
+
+  /** Pièce validée, ou refusée avec motif (le responsable est prévenu par SMS). */
+  @Post('agency-documents/:documentId/review')
+  @Roles('ADMIN', 'DISPATCHER')
+  @HttpCode(HttpStatus.OK)
+  @ApiZodBody(ReviewAgencyDocumentBody)
+  @ApiZodResponse(AgencyDocumentDto)
+  review(
+    @CurrentUser() user: AuthUser,
+    @Param('documentId', ParseUUIDPipe) documentId: string,
+    @ValidBody(ReviewAgencyDocumentBody) body: z.output<typeof ReviewAgencyDocumentBody>,
+    @Req() request: Request,
+  ): Promise<z.output<typeof AgencyDocumentDto>> {
+    return this.agencies.reviewDocument(user, documentId, body, request);
+  }
+
+  /** Nouvelle agence (« en attente ») : code tiré au hasard, 20 % pour Tara sauf autre taux. */
   @Post('agencies')
   @Roles('ADMIN')
   @ApiZodBody(CreateAgencyBody)
@@ -51,7 +194,7 @@ export class AdminAgenciesController {
     return this.agencies.create(user, body, request);
   }
 
-  /** Nom, part de Tara ou suspension. */
+  /** Fiche, part de Tara ou suspension (livreurs et boutiques rendus à Tara). */
   @Patch('agencies/:agencyId')
   @Roles('ADMIN')
   @ApiZodBody(UpdateAgencyBody)
