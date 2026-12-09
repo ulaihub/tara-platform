@@ -137,8 +137,8 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [116](historique/PR-116.md) | 2026-12-08 | Portefeuille de l'app expéditeur : Recharger, Retirer et Recevoir s'ouvrent de nouveau (R5)                                    |
 | [118](historique/PR-118.md) | 2026-12-09 | App livreur : Ma moto sans mot coupé, « Autre » avec saisie, marque et couleur obligatoires (R11) ; sa photo au profil (R10)   |
 | [119](historique/PR-119.md) | 2026-12-09 | Livreurs en voiture et en utilitaire : Mon véhicule, pièces selon le véhicule, choix du véhicule, renfort (R12)                |
-| [120](historique/PR-120.md) | 2026-12-09 | Bouton principal plus petit partout (R9) ; présentation sans chevauchement (R6) ; planche des écrans (R4)|
-| [121](historique/PR-121.md) | 2026-12-09 | Mémoire : pas de retouche des écrans, le bouton plus petit suffit (R4 et R9 clos)                                   |
-| [122](historique/PR-122.md) | 2026-12-09 | Bouton retour rond et champ téléphone avec drapeau, partout (R7 et R8)                                            |
-| [123](historique/PR-123.md) | 2026-12-09 | Mémoire : ordre des lots qui ne dépendent pas du porteur (L1 à L5)                                                  |
-| [124](historique/PR-124.md) | 2026-12-09 | Trajet des courses : points non modifiables, même par le propriétaire de la table (L1)                            |
+| [120](historique/PR-120.md) | 2026-12-09 | Bouton principal plus petit partout (R9) ; présentation sans chevauchement (R6) ; planche des écrans (R4)                      |
+| [121](historique/PR-121.md) | 2026-12-09 | Mémoire : pas de retouche des écrans, le bouton plus petit suffit (R4 et R9 clos)                                              |
+| [122](historique/PR-122.md) | 2026-12-09 | Bouton retour rond et champ téléphone avec drapeau, partout (R7 et R8)                                                         |
+| [123](historique/PR-123.md) | 2026-12-09 | Mémoire : ordre des lots qui ne dépendent pas du porteur (L1 à L5)                                                             |
+| [124](historique/PR-124.md) | 2026-12-09 | Trajet des courses : points non modifiables, même par le propriétaire de la table (L1)                                         |
