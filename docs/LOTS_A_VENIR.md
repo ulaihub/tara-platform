@@ -170,20 +170,9 @@ Utile pour les lots suivants (appris à la PR 103) :
 
 ## 1. Lots qui ne dépendent pas du porteur (ordre fixé le 09/12)
 
-Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L1 fait (PR 124), L2 fait (PR 125), L4 fait (PR 126). Le porteur traite les
+Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L1 fait (PR 124), L2 fait (PR 125), L3 fait (PR 127, `docs/RECETTE.md`), L4 fait (PR 126). Le porteur traite les
 lots ci-dessous **dans cet ordre, une conversation par lot**. Chacun suit le déroulé commun
 (explication et plan, accord, tests d'abord, tous les tests, mémoire, « ouvre et fusionne »).
-
-### L3 · Liste de recette du cahier des charges
-
-**But** : la phase 7 (`docs/PLAN_DES_PHASES.md`) se termine quand les critères de recette de
-`docs/CAHIER_DES_CHARGES.md` sont tous cochés. Faire le point **sans coder** :
-
-1. Relever chaque critère de recette et chaque exigence non fonctionnelle du cahier des charges.
-2. Pour chacun : fait (avec la PR ou le test qui le prouve), pas fait, ou dépend du porteur
-   (Sebpay, Meta, avocat, Play Store…).
-3. Écrire le tableau dans un nouveau `docs/RECETTE.md` (français simple), le montrer au porteur,
-   et ajouter ici un lot par manque trouvé, avec le même niveau de détail.
 
 ### L5 · Préparer Google Play en test fermé
 
@@ -198,6 +187,70 @@ qui ne dépend pas du porteur :
    `docs/PLAY_STORE.md`, à faire relire au porteur ; captures prises dans les captures de test.
 3. Rappeler au porteur ce qui dépend de lui : compte Google Play, envoi, liste des testeurs ;
    désinstaller les APK de test avant (signature différente, `docs/DEPLOIEMENT.md`).
+
+### L6 · Sauvegardes gardées 30 jours et restauration testée
+
+**But** (recette C8 et N15, `docs/RECETTE.md`) : le cahier demande une sauvegarde gardée
+30 jours et une restauration testée chaque trimestre. Aujourd'hui `tara backup` garde deux
+semaines et rien ne permet de restaurer.
+
+1. `infra/production/tara` : garder 30 jours de sauvegardes (base et fichiers).
+2. Nouvelle commande `tara restore <date>` : remet une sauvegarde dans une base **à part**
+   (jamais sur la base en service sans confirmation écrite), puis vérifie que le grand livre est
+   équilibré et compte les commandes. Mode « essai » par défaut.
+3. Essai réel en local (Docker) : sauvegarder, restaurer, comparer ; noter le résultat et la
+   date dans `docs/DEPLOIEMENT.md` (procédure pas à pas) et rappeler un essai chaque trimestre.
+4. Rappeler au porteur : clé `STORAGE_ENCRYPTION_KEY` gardée hors du serveur, copie hors
+   serveur. `docs/SECURITE.md` si les sauvegardes sont chiffrées. Aucune règle d'argent.
+
+### L7 · Remontée des plantages, alertes en série et surveillance du serveur
+
+**But** (recette N18 et N9) : savoir quand une app ou le serveur plante, quand des SMS ou des
+paiements échouent à la suite, et quand le serveur ne répond plus.
+
+1. Proposer au porteur un outil de remontée des plantages (recommandation : Sentry, offre
+   gratuite ; sinon Firebase Crashlytics, déjà dans les apps par Firebase). Compte ouvert
+   **par le porteur, au nom de sa société** ; clé sur le serveur (`tara config`), jamais dans
+   le dépôt. Brancher les deux apps, l'API, le back-office et la page de suivi ; **aucune
+   donnée personnelle** envoyée (ni numéro, ni nom, ni position) : `docs/SECURITE.md`,
+   `docs/juridique/registre-des-traitements.md` (nouveau destinataire hors du Cameroun).
+2. Alertes : SMS aux administrateurs quand 5 SMS ou 5 paiements échouent à la suite
+   (seuils à faire valider), avec test `.db-spec.ts`.
+3. Surveillance de disponibilité de 6 h à 23 h (service externe gratuit qui appelle
+   `/health`), alerte au porteur. `docs/DEPLOIEMENT.md`.
+
+### L8 · Mesures : poids, photos, ouverture, data, batterie
+
+**But** (recette N1, N2, N3, N5, N7, N8) : mesurer ce qui ne l'a jamais été.
+
+1. Contrôle automatique du poids des APK (moins de 25 Mo par app) dans `tara apk` et de la page
+   de suivi (moins de 200 Ko) dans ses tests.
+2. Photos : test qui vérifie que chaque photo envoyée (preuve, façade, pièces) fait moins de
+   150 Ko ; réduire les pièces d'identité si besoin **sans les rendre illisibles** (à montrer
+   au porteur avec des images fictives).
+3. Fiche de mesures dans `docs/RECETTE.md` à remplir sur un vrai téléphone de 2 Go : ouverture
+   (moins de 3 s), data par heure (moins de 5 Mo), batterie par heure (moins de 8 %), essai en
+   2G ; mode d'emploi simple pour le porteur.
+
+### L9 · Pourcentage des règles importantes couvertes par les tests
+
+**But** (recette N19) : mesurer la couverture des modules tarification, attribution et
+portefeuilles (`pricing`, `dispatch`, `finance`), objectif 80 %. Ajouter les tests qui
+manquent (tests seulement, aucune règle changée), puis imposer le seuil en CI pour ces modules.
+
+### L10 · Protections du téléphone (après L5)
+
+**But** (recette N11, OWASP MASVS ; `docs/SECURITE.md`, « Reste à faire » phases 4 et 5) :
+sessions dans le stockage chiffré du téléphone (les deux apps), contrôle Google Play Integrity
+côté serveur, refus des téléphones modifiés (« rootés ») pour l'app livreur avec un message
+clair. Dépend du compte Google Play (L5). Tests des deux apps et de l'API.
+
+### L11 · Position du livreur toutes les 60 s à l'arrêt
+
+**But** (recette N8, décision du 09/12) : à l'arrêt, renvoyer la position toutes les **60 s**
+au lieu de 30 s (`apps/rider/lib/app/providers.dart`), pour la batterie et la data. Vérifier
+d'abord que rien côté serveur ne considère un livreur hors ligne avant 60 s (position valable
+90 s) ; tests de l'app livreur et `dispatch.db-spec.ts`. Petit lot, peut passer avant L6.
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 

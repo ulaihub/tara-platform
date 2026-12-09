@@ -308,6 +308,18 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   même lot : un numéro neuf à chaque lancement. La protection (5 invites sans réponse par
   numéro en 10 min) ne change pas. Aucune règle d'argent changée.
 
+## Recette du cahier des charges (décisions du 09/12, L3, PR 127)
+
+- État des lieux dans `docs/RECETTE.md` : 9 faits, 4 pas faits, 5 en attente du porteur,
+  11 à vérifier (sur 29). Lots validés, dans l'ordre : L5, L11, L6, L7, L8, L9, L10.
+- **Boutons** : le cahier des charges passe à **40 px** au moins (décision R9), au lieu de 48.
+- **Position à l'arrêt** : toutes les **60 s** (cahier), au lieu de 30 s aujourd'hui (lot L11).
+- **Langues** : back-office en **français seulement** (outil de l'équipe) ; traduction des
+  conditions juridiques à voir avec l'avocat.
+- **Garantie de 3 mois d'un prestataire** (critère C9) : **sans objet** tant qu'aucun
+  prestataire externe ne développe.
+- Aucune règle d'argent changée.
+
 ## Minutes GitHub (décision du 08/12)
 
 - Économiser les minutes GitHub Actions (forfait gratuit, dépôt privé) : contrôles une seule

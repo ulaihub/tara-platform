@@ -180,8 +180,8 @@ L'application doit fonctionner sur un Android à 60 000 FCFA, en 3G instable, pe
 | Données personnelles | Conformité à la loi n° 2024/017 : consentement, déclarations à l'APDP, droit d'accès et de suppression, documents d'identité chiffrés, numéros des destinataires masqués après 30 jours |
 | Hébergement | Lieu d'hébergement choisi après avis juridique sur les transferts de données hors du Cameroun |
 | Sauvegardes | Base sauvegardée chaque jour, conservée 30 jours, restauration testée chaque trimestre |
-| Langues | Français et anglais ; montants en FCFA sans décimales, séparateur de milliers par espace |
-| Accessibilité | Textes lisibles en plein soleil (contraste AA), boutons d'au moins 48 px, icônes accompagnées de texte |
+| Langues | Français et anglais (apps et page de suivi ; back-office en français) ; montants en FCFA sans décimales, séparateur de milliers par espace |
+| Accessibilité | Textes lisibles en plein soleil (contraste AA), boutons d'au moins 40 px (décision du 09/12/2026), icônes accompagnées de texte |
 | Supervision | Remontée automatique des plantages, journaux centralisés, alertes si un paiement ou un SMS échoue en série |
 | Qualité du code | Tests automatisés sur la tarification, l'attribution et les portefeuilles (couverture de 80 % sur ces modules) ; intégration continue |
 | Propriété | Code source, comptes des stores, noms de domaine et comptes des prestataires au nom de la société du porteur de projet |
@@ -211,12 +211,14 @@ Chaque prestataire externe est branché derrière une interface : changer d'agr�
 
 ## 5. Critères de recette du MVP
 
+État détaillé, critère par critère : [`RECETTE.md`](RECETTE.md).
+
 - [ ] Scénario complet démontré : commande, attribution, enlèvement, livraison avec encaissement, reversement, relevé (exigences A1 à H8)
 - [ ] Aucun plantage sur 100 courses simulées avec 3 téléphones Android réels de 2 Go de RAM
 - [ ] 20 actions faites sans réseau, synchronisées sans perte ni doublon
 - [ ] 500 commandes simulées : rapprochement à 0 FCFA d'écart, aucun reversement en double après coupure réseau ou notification répétée
 - [x] Charge de 5 000 commandes par jour et 500 livreurs connectés : 95 % des appels en moins de 500 ms (13 novembre 2026 : 100 % à l'heure de pointe et au triple, voir [`TEST_DE_CHARGE.md`](TEST_DE_CHARGE.md) ; à refaire sur l'hébergement de production)
 - [x] Revue de sécurité sans défaut critique ni majeur ; documents d'identité chiffrés (13 novembre 2026, voir [`SECURITE.md`](SECURITE.md) ; test d'intrusion externe à prévoir avant l'ouverture au public)
-- [ ] Tous les écrans disponibles en français et en anglais
+- [ ] Tous les écrans des apps et de la page de suivi disponibles en français et en anglais (back-office en français seulement, décision du 09/12/2026)
 - [ ] Remise du code source, des accès (stores, cloud, prestataires), de la documentation d'architecture et d'exploitation, et d'une procédure de restauration testée
-- [ ] Si un prestataire externe développe : garantie de correction gratuite des anomalies pendant 3 mois après la mise en production
+- [ ] Sans objet tant qu'aucun prestataire externe ne développe (décision du 09/12/2026) : si un prestataire externe développe : garantie de correction gratuite des anomalies pendant 3 mois après la mise en production
