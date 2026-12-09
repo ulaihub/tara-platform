@@ -246,6 +246,40 @@ au lieu de 30 s (`apps/rider/lib/app/providers.dart`), pour la batterie et la da
 d'abord que rien côté serveur ne considère un livreur hors ligne avant 60 s (position valable
 90 s) ; tests de l'app livreur et `dispatch.db-spec.ts`. Petit lot, peut passer avant L6.
 
+### H11a · Compte « Recettes Tara » (avant H11, sert aussi aux courses Tara)
+
+**But** : sortir chaque semaine la part de Tara vers un compte Mobile Money séparé
+(décisions du 09/12). Vérifier d'abord que Sebpay permet ce virement. Écriture au grand livre
+(nouveau compte `platform:revenue_sweep` ou équivalent), virement hebdomadaire par le même
+circuit que les reversements, contrôle « Sebpay couvre tout ce qui est dû » avant envoi,
+alerte sinon, relevé et export CSV dans Finance. Numéro du compte en variable de
+configuration sur le serveur (`docs/DEPLOIEMENT.md`), jamais dans le dépôt. Tests en base.
+
+### H11 · Agences de livraison partenaires
+
+**But** : appliquer les décisions « Agences partenaires » du 09/12 (`docs/DECISIONS.md`).
+À découper en plusieurs PR :
+1. Agences en base (nom, taux, statut), rattachement du livreur à l'inscription (choix ou
+   code de l'agence), validation par Tara ; rattachement des expéditeurs de l'agence.
+2. Compte de l'agence : portefeuille, code PIN, recharge Mobile Money, historique ;
+   mise de côté de la part de Tara pour les courses en espèces, versement des 80 % pour
+   les courses payées en ligne, aucun solde négatif possible (déclencheur en base).
+3. Répartition : 2 minutes réservées aux livreurs de l'agence, puis tous ; bascule
+   directe vers Tara si le solde ne suffit pas ; livreurs d'agence sur les courses Tara.
+4. Espace agence du back-office (rôle limité à ses données) et alertes de solde.
+Mettre à jour `docs/API.md`, `docs/ARCHITECTURE.md`, `docs/SECURITE.md`, conditions et
+contrat agence (avocat). Seule la marque Tara est visible.
+
+### H11b · Tableaux de bord : évolution de Tara et des agences (après H11)
+
+**But** (validé le 09/12) : dans « Indicateurs », une partie « Évolution de Tara » : gains
+mois par mois et leur origine (courses Tara, agences, frais d'encaissement), coûts (frais
+Mobile Money, promotions), croissance d'un mois sur l'autre (courses, gains, nouveaux
+expéditeurs et livreurs), classement des agences, virements « Recettes Tara ». Dans l'espace
+agence : ses courses, son chiffre d'affaires et sa part versée à Tara par mois, part faite
+par ses livreurs et par les livreurs Tara, meilleurs livreurs (délais, notes), solde et
+historique. Calculs sur le grand livre ; graphiques fidèles au style existant ; tests.
+
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara
@@ -270,7 +304,6 @@ d'abord que rien côté serveur ne considère un livreur hors ligne avant 60 s (
 - Espace boutique sur ordinateur (envoi en masse depuis un navigateur).
 - Carte en 3D dans les apps (MapLibre incliné, immeubles en relief).
 - Bouton « Prime de pluie » pour le dispatch, avec plafonds.
-- V2 : agences de livraison partenaires (Tara fournit la technologie).
-  Y mettre aussi le **petit camion**, le **fret** et le **déménagement** (décision du 08/12) :
+- V2 : transporteurs partenaires (voir H11 pour les agences) : y mettre le **petit camion**, le **fret** et le **déménagement** (décision du 08/12) :
   par des transporteurs partenaires qui font le travail et en portent la responsabilité, Tara
   fournissant l'app, le suivi et le paiement.

@@ -146,3 +146,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [126](historique/PR-126.md) | 2026-12-09 | Notifications : firebase_core 5.2.0 et firebase_messaging 17.1.0 dans les deux apps (L4)                                       |
 | [127](historique/PR-127.md) | 2026-12-09 | Liste de recette du cahier des charges : ce qui est fait, ce qui manque, lots L6 à L11 (L3)                                    |
 | [128](historique/PR-128.md) | 2026-12-09 | Google Play : `tara aab` (apps signées avec la clé d'envoi) et fiche du Play Store (L5)                                        |
+| [129](historique/PR-129.md) | 2026-12-09 | Agences partenaires cadrées : décisions H11, compte « Recettes Tara », lots H11a, H11 et H11b |
