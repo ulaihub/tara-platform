@@ -74,14 +74,14 @@ expéditeur** (PR 116, R5), **argent et courses bloquées** (PR 114 : R1 à R3).
 captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
 
 À faire : **suivre le tableau « Ordre de travail » en tête de `docs/LOTS_A_VENIR.md`**, une
-conversation par ligne : H11-2 à H11-4 (agences partenaires), H11b (tableaux de
+conversation par ligne : H11-1b (pièces de l'agence), H11-2 à H11-4 (agences partenaires), H11b (tableaux de
 bord), puis L12, L11, L6, L7, L8, L9, L10. Phase 7 finie quand `docs/RECETTE.md` est tout coché.
 
 Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
    soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
    nouvelle validation).
 
-À lui rappeler : créer ses agences dans Boutiques › Agences et donner à chacune son code (après `tara update`) ; régler le numéro « Recettes Tara » par `tara config` (partie 6) après `tara update` ; Google Play (`docs/PLAY_STORE.md` : compte, relire la fiche, `tara aab`,
+À lui rappeler : demander à l'avocat quelles autorisations une agence (et Tara) doit avoir, et faire rédiger le contrat et les CGU agences ; créer ses agences dans Boutiques › Agences et donner à chacune son code (après `tara update`) ; régler le numéro « Recettes Tara » par `tara config` (partie 6) après `tara update` ; Google Play (`docs/PLAY_STORE.md` : compte, relire la fiche, `tara aab`,
 copier `/opt/tara/play/cles` hors du serveur, testeurs, désinstaller les apps de test) ; essai de 100 courses sur 3 téléphones de 2 Go et démonstration complète
 (recette C1 et C2) ; déclaration APDP, avis sur l'hébergement, test d'intrusion externe, comptes
 au nom de sa société (`docs/RECETTE.md`) ; faire relire par l'avocat les conditions 2026-12.1 (expéditeurs et destinataires) et 2026-12.2

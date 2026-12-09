@@ -174,6 +174,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | --- | --- | --- | --- |
 | 1 | ~~H11a~~ ✓ | Compte « Recettes Tara » : fait (PR 131) ; le porteur règle le numéro par `tara config` | — |
 | 2 | ~~H11-1~~ ✓ | Agences en base, code d'agence à l'inscription, validation par Tara : fait (PR 132) | — |
+| 2b | H11-1b | Pièces de l'agence, agence « en attente », deux niveaux (démarrage encadré, vérifiée) | H11-1 |
 | 3 | H11-2 | Compte de l'agence : code PIN, recharge, historique, part de Tara mise de côté | H11-1 |
 | 4 | H11-3 | Répartition : 2 min aux livreurs de l'agence, puis à tous ; bascule si solde trop bas | H11-2 |
 | 5 | H11-4 | Espace agence du back-office et alertes de solde | H11-3 |
@@ -268,6 +269,42 @@ l'envoi au Play Store.
 au lieu de 30 s (`apps/rider/lib/app/providers.dart`), pour la batterie et la data. Vérifier
 d'abord que rien côté serveur ne considère un livreur hors ligne avant 60 s (position valable
 90 s) ; tests de l'app livreur et `dispatch.db-spec.ts`. Petit lot, peut passer avant L6.
+
+### H11-1b · Pièces de l'agence et deux niveaux (demande du 09/12)
+
+**But** : vérifier chaque agence avant qu'elle inscrive des livreurs ou encaisse de l'argent,
+sans perdre les petites agences qui n'ont pas tous leurs papiers le premier jour.
+
+1. **Nouvel état** : une agence créée est « en attente » ; son code n'inscrit personne tant
+   que le niveau 1 n'est pas validé. États : en attente, démarrage encadré (niveau 1),
+   vérifiée (niveau 2), suspendue.
+2. **Pièces** (envoyées par l'équipe dans la fiche de l'agence, plus tard par l'agence dans
+   son espace H11-4), stockées **chiffrées** comme celles des livreurs, consultation tracée :
+   - niveau 1 : CNI du gérant, plan de localisation signé, contrat de partenariat Tara signé
+     (CGU agences, grille de commission, règles de reversement des espèces, responsabilité
+     civile de l'agence sur les colis confiés à ses livreurs), liste de 1 à 2 livreurs ;
+   - niveau 2 : RCCM, NIU, attestation de conformité fiscale (ACF) **ou** patente (ou titre
+     de patente exonérée), justificatif du siège ou du bureau, RIB **ou** compte Mobile Money
+     marchand (MoMo Pro, Orange Money Pro) au nom de l'entreprise ;
+   - autorisations d'exercer (transport, activité postale) : **à ajouter après l'avis de
+     l'avocat** ; liste des pièces facile à compléter.
+   - Pièces avec date de fin : rappel avant expiration (comme pour les livreurs, A5).
+3. **Validation** : chaque pièce validée ou refusée avec motif ; passage de niveau par un
+   administrateur ; **date et nom de l'administrateur** gardés (journal d'audit).
+4. **Niveau 1 (démarrage encadré)** : RCCM et NIU à fournir **sous 30 jours** (rappel, puis
+   suspension automatique si absents) ; plafond d'encaissement en espèces et nombre limité de
+   livreurs et de boutiques (**montants à fixer par le porteur**, règle d'argent).
+5. **Niveau 2 (vérifiée)** : livreurs et boutiques sans limite, reversements réguliers.
+6. **Flotte** : pour chaque livreur d'agence, CNI et permis (A pour la moto, B voiture et
+   utilitaire), carte grise, assurance, visite technique, comme aujourd'hui (pièces du
+   livreur). Si les motos appartiennent aux livreurs, l'agence **atteste** qu'elle vérifie
+   leurs pièces (case à cocher datée dans l'espace agence, H11-4).
+7. Registre des traitements (loi n° 2024/017) et `docs/SECURITE.md` ; contrat et CGU agences
+   à faire rédiger et relire par l'avocat. Tests serveur et back-office, captures.
+
+Questions ouvertes (porteur) : plafond d'espèces et nombre de livreurs et de boutiques au
+niveau 1 ; ce qui se passe au bout des 30 jours sans RCCM ni NIU (suspension proposée).
+Question pour l'avocat : autorisations exigées des agences et de Tara.
 
 ### H11 · Agences de livraison partenaires
 

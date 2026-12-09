@@ -375,6 +375,12 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   obligatoires)** : ce numéro recevra les alertes de solde (H11-2) et ouvrira l'espace agence
   (H11-4) ; **RCCM, NIU et adresse** facultatifs. Le numéro Mobile Money de l'agence viendra
   avec son portefeuille (H11-2).
+- **Vérification des agences** (accord du 09/12, lot H11-1b) : pièces de l'agence
+  vérifiées par Tara, en **deux niveaux** : « démarrage encadré » (CNI du gérant, plan de
+  localisation, contrat signé, 1 à 2 livreurs ; plafonné, RCCM et NIU sous 30 jours) puis
+  « agence vérifiée » (RCCM, NIU, ACF ou patente, justificatif du siège, compte bancaire ou
+  Mobile Money marchand au nom de l'entreprise). Pièces chiffrées, date et nom de
+  l'administrateur qui valide gardés. Autorisations d'exercer : selon l'avis de l'avocat.
 - **Tableaux de bord** (lot H11b) : évolution de Tara (gains, coûts, croissance mensuelle,
   agences) et, pour chaque agence, l'évolution de son activité avec Tara.
 - Contrat « agence partenaire » et conditions à faire relire par l'avocat.
