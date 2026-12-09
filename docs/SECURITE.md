@@ -31,6 +31,15 @@ Principes : défense en profondeur (chaque risque est couvert par au moins deux 
 | Rattachement abusif à une agence (H11-1)     | Candidat qui essaie des codes au hasard pour se dire d'une agence          | Code de 7 caractères tiré au hasard (environ 100 millions de possibilités) ; code inconnu et agence suspendue donnent la même réponse ; 5 erreurs par compte : blocage d'une heure (compteur Redis) ; le livreur confirme le nom de l'agence (seul le nom lui est montré, jamais le responsable ni son numéro) ; Tara vérifie l'agence à l'entretien et seule l'équipe peut la changer ensuite (journalisé)                                                                                                                                                                                                                                                                                    |
 | Téléphone du livreur perdu, volé ou espionné | Lire la session ou la file d'actions, intercepter le trafic                | Sauvegardes Android et transferts d'appareil désactivés ; HTTPS imposé (aussi sur Android 8 et 8.1) avec les seuls certificats du système ; code Dart obscurci dans les APK ; sessions dans le stockage chiffré du téléphone (étape 2) ; photo du profil (R10) gardée dans le dossier privé de l'app, effacée à la déconnexion                                                                                                                                                                                                                                                                                                         |
 
+### Page « Devenir agence partenaire » (H11-1b)
+
+- Route publique protégée par un code SMS (mêmes plafonds que la connexion : par numéro, par
+  adresse IP, plafond global) ; session de 2 h gardée dans Redis (empreinte du jeton
+  seulement), transmise par la page dans un cookie HttpOnly, SameSite=Lax, limité à `/agence`.
+- Une agence par numéro ; 20 pièces en attente au plus ; 5 Mo, photo ou PDF vérifiés sur le
+  contenu ; pièces chiffrées comme celles des livreurs (rotation de clé comprise).
+- Le responsable ne voit que son agence et l'état de ses pièces, jamais le nom de l'équipe.
+
 ## Contrôles automatiques à chaque pull request
 
 - Audit des dépendances de production : la CI échoue sur une vulnérabilité élevée ou critique.

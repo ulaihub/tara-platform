@@ -1,5 +1,6 @@
 import { serve } from '@hono/node-server';
 import { getConnInfo } from '@hono/node-server/conninfo';
+import { httpAgencyPortalApi } from './agency-api.js';
 import { httpApi } from './api.js';
 import { createApp, forwardedClientIp } from './app.js';
 
@@ -10,6 +11,7 @@ const behindProxy = process.env['TRUST_PROXY'] === 'true';
 
 const app = createApp({
   api: httpApi(apiUrl),
+  agencyPortal: httpAgencyPortalApi(apiUrl),
   clientIp: (c) =>
     behindProxy
       ? forwardedClientIp(c.req.header('x-forwarded-for'))

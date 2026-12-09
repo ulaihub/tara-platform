@@ -168,3 +168,30 @@ header.over{position:absolute;left:0;right:0;top:0;padding:16px 20px 0;display:f
 ` +
   CITY_CSS +
   REALMAP_CSS;
+
+/** Page « Devenir agence partenaire » (H11-1b) : ajoutée à cette page seulement. */
+export const AGENCY_CSS = `
+.agency{display:flex;flex-direction:column;gap:12px;padding-top:24px}
+.agency h2{font-size:16px;font-weight:800;margin:0 0 8px}
+.agency .gap{margin-top:16px}
+.agency input[type=file],.agency input[type=date],.agency select{display:block;width:100%;min-height:48px;margin:6px 0 0;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit}
+.agency input[type=file]{padding:6px;font-size:13px;color:var(--muted);border-style:dashed;cursor:pointer}
+.agency input[type=file]::file-selector-button{margin-right:10px;min-height:36px;padding:0 14px;border:0;border-radius:12px;background:var(--accent-bg);color:var(--accent);font:800 14px Jakarta,system-ui,sans-serif;cursor:pointer}
+.agency input[type=file]:hover::file-selector-button{filter:brightness(.96)}
+.agency .soft{font-weight:500;color:var(--soft)}
+.agency .notice{font-size:12px;line-height:1.5;margin-top:16px}
+.agency .check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;font-weight:700}
+.agency .check input{width:22px;height:22px;margin:0;accent-color:#FF8A3D}
+.agency .pill{align-self:flex-start;margin:0;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:800;background:var(--accent-bg);color:var(--accent)}
+.agency .s-verified{background:var(--ok-bg);color:var(--ok)}.agency .s-suspended{background:var(--danger-bg);color:var(--danger)}
+.codebox{display:flex;flex-direction:column;align-items:center;gap:4px}
+.codebox b{font-size:30px;letter-spacing:.12em;font-family:ui-monospace,monospace}
+.level ul{list-style:none;margin:0;padding:0}
+.level li{padding:12px 0;border-top:1px solid var(--line)}.level li:first-child{border-top:0;padding-top:0}
+.req{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:14px}
+.tag{padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;background:var(--line);color:var(--muted)}
+.t-approved{background:var(--ok-bg);color:var(--ok)}.t-pending{background:var(--accent-bg);color:var(--accent)}
+.t-rejected,.t-expired{background:var(--danger-bg);color:var(--danger)}
+.why{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--danger)}
+.upload .btn{margin-top:10px;min-height:44px}
+`;

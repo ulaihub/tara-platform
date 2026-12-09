@@ -174,7 +174,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | --- | --- | --- | --- |
 | 1 | ~~H11a~~ ✓ | Compte « Recettes Tara » : fait (PR 131) ; le porteur règle le numéro par `tara config` | — |
 | 2 | ~~H11-1~~ ✓ | Agences en base, code d'agence à l'inscription, validation par Tara : fait (PR 132) | — |
-| 2b | H11-1b | Pièces de l'agence, agence « en attente », deux niveaux (démarrage encadré, vérifiée) | H11-1 |
+| 2b | ~~H11-1b~~ ✓ | Pièces, page « Devenir agence partenaire », deux niveaux : fait (branche `claude/h11-1b-launch-xvbr3k`) | — |
 | 3 | H11-2 | Compte de l'agence : code PIN, recharge, historique, part de Tara mise de côté | H11-1 |
 | 4 | H11-3 | Répartition : 2 min aux livreurs de l'agence, puis à tous ; bascule si solde trop bas | H11-2 |
 | 5 | H11-4 | Espace agence du back-office et alertes de solde | H11-3 |
@@ -270,51 +270,6 @@ au lieu de 30 s (`apps/rider/lib/app/providers.dart`), pour la batterie et la da
 d'abord que rien côté serveur ne considère un livreur hors ligne avant 60 s (position valable
 90 s) ; tests de l'app livreur et `dispatch.db-spec.ts`. Petit lot, peut passer avant L6.
 
-### H11-1b · Pièces de l'agence et deux niveaux (demande du 09/12)
-
-**But** : vérifier chaque agence avant qu'elle inscrive des livreurs ou encaisse de l'argent,
-sans perdre les petites agences qui n'ont pas tous leurs papiers le premier jour.
-
-1. **Nouvel état** : une agence créée est « en attente » ; son code n'inscrit personne tant
-   que le niveau 1 n'est pas validé. États : en attente, démarrage encadré (niveau 1),
-   vérifiée (niveau 2), suspendue.
-2. **Pièces** (envoyées par l'équipe dans la fiche de l'agence, plus tard par l'agence dans
-   son espace H11-4), stockées **chiffrées** comme celles des livreurs, consultation tracée :
-   - niveau 1 : CNI du gérant, plan de localisation signé, contrat de partenariat Tara signé
-     (CGU agences, grille de commission, règles de reversement des espèces, responsabilité
-     civile de l'agence sur les colis confiés à ses livreurs), liste de 1 à 2 livreurs ;
-   - niveau 2 : RCCM, NIU, attestation de conformité fiscale (ACF) **ou** patente (ou titre
-     de patente exonérée), justificatif du siège ou du bureau, RIB **ou** compte Mobile Money
-     marchand (MoMo Pro, Orange Money Pro) au nom de l'entreprise ;
-   - autorisations d'exercer (transport, activité postale) : **à ajouter après l'avis de
-     l'avocat** ; liste des pièces facile à compléter.
-   - Pièces avec date de fin : rappel avant expiration (comme pour les livreurs, A5).
-3. **Validation** : chaque pièce validée ou refusée avec motif ; passage de niveau par un
-   administrateur ; **date et nom de l'administrateur** gardés (journal d'audit).
-4. **Niveau 1 (démarrage encadré)**, limites validées le 09/12 : **5 livreurs** et
-   **10 boutiques** au plus ; **150 000 F d'espèces par jour** encaissées par tous les
-   livreurs de l'agence (au-delà, les nouvelles courses en espèces vont aux livreurs Tara ;
-   le plafond de 25 000 F de chaque livreur reste) ; **retraits de l'agence une fois par
-   semaine**. Réglages modifiables dans le back-office.
-   **RCCM et NIU sous 30 jours**, sans coupure brutale :
-   - jours 20 et 27 : SMS au responsable et alerte à l'équipe ;
-   - jour 30 : **mode restreint** : plus d'ajout de livreurs ni de boutiques, **retraits
-     gelés** (l'argent reste sur son compte) ; livreurs et boutiques continuent normalement ;
-     message dans l'espace agence ;
-   - jour 60 : alerte à l'équipe, **aucune suspension automatique** ; si l'équipe suspend,
-     livreurs et boutiques **passent chez Tara** (conditions de Tara, 70 % au livreur) ;
-   - papiers validés : tout se débloque aussitôt ; **une prolongation de 30 jours** possible
-     par l'équipe, avec motif (journal).
-5. **Niveau 2 (vérifiée)** : livreurs et boutiques sans limite, reversements réguliers.
-6. **Flotte** : pour chaque livreur d'agence, CNI et permis (A pour la moto, B voiture et
-   utilitaire), carte grise, assurance, visite technique, comme aujourd'hui (pièces du
-   livreur). Si les motos appartiennent aux livreurs, l'agence **atteste** qu'elle vérifie
-   leurs pièces (case à cocher datée dans l'espace agence, H11-4).
-7. Registre des traitements (loi n° 2024/017) et `docs/SECURITE.md` ; contrat et CGU agences
-   à faire rédiger et relire par l'avocat. Tests serveur et back-office, captures.
-
-Question pour l'avocat : autorisations exigées des agences et de Tara.
-
 À ajouter au lot L9 : 4 tests de rapprochement financier (`finance-reports`,
 `finance-simulator`, `mobile-money-fees`) échouent quand on les lance après 20 h UTC, aussi
 sur `main` (vu le 09/12) : calcul de la journée à revoir dans les tests.
@@ -327,9 +282,18 @@ sur `main` (vu le 09/12) : calcul de la journée à revoir dans les tests.
 2. (H11-2) Compte de l'agence : portefeuille, code PIN, recharge Mobile Money, historique ;
    mise de côté de la part de Tara pour les courses en espèces, versement des 80 % pour
    les courses payées en ligne, aucun solde négatif possible (déclencheur en base).
+   **Repris de H11-1b** : lire `AgencySettings.starterWithdrawalsPerWeek` (1 retrait par
+   semaine au niveau 1) et **geler les retraits** d'une agence en mode restreint
+   (`isRestricted` de `agencies.service.ts`) ; l'argent reste sur son compte.
 3. (H11-3) Répartition : 2 minutes réservées aux livreurs de l'agence, puis tous ; bascule
    directe vers Tara si le solde ne suffit pas ; livreurs d'agence sur les courses Tara.
+   **Repris de H11-1b** : plafond `AgencySettings.starterDailyCashLimit` (150 000 F par jour,
+   tous les livreurs d'une agence au niveau 1) ; au-delà, les nouvelles courses en espèces
+   vont aux livreurs Tara (le plafond de 25 000 F de chaque livreur reste).
 4. (H11-4) Espace agence du back-office (rôle limité à ses données) et alertes de solde.
+   Partir de la page `/agence` (H11-1b : session par code SMS, dépôt des pièces) ; y ajouter
+   l'attestation datée « je vérifie les pièces de mes livreurs » et les autorisations
+   d'exercer une fois l'avis de l'avocat reçu.
    L'agence voit les livreurs qui ont tapé son code et **les valide d'abord** (attestation
    datée : pièces et véhicule vus) ; ensuite seulement Tara confirme (décision du 09/12).
    Un livreur que l'agence ne reconnaît pas : refusé pour l'agence (il peut rester livreur

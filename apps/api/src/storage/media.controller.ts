@@ -59,7 +59,7 @@ export class MediaController {
     const stored = await this.media.store(user.id, body.kind, file);
     return {
       key: stored.key,
-      kind: stored.kind,
+      kind: body.kind,
       mimeType: stored.mimeType,
       sizeBytes: stored.sizeBytes,
     };

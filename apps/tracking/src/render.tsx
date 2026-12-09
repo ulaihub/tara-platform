@@ -1,4 +1,5 @@
 import type { Context } from 'hono';
+import type { Child } from 'hono/jsx';
 import type { PublicLocationLink, PublicReceipt, PublicTracking } from './api.js';
 import { formatDayTime, formatShortDay } from './format.js';
 import type { Locale, Strings } from './i18n.js';
@@ -7,6 +8,7 @@ import { RealMap } from './views/realmap.js';
 import { Layout } from './views/layout.js';
 import { Message } from './views/message.js';
 import { ReceiptPage } from './views/receipt.js';
+import { AGENCY_CSS } from './styles.js';
 import { PLACE_SCRIPT, PlaceMap, PlacePage, type PlaceValues } from './views/place.js';
 import type { IconName } from './views/icons.js';
 import { type CodeFlash, type Flash, riderStep, TrackingPage } from './views/tracking.js';
@@ -146,6 +148,23 @@ export const renderPage = {
           values={p.values}
           error={p.error}
         />
+      </Layout>
+    );
+  },
+
+  /** Page « Devenir agence partenaire » (H11-1b), en français. */
+  agency(c: Context, t: Strings, nonce: string, body: Child) {
+    return (
+      <Layout
+        t={t}
+        nonce={nonce}
+        langHref={langHref(c, t)}
+        title="Devenir agence partenaire · Tara"
+        brandSub="Agences partenaires"
+        extraCss={AGENCY_CSS}
+        blobs
+      >
+        {body}
       </Layout>
     );
   },

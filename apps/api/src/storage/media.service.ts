@@ -40,6 +40,11 @@ export const MEDIA_RULES: Record<MediaKind, MediaRule> = {
     mimeTypes: [...IMAGE_TYPES, 'application/pdf'],
     encrypted: true,
   },
+  AGENCY_DOCUMENT: {
+    maxBytes: 5_000_000,
+    mimeTypes: [...IMAGE_TYPES, 'application/pdf'],
+    encrypted: true,
+  },
 };
 
 /** Type réel d'un fichier image ou PDF, d'après ses premiers octets. */
@@ -87,7 +92,7 @@ export class MediaService {
     this.keys = storageKeys(env);
   }
 
-  async store(ownerId: string, kind: MediaKind, file: UploadedMedia): Promise<StoredMedia> {
+  async store(ownerId: string | null, kind: MediaKind, file: UploadedMedia): Promise<StoredMedia> {
     const rule = MEDIA_RULES[kind];
     if (file.size > rule.maxBytes) {
       throw AppError.badRequest('MEDIA_TOO_LARGE', { maxKb: Math.floor(rule.maxBytes / 1000) });

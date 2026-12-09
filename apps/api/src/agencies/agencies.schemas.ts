@@ -1,7 +1,26 @@
 import { z } from 'zod';
 import { CameroonMobile } from '../common/phone.js';
 
-export const AgencyStatusEnum = z.enum(['ACTIVE', 'SUSPENDED']).meta({ id: 'AgencyStatus' });
+/** En attente, démarrage encadré (niveau 1), vérifiée (niveau 2), suspendue (H11-1b). */
+export const AgencyStatusEnum = z
+  .enum(['PENDING', 'STARTER', 'VERIFIED', 'SUSPENDED'])
+  .meta({ id: 'AgencyStatus' });
+
+export const AgencyDocumentTypeEnum = z
+  .enum([
+    'MANAGER_ID',
+    'LOCATION_PLAN',
+    'PARTNERSHIP_CONTRACT',
+    'RIDER_LIST',
+    'RCCM',
+    'NIU',
+    'TAX_COMPLIANCE',
+    'BUSINESS_LICENSE',
+    'OFFICE_PROOF',
+    'BANK_DETAILS',
+    'MERCHANT_MOBILE_MONEY',
+  ])
+  .meta({ id: 'AgencyDocumentType' });
 
 /** Nom de l'agence : espaces resserrés, 2 à 80 caractères. */
 const AgencyName = z
@@ -37,7 +56,8 @@ export const UpdateAgencyBody = z
   .object({
     name: AgencyName.optional(),
     taraShareBps: TaraShareBps.optional(),
-    status: AgencyStatusEnum.optional(),
+    /** Suspension seulement : les niveaux se donnent par POST /admin/agencies/{id}/level. */
+    status: z.literal('SUSPENDED').optional(),
     managerName: AgencyName.optional(),
     managerPhone: CameroonMobile.optional(),
     rccm: OptionalText(40).optional(),
@@ -61,9 +81,154 @@ export const AgencyDto = z
     /** Livreurs et boutiques rattachés. */
     riders: z.int(),
     merchants: z.int(),
+    selfRegistered: z.boolean(),
+    starterAt: z.iso.datetime().nullable(),
+    /** Date limite du RCCM et du NIU au niveau 1 (null : pas de délai en cours). */
+    papersDueAt: z.iso.datetime().nullable(),
+    /** Mode restreint : délai dépassé, plus d'ajout de livreurs ni de boutiques, retraits gelés. */
+    restricted: z.boolean(),
+    /** Pièces en attente de vérification. */
+    pendingDocuments: z.int(),
     createdAt: z.iso.datetime(),
   })
   .meta({ id: 'Agency' });
+
+export const AgencyDocumentDto = z
+  .object({
+    id: z.uuid(),
+    type: AgencyDocumentTypeEnum,
+    label: z.string(),
+    status: z.enum(['PENDING', 'APPROVED', 'REJECTED', 'EXPIRED']),
+    expiresOn: z.iso.date().nullable(),
+    /** Déposée par l'équipe à la place de l'agence (nom), sinon null. */
+    uploadedBy: z.string().nullable(),
+    reviewedBy: z.string().nullable(),
+    reviewedAt: z.iso.datetime().nullable(),
+    rejectionReason: z.string().nullable(),
+    createdAt: z.iso.datetime(),
+  })
+  .meta({ id: 'AgencyDocument' });
+
+/** Exigence d'un niveau : l'un des types suffit. */
+export const AgencyRequirementDto = z
+  .object({
+    types: z.array(AgencyDocumentTypeEnum),
+    label: z.string(),
+    level: z.union([z.literal(1), z.literal(2)]),
+    met: z.boolean(),
+  })
+  .meta({ id: 'AgencyRequirement' });
+
+export const AgencyDetailDto = AgencyDto.extend({
+  documents: z.array(AgencyDocumentDto),
+  requirements: z.array(AgencyRequirementDto),
+  extendedAt: z.iso.datetime().nullable(),
+  extensionReason: z.string().nullable(),
+  verifiedAt: z.iso.datetime().nullable(),
+  levelChangedAt: z.iso.datetime().nullable(),
+  levelChangedBy: z.string().nullable(),
+}).meta({ id: 'AgencyDetail' });
+
+/** Passage de niveau par un administrateur. */
+export const SetAgencyLevelBody = z.object({ level: z.enum(['STARTER', 'VERIFIED']) });
+
+/** Prolongation unique de 30 jours, avec motif. */
+export const ExtendAgencyBody = z.object({
+  reason: z
+    .string()
+    .transform((text) => text.replace(/\s+/g, ' ').trim())
+    .pipe(z.string().min(3).max(300)),
+});
+
+export const ReviewAgencyDocumentBody = z
+  .object({
+    decision: z.enum(['APPROVED', 'REJECTED']),
+    rejectionReason: z
+      .string()
+      .transform((text) => text.replace(/\s+/g, ' ').trim())
+      .pipe(z.string().max(300))
+      .optional(),
+    expiresOn: z.iso.date().optional(),
+  })
+  .refine((body) => body.decision === 'APPROVED' || (body.rejectionReason ?? '').length >= 3, {
+    message: 'Motif obligatoire pour un refus',
+    path: ['rejectionReason'],
+  });
+
+/** Champs du formulaire d'envoi d'une pièce (le fichier est à part, champ « file »). */
+export const UploadAgencyDocumentBody = z.object({
+  type: AgencyDocumentTypeEnum,
+  expiresOn: z.iso.date().optional(),
+});
+
+/** Limites du démarrage encadré (niveau 1), modifiables par l'administrateur. */
+export const AgencySettingsDto = z
+  .object({
+    starterMaxRiders: z.int().min(0).max(1000),
+    starterMaxMerchants: z.int().min(0).max(1000),
+    /** F CFA par jour, tous livreurs de l'agence (appliqué avec H11-3). */
+    starterDailyCashLimit: z.int().min(0).max(100_000_000),
+    /** Appliqué avec H11-2. */
+    starterWithdrawalsPerWeek: z.int().min(0).max(7),
+  })
+  .meta({ id: 'AgencySettings' });
+
+export const UpdateAgencySettingsBody = AgencySettingsDto.partial().refine(
+  (body) => Object.keys(body).length > 0,
+  { message: 'Rien à changer' },
+);
+
+// --- Page « Devenir agence partenaire » (publique, H11-1b) ---------------------------
+
+export const PortalCodeBody = z.object({ phone: CameroonMobile });
+
+export const PortalSessionBody = z.object({
+  challengeId: z.uuid(),
+  code: z.string().regex(/^\d{6}$/),
+});
+
+export const PortalSessionDto = z
+  .object({ token: z.string(), expiresAt: z.iso.datetime() })
+  .meta({ id: 'AgencyPortalSession' });
+
+export const PortalRegisterBody = z.object({
+  name: AgencyName,
+  managerName: AgencyName,
+  address: OptionalText(160).pipe(z.string().min(3, 'Adresse obligatoire')),
+  rccm: OptionalText(40).optional(),
+  niu: OptionalText(40).optional(),
+  /** Case « J'ai lu l'information sur mes données » cochée. */
+  acceptedNotice: z.literal(true),
+});
+
+/** Ce que voit le responsable : jamais le nom de l'équipe ni les autres agences. */
+export const PortalAgencyDto = z
+  .object({
+    phone: z.string(),
+    agency: z
+      .object({
+        name: z.string(),
+        status: AgencyStatusEnum,
+        /** Donné seulement une fois le niveau 1 validé. */
+        code: z.string().nullable(),
+        papersDueAt: z.iso.datetime().nullable(),
+        restricted: z.boolean(),
+        documents: z.array(
+          AgencyDocumentDto.pick({
+            id: true,
+            type: true,
+            label: true,
+            status: true,
+            expiresOn: true,
+            rejectionReason: true,
+            createdAt: true,
+          }),
+        ),
+        requirements: z.array(AgencyRequirementDto),
+      })
+      .nullable(),
+  })
+  .meta({ id: 'AgencyPortal' });
 
 export const AgencyListDto = z.object({ items: z.array(AgencyDto) }).meta({ id: 'AgencyList' });
 

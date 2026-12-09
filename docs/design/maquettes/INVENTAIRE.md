@@ -192,5 +192,9 @@ Les listes d'écarts ci-dessous datent du premier passage (25 nov.).
   de « Reversements » (mêmes cartes, tableau, pastilles). À dessiner si le porteur le souhaite.
 - **Boutiques › Agences** et bloc « Agence » des fiches livreur et boutique (H11-1, PR 132) :
   pas de maquette ; construits sur « Codes promo » (formulaire, tableau, interrupteur).
+- **Fiche d'agence, pièces et niveaux** (H11-1b) : pas de maquette ; construite sur la fiche
+  livreur (liste des pièces, Valider / Refuser avec motif).
+- **Page « Devenir agence partenaire »** (`/agence`, H11-1b) : pas de maquette ; construite
+  sur « Vérifier un reçu » (fond à taches, cartes, boutons). En français seulement.
 - **App livreur, `03_profil`** (H11-1, PR 132) : bloc « Agence partenaire » ajouté (absent de
   la maquette Livreur-Inscription), mêmes cartes et boutons ; capture `agence_*`.

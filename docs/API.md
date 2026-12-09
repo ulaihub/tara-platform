@@ -357,6 +357,36 @@ destinataires ni à la page de suivi.
 - `PUT /admin/merchants/{merchantId}/agency` `{ agencyId | null }` (ADMIN) : journalisé
   (`merchant.agency_changed`). `AdminMerchant(Row).agency` comme ci-dessus.
 
+## Agences partenaires : pièces et niveaux (H11-1b)
+
+États : `PENDING` (en attente, code inactif), `STARTER` (démarrage encadré, niveau 1),
+`VERIFIED` (vérifiée, niveau 2), `SUSPENDED`. Un code n'inscrit personne hors `STARTER` et
+`VERIFIED` (`404 AGENCY_CODE_UNKNOWN`, comme un code inconnu). Niveau 1 : `409 AGENCY_FULL`
+au-delà des limites ou en mode restreint (inscription par code, rattachement par l'équipe).
+
+- `GET /admin/agencies` ajoute `selfRegistered`, `starterAt`, `papersDueAt`, `restricted`,
+  `pendingDocuments`. `GET /admin/agencies/{id}` (ADMIN, DISPATCHER, FINANCE) : fiche complète
+  (`documents`, `requirements` des deux niveaux, prolongation, dernier changement de niveau).
+- `PATCH /admin/agencies/{id}` : `status` n'accepte plus que `SUSPENDED` ; livreurs et
+  boutiques passent chez Tara (`agency.suspended`, nombre au journal).
+- `POST /admin/agencies/{id}/level` `{ level: STARTER | VERIFIED }` (ADMIN) : `409
+  AGENCY_DOCUMENTS_MISSING` (liste des pièces) ; niveau 1 : délai de 30 jours pour RCCM et NIU,
+  code envoyé par SMS au responsable.
+- `POST /admin/agencies/{id}/extension` `{ reason }` (ADMIN) : +30 jours, une seule fois
+  (`409 AGENCY_EXTENSION_USED`).
+- `POST /admin/agencies/{id}/documents` (multipart `file`, `type`, `expiresOn?`, ADMIN,
+  DISPATCHER) : dépôt par l'équipe ; `GET /admin/agency-documents/{id}/file` (consultation
+  tracée) ; `POST /admin/agency-documents/{id}/review` `{ decision, rejectionReason?, expiresOn? }`.
+- `GET|PATCH /admin/agencies/settings` : limites du niveau 1 (`starterMaxRiders` 5,
+  `starterMaxMerchants` 10, `starterDailyCashLimit` 150 000, `starterWithdrawalsPerWeek` 1 ;
+  les deux dernières appliquées avec H11-3 et H11-2).
+- Page publique (sans compte, en-tête `x-agency-session`) : `POST /public/agency-portal/code`
+  `{ phone }` (code SMS), `POST /public/agency-portal/session` `{ challengeId, code }` (session
+  de 2 h), `DELETE /public/agency-portal/session`, `GET /public/agency-portal/me`,
+  `POST /public/agency-portal/agency` `{ name, managerName, address, rccm?, niu?,
+  acceptedNotice: true }` (une agence par numéro), `POST /public/agency-portal/documents`
+  (multipart, 20 pièces en attente au plus).
+
 ## Gros objets (frigo, cuisinière, matelas…)
 
 - Taille `BULKY` (« Gros objet ») : la course se fait en tricycle ou en voiture, jamais à moto. Le prix vient de la grille **tricycle** de la ville (`vehicleType: TRICYCLE` dans `POST /admin/pricing-grids`), distincte de la grille moto ; le devis renvoie `vehicleType`.

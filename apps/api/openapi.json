@@ -1053,7 +1053,122 @@
         ]
       }
     },
+    "/v1/admin/agencies/settings": {
+      "get": {
+        "operationId": "AdminAgencies_getSettings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencySettings"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · agences"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminAgencies_updateSettings",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "starterMaxRiders": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "starterMaxMerchants": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "starterDailyCashLimit": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100000000
+                  },
+                  "starterWithdrawalsPerWeek": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 7
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencySettings"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · agences"
+        ]
+      }
+    },
     "/v1/admin/agencies/{agencyId}": {
+      "get": {
+        "operationId": "AdminAgencies_detail",
+        "parameters": [
+          {
+            "name": "agencyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyDetail"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · agences"
+        ]
+      },
       "patch": {
         "operationId": "AdminAgencies_update",
         "parameters": [
@@ -1082,10 +1197,9 @@
                     "maximum": 10000
                   },
                   "status": {
-                    "allOf": [
-                      {
-                        "$ref": "#/components/schemas/AgencyStatus"
-                      }
+                    "type": "string",
+                    "enum": [
+                      "SUSPENDED"
                     ]
                   },
                   "managerName": {
@@ -1118,6 +1232,270 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Agency"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · agences"
+        ]
+      }
+    },
+    "/v1/admin/agencies/{agencyId}/level": {
+      "post": {
+        "operationId": "AdminAgencies_setLevel",
+        "parameters": [
+          {
+            "name": "agencyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "STARTER",
+                      "VERIFIED"
+                    ]
+                  }
+                },
+                "required": [
+                  "level"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyDetail"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · agences"
+        ]
+      }
+    },
+    "/v1/admin/agencies/{agencyId}/extension": {
+      "post": {
+        "operationId": "AdminAgencies_extend",
+        "parameters": [
+          {
+            "name": "agencyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyDetail"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · agences"
+        ]
+      }
+    },
+    "/v1/admin/agencies/{agencyId}/documents": {
+      "post": {
+        "operationId": "AdminAgencies_upload",
+        "parameters": [
+          {
+            "name": "agencyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "type"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "type": {
+                    "$ref": "#/components/schemas/AgencyDocumentType"
+                  },
+                  "expiresOn": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyDocument"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · agences"
+        ]
+      }
+    },
+    "/v1/admin/agency-documents/{documentId}/file": {
+      "get": {
+        "operationId": "AdminAgencies_documentFile",
+        "parameters": [
+          {
+            "name": "documentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · agences"
+        ]
+      }
+    },
+    "/v1/admin/agency-documents/{documentId}/review": {
+      "post": {
+        "operationId": "AdminAgencies_review",
+        "parameters": [
+          {
+            "name": "documentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "APPROVED",
+                      "REJECTED"
+                    ]
+                  },
+                  "rejectionReason": {
+                    "type": "string"
+                  },
+                  "expiresOn": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                },
+                "required": [
+                  "decision"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyDocument"
                 }
               }
             }
@@ -1178,6 +1556,288 @@
         ],
         "tags": [
           "Back-office · agences"
+        ]
+      }
+    },
+    "/v1/public/agency-portal/code": {
+      "post": {
+        "operationId": "AgencyPortal_requestCode",
+        "parameters": [
+          {
+            "name": "x-agency-session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "phone": {
+                    "description": "Mobile camerounais ; toutes les écritures courantes sont acceptées",
+                    "example": "+237690000000",
+                    "type": "string",
+                    "maxLength": 32
+                  }
+                },
+                "required": [
+                  "phone"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OtpChallenge"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Public · agences partenaires"
+        ]
+      }
+    },
+    "/v1/public/agency-portal/session": {
+      "post": {
+        "operationId": "AgencyPortal_openSession",
+        "parameters": [
+          {
+            "name": "x-agency-session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "challengeId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "code": {
+                    "type": "string",
+                    "pattern": "^\\d{6}$"
+                  }
+                },
+                "required": [
+                  "challengeId",
+                  "code"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyPortalSession"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Public · agences partenaires"
+        ]
+      },
+      "delete": {
+        "operationId": "AgencyPortal_closeSession",
+        "parameters": [
+          {
+            "name": "x-agency-session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Public · agences partenaires"
+        ]
+      }
+    },
+    "/v1/public/agency-portal/me": {
+      "get": {
+        "operationId": "AgencyPortal_me",
+        "parameters": [
+          {
+            "name": "x-agency-session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyPortal"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Public · agences partenaires"
+        ]
+      }
+    },
+    "/v1/public/agency-portal/agency": {
+      "post": {
+        "operationId": "AgencyPortal_register",
+        "parameters": [
+          {
+            "name": "x-agency-session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "managerName": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "rccm": {
+                    "type": "string"
+                  },
+                  "niu": {
+                    "type": "string"
+                  },
+                  "acceptedNotice": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "managerName",
+                  "address",
+                  "acceptedNotice"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyPortal"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Public · agences partenaires"
+        ]
+      }
+    },
+    "/v1/public/agency-portal/documents": {
+      "post": {
+        "operationId": "AgencyPortal_upload",
+        "parameters": [
+          {
+            "name": "x-agency-session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file",
+                  "type"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "type": {
+                    "$ref": "#/components/schemas/AgencyDocumentType"
+                  },
+                  "expiresOn": {
+                    "type": "string",
+                    "format": "date"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyDocument"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Public · agences partenaires"
         ]
       }
     },
@@ -13850,6 +14510,25 @@
           "merchants": {
             "type": "integer"
           },
+          "selfRegistered": {
+            "type": "boolean"
+          },
+          "starterAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "papersDueAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "restricted": {
+            "type": "boolean"
+          },
+          "pendingDocuments": {
+            "type": "integer"
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
@@ -13868,9 +14547,224 @@
           "address",
           "riders",
           "merchants",
+          "selfRegistered",
+          "starterAt",
+          "papersDueAt",
+          "restricted",
+          "pendingDocuments",
           "createdAt"
         ],
         "additionalProperties": false
+      },
+      "AgencyDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "taraShareBps": {
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AgencyStatus"
+          },
+          "managerName": {
+            "type": "string"
+          },
+          "managerPhone": {
+            "type": "string"
+          },
+          "rccm": {
+            "nullable": true,
+            "type": "string"
+          },
+          "niu": {
+            "nullable": true,
+            "type": "string"
+          },
+          "address": {
+            "nullable": true,
+            "type": "string"
+          },
+          "riders": {
+            "type": "integer"
+          },
+          "merchants": {
+            "type": "integer"
+          },
+          "selfRegistered": {
+            "type": "boolean"
+          },
+          "starterAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "papersDueAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "restricted": {
+            "type": "boolean"
+          },
+          "pendingDocuments": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgencyDocument"
+            }
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgencyRequirement"
+            }
+          },
+          "extendedAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "extensionReason": {
+            "nullable": true,
+            "type": "string"
+          },
+          "verifiedAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "levelChangedAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "levelChangedBy": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "code",
+          "taraShareBps",
+          "status",
+          "managerName",
+          "managerPhone",
+          "rccm",
+          "niu",
+          "address",
+          "riders",
+          "merchants",
+          "selfRegistered",
+          "starterAt",
+          "papersDueAt",
+          "restricted",
+          "pendingDocuments",
+          "createdAt",
+          "documents",
+          "requirements",
+          "extendedAt",
+          "extensionReason",
+          "verifiedAt",
+          "levelChangedAt",
+          "levelChangedBy"
+        ],
+        "additionalProperties": false
+      },
+      "AgencyDocument": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "$ref": "#/components/schemas/AgencyDocumentType"
+          },
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "APPROVED",
+              "REJECTED",
+              "EXPIRED"
+            ]
+          },
+          "expiresOn": {
+            "nullable": true,
+            "type": "string",
+            "format": "date"
+          },
+          "uploadedBy": {
+            "nullable": true,
+            "type": "string"
+          },
+          "reviewedBy": {
+            "nullable": true,
+            "type": "string"
+          },
+          "reviewedAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "rejectionReason": {
+            "nullable": true,
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "label",
+          "status",
+          "expiresOn",
+          "uploadedBy",
+          "reviewedBy",
+          "reviewedAt",
+          "rejectionReason",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "AgencyDocumentType": {
+        "type": "string",
+        "enum": [
+          "MANAGER_ID",
+          "LOCATION_PLAN",
+          "PARTNERSHIP_CONTRACT",
+          "RIDER_LIST",
+          "RCCM",
+          "NIU",
+          "TAX_COMPLIANCE",
+          "BUSINESS_LICENSE",
+          "OFFICE_PROOF",
+          "BANK_DETAILS",
+          "MERCHANT_MOBILE_MONEY"
+        ]
       },
       "AgencyList": {
         "type": "object",
@@ -13903,6 +14797,126 @@
         ],
         "additionalProperties": false
       },
+      "AgencyPortal": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string"
+          },
+          "agency": {
+            "nullable": true,
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "$ref": "#/components/schemas/AgencyStatus"
+              },
+              "code": {
+                "nullable": true,
+                "type": "string"
+              },
+              "papersDueAt": {
+                "nullable": true,
+                "type": "string",
+                "format": "date-time"
+              },
+              "restricted": {
+                "type": "boolean"
+              },
+              "documents": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "type": {
+                      "$ref": "#/components/schemas/AgencyDocumentType"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "PENDING",
+                        "APPROVED",
+                        "REJECTED",
+                        "EXPIRED"
+                      ]
+                    },
+                    "expiresOn": {
+                      "nullable": true,
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "rejectionReason": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "type",
+                    "label",
+                    "status",
+                    "expiresOn",
+                    "rejectionReason",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "requirements": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AgencyRequirement"
+                }
+              }
+            },
+            "required": [
+              "name",
+              "status",
+              "code",
+              "papersDueAt",
+              "restricted",
+              "documents",
+              "requirements"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "phone",
+          "agency"
+        ],
+        "additionalProperties": false
+      },
+      "AgencyPortalSession": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "token",
+          "expiresAt"
+        ],
+        "additionalProperties": false
+      },
       "AgencyRef": {
         "type": "object",
         "properties": {
@@ -13924,10 +14938,84 @@
         ],
         "additionalProperties": false
       },
+      "AgencyRequirement": {
+        "type": "object",
+        "properties": {
+          "types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgencyDocumentType"
+            }
+          },
+          "label": {
+            "type": "string"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "number",
+                "enum": [
+                  1
+                ]
+              },
+              {
+                "type": "number",
+                "enum": [
+                  2
+                ]
+              }
+            ]
+          },
+          "met": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "types",
+          "label",
+          "level",
+          "met"
+        ],
+        "additionalProperties": false
+      },
+      "AgencySettings": {
+        "type": "object",
+        "properties": {
+          "starterMaxRiders": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "starterMaxMerchants": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "starterDailyCashLimit": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "starterWithdrawalsPerWeek": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7
+          }
+        },
+        "required": [
+          "starterMaxRiders",
+          "starterMaxMerchants",
+          "starterDailyCashLimit",
+          "starterWithdrawalsPerWeek"
+        ],
+        "additionalProperties": false
+      },
       "AgencyStatus": {
         "type": "string",
         "enum": [
-          "ACTIVE",
+          "PENDING",
+          "STARTER",
+          "VERIFIED",
           "SUSPENDED"
         ]
       },
@@ -15094,6 +16182,17 @@
                   "AGENCY_NOT_FOUND",
                   "AGENCY_SUSPENDED",
                   "AGENCY_CODE_UNKNOWN",
+                  "AGENCY_FULL",
+                  "AGENCY_NOT_ACTIVE",
+                  "AGENCY_DOCUMENTS_MISSING",
+                  "AGENCY_LEVEL_UNCHANGED",
+                  "AGENCY_EXTENSION_USED",
+                  "AGENCY_EXTENSION_NOT_APPLICABLE",
+                  "AGENCY_ALREADY_REGISTERED",
+                  "AGENCY_TOO_MANY_DOCUMENTS",
+                  "AGENCY_DOCUMENT_NOT_FOUND",
+                  "AGENCY_DOCUMENT_ALREADY_REVIEWED",
+                  "AGENCY_PORTAL_SESSION_EXPIRED",
                   "AGENCY_CODE_LOCKED",
                   "TICKET_NOT_FOUND",
                   "TICKET_LIMIT_REACHED",

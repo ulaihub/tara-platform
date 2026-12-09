@@ -1,35 +1,50 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { AGENCY_STATUS_LABELS } from '@/lib/agencies';
+import { AGENCY_STATUS_LABELS, AGENCY_STATUS_TONE } from '@/lib/agencies';
+import { cx } from '@/components/ui';
 import { requireStaff, staffApi } from '@/lib/dal';
 import { longDate } from '@/lib/douala';
 import { PRICING_ROLES } from '@/lib/merchants';
 import { displayPhone } from '@/lib/phone';
-import type { AgencyList } from '@/lib/schemas';
+import type { AgencyList, AgencySettings } from '@/lib/schemas';
 import { MerchantsHeader } from '../tabs';
-import { AgencyForm, AgencyShareForm, AgencyStatusToggle } from './agency-forms';
+import { AgencyForm, AgencySettingsForm, AgencyShareForm } from './agency-forms';
 
 export const metadata: Metadata = { title: 'Agences partenaires' };
 
 const CELL = 'bg-track px-3 py-3 first:rounded-l-[14px] last:rounded-r-[14px]';
 
 /**
- * Agences partenaires (H11-1) : chacune a un code que ses livreurs tapent à l'inscription,
- * et la part de Tara sur ses courses. Jamais montrées aux expéditeurs ni aux destinataires.
+ * Agences partenaires (H11-1, H11-1b) : chacune a un code que ses livreurs tapent à
+ * l'inscription, utilisable une fois le niveau 1 validé ; pièces à vérifier, limites du
+ * démarrage encadré. Jamais montrées aux expéditeurs ni aux destinataires.
  */
 export default async function AgenciesPage() {
   await requireStaff(PRICING_ROLES);
   const { items } = await staffApi<AgencyList>('/admin/agencies');
+  const settings = await staffApi<AgencySettings>('/admin/agencies/settings');
+  const toReview = items.reduce((sum, agency) => sum + agency.pendingDocuments, 0);
 
   return (
     <div className="mx-auto max-w-[1280px]">
       <MerchantsHeader
         current="/marchands/agences"
-        aside="Le livreur tape le code de son agence à l’inscription ; Tara le valide ensuite."
+        aside={
+          toReview > 0
+            ? `${toReview} pièce${toReview > 1 ? 's' : ''} d’agence à vérifier.`
+            : 'Les agences s’inscrivent sur la page « Devenir agence partenaire » (/agence).'
+        }
       />
       <section className="mb-5 bo-glass rounded-[22px] p-5 shadow-card">
         <h2 className="mb-3 font-display text-[17px] font-bold">Nouvelle agence</h2>
         <AgencyForm />
+      </section>
+      <section className="mb-5 bo-glass rounded-[22px] p-5 shadow-card">
+        <h2 className="mb-1 font-display text-[17px] font-bold">Limites du démarrage encadré</h2>
+        <p className="mb-3 text-[13px] text-muted">
+          Pour les agences au niveau 1, tant que le niveau 2 n’est pas validé.
+        </p>
+        <AgencySettingsForm settings={settings} />
       </section>
       {items.length === 0 ? (
         <div className="bo-glass rounded-[22px] px-6 py-16 text-center">
@@ -38,7 +53,7 @@ export default async function AgenciesPage() {
         </div>
       ) : (
         <div className="relative overflow-x-auto bo-glass rounded-[22px] px-2 pb-1 sm:px-3">
-          <table className="w-full min-w-[900px] border-separate border-spacing-y-1.5 text-left text-[13px]">
+          <table className="w-full min-w-[1080px] border-separate border-spacing-y-1.5 text-left text-[13px]">
             <thead className="text-[11px] font-extrabold tracking-[.06em] text-faint uppercase">
               <tr>
                 <th className="px-3 pb-1">Agence</th>
@@ -47,7 +62,8 @@ export default async function AgenciesPage() {
                 <th className="px-3 pb-1 text-right">Livreurs</th>
                 <th className="px-3 pb-1 text-right">Boutiques</th>
                 <th className="px-3 pb-1 text-right">Part de Tara</th>
-                <th className="px-3 pb-1 text-right">État</th>
+                <th className="px-3 pb-1">Niveau</th>
+                <th className="px-3 pb-1 text-right">Pièces à vérifier</th>
               </tr>
             </thead>
             <tbody>
@@ -71,7 +87,15 @@ export default async function AgenciesPage() {
                     </span>
                   </td>
                   <td className={`${CELL} font-mono text-[15px] font-bold tracking-wider`}>
-                    {agency.code}
+                    <span
+                      className={
+                        agency.status === 'STARTER' || agency.status === 'VERIFIED'
+                          ? ''
+                          : 'text-faint line-through'
+                      }
+                    >
+                      {agency.code}
+                    </span>
                   </td>
                   <td className={`${CELL} text-right tabular-nums`}>{agency.riders}</td>
                   <td className={`${CELL} text-right tabular-nums`}>{agency.merchants}</td>
@@ -79,8 +103,30 @@ export default async function AgenciesPage() {
                     <AgencyShareForm agency={agency} />
                   </td>
                   <td className={CELL}>
-                    <span className="sr-only">{AGENCY_STATUS_LABELS[agency.status]}</span>
-                    <AgencyStatusToggle agency={agency} />
+                    <span
+                      className={cx(
+                        'rounded-full px-2 py-0.5 text-[12px] font-bold whitespace-nowrap',
+                        AGENCY_STATUS_TONE[agency.status],
+                      )}
+                    >
+                      {AGENCY_STATUS_LABELS[agency.status]}
+                    </span>
+                    {agency.restricted ? (
+                      <span className="mt-1 block text-[12px] font-bold text-danger">
+                        Mode restreint
+                      </span>
+                    ) : agency.selfRegistered && agency.status === 'PENDING' ? (
+                      <span className="mt-1 block text-[12px] text-muted">inscrite seule</span>
+                    ) : null}
+                  </td>
+                  <td
+                    className={cx(
+                      CELL,
+                      'text-right tabular-nums',
+                      agency.pendingDocuments > 0 && 'font-bold text-warn',
+                    )}
+                  >
+                    {agency.pendingDocuments}
                   </td>
                 </tr>
               ))}

@@ -370,6 +370,12 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   clair ; **5 erreurs : blocage d'une heure**. Sans code : livreur de Tara. **Tara vérifie
   l'agence à l'entretien** ; ensuite seule l'équipe Tara la change (journal). Le menu
   déroulant (façon Yango) a été écarté : la liste des agences resterait visible à tous.
+- **Pièces des agences** (accord du 09/12, lot H11-1b) : **l'agence s'inscrit et dépose ses
+  pièces elle-même** sur la page « Devenir agence partenaire » (lien `/agence`, numéro du
+  responsable confirmé par code SMS) ; l'équipe Tara les vérifie et peut en déposer à sa
+  place en secours. Agences déjà créées : repassées « en attente ». Limites « espèces par
+  jour » et « retraits par semaine » : réglées dès maintenant, appliquées avec H11-3 et H11-2.
+  Suspension : livreurs et boutiques passent chez Tara.
   Les **expéditeurs** d'une agence sont rattachés **par l'équipe Tara** dans le back-office.
 - **Fiche d'une agence** (accord du 09/12) : nom, **responsable (nom et téléphone,
   obligatoires)** : ce numéro recevra les alertes de solde (H11-2) et ouvrira l'espace agence

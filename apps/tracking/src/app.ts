@@ -12,12 +12,17 @@ import {
 } from './api.js';
 import { type Locale, pickLocale, strings } from './i18n.js';
 import { landmarksGeoJson, LANDMARKS_TTL_MS, loadMapAssets, TILES_ORIGIN } from './map-assets.js';
+import type { AgencyPortalApi } from './agency-api.js';
+import { mountAgencyPortal } from './agency-routes.js';
+import { cameroonMobile } from './cameroon-mobile.js';
 import { renderPage } from './render.js';
 import { EMPTY_PLACE, type PlaceValues } from './views/place.js';
 import type { CodeFlash } from './views/tracking.js';
 
 export interface AppOptions {
   api: TrackingApi;
+  /** Page « Devenir agence partenaire » (H11-1b) ; absente : /agence n'existe pas. */
+  agencyPortal?: AgencyPortalApi;
   /** Horloge (tests). */
   now?: () => Date;
   /** Adresse du visiteur, transmise à l'API pour sa limite de débit. */
@@ -46,15 +51,7 @@ const ASSETS: Record<string, string> = {
 
 const FINAL = new Set(['DELIVERED', 'RETURNED', 'CANCELLED', 'HELD_AT_OFFICE', 'UNCLAIMED']);
 
-/**
- * Mobile camerounais saisi librement (« 6 77 12 34 56 », « +237677123456 ») au format de
- * l'API ; '' si rien n'est saisi, null s'il n'est pas valable.
- */
-export function cameroonMobile(input: string): string | null {
-  if (input.trim() === '') return '';
-  const digits = input.replace(/\D/g, '').replace(/^(00)?237(?=\d{9}$)/, '');
-  return /^6\d{8}$/.test(digits) ? `+237${digits}` : null;
-}
+export { cameroonMobile } from './cameroon-mobile.js';
 
 /** Issue d'un renvoi de code lue dans l'adresse (rien d'autre n'est accepté). */
 function codeFlashOf(value: string | undefined): CodeFlash {
@@ -142,6 +139,10 @@ export function createApp(options: AppOptions): Hono {
   const nonce = (c: Context) => c.get('secureHeadersNonce') as string;
 
   app.get('/health', (c) => c.text('ok'));
+
+  if (options.agencyPortal) {
+    mountAgencyPortal(app, { portal: options.agencyPortal, clientIp, nonce });
+  }
 
   app.get('/static/:name', (c) => {
     const asset = assets.get(c.req.param('name'));

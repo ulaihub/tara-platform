@@ -105,6 +105,14 @@ Les informations sur la société, à renseigner, sont marquées **[À COMPLÉTE
 | Destinataires | équipe Tara (administrateurs, opérations, finance) ; jamais montrées aux expéditeurs ni aux destinataires                               |
 | Durée         | durée du partenariat, puis 5 ans (prescription commerciale)                                                                             |
 
+Ajout H11-1b : **pièces de l'agence** (CNI du gérant, plan de localisation, contrat signé,
+liste des livreurs, RCCM, NIU, ACF ou patente, justificatif du bureau, RIB ou compte Mobile
+Money marchand), déposées par le responsable sur la page « Devenir agence partenaire »
+(numéro confirmé par code SMS) ou par l'équipe. Chiffrées au stockage, ouvertes par les
+opérations et les administrateurs seulement, chaque ouverture au journal d'audit.
+Information affichée sur la page et case « J'ai lu » gardée au journal (avec l'adresse IP).
+**Texte de l'information à faire relire par l'avocat.** Même durée que ci-dessus.
+
 ## Transferts hors du Cameroun
 
 | Prestataire                        | Pays                                           | Données                                                | Pourquoi                                                                        |
