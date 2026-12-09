@@ -53,3 +53,6 @@ photo du visage validée (`GET /rider/me/photo`), gardée dans le dossier privé
 (`core/profile/rider_photo.dart`, effacée à la déconnexion), dans l'avatar de l'accueil et du
 profil ; initiales sans photo. Captures : `test/goldens/16_mon_vehicule` (ex-`16_ma_moto`), `16_profil/photo_*`,
 `05_accueil_hors_ligne/moto_*` et `photo_*`.
+
+**Paquets Firebase** (PR 126, L4) : `firebase_core` 5.2.0 et `firebase_messaging` 17.1.0, mêmes
+versions dans l'app expéditeur et `packages/tara_core` ; `pubspec.lock` refait avec Flutter 3.47.9.

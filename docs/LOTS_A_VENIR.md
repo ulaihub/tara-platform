@@ -170,7 +170,7 @@ Utile pour les lots suivants (appris à la PR 103) :
 
 ## 1. Lots qui ne dépendent pas du porteur (ordre fixé le 09/12)
 
-Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L1 fait (PR 124), L2 fait (PR 125). Le porteur traite les
+Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L1 fait (PR 124), L2 fait (PR 125), L4 fait (PR 126). Le porteur traite les
 lots ci-dessous **dans cet ordre, une conversation par lot**. Chacun suit le déroulé commun
 (explication et plan, accord, tests d'abord, tous les tests, mémoire, « ouvre et fusionne »).
 
@@ -184,16 +184,6 @@ lots ci-dessous **dans cet ordre, une conversation par lot**. Chacun suit le dé
    (Sebpay, Meta, avocat, Play Store…).
 3. Écrire le tableau dans un nouveau `docs/RECETTE.md` (français simple), le montrer au porteur,
    et ajouter ici un lot par manque trouvé, avec le même niveau de détail.
-
-### L4 · Mises à jour Dependabot de l'app livreur (PR 85 et 86)
-
-Ouvertes par Dependabot : `firebase_core` 5.1.0 → 5.2.0 (PR 86) et `firebase_messaging`
-17.0.1 → 17.1.0 (PR 85), `apps/rider` (notifications du téléphone). Petites versions (le premier
-chiffre ne change pas). Suivre **« Mises à jour de paquets »** plus haut : expliquer au porteur,
-attendre son accord, une branche depuis `main`, ne **jamais** fusionner les PR de Dependabot
-telles quelles ni reprendre leur `pubspec.lock` ; regarder si l'app expéditeur utilise les mêmes
-paquets (mêmes versions dans les deux apps) ; `flutter test` des deux apps ; fermer les PR 85 et
-86 avec un mot qui renvoie à la nouvelle PR.
 
 ### L5 · Préparer Google Play en test fermé
 

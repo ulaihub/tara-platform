@@ -143,3 +143,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [123](historique/PR-123.md) | 2026-12-09 | Mémoire : ordre des lots qui ne dépendent pas du porteur (L1 à L5)                                                             |
 | [124](historique/PR-124.md) | 2026-12-09 | Trajet des courses : points non modifiables, même par le propriétaire de la table (L1)                                         |
 | [125](historique/PR-125.md) | 2026-12-09 | Trois tests qui échouaient parfois rendus fiables (L2)                                                                         |
+| [126](historique/PR-126.md) | 2026-12-09 | Notifications : firebase_core 5.2.0 et firebase_messaging 17.1.0 dans les deux apps (L4)                                       |
