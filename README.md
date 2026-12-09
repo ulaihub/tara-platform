@@ -40,7 +40,7 @@ L'API répond alors sur <http://localhost:3000/health>.
 | 4. App livreur                     | Terminée, refonte faite (tous les écrans : PR 103)                 |
 | 5. App expéditeur et page de suivi | Terminée, refonte faite (tous les écrans : PR 99)                  |
 | 6. Back-office                     | Terminé                                                            |
-| 7. Préparation du pilote           | En cours (essais : R1 à R3, R5, R10, R11 faits ; R4, R6 à R9, R12) |
+| 7. Préparation du pilote           | En cours (essais : R1 à R3, R5, R6, R10, R11 faits ; R4, R7 à R9, R12) |
 
 Le détail de ce qui reste à faire est dans [CLAUDE.md](CLAUDE.md) (« État et suite »).
 

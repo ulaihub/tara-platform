@@ -11,7 +11,8 @@ Pas de maquette dédiée : chaque écran est soumis au porteur du projet avant d
 ```sh
 flutter pub get
 flutter gen-l10n
-flutter test                      # tests et captures (2 thèmes, 390×844 et 360×640, texte 130 %)
+flutter test                      # tests et captures (2 thèmes, 390×844 et 360×640, texte 130 % ;
+                                  # présentation aussi à 360, 393, 412 et texte 200 %)
 flutter run --dart-define=TARA_API_URL=http://10.0.2.2:3000
 ```
 

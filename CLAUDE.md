@@ -57,22 +57,20 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 08/12/2026, PR 118)
+## État et suite (mis à jour le 09/12/2026, PR 120)
 
-Fait récemment : **app livreur R11 et R10** (PR 118 : pastilles sans mot coupé dans les deux
-apps, « Autre » avec saisie, marque et couleur obligatoires avec blocage clair `VEHICLE`,
-photo validée à la place des initiales), **portefeuille de l'app expéditeur** (PR 116, R5),
-**contrôles GitHub au vert et économes** (PR 115), **argent et courses bloquées** (PR 114 :
-R1 à R3 ; conditions livreurs et destinataires 2026-12.1), **remarques des essais sur
-téléphone** notées (PR 110 à 113 : R4 à R12 dans `docs/LOTS_A_VENIR.md`). Sous Windows,
-captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
+Fait récemment : **présentation expéditeur sans chevauchement** (PR 120, R6 ; planches R4 et
+R9 montrées, en attente de son choix), **app livreur R11 et R10** (PR 118), **portefeuille de
+l'app expéditeur** (PR 116, R5), **argent et courses bloquées** (PR 114 : R1 à R3). R12
+(voiture et utilitaire) en cours dans la PR 119. Sous Windows, captures de référence dans
+Docker (`tools/design/captures-linux.sh`).
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`, section 1) :
 
-1. **Livreur** : R12 (voiture et utilitaire ; prix et pièces validés le 08/12 ; camion et
-   déménagement en V2) ; réutiliser `VehicleLookFields` de la PR 118.
-2. **Finitions d'apparence** : R7 (retour rond), R8 (code pays avec drapeau), R9 et R4
-   (boutons, écrans pas retouchés : planche à montrer au porteur), R6 (chevauchement).
+1. **Livreur** : finir et fusionner R12 (PR 119).
+2. **Finitions d'apparence** : R9 et R4 selon les écrans cochés et la hauteur de bouton
+   choisie sur les planches (maquettes : 58 px, sans cadre) ; puis R7 (retour rond) et R8
+   (code pays avec drapeau), après la fusion de R12.
 3. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
    soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
    nouvelle validation).

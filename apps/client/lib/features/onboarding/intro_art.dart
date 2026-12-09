@@ -38,6 +38,10 @@ TextStyle _sora(double size, FontWeight weight, Color color, {double spacing = 0
   height: 1.2,
 );
 
+/// Repères des tests (R6 : l'étiquette ne doit pas chevaucher la carte d'arrivée).
+const introSendChipKey = ValueKey('introSendChip');
+const introSendToKey = ValueKey('introSendTo');
+
 const _sendPath = 'M78 318 C 150 300, 118 214, 196 200 S 286 168, 304 116';
 
 /// 1 · Envoyer : sol quadrillé qui défile, rues pâles, trajet qui se dessine de la
@@ -94,13 +98,6 @@ class SendArt extends StatelessWidget {
           ),
         ),
         const Positioned(left: 292, top: 104, child: IntroPulseDot()),
-        Positioned(
-          right: 20,
-          top: 40,
-          child: IntroGlassCard(
-            child: _TwoLines(title: l.introSendTo, subtitle: l.introSendDelivered),
-          ),
-        ),
         const Positioned.fill(
           child: IntroTraveler(
             path: _sendPath,
@@ -109,29 +106,71 @@ class SendArt extends StatelessWidget {
             child: Row(children: [IntroSpeedLines(), SizedBox(width: 4), IntroCube()]),
           ),
         ),
-        Positioned(
-          left: 24,
-          top: 62,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: const Color.fromRGBO(255, 177, 92, .14),
-              borderRadius: BorderRadius.circular(999),
-              border: Border.all(color: const Color.fromRGBO(255, 177, 92, .32)),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TaraIcon(TaraIcons.timer, size: 15, color: c.accentStrongText),
-                const SizedBox(width: 6),
-                Text(l.introSendChip, style: _jakarta(12, FontWeight.w700, c.accentStrongText)),
-              ],
-            ),
+        // R6 : carte d'arrivée en haut à droite, étiquette en haut à gauche comme la maquette ;
+        // si elles se toucheraient (texte agrandi, traduction), l'étiquette passe sous la carte.
+        Positioned.fill(
+          child: CustomMultiChildLayout(
+            delegate: _SendLabelsLayout(),
+            children: [
+              LayoutId(
+                id: _SendLabel.card,
+                child: IntroGlassCard(
+                  key: introSendToKey,
+                  child: _TwoLines(title: l.introSendTo, subtitle: l.introSendDelivered),
+                ),
+              ),
+              LayoutId(
+                id: _SendLabel.chip,
+                child: Container(
+                  key: introSendChipKey,
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: const Color.fromRGBO(255, 177, 92, .14),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: const Color.fromRGBO(255, 177, 92, .32)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TaraIcon(TaraIcons.timer, size: 15, color: c.accentStrongText),
+                      const SizedBox(width: 6),
+                      Text(l.introSendChip, style: _jakarta(12, FontWeight.w700, c.accentStrongText)),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ],
     );
   }
+}
+
+enum _SendLabel { card, chip }
+
+/// Place la carte « livrée en 38 min » (droite 20, haut 40) et l'étiquette « 1 minute pour
+/// commander » (gauche 24, haut 62) ; l'étiquette descend 10 px sous la carte quand les deux
+/// se toucheraient.
+class _SendLabelsLayout extends MultiChildLayoutDelegate {
+  static const _gap = 10.0;
+
+  @override
+  void performLayout(Size size) {
+    final loose = BoxConstraints.loose(size);
+    final card = layoutChild(_SendLabel.card, loose);
+    final chip = layoutChild(_SendLabel.chip, loose);
+    final cardRect = Offset(size.width - 20 - card.width, 40) & card;
+    var chipRect = const Offset(24, 62) & chip;
+    if (chipRect.overlaps(cardRect.inflate(_gap / 2))) {
+      chipRect = Offset(24, cardRect.bottom + _gap) & chip;
+    }
+    positionChild(_SendLabel.card, cardRect.topLeft);
+    positionChild(_SendLabel.chip, chipRect.topLeft);
+  }
+
+  @override
+  bool shouldRelayout(_SendLabelsLayout oldDelegate) => false;
 }
 
 /// Titre 13 en gras, ligne 11 en encre à 72 %.
