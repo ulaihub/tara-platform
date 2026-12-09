@@ -289,6 +289,14 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   Cameroun est proposé. Les petits champs de numéro deviennent un peu plus hauts (même champ
   partout) ; « Demander l'adresse » : nom puis numéro l'un sous l'autre.
 
+## Trajet des courses non modifiable (décision du 09/12, L1, PR 124)
+
+- Un point de trajet enregistré ne se modifie jamais et la table ne se vide pas d'un coup, pour
+  tous les comptes de la base (propriétaire compris) : règle posée dans la base (déclencheur).
+- L'effacement ligne par ligne reste permis, pour la purge à la fin de la conservation
+  (90 jours, sauf litige ou incident ouvert). Option plus stricte (effacement réservé aux points
+  anciens) écartée pour l'instant.
+
 ## Minutes GitHub (décision du 08/12)
 
 - Économiser les minutes GitHub Actions (forfait gratuit, dépôt privé) : contrôles une seule
