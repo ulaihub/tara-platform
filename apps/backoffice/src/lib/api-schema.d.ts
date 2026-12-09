@@ -1924,6 +1924,70 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/admin/finance/revenue-sweeps': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['RevenueSweep_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/finance/revenue-sweeps/export.csv': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['RevenueSweep_csv'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/finance/revenue-sweeps/pause': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['RevenueSweep_pause'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/finance/revenue-sweeps/run': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['RevenueSweep_run'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/rider/config': {
     parameters: {
       query?: never;
@@ -3439,7 +3503,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       /** @enum {string} */
-      beneficiary: 'MERCHANT' | 'RIDER' | 'CUSTOMER';
+      beneficiary: 'MERCHANT' | 'RIDER' | 'CUSTOMER' | 'PLATFORM';
       amount: number;
       withdrawalFee: number;
       received: number;
@@ -4843,7 +4907,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       /** @enum {string} */
-      beneficiary: 'MERCHANT' | 'RIDER' | 'CUSTOMER';
+      beneficiary: 'MERCHANT' | 'RIDER' | 'CUSTOMER' | 'PLATFORM';
       amount: number;
       withdrawalFee: number;
       received: number;
@@ -5131,6 +5195,41 @@ export interface components {
       fee: number;
       fromBalance: number;
       toPay: number;
+    };
+    RevenueSweep: {
+      /** Format: uuid */
+      id: string;
+      week: string;
+      /** Format: date-time */
+      periodEnd: string;
+      /** @enum {string} */
+      status: 'SENT' | 'NOTHING_DUE' | 'TOO_SMALL' | 'NOT_COVERED' | 'PAUSED' | 'NOT_CONFIGURED';
+      due: number;
+      amount: number;
+      mobileMoneyBalance: number;
+      owedToOthers: number;
+      /** @enum {string|null} */
+      payoutStatus:
+        | 'PENDING'
+        | 'AWAITING_APPROVAL'
+        | 'PROCESSING'
+        | 'SUCCEEDED'
+        | 'FAILED'
+        | 'CANCELLED'
+        | null;
+      fee: number;
+      failureReason: string | null;
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: date-time */
+      completedAt: string | null;
+    };
+    RevenueSweepPage: {
+      account: string | null;
+      paused: boolean;
+      hour: number;
+      dueNow: number;
+      items: components['schemas']['RevenueSweep'][];
     };
     RiderBoost: {
       /** Format: uuid */
@@ -9329,6 +9428,92 @@ export interface operations {
             entryId: string;
             balance: number;
           };
+        };
+      };
+    };
+  };
+  RevenueSweep_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RevenueSweepPage'];
+        };
+      };
+    };
+  };
+  RevenueSweep_csv: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Relevé CSV des virements */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'text/csv': string;
+        };
+      };
+    };
+  };
+  RevenueSweep_pause: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          paused: boolean;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RevenueSweepPage'];
+        };
+      };
+    };
+  };
+  RevenueSweep_run: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RevenueSweep'];
         };
       };
     };

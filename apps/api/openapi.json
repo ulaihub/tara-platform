@@ -7030,6 +7030,128 @@
         ]
       }
     },
+    "/v1/admin/finance/revenue-sweeps": {
+      "get": {
+        "operationId": "RevenueSweep_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevenueSweepPage"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · finance"
+        ]
+      }
+    },
+    "/v1/admin/finance/revenue-sweeps/export.csv": {
+      "get": {
+        "operationId": "RevenueSweep_csv",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Relevé CSV des virements",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · finance"
+        ]
+      }
+    },
+    "/v1/admin/finance/revenue-sweeps/pause": {
+      "put": {
+        "operationId": "RevenueSweep_pause",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "paused": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "paused"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevenueSweepPage"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · finance"
+        ]
+      }
+    },
+    "/v1/admin/finance/revenue-sweeps/run": {
+      "post": {
+        "operationId": "RevenueSweep_run",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevenueSweep"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · finance"
+        ]
+      }
+    },
     "/v1/rider/config": {
       "get": {
         "operationId": "RiderApp_config",
@@ -12445,7 +12567,8 @@
             "enum": [
               "MERCHANT",
               "RIDER",
-              "CUSTOMER"
+              "CUSTOMER",
+              "PLATFORM"
             ]
           },
           "amount": {
@@ -17377,7 +17500,8 @@
             "enum": [
               "MERCHANT",
               "RIDER",
-              "CUSTOMER"
+              "CUSTOMER",
+              "PLATFORM"
             ]
           },
           "amount": {
@@ -18551,6 +18675,121 @@
           "fee",
           "fromBalance",
           "toPay"
+        ],
+        "additionalProperties": false
+      },
+      "RevenueSweep": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "week": {
+            "type": "string"
+          },
+          "periodEnd": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "SENT",
+              "NOTHING_DUE",
+              "TOO_SMALL",
+              "NOT_COVERED",
+              "PAUSED",
+              "NOT_CONFIGURED"
+            ]
+          },
+          "due": {
+            "type": "integer"
+          },
+          "amount": {
+            "type": "integer"
+          },
+          "mobileMoneyBalance": {
+            "type": "integer"
+          },
+          "owedToOthers": {
+            "type": "integer"
+          },
+          "payoutStatus": {
+            "nullable": true,
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "AWAITING_APPROVAL",
+              "PROCESSING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCELLED"
+            ]
+          },
+          "fee": {
+            "type": "integer"
+          },
+          "failureReason": {
+            "nullable": true,
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completedAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "week",
+          "periodEnd",
+          "status",
+          "due",
+          "amount",
+          "mobileMoneyBalance",
+          "owedToOthers",
+          "payoutStatus",
+          "fee",
+          "failureReason",
+          "createdAt",
+          "completedAt"
+        ],
+        "additionalProperties": false
+      },
+      "RevenueSweepPage": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "nullable": true,
+            "type": "string"
+          },
+          "paused": {
+            "type": "boolean"
+          },
+          "hour": {
+            "type": "integer"
+          },
+          "dueNow": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RevenueSweep"
+            }
+          }
+        },
+        "required": [
+          "account",
+          "paused",
+          "hour",
+          "dueNow",
+          "items"
         ],
         "additionalProperties": false
       },

@@ -172,8 +172,8 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 
 | N° | Lot | Contenu en bref | Dépend de |
 | --- | --- | --- | --- |
-| 1 | H11a | Compte « Recettes Tara » : virement Mobile Money chaque semaine | numéro du compte (sur le serveur) |
-| 2 | H11-1 | Agences en base, livreur rattaché à son agence à l'inscription, validation par Tara | H11a |
+| 1 | ~~H11a~~ ✓ | Compte « Recettes Tara » : fait (PR 131) ; le porteur règle le numéro par `tara config` | — |
+| 2 | H11-1 | Agences en base, livreur rattaché à son agence à l'inscription, validation par Tara | rien |
 | 3 | H11-2 | Compte de l'agence : code PIN, recharge, historique, part de Tara mise de côté | H11-1 |
 | 4 | H11-3 | Répartition : 2 min aux livreurs de l'agence, puis à tous ; bascule si solde trop bas | H11-2 |
 | 5 | H11-4 | Espace agence du back-office et alertes de solde | H11-3 |
@@ -187,7 +187,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 13 | L10 | Protections du téléphone | rien |
 
 En parallèle, côté porteur : contrat « agence partenaire » chez l'avocat (avant la mise en
-service de H11-2), compte Mobile Money de la société (avant H11a), tâches de `CLAUDE.md`.
+service de H11-2), compte Mobile Money de la société (à régler par `tara config`, partie 6), tâches de `CLAUDE.md`.
 
 ---
 
@@ -268,15 +268,6 @@ l'envoi au Play Store.
 au lieu de 30 s (`apps/rider/lib/app/providers.dart`), pour la batterie et la data. Vérifier
 d'abord que rien côté serveur ne considère un livreur hors ligne avant 60 s (position valable
 90 s) ; tests de l'app livreur et `dispatch.db-spec.ts`. Petit lot, peut passer avant L6.
-
-### H11a · Compte « Recettes Tara » (avant H11, sert aussi aux courses Tara)
-
-**But** : sortir chaque semaine la part de Tara vers un compte Mobile Money séparé
-(décisions du 09/12). Vérifier d'abord que Sebpay permet ce virement. Écriture au grand livre
-(nouveau compte `platform:revenue_sweep` ou équivalent), virement hebdomadaire par le même
-circuit que les reversements, contrôle « Sebpay couvre tout ce qui est dû » avant envoi,
-alerte sinon, relevé et export CSV dans Finance. Numéro du compte en variable de
-configuration sur le serveur (`docs/DEPLOIEMENT.md`), jamais dans le dépôt. Tests en base.
 
 ### H11 · Agences de livraison partenaires
 

@@ -1,5 +1,5 @@
 import type { StaffRole } from './session';
-import type { AdminPayout, Reconciliation, Schemas } from './schemas';
+import type { AdminPayout, Reconciliation, RevenueSweep, Schemas } from './schemas';
 
 type View = Schemas['AdminPayoutView'];
 
@@ -43,6 +43,7 @@ export const BENEFICIARY_LABELS: Record<AdminPayout['beneficiary'], string> = {
   MERCHANT: 'Boutique',
   RIDER: 'Livreur',
   CUSTOMER: 'Client remboursé',
+  PLATFORM: 'Compte « Recettes Tara »',
 };
 
 /** Lien vers la fiche du bénéficiaire quand le back-office en a une. */
@@ -107,4 +108,31 @@ export function exportRange(from: string, to: string): string | null {
   const days = (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000;
   if (days + 1 > 92) return 'Trois mois au plus par export (92 jours).';
   return null;
+}
+
+/** Décision du virement de la semaine (H11a), en mots simples. */
+export const SWEEP_STATUS_LABELS: Record<RevenueSweep['status'], string> = {
+  SENT: 'Envoyé',
+  NOTHING_DUE: 'Rien à virer',
+  TOO_SMALL: 'Reporté : moins de 30 000 F',
+  NOT_COVERED: 'Bloqué : argent insuffisant',
+  PAUSED: 'Suspendu',
+  NOT_CONFIGURED: 'Numéro du compte non réglé',
+};
+
+/** Ligne d'un virement : décision, et issue de l'envoi quand il y en a un. */
+export function sweepOutcome(sweep: RevenueSweep): { label: string; tone: string } {
+  if (sweep.status === 'SENT' && sweep.payoutStatus) {
+    return {
+      label: sweep.payoutStatus === 'SUCCEEDED' ? 'Reçu' : PAYOUT_STATUS_LABELS[sweep.payoutStatus],
+      tone: PAYOUT_STATUS_TONE[sweep.payoutStatus],
+    };
+  }
+  const tone =
+    sweep.status === 'NOT_COVERED' || sweep.status === 'NOT_CONFIGURED'
+      ? 'bg-danger-bg text-danger'
+      : sweep.status === 'PAUSED'
+        ? 'bg-warn-bg text-warn'
+        : 'bg-track text-muted';
+  return { label: SWEEP_STATUS_LABELS[sweep.status], tone };
 }

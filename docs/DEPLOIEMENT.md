@@ -175,6 +175,22 @@ Quand l'adresse définitive est connue : la mettre ici **et** dans les condition
 Les messages du bureau partent par SMS ; pour WhatsApp, des modèles Meta seront à faire
 approuver (`OFFICE_HELD`, `OFFICE_REMINDER`, `OFFICE_HOLD_OVER`).
 
+## Compte « Recettes Tara » (part de Tara, chaque lundi)
+
+Chaque lundi à 8 h, la part de Tara de la semaine (commissions et frais d'encaissement des
+courses terminées, moins frais Mobile Money et promotions) part vers le Mobile Money de la
+société, si l'argent chez Sebpay couvre tout ce qui est dû aux autres. Réglage par
+`tara config`, partie 6 (dans `/opt/tara/api.env`, jamais dans le dépôt) :
+
+| Variable              | Défaut | Rôle                                                              |
+| --------------------- | ------ | ----------------------------------------------------------------- |
+| `REVENUE_SWEEP_PHONE` | aucun  | numéro Mobile Money de la société (+2376…) ; sans lui, rien ne part |
+| `REVENUE_SWEEP_NAME`  | Tara   | nom du titulaire tel que l'opérateur le connaît                   |
+| `REVENUE_SWEEP_HOUR`  | 8      | heure du virement du lundi (heure du Cameroun)                    |
+
+Suivi, suspension, relance et relevé CSV : back-office, Finance, onglet « Recettes Tara ».
+Une alerte SMS part vers `OPS_ALERT_PHONES` quand un virement est bloqué.
+
 ## Ce qui tourne sur le serveur
 
 | Service                    | Rôle                                                                              |

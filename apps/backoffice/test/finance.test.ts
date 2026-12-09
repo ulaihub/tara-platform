@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { discrepancyLabel, exportRange, lastCheck, payoutView } from '@/lib/finance';
+import { discrepancyLabel, exportRange, lastCheck, payoutView, sweepOutcome } from '@/lib/finance';
 
 describe('finance au back-office', () => {
   it('ouvre « à valider » par défaut', () => {
@@ -32,5 +32,36 @@ describe('finance au back-office', () => {
     expect(exportRange('2026-08-01', '2026-11-30')).toMatch(/Trois mois/);
     expect(exportRange('2026-09-01', '2026-11-30')).toBeNull();
     expect(exportRange('', '2026-11-30')).toMatch(/deux dates/);
+  });
+});
+
+describe('sweepOutcome (Recettes Tara)', () => {
+  const base = {
+    id: '0193a000-0000-7000-8000-000000000001',
+    week: '2026-12-14',
+    periodEnd: '2026-12-13T23:00:00.000Z',
+    due: 50_000,
+    amount: 0,
+    mobileMoneyBalance: 900_000,
+    owedToOthers: 400_000,
+    payoutStatus: null,
+    fee: 0,
+    failureReason: null,
+    createdAt: '2026-12-14T07:05:00.000Z',
+    completedAt: null,
+  } as const;
+
+  it('montre l’issue de l’envoi quand le virement est parti', () => {
+    expect(
+      sweepOutcome({ ...base, status: 'SENT', amount: 50_000, payoutStatus: 'SUCCEEDED' }).label,
+    ).toBe('Reçu');
+    expect(sweepOutcome({ ...base, status: 'SENT', payoutStatus: 'FAILED' }).label).toBe('Échoué');
+  });
+
+  it('dit en mots simples pourquoi rien n’est parti, en rouge si l’équipe doit agir', () => {
+    const blocked = sweepOutcome({ ...base, status: 'NOT_COVERED' });
+    expect(blocked.label).toBe('Bloqué : argent insuffisant');
+    expect(blocked.tone).toContain('danger');
+    expect(sweepOutcome({ ...base, status: 'TOO_SMALL' }).label).toMatch(/30 000 F/);
   });
 });

@@ -350,6 +350,8 @@ enum PayoutBeneficiary {
   RIDER
   /// Remboursement du solde d'un client vers son Mobile Money (G8).
   CUSTOMER
+  /// Virement hebdomadaire de la part de Tara vers le compte « Recettes Tara » (H11a).
+  PLATFORM
 
   @@map("payout_beneficiary")
 }
@@ -1604,10 +1606,65 @@ model Payout {
   user           User?            @relation("PayoutUser", fields: [userId], references: [id])
   approvedBy     User?            @relation("PayoutApprover", fields: [approvedById], references: [id])
   journalEntries JournalEntry[]
+  revenueSweep   RevenueSweep?
 
   @@unique([provider, providerReference])
   @@index([status, requestedAt])
   @@map("payouts")
+}
+
+/// Issue du virement hebdomadaire « Recettes Tara » (H11a).
+enum RevenueSweepStatus {
+  /// Virement demandé au prestataire (son issue est celle du reversement lié).
+  SENT
+  /// Rien à virer (part de Tara nulle ou déjà virée).
+  NOTHING_DUE
+  /// Sous le minimum du prestataire : reporté à la semaine suivante.
+  TOO_SMALL
+  /// L'argent chez le prestataire ne couvre pas ce qui est dû aux autres : rien ne part, alerte.
+  NOT_COVERED
+  /// Virements suspendus par la finance.
+  PAUSED
+  /// Numéro du compte « Recettes Tara » absent de la configuration du serveur.
+  NOT_CONFIGURED
+
+  @@map("revenue_sweep_status")
+}
+
+/// Virement hebdomadaire de la part de Tara (H11a) : une ligne par semaine, gardée même sans
+/// envoi (relevé de la finance). Relancé par la finance, il remplace la ligne de sa semaine.
+model RevenueSweep {
+  id                 String             @id @default(uuid(7)) @db.Uuid
+  /// Lundi de la semaine du virement (AAAA-MM-JJ, heure du Cameroun).
+  week               String             @unique
+  /// Fin de la période comptée : lundi 0 h, heure du Cameroun.
+  periodEnd          DateTime           @map("period_end") @db.Timestamptz(3)
+  status             RevenueSweepStatus
+  /// Part de Tara restant à virer à la fin de la période.
+  due                Int
+  /// Montant viré (0 sans envoi).
+  amount             Int                @default(0)
+  /// Mobile Money chez le prestataire, selon le grand livre, au moment du contrôle.
+  mobileMoneyBalance Int                @map("mobile_money_balance")
+  /// Ce qui est dû aux autres (portefeuilles, courses payées, reversements en cours).
+  owedToOthers       Int                @map("owed_to_others")
+  payoutId           String?            @unique @map("payout_id") @db.Uuid
+  createdAt          DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  payout Payout? @relation(fields: [payoutId], references: [id])
+
+  @@map("revenue_sweeps")
+}
+
+/// Réglage unique (id = 1) des virements « Recettes Tara » : suspendus ou non.
+model RevenueSweepSettings {
+  id          Int      @id @default(1)
+  paused      Boolean  @default(false)
+  updatedById String?  @map("updated_by_id") @db.Uuid
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("revenue_sweep_settings")
 }
 
 /// Webhook reçu d'un prestataire. L'unicité (provider, event_id) garantit l'idempotence.

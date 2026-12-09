@@ -76,3 +76,34 @@ export async function rerunCheck(_: ActionState, form: FormData): Promise<Action
   revalidatePath('/finance/controle');
   return { error: null, done: true };
 }
+
+function refreshSweeps(): void {
+  revalidatePath('/finance');
+  revalidatePath('/finance/recettes');
+  revalidatePath('/finance/reversements');
+}
+
+/** Virements « Recettes Tara » suspendus ou repris (H11a). */
+export async function pauseSweeps(_: ActionState, form: FormData): Promise<ActionState> {
+  await requireStaff(FINANCE_ROLES);
+  const paused = field(form, 'paused') === 'true';
+  try {
+    await staffApi('/admin/finance/revenue-sweeps/pause', { method: 'PUT', body: { paused } });
+  } catch (error) {
+    return failure(error);
+  }
+  refreshSweeps();
+  return { error: null, done: true };
+}
+
+/** Virement de la semaine relancé (après une alerte, une reprise ou un échec). */
+export async function runSweep(): Promise<ActionState> {
+  await requireStaff(FINANCE_ROLES);
+  try {
+    await staffApi('/admin/finance/revenue-sweeps/run', { method: 'POST' });
+  } catch (error) {
+    return failure(error);
+  }
+  refreshSweeps();
+  return { error: null, done: true };
+}
