@@ -225,6 +225,29 @@ const SHAPES = {
       <path d="M3.5 11.5h6.5l1.5 2.5" />
     </>
   ),
+  // Voiture, utilitaire et tricycle des livreurs (R12) : même trait que la moto (apps).
+  car: (
+    <>
+      <circle cx="7" cy="17" r="2" />
+      <circle cx="17" cy="17" r="2" />
+      <path d="M5 17H3.5v-4.5l2-4.5h10l3.5 4.5H21V17h-2M9 17h6" />
+      <path d="M5.5 12.5h13" />
+    </>
+  ),
+  van: (
+    <>
+      <circle cx="7" cy="17.5" r="2" />
+      <circle cx="17" cy="17.5" r="2" />
+      <path d="M5 17.5H3V6.5h11.5v11M9 17.5h6M14.5 9.5h3.5l3 3.5v4.5h-2" />
+    </>
+  ),
+  tricycle: (
+    <>
+      <circle cx="5.5" cy="17" r="2.2" />
+      <circle cx="18.5" cy="17" r="2.2" />
+      <path d="M7.7 17h8.6M13 8h8v7.5M13 8v9M5.5 14.8 9 9h4" />
+    </>
+  ),
   send: (
     <>
       <path d="M21 3L3 10.5l7.5 3L14 21z" />

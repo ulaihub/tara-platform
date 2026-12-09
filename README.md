@@ -31,16 +31,16 @@ L'API répond alors sur <http://localhost:3000/health>.
 
 ## État d'avancement
 
-| Phase                              | État                                                               |
-| ---------------------------------- | ------------------------------------------------------------------ |
-| 0. Fondations et schéma de données | Terminée                                                           |
-| 1. Back-end cœur                   | Terminée                                                           |
-| 2. Attribution et temps réel       | Terminée                                                           |
-| 3. Argent                          | Terminée (Sebpay en cours), retour sans dette (PR 94)              |
-| 4. App livreur                     | Terminée, refonte faite (tous les écrans : PR 103)                 |
-| 5. App expéditeur et page de suivi | Terminée, refonte faite (tous les écrans : PR 99)                  |
-| 6. Back-office                     | Terminé                                                            |
-| 7. Préparation du pilote           | En cours (essais : R1 à R3, R5, R6, R10, R11 faits ; R4, R7 à R9, R12) |
+| Phase                              | État                                                           |
+| ---------------------------------- | -------------------------------------------------------------- |
+| 0. Fondations et schéma de données | Terminée                                                       |
+| 1. Back-end cœur                   | Terminée                                                       |
+| 2. Attribution et temps réel       | Terminée                                                       |
+| 3. Argent                          | Terminée (Sebpay en cours), retour sans dette (PR 94)          |
+| 4. App livreur                     | Terminée, refonte faite (tous les écrans : PR 103)             |
+| 5. App expéditeur et page de suivi | Terminée, refonte faite (tous les écrans : PR 99)              |
+| 6. Back-office                     | Terminé                                                        |
+| 7. Préparation du pilote           | En cours (essais : R1 à R3, R5, R6, R9, R10 à R12 faits ; R4, R7, R8) |
 
 Le détail de ce qui reste à faire est dans [CLAUDE.md](CLAUDE.md) (« État et suite »).
 

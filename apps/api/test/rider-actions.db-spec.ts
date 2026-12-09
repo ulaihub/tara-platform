@@ -1218,7 +1218,7 @@ describe('Actions du livreur (E2 à E9)', () => {
     );
     expect(licence.types[0]).toMatchObject({
       asksExpiry: true,
-      label: { fr: 'Permis de conduire', en: 'Driving licence' },
+      label: { fr: 'Permis de conduire (A)', en: 'Driving licence (A)' },
     });
   });
 });

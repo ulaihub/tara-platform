@@ -15,11 +15,74 @@ import {
 } from '@/lib/merchants';
 import type { PriceSimulation, PricingGrid, PricingSettings, RiderBoost } from '@/lib/schemas';
 import { MerchantsHeader } from '../tabs';
-import { BoostForm, GridEditor, SettingsForm, StopBoost, SurchargeToggle } from './forms';
+import { BoostForm, GridEditor, OpenGrid, SettingsForm, StopBoost, SurchargeToggle } from './forms';
 
 export const metadata: Metadata = { title: 'Tarifs et primes' };
 
 const CITY = 'Douala';
+
+/** Offres en plus de la moto (R12), créées en pause et ouvertes ici par l'équipe. */
+const OTHER_VEHICLES = [
+  { vehicleType: 'TRICYCLE', title: 'Gros objets (tricycle)', name: 'tricycle' },
+  { vehicleType: 'CAR', title: 'Voiture (colis fragiles, plusieurs colis)', name: 'voiture' },
+  { vehicleType: 'VAN', title: 'Utilitaire (fourgon, camionnette)', name: 'utilitaire' },
+] as const;
+
+/** Grille d'un autre véhicule : ouverte ou en pause, modifiable, à ouvrir d'un bouton. */
+function OtherVehicleGrid({
+  title,
+  name,
+  grid,
+  rows,
+}: {
+  title: string;
+  name: string;
+  grid: PricingGrid | null;
+  rows: PriceSimulation['rows'];
+}) {
+  const simple = grid ? simpleGridOf(grid) : null;
+  return (
+    <section className="bo-glass rounded-[22px] p-5 shadow-card">
+      <h2 className="font-display text-[17px] font-bold">{title}</h2>
+      {grid ? (
+        <>
+          <p className="mt-1 text-[14px] text-muted">
+            {grid.active ? (
+              <Badge tone="ok">Ouvert</Badge>
+            ) : (
+              <Badge tone="warn">Pas encore ouvert</Badge>
+            )}{' '}
+            {simple
+              ? describeGrid(simple)
+              : `${[...grid.tiers]
+                  .sort((a, b) => a.upToMeters - b.upToMeters)
+                  .map((tier) => `${money(tier.price)} jusqu’à ${km(tier.upToMeters)}`)
+                  .join(', ')}, puis +${money(grid.perKmBeyondLastTier)} par km.`}{' '}
+            Part du livreur {percent(grid.riderShareBps)}.
+            {grid.surcharges.some((s) => s.code === 'HANDLING' && s.active)
+              ? ` Manutention ${money(grid.surcharges.find((s) => s.code === 'HANDLING')?.amount ?? 0)}.`
+              : ''}
+          </p>
+          {grid.active ? null : (
+            <div className="mt-3">
+              <OpenGrid gridId={grid.id} label={`Ouvrir l’offre ${name}`} />
+            </div>
+          )}
+          <div className="mt-3">
+            <GridEditor
+              currentId={grid.id}
+              initial={editableGridOf(grid)}
+              current={rows}
+              label={`Modifier la grille ${name}`}
+            />
+          </div>
+        </>
+      ) : (
+        <p className="mt-1 text-muted">Aucune grille {name}.</p>
+      )}
+    </section>
+  );
+}
 
 /** Prix de la grille en vigueur pour les trajets d'exemple, calculés par le serveur. */
 async function examples(grid: PricingGrid): Promise<PriceSimulation['rows']> {
@@ -48,13 +111,18 @@ export default async function PricingPage() {
     staffApi<RiderBoost[]>('/admin/rider-boosts', { query: { city: CITY } }),
   ]);
   const moto = grids.find((grid) => grid.active && grid.vehicleType === 'MOTORBIKE');
-  const tricycle = grids.find((grid) => grid.vehicleType === 'TRICYCLE');
-  const [rows, tricycleRows] = await Promise.all([
-    moto ? examples(moto) : Promise.resolve([]),
-    tricycle ? examples(tricycle) : Promise.resolve([]),
-  ]);
+  // Autres véhicules (R12) : la grille ouverte, sinon la dernière créée (en pause).
+  const others = await Promise.all(
+    OTHER_VEHICLES.map(async (offer) => {
+      const grid =
+        grids.find((item) => item.vehicleType === offer.vehicleType && item.active) ??
+        grids.find((item) => item.vehicleType === offer.vehicleType) ??
+        null;
+      return { ...offer, grid, rows: grid ? await examples(grid) : [] };
+    }),
+  );
+  const rows = moto ? await examples(moto) : [];
   const simple = moto ? simpleGridOf(moto) : null;
-  const tricycleSimple = tricycle ? simpleGridOf(tricycle) : null;
   const running = boosts.filter((boost) => boost.status === 'ACTIVE');
 
   return (
@@ -163,37 +231,9 @@ export default async function PricingPage() {
             </section>
           ) : null}
 
-          <section className="bo-glass rounded-[22px] p-5 shadow-card">
-            <h2 className="font-display text-[17px] font-bold">Gros objets (tricycle)</h2>
-            {tricycle ? (
-              <>
-                <p className="mt-1 text-[14px] text-muted">
-                  {tricycle.active ? (
-                    <Badge tone="ok">Ouvert</Badge>
-                  ) : (
-                    <Badge tone="warn">Pas encore ouvert</Badge>
-                  )}{' '}
-                  {tricycleSimple
-                    ? describeGrid(tricycleSimple)
-                    : `${[...tricycle.tiers]
-                        .sort((a, b) => a.upToMeters - b.upToMeters)
-                        .map((tier) => `${money(tier.price)} jusqu’à ${km(tier.upToMeters)}`)
-                        .join(', ')}, puis +${money(tricycle.perKmBeyondLastTier)} par km.`}{' '}
-                  Part du livreur {percent(tricycle.riderShareBps)}.
-                </p>
-                <div className="mt-3">
-                  <GridEditor
-                    currentId={tricycle.id}
-                    initial={editableGridOf(tricycle)}
-                    current={tricycleRows}
-                    label="Modifier la grille tricycle"
-                  />
-                </div>
-              </>
-            ) : (
-              <p className="mt-1 text-muted">Aucune grille tricycle.</p>
-            )}
-          </section>
+          {others.map((offer) => (
+            <OtherVehicleGrid key={offer.vehicleType} {...offer} />
+          ))}
         </div>
 
         <div className="space-y-5">

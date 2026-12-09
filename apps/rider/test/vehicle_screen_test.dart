@@ -35,26 +35,43 @@ void main() {
   vehicleBehaviour();
 
   for (final variant in Variant.matrix) {
-    goldenTest('16 ma moto ${variant.name}', (tester) async {
+    goldenTest('16 mon véhicule ${variant.name}', (tester) async {
       await pumpVariant(tester, variant, vehicleScreen(FakeRiderApi()));
       await settle(tester);
       expect(tester.takeException(), isNull);
-      await expectLater(capture, matchesGoldenFile('goldens/16_ma_moto/${variant.name}.png'));
+      await expectLater(capture, matchesGoldenFile('goldens/16_mon_vehicule/${variant.name}.png'));
+    });
+  }
+
+  // Passer en utilitaire (R12) : marques d'utilitaires, pièces à envoyer annoncées.
+  for (final brightness in Brightness.values) {
+    goldenTest('16 mon véhicule utilitaire ${brightness.name}', (tester) async {
+      await pumpVariant(
+        tester,
+        Variant(brightness, ScreenSize.regular, 1),
+        vehicleScreen(FakeRiderApi()),
+        surface: const Size(390, 1500),
+      );
+      await settle(tester);
+      await tester.tap(find.text('Utilitaire'));
+      await settle(tester);
+      expect(tester.takeException(), isNull);
+      await expectLater(capture, matchesGoldenFile('goldens/16_mon_vehicule/utilitaire_${brightness.name}.png'));
     });
   }
 
   for (final brightness in Brightness.values) {
-    goldenTest('16 ma moto « Autre » sans nom ${brightness.name}', (tester) async {
+    goldenTest('16 mon véhicule « Autre » sans nom ${brightness.name}', (tester) async {
       await pumpVariant(tester, Variant(brightness, ScreenSize.regular, 1), vehicleScreen(FakeRiderApi()));
       await settle(tester);
       await tester.ensureVisible(find.text('Autre'));
       await tester.tap(find.text('Autre'));
       await tester.tap(find.text('Enregistrer'));
       await settle(tester);
-      await tester.ensureVisible(find.text('Tapez la marque de votre moto (2 lettres au moins).'));
+      await tester.ensureVisible(find.text('Tapez la marque de votre véhicule (2 lettres au moins).'));
       await settle(tester);
       expect(tester.takeException(), isNull);
-      await expectLater(capture, matchesGoldenFile('goldens/16_ma_moto/autre_${brightness.name}.png'));
+      await expectLater(capture, matchesGoldenFile('goldens/16_mon_vehicule/autre_${brightness.name}.png'));
     });
   }
 }
@@ -68,6 +85,50 @@ int lines(WidgetTester tester, String text) => tester
     .length;
 
 void vehicleBehaviour() {
+  testWidgets('passer en voiture : marques de voitures, pièces annoncées, type envoyé (R12)', (tester) async {
+    final api = FakeRiderApi();
+    RiderProfile? saved;
+    await pumpVariant(tester, Variant.matrix.first, vehicleScreen(api, onSaved: (profile) => saved = profile));
+    await settle(tester);
+    expect(find.text('Mon véhicule'), findsOneWidget);
+    expect(find.text('Haojue'), findsOneWidget);
+    expect(find.textContaining('permis B'), findsNothing);
+
+    await tester.tap(find.text('Voiture'));
+    await settle(tester);
+    // Une marque de moto ne va pas avec une voiture : choisie de nouveau.
+    expect(find.text('Haojue'), findsNothing);
+    expect(find.text('Toyota'), findsOneWidget);
+    expect(find.textContaining('permis B et visite technique'), findsOneWidget);
+    await tester.tap(find.text('Enregistrer'));
+    await settle(tester);
+    expect(api.vehicles, isEmpty);
+    expect(find.text('Choisissez la marque de votre véhicule.'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Toyota'));
+    await tester.tap(find.text('Toyota'));
+    await tester.tap(find.text('Enregistrer'));
+    await settle(tester);
+    expect(api.vehicleTypes, ['CAR']);
+    expect(api.vehicles.single.$1, 'TOYOTA');
+    expect(saved?.vehicleType, 'CAR');
+  });
+
+  testWidgets('utilitaire : assurance des marchandises conseillée ; aucun mot coupé', (tester) async {
+    await pumpVariant(tester, const Variant(Brightness.light, ScreenSize.compact, 1.3), vehicleScreen(FakeRiderApi()));
+    await settle(tester);
+    for (final word in ['Moto', 'Tricycle', 'Voiture', 'Utilitaire']) {
+      expect(lines(tester, word), 1, reason: word);
+    }
+    await tester.tap(find.text('Utilitaire'));
+    await settle(tester);
+    expect(find.textContaining('assurance des marchandises'), findsOneWidget);
+    for (final word in ['Mitsubishi', 'Mercedes', 'Foton', 'Isuzu']) {
+      await tester.ensureVisible(find.text(word));
+      expect(lines(tester, word), 1, reason: word);
+    }
+  });
+
   testWidgets('aucun mot coupé dans les pastilles, petit écran et texte à 130 %', (tester) async {
     await pumpVariant(tester, const Variant(Brightness.light, ScreenSize.compact, 1.3), vehicleScreen(FakeRiderApi()));
     await settle(tester);
@@ -93,8 +154,8 @@ void vehicleBehaviour() {
     await tester.tap(find.text('Enregistrer'));
     await settle(tester);
     expect(api.vehicles, isEmpty);
-    expect(find.text('Choisissez la couleur de votre moto.'), findsOneWidget);
-    expect(find.text('Choisissez la marque de votre moto.'), findsOneWidget);
+    expect(find.text('Choisissez la couleur de votre véhicule.'), findsOneWidget);
+    expect(find.text('Choisissez la marque de votre véhicule.'), findsOneWidget);
   });
 
   testWidgets('« Autre » ouvre la saisie de la marque, envoyée avec le choix', (tester) async {
@@ -113,7 +174,7 @@ void vehicleBehaviour() {
     await tester.tap(find.text('Enregistrer'));
     await settle(tester);
     expect(api.vehicles, isEmpty);
-    expect(find.text('Tapez la marque de votre moto (2 lettres au moins).'), findsOneWidget);
+    expect(find.text('Tapez la marque de votre véhicule (2 lettres au moins).'), findsOneWidget);
 
     await tester.enterText(find.descendant(of: field, matching: find.byType(EditableText)), '  Zongshen  Max ');
     await tester.tap(find.text('Enregistrer'));

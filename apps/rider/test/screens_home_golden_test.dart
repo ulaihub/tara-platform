@@ -136,7 +136,7 @@ void main() {
       await settle(tester);
       expect(
         find.text(
-          "Indiquez la marque et la couleur de votre moto : l'expéditeur s'en sert pour vous reconnaître. "
+          "Indiquez la marque et la couleur de votre véhicule : l'expéditeur s'en sert pour vous reconnaître. "
           'Vous pourrez ensuite passer en ligne.',
         ),
         findsOneWidget,
@@ -144,8 +144,8 @@ void main() {
       expect(find.text('Pièces à renouveler avant de passer en ligne'), findsNothing);
       await expectLater(capture, matchesGoldenFile('goldens/05_accueil_hors_ligne/moto_${brightness.name}.png'));
 
-      // « Compléter ma moto » : Ma moto s'ouvre ; une fois enregistrée, le blocage disparaît.
-      await tester.tap(find.text('Compléter ma moto'));
+      // « Compléter mon véhicule » : Mon véhicule s'ouvre ; une fois enregistrée, le blocage disparaît.
+      await tester.tap(find.text('Compléter mon véhicule'));
       await settle(tester);
       expect(find.byType(VehicleScreen), findsOneWidget);
       await tester.tap(find.text('Rouge'));
@@ -155,7 +155,7 @@ void main() {
       await settle(tester);
       expect(api.vehicles, [('HAOJUE', null, 'RED', 'LT 482 KQ')]);
       expect(find.byType(VehicleScreen), findsNothing);
-      expect(find.text('Compléter ma moto'), findsNothing);
+      expect(find.text('Compléter mon véhicule'), findsNothing);
     });
 
     goldenTest('05 accueil hors ligne avec la photo du livreur ${brightness.name}', (tester) async {
@@ -174,7 +174,7 @@ void main() {
     await tester.tap(find.text('Passer en ligne'));
     await settle(tester);
     expect(find.text('Lire et accepter'), findsOneWidget);
-    expect(find.text('Compléter ma moto'), findsOneWidget);
+    expect(find.text('Compléter mon véhicule'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await expectLater(
       capture,

@@ -22,3 +22,7 @@ service client (`support_flow.dart`, commun aux deux apps) refait selon les maqu
 Client-Support et Livreur-Support : `SupportStrings` demande en plus `subtitle` et `day`, et
 `callUs` est devenu un texte simple (« Urgent ? Appelez le service client », le numéro est lu
 par le lecteur d'écran).
+
+Ajouts de la PR 119 : `vehicleTypes`, marques par type (`vehicleBrandsFor`, `carBrands`,
+`vanBrands`) et `vehicleDescription` (« Camionnette blanche Toyota · LT 456 CC ») dans
+`vehicle_labels.dart` ; icônes `TaraIcons.car`, `van`, `tricycle` et `TaraIcons.vehicle(type)`.

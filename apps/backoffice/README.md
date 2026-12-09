@@ -117,3 +117,8 @@ pnpm --filter @tara/backoffice build
 La CI les lance avec le reste du dépôt (`pnpm lint`, `typecheck`, `test`, `build`).
 
 Voir `docs/CAHIER_DES_CHARGES.md` et `docs/ARCHITECTURE.md`.
+
+Véhicules (PR 119) : icône du véhicule dans la liste des livreurs, pièces demandées selon le
+véhicule sur la fiche (`requiredGroups`, `documentLines` dans `lib/riders.ts`), véhicule prévu
+sur la commande, véhicule dans l'étiquette de la carte ; Tarifs : grilles tricycle, voiture et
+utilitaire avec le bouton « Ouvrir » (confirmation).

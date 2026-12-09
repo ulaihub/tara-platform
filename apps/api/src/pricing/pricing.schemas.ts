@@ -152,6 +152,11 @@ export const QuoteBody = z.object({
   promoCode: z.string().trim().max(32).optional(),
   /** Valeur du contenu (500 000 F au plus) : au-delà de 25 000 F, supplément de garantie. */
   declaredValue: z.int().min(0).max(500_000).optional(),
+  /**
+   * Véhicule choisi (R12) : moto ou voiture jusqu'au XL, tricycle ou utilitaire pour un gros
+   * objet. Sans choix : moto, ou le tricycle (sinon l'utilitaire) pour un gros objet.
+   */
+  vehicleType: VehicleTypeEnum.optional(),
 });
 
 export const QuoteDto = z
@@ -161,8 +166,10 @@ export const QuoteDto = z
     distanceMeters: z.int(),
     distanceSource: z.enum(['osrm', 'estimate']),
     estimatedMinutes: z.int().nullable(),
-    /** Véhicule de la course : moto, ou tricycle pour un gros objet. */
+    /** Véhicule de la course, dont la grille fait le prix (R12). */
     vehicleType: VehicleTypeEnum,
+    /** Véhicules que l'expéditeur peut choisir pour ce colis ici, le moins cher d'abord. */
+    vehicleOptions: z.array(VehicleTypeEnum),
     basePrice: z.int(),
     surcharges: z.array(z.object({ code: SurchargeCodeEnum, amount: z.int() })),
     discountTotal: z.int(),
@@ -195,6 +202,7 @@ export const BatchQuoteBody = z.object({
         packageSize: PackageSizeEnum,
         loadingHelp: z.boolean().default(false),
         declaredValue: z.int().min(0).max(500_000).optional(),
+        vehicleType: VehicleTypeEnum.optional(),
       }),
     )
     .min(1)

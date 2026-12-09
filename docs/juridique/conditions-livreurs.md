@@ -1,6 +1,6 @@
 # Conditions des livreurs partenaires de Tara
 
-Version 2026-12.1 · Rédigé au regard du droit camerounais et du droit OHADA (sources et points
+Version 2026-12.2 · Rédigé au regard du droit camerounais et du droit OHADA (sources et points
 à faire confirmer par un avocat : `docs/juridique/README.md`). Les informations marquées
 **[À COMPLÉTER]** sont à renseigner avant la publication.
 
@@ -17,9 +17,15 @@ orienter vers les démarches.
 
 ## 2. Inscription et pièces
 
-Pour livrer, vous fournissez : carte nationale d'identité (recto et verso), permis de conduire,
-carte grise ou contrat de location du véhicule, attestation d'assurance, photo de vous (selfie),
-extrait de casier judiciaire et pièce d'identité de votre garant. Vos pièces sont vérifiées par
+Vous livrez à moto, en tricycle, en voiture ou en utilitaire (fourgon ou camionnette jusqu'à
+3,5 t) ; vous indiquez votre véhicule, sa marque, sa couleur et sa plaque dans l'application
+(« Mon véhicule »). Pour livrer, vous fournissez : carte nationale d'identité (recto et verso),
+permis de conduire (**permis A** à moto et en tricycle, **permis B** en voiture et en
+utilitaire), carte grise ou contrat de location du véhicule, attestation d'assurance, photo de
+vous (selfie), extrait de casier judiciaire et pièce d'identité de votre garant. En voiture et en
+utilitaire, une **visite technique** à jour est aussi demandée. En utilitaire, une assurance des
+marchandises transportées est **conseillée** (facultative). Si vous changez de véhicule, vous
+restez hors ligne jusqu'à la validation des pièces qui manquent pour le nouveau. Vos pièces sont vérifiées par
 l'équipe Tara, gardées de façon chiffrée et ne sont jamais montrées aux clients. Une pièce
 expirée bloque les nouvelles courses jusqu'à son renouvellement.
 
@@ -45,7 +51,12 @@ remplacer sur votre téléphone. Ne le donnez à personne : Tara ne vous le dema
   arrêts. À l'enlèvement, cochez chaque colis par son numéro : un seul code et une seule
   photo valent pour tous. Livrez ensuite dans l'ordre indiqué ; chaque colis se remet contre
   son propre code de livraison.
-- **Gros objets** : ils sont proposés seulement aux tricycles et aux voitures. Si l'expéditeur
+- **Véhicule demandé** : l'expéditeur peut demander une voiture (colis fragile ou nombreux)
+  ou un utilitaire (gros objet) ; la course est alors proposée seulement à ce véhicule. Une
+  course sans demande particulière est proposée d'abord aux motos ; si aucune ne la prend, elle
+  peut vous être proposée **en renfort** en voiture, au prix de la course moto. Refuser ou
+  laisser passer une course en renfort n'a **aucun effet** sur votre fiabilité.
+- **Gros objets** : ils sont proposés seulement aux tricycles et aux utilitaires. Si l'expéditeur
   a demandé de l'aide pour charger, venez à deux.
 - **Colis non conforme** : si le colis est trop grand ou trop lourd pour votre véhicule, n'est
   pas ce qui a été déclaré, ou vous paraît interdit, ne le prenez pas. Signalez-le dans
@@ -63,7 +74,7 @@ remplacer sur votre téléphone. Ne le donnez à personne : Tara ne vous le dema
 - **Colis de valeur** : un colis déclaré à plus de 25 000 FCFA vous est proposé après 20
   livraisons réussies ; au-delà de 100 000 FCFA, après 50 livraisons et avec une note d'au
   moins 4,5 sur 5. La valeur ne vous est jamais montrée.
-- Votre prénom, l'initiale de votre nom, votre véhicule et sa plaque sont montrés à
+- Votre prénom, l'initiale de votre nom, votre véhicule (type, marque, couleur) et sa plaque sont montrés à
   l'expéditeur et au destinataire. Votre numéro leur est visible seulement pendant la course
   (au destinataire, pendant que vous lui apportez le colis), pour qu'ils puissent vous appeler.
 - Pendant la course, votre position est enregistrée pour le suivi du client et la sécurité. Le
@@ -73,7 +84,8 @@ remplacer sur votre téléphone. Ne le donnez à personne : Tara ne vous le dema
 
 ## 4. Votre argent
 
-- **Gain par course** : 70 % du prix de la course, plus 70 % des frais de nouvelle tentative et
+- **Gain par course** : 70 % du prix de la course (**75 %** pour une course demandée en
+  utilitaire), plus 70 % des frais de nouvelle tentative et
   de retour quand il y en a, et 70 % du déplacement facturé à l'expéditeur quand vous refusez
   un colis non conforme.
 - **Annulation pendant que vous êtes en route** vers l'enlèvement : l'expéditeur paie 300 FCFA,

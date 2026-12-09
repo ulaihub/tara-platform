@@ -1,3 +1,4 @@
+import { VehicleBrandEnum, VehicleColorEnum } from '../riders/riders.schemas.js';
 import { Inject, Injectable } from '@nestjs/common';
 import { randomDigits } from '../common/crypto.js';
 import { ENV } from '../config/config.module.js';
@@ -139,6 +140,9 @@ export class PublicTrackingService {
             id: true,
             vehicleType: true,
             plateNumber: true,
+            vehicleBrand: true,
+            vehicleBrandOther: true,
+            vehicleColor: true,
             user: { select: { fullName: true, phone: true } },
           },
         },
@@ -188,6 +192,9 @@ export class PublicTrackingService {
             name: shortName(order.rider.user.fullName),
             vehicleType: order.rider.vehicleType,
             plateNumber: order.rider.plateNumber,
+            vehicleBrand: VehicleBrandEnum.safeParse(order.rider.vehicleBrand).data ?? null,
+            vehicleBrandOther: order.rider.vehicleBrandOther,
+            vehicleColor: VehicleColorEnum.safeParse(order.rider.vehicleColor).data ?? null,
             phone: coming ? order.rider.user.phone : null,
           }
         : null,

@@ -226,6 +226,9 @@ class FakeClientApi extends ClientApi {
   /// Raison codée d'un paiement refusé (par exemple `INSUFFICIENT_FUNDS`).
   String? paymentFailureCode;
 
+  /// Grilles actives en plus de la moto (R12) : TRICYCLE, CAR, VAN.
+  Set<String> openVehicles = {'TRICYCLE'};
+
   /// Tarif pro de la boutique (points de base), comme le calcule le serveur.
   int proDiscountBps = 0;
 
@@ -238,8 +241,10 @@ class FakeClientApi extends ClientApi {
     DateTime? scheduledFor,
     String? promoCode,
     int? declaredValue,
+    String? vehicleType,
   }) async {
     quotes.add({
+      'vehicle': vehicleType,
       'dropoff': dropoffAddressId,
       'size': packageSize,
       'promo': promoCode,
@@ -257,7 +262,16 @@ class FakeClientApi extends ClientApi {
       if (bulky && loadingHelp) (code: 'HANDLING', amount: 1500),
       if (scheduledFor != null && (scheduledFor.hour >= 20 || scheduledFor.hour < 6)) (code: 'NIGHT', amount: 300),
     ];
-    final base = bulky ? 3000 : 1200;
+    // Véhicules ouverts (R12) : la voiture pour un colis ordinaire, la camionnette pour un gros objet.
+    final fitting = bulky ? const ['TRICYCLE', 'VAN'] : const ['MOTORBIKE', 'CAR'];
+    final options = fitting.where((v) => v == 'MOTORBIKE' || openVehicles.contains(v)).toList();
+    final vehicle = vehicleType ?? options.first;
+    final base = switch (vehicle) {
+      'CAR' => 2000,
+      'VAN' => 5000,
+      'TRICYCLE' => 3000,
+      _ => 1200,
+    };
     final subtotal = base + surcharges.fold<int>(0, (sum, s) => sum + s.amount);
     // Le plus avantageux du code promo et du tarif pro (arrondi à 50 F), jamais les deux.
     final promoDiscount = promoCode == null ? 0 : 500;
@@ -277,7 +291,8 @@ class FakeClientApi extends ClientApi {
       promoCode: pro ? null : promoCode,
       discountSource: pro ? 'VOLUME' : (promoDiscount > 0 ? 'PROMO' : null),
       proDiscountBps: pro ? proDiscountBps : 0,
-      vehicleType: bulky ? 'TRICYCLE' : 'MOTORBIKE',
+      vehicleType: vehicle,
+      vehicleOptions: options,
       retryFee: bulky ? 1500 : 500,
       returnFee: base ~/ 2,
       valueFee: valueFee,

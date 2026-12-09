@@ -108,6 +108,8 @@ export const AdminOrderDto = z
       fragile: z.boolean(),
       /** Gros objet : deux personnes pour charger (supplément manutention). */
       loadingHelp: z.boolean(),
+      /** Véhicule prévu, celui de la grille qui a fait le prix (R12). */
+      vehicleType: VehicleTypeEnum,
       /** Photo du colis jointe par l'expéditeur. */
       hasPhoto: z.boolean(),
       /** Objets interdits que l'analyse de la photo a cru voir (l'expéditeur a maintenu). */

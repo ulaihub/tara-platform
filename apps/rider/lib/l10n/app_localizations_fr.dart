@@ -2362,14 +2362,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get emergencyContactSubtitle => 'Une personne proche, à prévenir si besoin';
 
   @override
-  String get vehicleTitle => 'Ma moto';
+  String get vehicleTitle => 'Mon véhicule';
 
   @override
-  String get vehicleSubtitle => 'Montrée à l\'expéditeur pour vous reconnaître';
+  String get vehicleSubtitle => 'Montré à l\'expéditeur pour vous reconnaître';
 
   @override
   String get vehicleHelp =>
-      'L\'expéditeur voit votre photo, la marque, la couleur et la plaque : il vous reconnaît tout de suite, même au milieu d\'autres motos.';
+      'L\'expéditeur voit votre photo, le type de véhicule, la marque, la couleur et la plaque : il vous reconnaît tout de suite.';
 
   @override
   String get vehicleBrand => 'Marque';
@@ -2922,18 +2922,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vehicleBrandOther => 'Nom de la marque';
 
   @override
-  String get vehicleColorMissing => 'Choisissez la couleur de votre moto.';
+  String get vehicleColorMissing => 'Choisissez la couleur de votre véhicule.';
 
   @override
-  String get vehicleBrandMissing => 'Choisissez la marque de votre moto.';
+  String get vehicleBrandMissing => 'Choisissez la marque de votre véhicule.';
 
   @override
-  String get vehicleBrandOtherMissing => 'Tapez la marque de votre moto (2 lettres au moins).';
+  String get vehicleBrandOtherMissing => 'Tapez la marque de votre véhicule (2 lettres au moins).';
 
   @override
   String get blockerVehicle =>
-      'Indiquez la marque et la couleur de votre moto : l\'expéditeur s\'en sert pour vous reconnaître. Vous pourrez ensuite passer en ligne.';
+      'Indiquez la marque et la couleur de votre véhicule : l\'expéditeur s\'en sert pour vous reconnaître. Vous pourrez ensuite passer en ligne.';
 
   @override
-  String get completeVehicle => 'Compléter ma moto';
+  String get completeVehicle => 'Compléter mon véhicule';
+
+  @override
+  String get vehicleVan => 'Utilitaire';
+
+  @override
+  String get vehicleVanHint => 'Fourgon, camionnette (3,5 t au plus)';
+
+  @override
+  String get vehicleTypeLabel => 'Type de véhicule';
+
+  @override
+  String get vehicleCarDocs =>
+      'En voiture ou en utilitaire : permis B et visite technique à envoyer. Vous reprenez les courses dès qu\'ils sont validés.';
+
+  @override
+  String get vehicleVanInsurance => 'Conseillé : une assurance des marchandises transportées.';
+
+  @override
+  String get documentAdvised => 'Conseillé';
 }

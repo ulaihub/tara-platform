@@ -1,6 +1,6 @@
 import type { FC } from 'hono/jsx';
 import type { OrderStatus, PublicTracking } from '../api.js';
-import { dayOf, formatAmount, formatClock } from '../format.js';
+import { dayOf, formatAmount, formatClock, vehicleLine } from '../format.js';
 import type { Locale, Strings } from '../i18n.js';
 import { routeStep } from './city.js';
 import { Icon } from './icons.js';
@@ -138,7 +138,7 @@ const DeliveryCode: FC<Props & { code: NonNullable<PublicTracking['deliveryCode'
 const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name;
 
 /** Colis de qui, titre et minutes, détail, livreur, barre des étapes. */
-const Lead: FC<Props> = ({ data, t, now }) => {
+const Lead: FC<Props> = ({ data, t, now, locale }) => {
   const scheduled =
     data.scheduledFor &&
     ['CREATED', 'SEARCHING_RIDER'].includes(data.status) &&
@@ -168,9 +168,7 @@ const Lead: FC<Props> = ({ data, t, now }) => {
       </div>
       {sub ? <p class="sub">{sub}</p> : null}
       {rider ? (
-        <p class="small">
-          {[t.vehicle[rider.vehicleType], rider.plateNumber].filter(Boolean).join(' · ')}
-        </p>
+        <p class="small">{vehicleLine(rider, t.vehicle[rider.vehicleType], locale)}</p>
       ) : null}
       {data.status === 'CANCELLED' ? null : <Progress data={data} t={t} />}
     </section>

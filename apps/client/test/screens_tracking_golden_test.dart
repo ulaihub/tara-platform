@@ -42,6 +42,8 @@ TrackedOrder tracked(
   bool officePaid = false,
   String riderBrand = 'NANFANG',
   String? riderBrandOther,
+  String riderVehicle = 'MOTORBIKE',
+  String riderColor = 'RED',
 }) {
   DateTime at(int h, int m) => DateTime(2026, 11, 4, h, m);
   const ridden = [
@@ -97,11 +99,11 @@ TrackedOrder tracked(
         ? OrderRider(
             name: 'Jean M.',
             phone: status == 'DELIVERED' ? null : '+237677445566',
-            vehicleType: 'MOTORBIKE',
+            vehicleType: riderVehicle,
             plateNumber: 'LT 482 KQ',
             vehicleBrand: riderBrand,
             vehicleBrandOther: riderBrandOther,
-            vehicleColor: 'RED',
+            vehicleColor: riderColor,
             rating: 4.8,
           )
         : null,
@@ -242,7 +244,7 @@ void main() {
       expect(find.text('Jean M. vient chercher le colis'), findsOneWidget);
       // Note, marque, couleur et plaque pour reconnaître le livreur et sa moto.
       expect(find.text('Jean M. · 4,8 ★'), findsOneWidget);
-      expect(find.text('Nanfang · rouge · LT 482 KQ'), findsOneWidget);
+      expect(find.text('Moto rouge Nanfang · LT\u00a0482\u00a0KQ'), findsOneWidget);
       expect(find.text('4 8 3 0'), findsOneWidget);
       await expectLater(capture, matchesGoldenFile('goldens/06_suivi_livreur/${brightness.name}.png'));
     });
@@ -408,8 +410,16 @@ void main() {
       ..tracked[orderId] = tracked('ASSIGNED', riderBrand: 'OTHER', riderBrandOther: 'Zongshen');
     await pumpVariant(tester, Variant.matrix.first, screen(api, FakeRealtime()));
     await settle(tester);
-    expect(find.text('Zongshen · rouge · LT 482 KQ'), findsOneWidget);
+    expect(find.text('Moto rouge Zongshen · LT\u00a0482\u00a0KQ'), findsOneWidget);
     expect(find.textContaining('Autre'), findsNothing);
+  });
+
+  testWidgets('camionnette : type, couleur et marque pour reconnaître le livreur (R12)', (tester) async {
+    final api = apiAt('ASSIGNED')
+      ..tracked[orderId] = tracked('ASSIGNED', riderVehicle: 'VAN', riderBrand: 'TOYOTA', riderColor: 'WHITE');
+    await pumpVariant(tester, Variant.matrix.first, screen(api, FakeRealtime()));
+    await settle(tester);
+    expect(find.text('Camionnette blanche Toyota · LT\u00a0482\u00a0KQ'), findsOneWidget);
   });
 
   testWidgets('livré : noter le livreur, avec un mot pour l’équipe (F4)', (tester) async {

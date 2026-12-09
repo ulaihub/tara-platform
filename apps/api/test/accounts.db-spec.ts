@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import request from 'supertest';
 import { KycExpiryService } from '../src/riders/kyc-expiry.service.js';
-import { REQUIRED_DOCUMENTS } from '../src/riders/riders.schemas.js';
+import { requiredDocuments } from '../src/riders/riders.schemas.js';
 import {
   CLIENT_TERMS,
   createTestApp,
@@ -168,7 +168,7 @@ describe('Livreurs et pièces (A3, A5, H3)', () => {
       cashLimit: 25_000,
       guarantorPhone: '+237699112233',
     });
-    expect(res.body.missingDocuments).toHaveLength(REQUIRED_DOCUMENTS.length);
+    expect(res.body.missingDocuments).toHaveLength(requiredDocuments('MOTORBIKE').length);
     await request(ctx.http)
       .post('/v1/riders/apply')
       .set(rider.auth)
@@ -241,7 +241,7 @@ describe('Livreurs et pièces (A3, A5, H3)', () => {
 
   it('ne valide le livreur qu’une fois toutes les pièces approuvées', async () => {
     const rider = await applyAsRider();
-    const types = REQUIRED_DOCUMENTS.map((group) => group[0] as string);
+    const types = requiredDocuments('MOTORBIKE').map((group) => group[0] as string);
     const ids: string[] = [];
     for (const type of types)
       ids.push((await upload(rider, type, '2030-12-31').expect(201)).body.id);

@@ -1432,20 +1432,17 @@ class _RiderCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final c = TaraColors.of(context);
     final locale = Localizations.localeOf(context);
-    final vehicle = switch (rider.vehicleType) {
-      'CAR' => l.vehicleCar,
-      'TRICYCLE' => l.vehicleTricycle,
-      _ => l.vehicleMotorbike,
-    };
     final color = rider.vehicleColor;
-    final model = [
-      if (rider.vehicleBrand case final brand?)
-        vehicleBrandName(brand, locale, other: rider.vehicleBrandOther)
-      else
-        vehicle,
-      if (color != null) vehicleColorName(color, locale).toLowerCase(),
-      ?rider.plateNumber,
-    ].join(' · ');
+    // « Camionnette blanche Toyota · LT 456 CC » (R12).
+    final model = vehicleDescription(
+      rider.vehicleType,
+      locale,
+      brand: rider.vehicleBrand,
+      brandOther: rider.vehicleBrandOther,
+      color: rider.vehicleColor,
+      // Plaque d'un seul tenant, jamais coupée en fin de ligne.
+      plate: rider.plateNumber?.replaceAll(' ', '\u00a0'),
+    );
     final initials = rider.name
         .split(RegExp(r'\s+'))
         .where((part) => part.isNotEmpty)
@@ -1501,9 +1498,10 @@ class _RiderCard extends StatelessWidget {
                       const SizedBox(width: 5),
                     ],
                     Flexible(
+                      // Deux lignes au plus : la plaque reste lisible (« Camionnette blanche Toyota · LT 456 CC »).
                       child: Text(
                         model,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TaraText.small.copyWith(color: c.textTertiary, fontSize: 12),
                       ),

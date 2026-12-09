@@ -61,6 +61,9 @@ export function tracking(status: OrderStatus, patch: Partial<PublicTracking> = {
           name: 'Jean M.',
           vehicleType: 'MOTORBIKE',
           plateNumber: 'LT 482 KQ',
+          vehicleBrand: 'HAOJUE',
+          vehicleBrandOther: null,
+          vehicleColor: 'RED',
           phone: coming ? '+237677445566' : null,
         }
       : null,

@@ -287,8 +287,8 @@ class DocumentOption {
 /// Pièce exigée : l'une des options suffit (carte grise OU contrat de location).
 @immutable
 class DocumentRequirement {
-  const DocumentRequirement(this.options);
-  factory DocumentRequirement.fromJson(Json json) => DocumentRequirement([
+  const DocumentRequirement(this.options, {this.optional = false});
+  factory DocumentRequirement.fromJson(Json json) => DocumentRequirement(optional: json['optional'] == true, [
     for (final item in _field<List<Object?>>(json, 'types'))
       DocumentOption(
         type: _field(item! as Json, 'type'),
@@ -300,6 +300,9 @@ class DocumentRequirement {
   static const fields = ['types'];
 
   final List<DocumentOption> options;
+
+  /// Conseillée seulement (assurance des marchandises de l'utilitaire, R12) : jamais bloquante.
+  final bool optional;
 }
 
 @immutable

@@ -239,6 +239,26 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   carte grise ou contrat de location, assurance ; permis A moto et tricycle, permis B voiture et
   utilitaire ; visite technique à jour pour voiture et utilitaire ; assurance des marchandises
   conseillée pour l'utilitaire. Mise en œuvre : `LOTS_A_VENIR.md`, R12.
+- **Règles du 09/12** (PR 119) :
+  - l'expéditeur paie selon la taille du colis : moto pour S à XL, même si une voiture vient
+    en renfort (le livreur touche alors la part moto) ; les grilles voiture et utilitaire ne
+    s'appliquent que si l'expéditeur choisit ce véhicule ;
+  - choix « Véhicule » chez l'expéditeur : Moto par défaut, Voiture (colis fragile ou
+    plusieurs colis), Utilitaire pour un gros objet seulement ; une option n'apparaît que si
+    sa grille est ouverte ;
+  - gros objet : tricycle par défaut, utilitaire au choix, utilitaire directement si le
+    tricycle n'est pas ouvert ;
+  - attribution : motos d'abord, voiture en renfort au prix moto ; refuser un renfort est sans
+    pénalité ;
+  - marques : voiture Toyota, Hyundai, Kia, Nissan, Honda, Mercedes, Peugeot, Renault,
+    Mitsubishi, Suzuki, Volkswagen, Autre ; utilitaire Toyota, Nissan, Hyundai, Kia,
+    Mitsubishi, Mercedes, Peugeot, Renault, Isuzu, Ford, Foton, Autre ; tricycle comme la moto ;
+  - pièces : les livreurs à moto gardent leur permis ; passer en voiture ou en utilitaire
+    demande permis B et visite technique, hors ligne jusqu'à validation ; assurance des
+    marchandises facultative et conseillée pour l'utilitaire ;
+  - grilles créées en pause, ouvertes par l'équipe ; mêmes suppléments que la moto, retour à
+    50 % ;
+  - conditions livreurs et expéditeurs mises à jour, à faire relire par l'avocat.
 
 ## Apparence (décision du 08/12)
 

@@ -36,7 +36,7 @@ describe('page de suivi du destinataire (F2)', () => {
     expect(html).toContain('href="tel:+237677445566"');
     expect(visible).toContain('Appeler Jean');
     expect(html).toContain('href="#point"');
-    expect(visible).toContain(`Moto · LT 482 KQ`);
+    expect(visible).toContain(`Moto rouge Haojue · LT 482 KQ`);
     expect(visible).toContain(`14${NBSP}000${NBSP}F`);
     expect(visible).toContain(`12${NBSP}500${NBSP}F`);
     expect(visible).toContain('code à 4 chiffres reçu par SMS');

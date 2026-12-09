@@ -59,24 +59,24 @@ Rester court : ce fichier est relu à chaque message.
 
 ## État et suite (mis à jour le 09/12/2026, PR 120)
 
-Fait récemment : **présentation expéditeur sans chevauchement** (PR 120, R6 ; planches R4 et
-R9 montrées, en attente de son choix), **app livreur R11 et R10** (PR 118), **portefeuille de
-l'app expéditeur** (PR 116, R5), **argent et courses bloquées** (PR 114 : R1 à R3). R12
-(voiture et utilitaire) en cours dans la PR 119. Sous Windows, captures de référence dans
-Docker (`tools/design/captures-linux.sh`).
+Fait récemment : **bouton principal comme la maquette et présentation sans chevauchement**
+(PR 120, R9 et R6 ; planches des écrans R4 et R9 montrées, en attente des écrans cochés),
+**voitures et utilitaires** (PR 119, R12 : « Mon véhicule », pièces selon le véhicule, choix
+« Véhicule » de l'expéditeur, renfort voiture au prix moto ; conditions livreurs 2026-12.2 et
+expéditeurs 2026-12.1), **app livreur R11 et R10** (PR 118), **portefeuille de l'app
+expéditeur** (PR 116, R5), **argent et courses bloquées** (PR 114 : R1 à R3). Sous Windows,
+captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`, section 1) :
 
-1. **Livreur** : finir et fusionner R12 (PR 119).
-2. **Finitions d'apparence** : R9 et R4 selon les écrans cochés et la hauteur de bouton
-   choisie sur les planches (maquettes : 58 px, sans cadre) ; puis R7 (retour rond) et R8
-   (code pays avec drapeau), après la fusion de R12.
-3. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
+1. **Finitions d'apparence** : R7 (retour rond), R8 (code pays avec drapeau), puis R4 et la
+   suite de R9 selon les écrans cochés par le porteur sur les planches.
+2. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
    soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
    nouvelle validation).
 
-À lui rappeler : faire relire par l'avocat les conditions 2026-11.12 (expéditeurs) et 2026-12.1
-(livreurs et destinataires) et donner l'adresse définitive du bureau ; restreindre les deux
+À lui rappeler : faire relire par l'avocat les conditions 2026-12.1 (expéditeurs et destinataires) et 2026-12.2
+(livreurs) et donner l'adresse définitive du bureau ; restreindre les deux
 clés Firebase dans la console Google Cloud (`docs/SECURITE.md`, « Secrets et clés ») ; au
 prochain refus Sebpay réel, regarder dans le journal du serveur où arrive la raison ; vérifier
 le compte Meta puis brancher le webhook WhatsApp ; `tara update` et `tara apk` après les

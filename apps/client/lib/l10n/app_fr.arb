@@ -483,7 +483,7 @@
   "sizeBulkyShort": "Gros",
   "sizeBulkyVehicle": "tricycle",
   "sizeBulkyBody": "Frigo, cuisinière, matelas, meuble · livré en tricycle",
-  "sizeHelpBulky": "Frigo, cuisinière, matelas, meuble : livré en tricycle. Tarif affiché avant de commander.",
+  "sizeHelpBulky": "Frigo, cuisinière, matelas, meuble : livré en tricycle ou en camionnette. Tarif affiché avant de commander.",
   "loadingHelpTitle": "Aide pour charger",
   "loadingHelpBody": "Le livreur vient à deux. Supplément de manutention affiché avant de commander.",
   "loadingHelpShort": "chargement à deux",
@@ -2287,5 +2287,13 @@
     }
   },
   "paymentInsufficientFunds": "Solde Mobile Money insuffisant. Rechargez votre compte Orange Money ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara).",
-  "paymentOperatorRefused": "Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect ou demande refusée. Vérifiez votre solde Orange Money ou MTN MoMo et votre code, puis réessayez (ou rechargez au bureau Tara)."
+  "paymentOperatorRefused": "Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect ou demande refusée. Vérifiez votre solde Orange Money ou MTN MoMo et votre code, puis réessayez (ou rechargez au bureau Tara).",
+  "vehicleVan": "Camionnette",
+  "vehicleChoiceTitle": "Véhicule",
+  "vehicleChoiceMotorbike": "Le plus rapide et le moins cher.",
+  "vehicleChoiceCar": "Pour un colis fragile ou plusieurs colis : à l'abri et bien calé.",
+  "vehicleChoiceTricycle": "Le moins cher pour un gros objet.",
+  "vehicleChoiceVan": "Fourgon ou camionnette : meubles, électroménager, gros volumes.",
+  "priceBaseCar": "Course en voiture",
+  "priceBaseVan": "Course en camionnette"
 }

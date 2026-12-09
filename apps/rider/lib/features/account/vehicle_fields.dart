@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:tara_ui/components/inputs.dart';
 import 'package:tara_ui/tara_colors.dart';
+import 'package:tara_ui/tara_icons.dart';
 import 'package:tara_ui/tara_typography.dart';
 import 'package:tara_ui/vehicle_labels.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../common/error_text.dart';
 
-/// Marque, couleur et nom tapé (« Autre ») : obligatoires, à l'inscription et dans Ma moto
-/// (R11). Le serveur refuse aussi une moto incomplète.
+/// Marque, couleur et nom tapé (« Autre ») : obligatoires, à l'inscription et dans Mon véhicule
+/// (R11, R12). Le serveur refuse aussi un véhicule incomplet.
 class VehicleLook {
   const VehicleLook({this.color, this.brand, this.other = ''});
 
@@ -36,6 +37,7 @@ class VehicleLook {
 class VehicleLookFields extends StatelessWidget {
   const VehicleLookFields({
     super.key,
+    this.vehicleType = 'MOTORBIKE',
     required this.color,
     required this.brand,
     required this.otherController,
@@ -44,6 +46,8 @@ class VehicleLookFields extends StatelessWidget {
     this.showErrors = false,
   });
 
+  /// Type de véhicule (R12) : les marques proposées en dépendent.
+  final String vehicleType;
   final String? color;
   final String? brand;
   final TextEditingController otherController;
@@ -96,7 +100,9 @@ class VehicleLookFields extends StatelessWidget {
           height: 44,
           selected: brand,
           onSelected: onBrand,
-          options: [for (final code in vehicleBrands) ChoiceOption(code, vehicleBrandName(code, locale))],
+          options: [
+            for (final code in vehicleBrandsFor(vehicleType)) ChoiceOption(code, vehicleBrandName(code, locale)),
+          ],
         ),
         if (brand == 'OTHER') ...[
           const SizedBox(height: 12),
@@ -110,6 +116,55 @@ class VehicleLookFields extends StatelessWidget {
         ],
         if (brandError != null) ...[const SizedBox(height: 8), ErrorLine(brandError)],
       ],
+    );
+  }
+}
+
+/// Choix du type de véhicule (R12), en deux colonnes : aucun mot coupé (« Utilitaire »).
+class VehicleTypeChips extends StatelessWidget {
+  const VehicleTypeChips({super.key, required this.selected, required this.onSelected});
+
+  final String selected;
+  final ValueChanged<String> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return ChoiceChips<String>(
+      columns: 2,
+      height: 44,
+      selected: selected,
+      onSelected: onSelected,
+      options: [
+        for (final type in vehicleTypes)
+          ChoiceOption(type, switch (type) {
+            'CAR' => l.vehicleCar,
+            'VAN' => l.vehicleVan,
+            'TRICYCLE' => l.vehicleTricycle,
+            _ => l.vehicleMotorbike,
+          }, icon: TaraIcons.vehicle(type)),
+      ],
+    );
+  }
+}
+
+/// Voiture et utilitaire : permis B et visite technique ; assurance des marchandises
+/// conseillée pour l'utilitaire (R12).
+class VehicleDocsNote extends StatelessWidget {
+  const VehicleDocsNote({super.key, required this.vehicleType});
+
+  final String vehicleType;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    if (vehicleType != 'CAR' && vehicleType != 'VAN') return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: InfoNote(
+        text: vehicleType == 'VAN' ? '${l.vehicleCarDocs} ${l.vehicleVanInsurance}' : l.vehicleCarDocs,
+        icon: TaraIcons.license,
+      ),
     );
   }
 }

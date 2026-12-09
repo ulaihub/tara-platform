@@ -1,3 +1,5 @@
+import type { VehicleType } from './api.js';
+
 /** Heure de Douala (UTC+1), où vivent les destinataires. */
 const TIME_ZONE = 'Africa/Douala';
 
@@ -75,4 +77,53 @@ export function formatDate(iso: string): string {
     month: '2-digit',
     year: 'numeric',
   }).format(new Date(iso));
+}
+
+const COLORS: Record<string, { f: string; m: string; en: string }> = {
+  BLACK: { f: 'noire', m: 'noir', en: 'black' },
+  RED: { f: 'rouge', m: 'rouge', en: 'red' },
+  BLUE: { f: 'bleue', m: 'bleu', en: 'blue' },
+  WHITE: { f: 'blanche', m: 'blanc', en: 'white' },
+  GREY: { f: 'grise', m: 'gris', en: 'grey' },
+  GREEN: { f: 'verte', m: 'vert', en: 'green' },
+  YELLOW: { f: 'jaune', m: 'jaune', en: 'yellow' },
+  ORANGE: { f: 'orange', m: 'orange', en: 'orange' },
+  BROWN: { f: 'marron', m: 'marron', en: 'brown' },
+  VIOLET: { f: 'violette', m: 'violet', en: 'purple' },
+};
+
+/** « Toyota », « TVS », « Kia » ; OTHER : la marque tapée par le livreur. */
+function brandName(code: string, other: string | null): string | null {
+  if (code === 'OTHER') return other;
+  if (code.length <= 3 && code !== 'KIA') return code;
+  return code[0] + code.slice(1).toLowerCase();
+}
+
+/**
+ * Véhicule tel que le destinataire le reconnaît (R12), comme dans l'app expéditeur :
+ * « Camionnette blanche Toyota · LT 456 CC », « White Toyota van · LT 456 CC ».
+ */
+export function vehicleLine(
+  rider: {
+    vehicleType: VehicleType;
+    vehicleBrand: string | null;
+    vehicleBrandOther: string | null;
+    vehicleColor: string | null;
+    plateNumber: string | null;
+  },
+  type: string,
+  locale: 'fr' | 'en',
+): string {
+  const color = rider.vehicleColor ? COLORS[rider.vehicleColor] : undefined;
+  const brand = rider.vehicleBrand ? brandName(rider.vehicleBrand, rider.vehicleBrandOther) : null;
+  let model: string;
+  if (locale === 'en') {
+    const words = [color?.en, brand, type.toLowerCase()].filter(Boolean).join(' ');
+    model = words[0]!.toUpperCase() + words.slice(1);
+  } else {
+    // Tricycle : masculin ; moto, voiture, camionnette : féminin.
+    const colorName = color ? (rider.vehicleType === 'TRICYCLE' ? color.m : color.f) : null;
+    model = [type, colorName, brand].filter(Boolean).join(' ');
+  }
+  return [model, rider.plateNumber].filter(Boolean).join(' · ');
 }

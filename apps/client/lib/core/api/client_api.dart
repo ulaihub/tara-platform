@@ -134,6 +134,7 @@ class ClientApi {
     DateTime? scheduledFor,
     String? promoCode,
     int? declaredValue,
+    String? vehicleType,
   }) async => Quote.fromJson(
     await _api.post(
       '/orders/quote',
@@ -145,6 +146,7 @@ class ClientApi {
         'scheduledFor': ?scheduledFor?.toUtc().toIso8601String(),
         'promoCode': ?promoCode,
         'declaredValue': ?declaredValue,
+        'vehicleType': ?vehicleType,
       },
     ) as Json,
   );

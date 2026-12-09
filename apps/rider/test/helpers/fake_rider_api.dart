@@ -167,20 +167,25 @@ class FakeRiderApi extends RiderApi {
     );
   }
 
-  /// Motos enregistrées : (marque, nom tapé, couleur, plaque).
+  /// Véhicules enregistrés : (marque, nom tapé, couleur, plaque).
   final vehicles = <(String brand, String? other, String color, String? plate)>[];
+
+  /// Types envoyés avec chaque enregistrement (R12) ; null : inchangé.
+  final vehicleTypes = <String?>[];
 
   @override
   Future<RiderProfile> setVehicle({
+    String? type,
     required String brand,
     String? brandOther,
     required String color,
     String? plateNumber,
   }) async {
     vehicles.add((brand, brandOther, color, plateNumber));
+    vehicleTypes.add(type);
     return RiderProfile(
       status: 'ACTIVE',
-      vehicleType: 'MOTORBIKE',
+      vehicleType: type ?? 'MOTORBIKE',
       plateNumber: plateNumber,
       vehicleBrand: brand,
       vehicleBrandOther: brandOther,

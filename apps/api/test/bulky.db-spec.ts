@@ -69,7 +69,7 @@ describe('Gros objets et livreurs en alerte', () => {
 
   async function onlineRider(
     offset: number,
-    vehicleType: 'MOTORBIKE' | 'TRICYCLE' | 'CAR',
+    vehicleType: 'MOTORBIKE' | 'TRICYCLE' | 'CAR' | 'VAN',
   ): Promise<TestRider> {
     const rider = await activeRider(ctx);
     await ctx.prisma.riderProfile.update({ where: { id: rider.riderId }, data: { vehicleType } });
@@ -152,7 +152,7 @@ describe('Gros objets et livreurs en alerte', () => {
     );
   });
 
-  it('propose un gros objet au tricycle seulement, jamais à une moto, même à la main', async () => {
+  it('propose un gros objet au tricycle, jamais à une moto ni une voiture, même à la main', async () => {
     const moto = await onlineRider(0.001, 'MOTORBIKE');
     const tricycle = await onlineRider(0.006, 'TRICYCLE');
     const order = await placeOrder(ctx, shop, { packageSize: 'BULKY', loadingHelp: true });
@@ -178,18 +178,20 @@ describe('Gros objets et livreurs en alerte', () => {
       .expect(422);
     expect(manual.body.error.code).toBe('VEHICLE_NOT_SUITABLE');
 
-    // Une voiture peut le prendre.
-    const car = await activeRider(ctx);
-    await ctx.prisma.riderProfile.update({
-      where: { id: car.riderId },
-      data: { vehicleType: 'CAR' },
-    });
-    const assigned = await request(ctx.http)
+    // Ni une voiture (R12) ; un utilitaire peut le prendre, en renfort.
+    const car = await activeRider(ctx, { vehicleType: 'CAR' });
+    await request(ctx.http)
       .post(`/v1/admin/orders/${order.id}/assign`)
       .set(ops.auth)
       .send({ riderId: car.riderId })
+      .expect(422);
+    const van = await activeRider(ctx, { vehicleType: 'VAN' });
+    const assigned = await request(ctx.http)
+      .post(`/v1/admin/orders/${order.id}/assign`)
+      .set(ops.auth)
+      .send({ riderId: van.riderId })
       .expect(200);
-    expect(assigned.body).toMatchObject({ status: 'ASSIGNED', riderId: car.riderId });
+    expect(assigned.body).toMatchObject({ status: 'ASSIGNED', riderId: van.riderId });
   });
 
   it('ne propose aucune course à un livreur qui a un SOS ouvert', async () => {
