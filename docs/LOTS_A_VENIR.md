@@ -172,40 +172,6 @@ Utile pour les lots suivants (appris à la PR 103) :
 
 Remarques notées une par une pendant ses essais des apps installées par `tara apk`.
 
-### R4 · Écrans de l'app livreur pas encore retouchés (à vérifier un par un)
-
-**Constat** : le porteur trouve que plusieurs écrans de l'app livreur n'ont pas le style de la
-refonte. Exemple montré : **Profil › Contact d'urgence** (`account/emergency_contact_screen.dart`) :
-titre, encadré et deux champs sur un grand fond vide, bouton en bas ; aucune maquette ne le
-dessine. Il en a vu d'autres sans les nommer.
-
-**Écrans de l'app livreur sans maquette** (pistes, `apps/rider/lib/features/`) : Contact
-d'urgence, Ma moto (`account/vehicle_screen.dart`), Code secret (`common/pin.dart`), Langue et
-sons, Catalogue (`catalog/catalog_screen.dart`), discussion d'une course (`course/order_chat.dart`),
-écrans d'attente et d'état (`common/splash_screen.dart`, `common/status_screen.dart`), aide à
-l'adresse (`course/address_help.dart`), Refuser le colis (`course/refuse_parcel_screen.dart`),
-dépôt au bureau (`11_depot_bureau`, PR 94). Les écrans avec maquette sont listés dans
-`docs/design/maquettes/INVENTAIRE.md` (lots A, B, C, PR 103).
-
-**À faire :**
-
-1. **Faire la liste exacte** : ouvrir chaque écran de l'app (captures `flutter test` sous Linux,
-   dossiers `apps/rider/test/goldens/`), relever ceux qui n'ont pas de capture ou dont le style
-   détonne (en-tête `TitleBar`, champs `BoxedField`, cartes en verre, fond `moneyBlobs`, voir
-   « Utile pour les lots suivants » plus haut). Faire **une planche** de tous ces écrans et la
-   montrer au porteur : il coche ceux à refaire.
-2. **Refaire dans le style de la refonte**, sans maquette, comme « Proposer un repère » (PR 105)
-   et le retour sans dette (PR 94) : en-tête de maquette, champs à libellé dans la case, cartes
-   en verre, fond décoré ; Contact d'urgence : expliquer à quoi il sert (texte actuel gardé),
-   choisir le contact dans le répertoire du téléphone si possible, rappel du contact enregistré.
-3. Captures (`flutter test --update-goldens` sous Linux), `INVENTAIRE.md` (écrans « sans
-   maquette » refaits), aucun changement du serveur ni de règle d'argent.
-
-**Planche faite (PR 120, 09/12)** : point 1 fait (écrans sans maquette marqués ; Ma moto,
-inscription et pièces marqués « change avec R12 »). **Choix du porteur
-(09/12) : tous les écrans des deux apps.** Proposer un découpage en lots (par parcours) avant
-de coder ; écrans sans maquette d'abord.
-
 ### R7 · Un seul bouton « retour », rond, partout
 
 **Constat** : le bouton retour n'a pas la même forme partout. Exemple : app expéditeur,
@@ -265,53 +231,6 @@ de l'écran de connexion, partout. D'après le code, c'est la connexion de **l'a
 
 **Vérifier :** `flutter test` (deux apps, `tara_ui`), captures refaites sous Linux,
 `INVENTAIRE.md` (écart gardé si une maquette dessine « +237 ⌄ »).
-
-### R9 · Boutons trop gros par endroits ; écrans de l'app expéditeur aussi à retoucher
-
-**Constat** (app expéditeur, « Nouvelle livraison › Où récupérer le colis ? ») : le bouton
-« Continuer » en bas paraît trop gros, et l'écran (une carte « Boutique », « Nouvelle adresse
-sur la carte », puis un grand vide) semble ne pas avoir été retouché. Le porteur dit que c'est
-le cas de **plusieurs** boutons et écrans.
-
-**À faire (avec R4, en un même lot « finitions ») :**
-
-1. **Tailles de boutons** : relever les boutons principaux des deux apps (composants de
-   `packages/tara_ui/lib/components/`, bouton dégradé du bas, `GlassButton`, `MoneyActionButton`)
-   et leurs hauteurs ; fixer **une** hauteur pour le bouton principal et une pour le secondaire,
-   d'après les maquettes (`python3 tools/design/body.py <Maquette>`), puis les appliquer
-   partout. Montrer au porteur une planche avant/après pour qu'il choisisse.
-   **Relevé fait dans le code le 08/12 (tous les écrans des deux apps et de `tara_ui`) :**
-   - Bouton principal (`PrimaryButton`, dégradé, défaut 50 px) : 43 appels à 50 px ;
-     48 px (`course/pickup_screen.dart:531`, `course/course_banner.dart:44`) ; 54 px
-     (`course/collection_screen.dart:466`, `support_flow.dart:212`) ; 56 px
-     (`home/rate_sender_screen.dart:191,193`, `home/course_done_screen.dart:305`,
-     `course/delivery_screen.dart:602`, `money.dart:312`) ; 58 px (`activity/withdraw_screen.dart:399,400`,
-     expéditeur `bulk/paste_screen.dart:138`, `bulk/bulk_screen.dart:332`,
-     `bulk/contacts_screen.dart:238`, et `MoneyActionButton` de `money.dart`, utilisé par
-     Recharger/Déposer). Soit **5 hauteurs différentes** (48, 50, 54, 56, 58).
-   - Bouton secondaire (`GlassButton`, verre, défaut 44 px) : 33 appels à 44 px, 10 à 44
-     explicite, et 36 (`order_chat.dart:230`), 38 (`order/address_editor.dart:346`), 54
-     (`home/ask_address_screen.dart:206`).
-   - Boutons faits à la main (hors composants) : `PhonePrefixButton` (R8), `intro.dart`
-     `_IntroButton` et `_BackButton` (R7), `WhatsAppButton` 54 px, `CallButton` 48 px.
-   - « Continuer » de Nouvelle livraison (`order/new_order_flow.dart:625`) est à 50 px : s'il
-     paraît gros, c'est sans doute **le cadre clair autour** (bord de verre du pied de page) qui
-     l'épaissit ; le comparer à la maquette.
-     **Proposition (à valider par le porteur sur une planche) :** principal **52 px** partout
-     (`PrimaryButton` et `MoneyActionButton`, retirer les `height:` locaux), secondaire **44 px**,
-     petit bouton dans une carte **36 px** ; même arrondi (pilule) ; pas de cadre autour du bouton
-     du pied de page si la maquette n'en a pas. Vérifier la valeur de la maquette
-     (`python3 tools/design/body.py <Maquette>`) avant de fixer 52.
-2. **Écrans de l'app expéditeur pas retouchés** : même méthode que R4 (planche de tous les
-   écrans, le porteur coche ceux à refaire). Pour « Où récupérer le colis ? » : comparer avec la
-   maquette de Nouvelle livraison (PR 80) ; meubler l'écran (ex. adresses récentes, carte en
-   aperçu du point choisi) **seulement si le porteur le valide**.
-3. Captures sous Linux, `INVENTAIRE.md`.
-
-**Fait (PR 120, 09/12)** : bouton principal à 40 px partout (`PrimaryButton.height`, plus
-de hauteur réglée écran par écran ; aussi `MoneyActionButton`, « Suivant » de la
-présentation, bouton gris des conditions), socle de verre flottant gardé. **Reste** : retoucher
-**tous les écrans** des deux apps (choix du porteur du 09/12), en plusieurs lots, avec R4.
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
