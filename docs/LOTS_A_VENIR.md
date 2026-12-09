@@ -317,6 +317,10 @@ Question pour l'avocat : autorisations exigées des agences et de Tara.
 3. (H11-3) Répartition : 2 minutes réservées aux livreurs de l'agence, puis tous ; bascule
    directe vers Tara si le solde ne suffit pas ; livreurs d'agence sur les courses Tara.
 4. (H11-4) Espace agence du back-office (rôle limité à ses données) et alertes de solde.
+   L'agence voit les livreurs qui ont tapé son code et **les valide d'abord** (attestation
+   datée : pièces et véhicule vus) ; ensuite seulement Tara confirme (décision du 09/12).
+   Un livreur que l'agence ne reconnaît pas : refusé pour l'agence (il peut rester livreur
+   de Tara).
 Mettre à jour `docs/API.md`, `docs/ARCHITECTURE.md`, `docs/SECURITE.md`, conditions et
 contrat agence (avocat). Seule la marque Tara est visible.
 

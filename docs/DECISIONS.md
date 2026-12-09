@@ -381,6 +381,10 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   « agence vérifiée » (RCCM, NIU, ACF ou patente, justificatif du siège, compte bancaire ou
   Mobile Money marchand au nom de l'entreprise). Pièces chiffrées, date et nom de
   l'administrateur qui valide gardés. Autorisations d'exercer : selon l'avis de l'avocat.
+- **Validation des livreurs d'agence** (accord du 09/12, lot H11-4) : **l'agence valide
+  d'abord** dans son espace (« c'est mon livreur, j'ai vu ses pièces et son véhicule »,
+  attestation datée), **puis Tara confirme** (identité, photo, casier, permis) avant la
+  première course. Un livreur non reconnu par l'agence est refusé ou rendu à Tara.
 - **Tableaux de bord** (lot H11b) : évolution de Tara (gains, coûts, croissance mensuelle,
   agences) et, pour chaque agence, l'évolution de son activité avec Tara.
 - Contrat « agence partenaire » et conditions à faire relire par l'avocat.
