@@ -26,3 +26,7 @@ par le lecteur d'écran).
 Ajouts de la PR 119 : `vehicleTypes`, marques par type (`vehicleBrandsFor`, `carBrands`,
 `vanBrands`) et `vehicleDescription` (« Camionnette blanche Toyota · LT 456 CC ») dans
 `vehicle_labels.dart` ; icônes `TaraIcons.car`, `van`, `tricycle` et `TaraIcons.vehicle(type)`.
+
+Bouton principal `PrimaryButton` : **une seule hauteur, 40 px** (`PrimaryButton.height`, PR 120,
+R9), aussi utilisée par `MoneyActionButton` et le bouton « Suivant » de la présentation ;
+ne pas passer de hauteur écran par écran.

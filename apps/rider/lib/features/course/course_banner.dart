@@ -41,7 +41,7 @@ class CourseBanner extends StatelessWidget {
           const SizedBox(width: 10),
           SizedBox(
             width: 120,
-            child: PrimaryButton(label: l.courseResume, height: 48, onPressed: onResume),
+            child: PrimaryButton(label: l.courseResume, onPressed: onResume),
           ),
         ],
       ),

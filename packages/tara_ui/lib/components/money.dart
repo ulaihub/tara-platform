@@ -103,16 +103,16 @@ class MoneyActionButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final TaraIconData? icon;
 
-  static const _height = 58.0;
+  static const _height = PrimaryButton.height;
 
   @override
   Widget build(BuildContext context) {
     final c = TaraColors.of(context);
     if (state == MoneyActionState.idle) {
-      return PrimaryButton(label: label, icon: icon, height: _height, strong: true, onPressed: onPressed);
+      return PrimaryButton(label: label, icon: icon, strong: true, onPressed: onPressed);
     }
     final done = state == MoneyActionState.done;
-    final radius = BorderRadius.circular(20);
+    final radius = BorderRadius.circular(_height / 2);
     final text = Text(
       label,
       textAlign: TextAlign.center,
@@ -311,7 +311,6 @@ class _AmountSheetState extends State<AmountSheet> {
               const SizedBox(height: 12),
               PrimaryButton(
                 label: widget.strings.confirm,
-                height: 56,
                 strong: true,
                 onPressed: result.ok ? () => Navigator.pop(context, _value) : null,
               ),

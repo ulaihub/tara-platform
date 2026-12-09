@@ -8,6 +8,7 @@ import '../motion/motion_clock.dart';
 import '../tara_colors.dart';
 import '../tara_icons.dart';
 import '../tara_typography.dart';
+import 'buttons.dart';
 import 'glass.dart';
 
 export 'tab_shell.dart' show FloatingTabBar, TabItem;
@@ -523,7 +524,7 @@ class ScrollWithFooter extends StatefulWidget {
 
 class _ScrollWithFooterState extends State<ScrollWithFooter> {
   /// Hauteur du socle, relue après sa mise en page (estimée pour la première image).
-  double _footerHeight = 58 + 2 * ScrollWithFooter.dockPadding + ScrollWithFooter.dockMargin;
+  double _footerHeight = PrimaryButton.height + 2 * ScrollWithFooter.dockPadding + ScrollWithFooter.dockMargin;
 
   @override
   Widget build(BuildContext context) {
@@ -556,7 +557,7 @@ class _ScrollWithFooterState extends State<ScrollWithFooter> {
                   ScrollWithFooter.dockMargin + MediaQuery.paddingOf(context).bottom,
                 ),
                 child: GlassDock(
-                  radius: 25 + pad,
+                  radius: PrimaryButton.height / 2 + pad,
                   padding: const EdgeInsets.all(pad),
                   child: SizedBox(width: double.infinity, child: widget.footer),
                 ),

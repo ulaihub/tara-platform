@@ -209,7 +209,7 @@ class _SupportHomeScreenState extends State<SupportHomeScreen> {
                       Text(s.intro, style: TaraText.label.copyWith(color: c.textSecondary, height: 1.5)),
                       const SizedBox(height: 12),
                       // Maquette : la nouvelle demande en grand bouton, en haut de la liste.
-                      PrimaryButton(label: s.newRequest, height: 54, strong: true, onPressed: () => unawaited(_new())),
+                      PrimaryButton(label: s.newRequest, strong: true, onPressed: () => unawaited(_new())),
                       const SizedBox(height: 12),
                       FutureBuilder<List<SupportTicket>>(future: _tickets, builder: _list),
                     ],

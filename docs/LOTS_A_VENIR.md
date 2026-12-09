@@ -307,12 +307,10 @@ le cas de **plusieurs** boutons et écrans.
    aperçu du point choisi) **seulement si le porteur le valide**.
 3. Captures sous Linux, `INVENTAIRE.md`.
 
-**Planche faite (PR 120, 09/12)** : tous les écrans des deux apps et les boutons du bas,
-maquette à côté. Constat : les maquettes dessinent le bouton principal à **58 px** (35 fois),
-coins arrondis de 20 px, **sans cadre** ; l'app le fait à 50 px, en pilule, **dans un cadre de
-verre clair** (pied de page) : c'est ce cadre qui le fait paraître gros. Proposition : bouton
-principal comme la maquette (58 px, coins 20 px, sans cadre) partout ; secondaire 44 px.
-**En attente du choix du porteur** (écrans cochés, hauteur retenue).
+**Fait (PR 120, 09/12)** : bouton principal à 40 px partout (`PrimaryButton.height`, plus
+de hauteur réglée écran par écran ; aussi `MoneyActionButton`, « Suivant » de la
+présentation, bouton gris des conditions), socle de verre flottant gardé. **Reste** : les
+écrans à refaire, que le porteur coche sur la planche de tous les écrans (PR 120).
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 

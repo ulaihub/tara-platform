@@ -274,6 +274,10 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   maquette les fait déjà se chevaucher un peu : écart voulu).
 - Présentation de l'app livreur : seulement vérifiée en captures (aucun chevauchement trouvé),
   pas de code tant que R12 n'est pas fusionné.
+- **Bouton principal (R9, 09/12)** : **40 px de haut partout** (avant : 48 à 58 selon les
+  écrans), même forme en pilule, **dans le socle de verre arrondi qui flotte** (la barre
+  pleine du bas des maquettes n'est pas reprise ; maquettes : 58 px, écart voulu). Ne pas
+  descendre plus bas (taille d'un doigt).
 - **R4 et R9** : d'abord une planche (tous les écrans des deux apps, écrans touchés par R12
   marqués « change avec R12 ») et une planche des boutons du bas, avec une proposition de
   hauteur ; pas de code avant le choix du porteur.

@@ -359,10 +359,10 @@ class _TermsAcceptScreenState extends State<TermsAcceptScreen> {
                           button: true,
                           enabled: false,
                           child: Container(
-                            height: 50,
+                            height: PrimaryButton.height,
                             decoration: BoxDecoration(
                               color: c.textPrimary.withValues(alpha: .08),
-                              borderRadius: BorderRadius.circular(25),
+                              borderRadius: BorderRadius.circular(PrimaryButton.height / 2),
                             ),
                             alignment: Alignment.center,
                             child: Text(_signup ? s.createAccount : s.acceptUpdate, style: disabled),

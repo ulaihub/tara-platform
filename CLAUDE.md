@@ -59,7 +59,7 @@ Rester court : ce fichier est relu à chaque message.
 
 ## État et suite (mis à jour le 09/12/2026, PR 120)
 
-Fait récemment : **bouton principal comme la maquette et présentation sans chevauchement**
+Fait récemment : **bouton principal à 40 px partout et présentation sans chevauchement**
 (PR 120, R9 et R6 ; planches des écrans R4 et R9 montrées, en attente des écrans cochés),
 **voitures et utilitaires** (PR 119, R12 : « Mon véhicule », pièces selon le véhicule, choix
 « Véhicule » de l'expéditeur, renfort voiture au prix moto ; conditions livreurs 2026-12.2 et

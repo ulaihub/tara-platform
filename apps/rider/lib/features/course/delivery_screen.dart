@@ -698,7 +698,7 @@ class _EnRoute extends ConsumerWidget {
                         ),
                         if (collect != null) ...[const SizedBox(height: 12), collect!],
                         const SizedBox(height: 12),
-                        PrimaryButton(label: l.arrivedAction, height: 56, strong: true, onPressed: onArrived),
+                        PrimaryButton(label: l.arrivedAction, strong: true, onPressed: onArrived),
                       ],
                     ),
                   ),
