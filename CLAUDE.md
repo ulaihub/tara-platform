@@ -57,10 +57,10 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 09/12/2026, PR 120)
+## État et suite (mis à jour le 09/12/2026, PR 121)
 
 Fait récemment : **bouton principal à 40 px partout et présentation sans chevauchement**
-(PR 120, R9 et R6 ; planches des écrans R4 et R9 montrées, en attente des écrans cochés),
+(PR 120, R9 et R6 ; R4 clos : pas de retouche des écrans),
 **voitures et utilitaires** (PR 119, R12 : « Mon véhicule », pièces selon le véhicule, choix
 « Véhicule » de l'expéditeur, renfort voiture au prix moto ; conditions livreurs 2026-12.2 et
 expéditeurs 2026-12.1), **app livreur R11 et R10** (PR 118), **portefeuille de l'app
@@ -69,8 +69,8 @@ captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter 
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`, section 1) :
 
-1. **Finitions d'apparence** : R7 (retour rond), R8 (code pays avec drapeau), puis R4 et R9 :
-   retoucher **tous les écrans** des deux apps (son choix du 09/12), découpage à lui proposer.
+1. **Finitions d'apparence** : R7 (retour rond), R8 (code pays avec drapeau). Pas de
+   retouche des autres écrans (R4 et R9 clos le 09/12 : le bouton plus petit suffit).
 2. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
    soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
    nouvelle validation).
