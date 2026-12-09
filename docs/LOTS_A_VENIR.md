@@ -315,6 +315,10 @@ sans perdre les petites agences qui n'ont pas tous leurs papiers le premier jour
 
 Question pour l'avocat : autorisations exigées des agences et de Tara.
 
+À ajouter au lot L9 : 4 tests de rapprochement financier (`finance-reports`,
+`finance-simulator`, `mobile-money-fees`) échouent quand on les lance après 20 h UTC, aussi
+sur `main` (vu le 09/12) : calcul de la journée à revoir dans les tests.
+
 ### H11 · Agences de livraison partenaires
 
 **But** : appliquer les décisions « Agences partenaires » du 09/12 (`docs/DECISIONS.md`).
