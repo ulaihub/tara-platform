@@ -328,6 +328,36 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   un lot de notes seules. Tests complets toujours lancés en local avant. Écartés : rendre le
   dépôt public, faire tourner les contrôles sur le serveur de production (PR 115).
 
+## Agences partenaires H11 et compte « Recettes Tara » (décisions du 09/12)
+
+- **Agences de livraison partenaires** : elles gardent leurs propres expéditeurs et utilisent
+  Tara comme outil. **Seule la marque Tara apparaît**, partout (apps, page de suivi, SMS).
+  Une seule app livreur. Chaque livreur est **rattaché à son agence dès l'inscription** ;
+  **Tara garde la validation finale** (pièces, entretien). Chaque agence a un espace du
+  back-office limité à ses livreurs, ses courses et ses chiffres.
+- **Argent** : Tara prend **20 % par course**, taux modifiable par agence dans le back-office.
+  Les **frais de paiement et de SMS sont payés par l'agence**, en plus des 20 %. L'agence
+  paie elle-même ses livreurs ; Tara ne garde que sa part.
+- **Compte de l'agence** : un portefeuille avec **code PIN** pour les retraits et les
+  changements importants (5 erreurs : blocage 30 min). Une course payée en ligne lui verse
+  80 % moins les frais. Elle peut recharger par Mobile Money et voit l'historique de chaque
+  mouvement.
+- **Aucune dette possible** : pour une course payée en espèces, la part de Tara (20 % + frais)
+  est **mise de côté sur le compte de l'agence avant la course**, puis passe à Tara à la
+  livraison ou est rendue si la course est annulée. Si le solde ne suffit pas, la course va
+  directement aux livreurs Tara, aux conditions de Tara, et l'agence ne touche rien. SMS et
+  avertissement quand le solde couvre moins d'environ 10 courses.
+- **Répartition** : une course d'agence est proposée **d'abord à ses livreurs pendant
+  2 minutes**, puis à tous les livreurs Tara (toujours, l'agence ne peut pas l'empêcher).
+  Un livreur Tara qui la fait est payé par Tara à 70 % ; l'agence ne touche rien. Les
+  livreurs d'agence libres peuvent prendre les courses Tara, payés par Tara à 70 %.
+- **Compte « Recettes Tara »** : un compte **Mobile Money** au nom de la société, séparé de
+  l'argent en circulation. **Chaque semaine**, virement automatique de la part de Tara des
+  courses terminées (commissions et frais d'encaissement, moins frais Mobile Money et
+  promotions). Avant chaque virement, l'app vérifie que le compte Sebpay couvre tout ce qui
+  est dû aux autres ; sinon, pas de virement et alerte. Relevé et export dans Finance.
+- Contrat « agence partenaire » et conditions à faire relire par l'avocat.
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures
