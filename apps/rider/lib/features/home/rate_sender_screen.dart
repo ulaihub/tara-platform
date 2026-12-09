@@ -188,11 +188,10 @@ class _RateSenderScreenState extends State<RateSenderScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (_sent)
-              PrimaryButton(label: l.continueOnline, height: 56, strong: true, onPressed: widget.onDone)
+              PrimaryButton(label: l.continueOnline, strong: true, onPressed: widget.onDone)
             else ...[
               PrimaryButton(
                 label: l.rateSend,
-                height: 56,
                 strong: true,
                 loading: _sending,
                 onPressed: _stars == 0 ? null : () => unawaited(_send()),

@@ -531,7 +531,6 @@ class _WaitingBox extends StatelessWidget {
             PrimaryButton(
               label: busy ? l.arrivedSending : l.arrivedAction,
               icon: TaraIcons.mapPin,
-              height: 48,
               strong: true,
               onPressed: busy ? null : onArrive,
             ),

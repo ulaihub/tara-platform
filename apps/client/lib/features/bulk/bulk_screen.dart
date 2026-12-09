@@ -331,7 +331,6 @@ class _BulkScreenState extends ConsumerState<BulkScreen> {
                         ],
                         footer: PrimaryButton(
                           label: l.bulkReview(draft.sendable.length),
-                          height: 58,
                           strong: true,
                           onPressed: draft.pickup != null && draft.sendable.isNotEmpty
                               ? () => unawaited(_review())

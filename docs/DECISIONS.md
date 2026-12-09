@@ -267,6 +267,23 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - **Code pays avec le drapeau** (case « Pays » de la connexion expéditeur) partout où l'on
   tape un numéro, un seul composant réutilisé. Mise en œuvre : `LOTS_A_VENIR.md`, R8.
 
+## Lot finitions R6, R4 et R9 (décisions du 09/12)
+
+- **R6** : sur la présentation « Envoyer » de l'app expéditeur, l'étiquette « 1 minute pour
+  commander » descend sous la carte « livrée en 38 min » dès qu'elles se toucheraient (la
+  maquette les fait déjà se chevaucher un peu : écart voulu).
+- Présentation de l'app livreur : seulement vérifiée en captures (aucun chevauchement trouvé),
+  pas de code tant que R12 n'est pas fusionné.
+- **Bouton principal (R9, 09/12)** : **40 px de haut partout** (avant : 48 à 58 selon les
+  écrans), même forme en pilule, **dans le socle de verre arrondi qui flotte** (la barre
+  pleine du bas des maquettes n'est pas reprise ; maquettes : 58 px, écart voulu). Ne pas
+  descendre plus bas (taille d'un doigt).
+- **R4 et R9, écrans à retoucher (09/12)** : **tous les écrans** des deux apps (réponse du
+  porteur à la planche de la PR 120), dans le style de la refonte.
+- **R4 et R9** : d'abord une planche (tous les écrans des deux apps, écrans touchés par R12
+  marqués « change avec R12 ») et une planche des boutons du bas, avec une proposition de
+  hauteur ; pas de code avant le choix du porteur.
+
 ## Minutes GitHub (décision du 08/12)
 
 - Économiser les minutes GitHub Actions (forfait gratuit, dépôt privé) : contrôles une seule

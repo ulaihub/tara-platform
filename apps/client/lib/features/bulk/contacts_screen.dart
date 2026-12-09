@@ -237,7 +237,6 @@ class _ContactsScreenState extends ConsumerState<ContactsScreen> {
               ],
               footer: PrimaryButton(
                 label: l.bulkAddCount(_selected.length),
-                height: 58,
                 strong: true,
                 onPressed: _selected.isEmpty ? null : () => Navigator.of(context).pop(_selected.values.toList()),
               ),

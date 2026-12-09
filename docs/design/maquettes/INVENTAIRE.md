@@ -31,6 +31,13 @@ Décisions à garder (prises par l'utilisateur, différentes des maquettes) :
   **même design** que la maquette Profil (anneau dégradé qui tourne) : `16_profil/photo_*`,
   `05_accueil_hors_ligne/photo_*`. Pastilles sans mot coupé dans les deux apps (grille à moins
   de colonnes) : `13_recharger` (livreur), `05_adresse_carte` (expéditeur) à 130 %.
+- Bouton principal (PR 120, R9) : **40 px** partout dans le socle de verre flottant (**écart
+  voulu** : les maquettes le dessinent à 58 px dans une barre pleine). Toutes les captures
+  des deux apps refaites.
+- R6 (PR 120) : présentation expéditeur « Envoyer », l'étiquette « 1 minute pour commander »
+  passe sous la carte « livrée en 38 min » quand elles se toucheraient (**écart voulu** : la
+  maquette les fait se chevaucher). Captures `00_presentation/1_envoyer_w360_text130`,
+  `_w412_text130`, `_w390_text200`.
 - Livreur « Proposer un repère » (PR 105) : **sans maquette**, feuille en verre du style des autres feuilles (`19_proposer_un_repere`)
 - Retour sans dette (PR 94), écrans **sans maquette**, dans le style des écrans Échec et Retour :
   expéditeur `06_suivi_retour_a_payer`, `06_suivi_vers_bureau`, `06_suivi_bureau`,

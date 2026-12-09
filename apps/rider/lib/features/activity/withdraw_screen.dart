@@ -396,10 +396,9 @@ class _WithdrawScreenState extends ConsumerState<WithdrawScreen> {
           if (_error != null) ...[const SizedBox(height: 12), ErrorLine(_error!)],
         ],
         footer: sent
-            ? PrimaryButton(label: l.close, icon: TaraIcons.check, height: 58, strong: true, onPressed: widget.onDone)
+            ? PrimaryButton(label: l.close, icon: TaraIcons.check, strong: true, onPressed: widget.onDone)
             : PrimaryButton(
                 label: l.withdrawConfirm(_f(_amountValid ? received : 0)),
-                height: 58,
                 strong: true,
                 loading: busy,
                 onPressed: _phone == null || _operator == null || _available <= 0 || _belowFloor ? null : _send,

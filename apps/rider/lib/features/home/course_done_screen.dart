@@ -302,7 +302,7 @@ class _CourseDoneScreenState extends ConsumerState<CourseDoneScreen> {
                 ),
               ),
             ],
-            footer: PrimaryButton(label: l.continueOnline, height: 56, strong: true, onPressed: widget.onDone),
+            footer: PrimaryButton(label: l.continueOnline, strong: true, onPressed: widget.onDone),
           ),
         ),
         if (_milestone) const Positioned.fill(child: IgnorePointer(child: Confetti())),

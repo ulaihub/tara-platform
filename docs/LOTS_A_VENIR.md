@@ -201,26 +201,10 @@ dépôt au bureau (`11_depot_bureau`, PR 94). Les écrans avec maquette sont lis
 3. Captures (`flutter test --update-goldens` sous Linux), `INVENTAIRE.md` (écrans « sans
    maquette » refaits), aucun changement du serveur ni de règle d'argent.
 
-**Question au porteur avant de coder :** quels autres écrans a-t-il remarqués ? (sinon, la
-planche du point 1 sert à choisir.)
-
-### R6 · App expéditeur, présentation : deux étiquettes se chevauchent
-
-**Constat** (app expéditeur, premier écran de présentation « Livraison à la demande · Douala »,
-téléphone Android du porteur) : l'étiquette « 1 minute pour commander » passe sous la carte
-« Marie · Collège des Nations · livrée en 38 min ». Les captures de test (390×844 et 360×640)
-ne le montraient sans doute pas : le téléphone a une autre largeur ou une taille de texte plus
-grande.
-
-**Où :** `apps/client/lib/features/onboarding/intro_art.dart` (étiquette vers la ligne 127,
-`introSendChip`) ; maquette `Presentation-*.dc.html` (présentation, PR 77).
-
-**À faire :** placer les deux éléments selon la place disponible (positions relatives à la
-largeur, ou l'étiquette sous la carte quand elles se toucheraient) ; ajouter des captures à
-d'autres largeurs (ex. 360, 393, 412) et à texte agrandi (130 %) pour attraper ce genre de
-chevauchement ; vérifier les autres écrans de présentation des deux apps de la même façon.
-
-**Vérifier :** captures `flutter test --update-goldens` sous Linux, planche avec la maquette.
+**Planche faite (PR 120, 09/12)** : point 1 fait (écrans sans maquette marqués ; Ma moto,
+inscription et pièces marqués « change avec R12 »). **Choix du porteur
+(09/12) : tous les écrans des deux apps.** Proposer un découpage en lots (par parcours) avant
+de coder ; écrans sans maquette d'abord.
 
 ### R7 · Un seul bouton « retour », rond, partout
 
@@ -324,8 +308,10 @@ le cas de **plusieurs** boutons et écrans.
    aperçu du point choisi) **seulement si le porteur le valide**.
 3. Captures sous Linux, `INVENTAIRE.md`.
 
-**Question au porteur :** quels écrans et boutons a-t-il remarqués ? (sinon, la planche sert à
-choisir.)
+**Fait (PR 120, 09/12)** : bouton principal à 40 px partout (`PrimaryButton.height`, plus
+de hauteur réglée écran par écran ; aussi `MoneyActionButton`, « Suivant » de la
+présentation, bouton gris des conditions), socle de verre flottant gardé. **Reste** : retoucher
+**tous les écrans** des deux apps (choix du porteur du 09/12), en plusieurs lots, avec R4.
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 

@@ -57,22 +57,20 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 09/12/2026, PR 119)
+## État et suite (mis à jour le 09/12/2026, PR 120)
 
-Fait récemment : **voitures et utilitaires** (PR 119, R12 : « Mon véhicule », pièces selon
-le véhicule, choix « Véhicule » de l'expéditeur, renfort voiture au prix moto, grilles en
-pause ; conditions livreurs 2026-12.2 et expéditeurs 2026-12.1), **app livreur R11 et R10** (PR 118 : pastilles sans mot coupé dans les deux
-apps, « Autre » avec saisie, marque et couleur obligatoires avec blocage clair `VEHICLE`,
-photo validée à la place des initiales), **portefeuille de l'app expéditeur** (PR 116, R5),
-**contrôles GitHub au vert et économes** (PR 115), **argent et courses bloquées** (PR 114 :
-R1 à R3 ; conditions livreurs et destinataires 2026-12.1), **remarques des essais sur
-téléphone** notées (PR 110 à 113 : R4 à R12 dans `docs/LOTS_A_VENIR.md`). Sous Windows,
+Fait récemment : **bouton principal à 40 px partout et présentation sans chevauchement**
+(PR 120, R9 et R6 ; planches des écrans R4 et R9 montrées, en attente des écrans cochés),
+**voitures et utilitaires** (PR 119, R12 : « Mon véhicule », pièces selon le véhicule, choix
+« Véhicule » de l'expéditeur, renfort voiture au prix moto ; conditions livreurs 2026-12.2 et
+expéditeurs 2026-12.1), **app livreur R11 et R10** (PR 118), **portefeuille de l'app
+expéditeur** (PR 116, R5), **argent et courses bloquées** (PR 114 : R1 à R3). Sous Windows,
 captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`, section 1) :
 
-1. **Finitions d'apparence** : R7 (retour rond), R8 (code pays avec drapeau), R9 et R4
-   (boutons, écrans pas retouchés : planche à montrer au porteur), R6 (chevauchement).
+1. **Finitions d'apparence** : R7 (retour rond), R8 (code pays avec drapeau), puis R4 et R9 :
+   retoucher **tous les écrans** des deux apps (son choix du 09/12), découpage à lui proposer.
 2. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
    soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
    nouvelle validation).

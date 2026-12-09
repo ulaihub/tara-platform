@@ -34,14 +34,14 @@ class _TapTarget extends StatelessWidget {
 }
 
 /// Bouton principal fin, en pilule : dégradé de marque, texte foncé, ombre orange légère,
-/// reflet qui balaie (A4), petit rebond au toucher.
+/// reflet qui balaie (A4), petit rebond au toucher. Une seule hauteur partout (décision du
+/// 09/12, R9 : boutons trop gros sur téléphone ; socle de verre flottant gardé).
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
     required this.label,
     required this.onPressed,
     this.icon,
-    this.height = 50,
     this.strong = false,
     this.sheenPeriod = const Duration(milliseconds: 3600),
     this.loading = false,
@@ -50,7 +50,9 @@ class PrimaryButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   final TaraIconData? icon;
-  final double height;
+
+  /// Hauteur unique du bouton principal (avant : 48 à 58 selon les écrans).
+  static const height = 40.0;
 
   /// Graisse 800 (Accepter).
   final bool strong;
@@ -84,7 +86,7 @@ class PrimaryButton extends StatelessWidget {
           child: Opacity(
             opacity: enabled ? 1 : .45,
             child: Container(
-              constraints: BoxConstraints(minHeight: height),
+              constraints: const BoxConstraints(minHeight: height),
               decoration: BoxDecoration(
                 gradient: TaraBrand.gradient,
                 borderRadius: radius,

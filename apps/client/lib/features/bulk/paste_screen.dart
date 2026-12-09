@@ -137,7 +137,6 @@ class _PasteScreenState extends ConsumerState<PasteScreen> {
               ],
               footer: PrimaryButton(
                 label: l.bulkAddCount(addable.length),
-                height: 58,
                 strong: true,
                 onPressed: addable.isEmpty
                     ? null

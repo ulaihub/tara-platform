@@ -493,7 +493,6 @@ class _CollectionScreenState extends ConsumerState<CollectionScreen> {
                 },
                 icon: TaraIcons.arrowRight,
                 strong: true,
-                height: 54,
                 loading: _busy || _momo == _MomoState.sending || _momo == _MomoState.waiting,
                 onPressed: _operator == null ? null : _sendRequest,
               ),

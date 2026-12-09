@@ -10,6 +10,7 @@ import '../tara_colors.dart';
 import '../tara_icons.dart';
 import '../tara_typography.dart';
 import 'brand.dart';
+import 'buttons.dart';
 
 /// Halo orange flou d'un écran de la présentation (maquette : `radial-gradient` posé
 /// en absolu sur l'écran de 390 × 844, qui dérive lentement). Positions en pixels depuis
@@ -508,11 +509,11 @@ class _IntroButton extends StatelessWidget {
           onPressed();
         },
         child: Container(
-          height: 52,
-          padding: EdgeInsets.fromLTRB(arrow ? 22 : 6, 5, 5, 5),
+          height: PrimaryButton.height,
+          padding: EdgeInsets.fromLTRB(arrow ? 22 : 6, 4, 4, 4),
           decoration: BoxDecoration(
             gradient: TaraBrand.gradient,
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: BorderRadius.circular(PrimaryButton.height / 2),
             boxShadow: const [BoxShadow(color: Color.fromRGBO(255, 90, 0, .26), blurRadius: 18, offset: Offset(0, 8))],
           ),
           child: Row(
@@ -526,8 +527,8 @@ class _IntroButton extends StatelessWidget {
               ),
               if (arrow)
                 Container(
-                  width: 42,
-                  height: 42,
+                  width: 32,
+                  height: 32,
                   decoration: const BoxDecoration(color: TaraBrand.onBrand, shape: BoxShape.circle),
                   alignment: Alignment.center,
                   child: const TaraIcon(TaraIcons.arrowRight, size: 18, strokeWidth: 2.2, color: TaraBrand.amber),
