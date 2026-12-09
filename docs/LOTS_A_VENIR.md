@@ -168,9 +168,87 @@ Utile pour les lots suivants (appris à la PR 103) :
 
 ---
 
-## 1. Remarques du porteur (essais sur téléphone, 08/12)
+## 1. Lots qui ne dépendent pas du porteur (ordre fixé le 09/12)
 
-Remarques notées une par une pendant ses essais des apps installées par `tara apk`.
+Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). Le porteur traite les
+lots ci-dessous **dans cet ordre, une conversation par lot**. Chacun suit le déroulé commun
+(explication et plan, accord, tests d'abord, tous les tests, mémoire, « ouvre et fusionne »).
+
+### L1 · Réparer le test « le compte de l'API ne peut pas modifier un point de trajet »
+
+**Constat** : `apps/api/test/tracking.db-spec.ts` (vers la ligne 394) échoue sur `main` depuis
+au moins la PR 118 : l'`UPDATE` sur `course_track_points` réussit au lieu d'être refusé
+(« permission denied » attendu). Ce test protège le trajet enregistré des courses (litiges,
+fraude) : personne, pas même l'API, ne doit pouvoir le réécrire.
+
+**À faire :**
+
+1. Comprendre pourquoi : chercher dans `apps/api/prisma/migrations` le `REVOKE UPDATE` (ou
+   le déclencheur) sur `course_track_points`, et avec quel rôle tournent les tests (le compte
+   de `DATABASE_URL` de `.env.example` est peut-être propriétaire de la table ou superutilisateur
+   dans le Docker local : un propriétaire passe outre un simple `REVOKE`).
+2. Dire au porteur si c'est **le test** (mauvais rôle) ou **la protection** (absente en
+   production aussi) ; vérifier le rôle utilisé en production (`infra/production`,
+   `docs/DEPLOIEMENT.md`) sans lire de secret.
+3. Corriger au bon endroit : de préférence un **déclencheur** qui refuse `UPDATE` et `DELETE`
+   sur la table (vaut même pour le propriétaire), nouvelle migration ; garder le test.
+4. `docs/SECURITE.md` (nouvelle protection), `docs/ARCHITECTURE.md` si décision technique.
+
+**Vérifier** : `pnpm --filter @tara/api test:db` entièrement au vert (hors L2), migration
+appliquée sur une base vide (`pnpm db:deploy`).
+
+### L2 · Rendre fiables deux tests qui échouent parfois
+
+**Constat** (relevé les 09/12, PR 120 et 122) : échouent une fois sur plusieurs dans la suite
+complète, passent relancés seuls :
+
+- `test/notifications.db-spec.ts` « bascule sur SMS quand le numéro n'a pas WhatsApp » :
+  3 notifications trouvées au lieu de 2 (`WHATSAPP FAILED`, `SMS SENT`) ; sans doute une autre
+  notification de la même commande (envoi en tâche de fond qui arrive en retard, ou numéro
+  réutilisé par un autre test). Lire les lignes en trop avant de corriger (filtrer par modèle
+  de message ou attendre la fin des envois, pas d'attente fixe).
+- `test/simulator.db-spec.ts` « attribue au moins 95 % des courses en moins de 2 minutes » :
+  dépend de la vitesse de la machine quand toute la suite tourne. Trouver ce qui ralentit
+  (horloge réelle ? attente fixe ?) ; ne **jamais** baisser le seuil de 95 % ni désactiver le test
+  sans l'accord du porteur.
+
+**Vérifier** : lancer la suite complète **trois fois de suite** au vert (jamais deux lancements
+en même temps).
+
+### L3 · Liste de recette du cahier des charges
+
+**But** : la phase 7 (`docs/PLAN_DES_PHASES.md`) se termine quand les critères de recette de
+`docs/CAHIER_DES_CHARGES.md` sont tous cochés. Faire le point **sans coder** :
+
+1. Relever chaque critère de recette et chaque exigence non fonctionnelle du cahier des charges.
+2. Pour chacun : fait (avec la PR ou le test qui le prouve), pas fait, ou dépend du porteur
+   (Sebpay, Meta, avocat, Play Store…).
+3. Écrire le tableau dans un nouveau `docs/RECETTE.md` (français simple), le montrer au porteur,
+   et ajouter ici un lot par manque trouvé, avec le même niveau de détail.
+
+### L4 · Mises à jour Dependabot de l'app livreur (PR 85 et 86)
+
+Ouvertes par Dependabot : `firebase_core` 5.1.0 → 5.2.0 (PR 86) et `firebase_messaging`
+17.0.1 → 17.1.0 (PR 85), `apps/rider` (notifications du téléphone). Petites versions (le premier
+chiffre ne change pas). Suivre **« Mises à jour de paquets »** plus haut : expliquer au porteur,
+attendre son accord, une branche depuis `main`, ne **jamais** fusionner les PR de Dependabot
+telles quelles ni reprendre leur `pubspec.lock` ; regarder si l'app expéditeur utilise les mêmes
+paquets (mêmes versions dans les deux apps) ; `flutter test` des deux apps ; fermer les PR 85 et
+86 avec un mot qui renvoie à la nouvelle PR.
+
+### L5 · Préparer Google Play en test fermé
+
+**But** (phase 7) : test fermé sur Google Play (30 marchands, 40 livreurs). Préparer tout ce
+qui ne dépend pas du porteur :
+
+1. Signature « release » des deux apps pour le Play Store (clé d'envoi gardée **hors du
+   dépôt**, sur le serveur, comme la clé de test actuelle ; `infra/production/apk/`), format
+   `.aab` ; numéro de version qui monte à chaque envoi. `docs/DEPLOIEMENT.md` et
+   `docs/SECURITE.md` (nouveau secret, emplacement seulement).
+2. Textes de la fiche (titre, description courte et longue, en français) dans un nouveau
+   `docs/PLAY_STORE.md`, à faire relire au porteur ; captures prises dans les captures de test.
+3. Rappeler au porteur ce qui dépend de lui : compte Google Play, envoi, liste des testeurs ;
+   désinstaller les APK de test avant (signature différente, `docs/DEPLOIEMENT.md`).
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 

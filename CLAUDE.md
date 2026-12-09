@@ -57,7 +57,7 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 09/12/2026, PR 122)
+## État et suite (mis à jour le 09/12/2026, PR 123)
 
 Fait récemment : **bouton retour rond et champ téléphone à drapeau partout** (PR 122, R7 et
 R8), **bouton principal à 40 px partout et présentation sans chevauchement**
@@ -70,8 +70,10 @@ captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter 
 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`, section 1) :
 
-1. Remarques des essais R1 à R12 toutes traitées ; pas de retouche des autres écrans (R4 et
-   R9 clos le 09/12). Attendre les prochaines remarques du porteur.
+1. Lots qui ne dépendent pas de lui, **dans cet ordre, une conversation par lot** :
+   L1 (test du trajet des courses), L2 (deux tests qui échouent parfois), L3 (liste de
+   recette), L4 (mises à jour Dependabot 85 et 86), L5 (Google Play en test fermé).
+   Remarques des essais R1 à R12 toutes traitées.
 2. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
    soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
    nouvelle validation).
