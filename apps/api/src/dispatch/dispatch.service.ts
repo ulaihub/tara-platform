@@ -8,7 +8,7 @@ import { AppError } from '../common/errors/app-error.js';
 import { addMinutes, cameroonDate } from '../common/time.js';
 import { type OrderChange, OrderEventsBus } from '../events/order-events.bus.js';
 import type { DispatchOffer, Order, Prisma } from '../generated/prisma/client.js';
-import type { DispatchOfferOutcome } from '../generated/prisma/enums.js';
+import type { DispatchOfferOutcome, VehicleType } from '../generated/prisma/enums.js';
 import { RiderBalanceService } from '../finance/rider-balance.service.js';
 import { NotificationService } from '../notifications/notification.service.js';
 import { OrderTransitionsService } from '../orders/order-transitions.service.js';
@@ -17,7 +17,7 @@ import { requiredVersions, termsAccepted } from '../legal/legal-versions.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { RealtimeService } from '../realtime/realtime.service.js';
 import { QueueService } from '../redis/queue.service.js';
-import { approachBonusFor, vehicleCarries } from '../pricing/pricing.engine.js';
+import { approachBonusFor, isBackupVehicle, vehicleFits } from '../pricing/pricing.engine.js';
 import { PricingSettingsService } from '../pricing/pricing-settings.service.js';
 import { DistanceService, haversineMeters } from '../routing/distance.service.js';
 import { uncoveredDocuments } from '../riders/riders.service.js';
@@ -75,6 +75,18 @@ function largest(
 interface Candidate extends RiderSnapshot {
   userId: string;
   score: number;
+}
+
+/** Véhicule prévu par la commande : celui de sa grille tarifaire (R12). */
+async function wantedVehicle(
+  tx: Prisma.TransactionClient,
+  pricingGridId: string,
+): Promise<VehicleType> {
+  const grid = await tx.pricingGrid.findUnique({
+    where: { id: pricingGridId },
+    select: { vehicleType: true },
+  });
+  return grid?.vehicleType ?? 'MOTORBIKE';
 }
 
 type RoundResult =
@@ -224,13 +236,23 @@ export class DispatchService implements OnModuleInit {
       // Tournée (2c) : d'autres colis du même envoi, libres, partent avec celui-ci.
       const members = order.batchId ? await this.tourMatesOf(tx, order) : [];
       const tour = [order, ...members];
+      const vehicle = await wantedVehicle(tx, order.pricingGridId);
       const needs: CourseNeeds = {
+        vehicle,
+        // Renfort (R12) : après les tours réservés au véhicule prévu, la voiture prend les
+        // courses moto et l'utilitaire les courses tricycle, au même prix pour l'expéditeur.
+        backup: searchRound > this.env.DISPATCH_SINGLE_OFFER_ROUNDS,
         cash: tour.reduce((sum, parcel) => sum + cashCarried(parcel), 0),
         packageSize: order.packageSize === 'BULKY' ? 'BULKY' : largest(tour),
         declaredValue: Math.max(0, ...tour.map((parcel) => parcel.declaredValue ?? 0)) || null,
         tourSize: tour.length,
       };
-      const candidates = await this.findCandidates(order, needs, excluded, silent, size);
+      let candidates = await this.findCandidates(order, needs, excluded, silent, size);
+      // Aucun livreur du véhicule prévu aux alentours : les renforts sans attendre (R12).
+      if (candidates.length === 0 && !needs.backup) {
+        needs.backup = true;
+        candidates = await this.findCandidates(order, needs, excluded, silent, size);
+      }
       if (candidates.length === 0) return { kind: 'none', closed, order } as const;
 
       const expiresAt = new Date(now.getTime() + this.env.DISPATCH_OFFER_TIMEOUT_SECONDS * 1000);
@@ -248,6 +270,7 @@ export class DispatchService implements OnModuleInit {
           approachMeters: candidate.distanceMeters,
           approachBonus: approachBonusFor(settings, candidate.distanceMeters),
           boostBonus,
+          backup: isBackupVehicle(candidate.vehicleType, vehicle),
           offeredAt: now,
           expiresAt,
         })),
@@ -309,6 +332,8 @@ export class DispatchService implements OnModuleInit {
         status: 'SEARCHING_RIDER',
         pickupAddressId: order.pickupAddressId,
         packageSize: { in: ['S', 'M'] },
+        // Même véhicule prévu (R12) : un colis voiture ne part pas dans une tournée moto.
+        pricingGridId: order.pricingGridId,
       },
       include: OFFER_PLACES,
       orderBy: { batchNumber: 'asc' },
@@ -365,7 +390,14 @@ export class DispatchService implements OnModuleInit {
       pool.sort((a, b) => a.score - b.score),
       order.pickupAddress,
     );
-    return ranked.slice(0, size);
+    // Le véhicule prévu d'abord, les renforts (voiture sur une course moto) ensuite (R12).
+    const wanted = needs.vehicle ?? 'MOTORBIKE';
+    const backup = (rider: Candidate) => (isBackupVehicle(rider.vehicleType, wanted) ? 1 : 0);
+    return ranked
+      .map((rider, index) => ({ rider, index }))
+      .sort((a, b) => backup(a.rider) - backup(b.rider) || a.index - b.index)
+      .map(({ rider }) => rider)
+      .slice(0, size);
   }
 
   /**
@@ -442,7 +474,8 @@ export class DispatchService implements OnModuleInit {
         distanceMeters: distance.get(rider.id) ?? 0,
         activeOrders: rider.orders.length,
         hasPendingOffer: rider.offers.length > 0,
-        documentsValid: uncoveredDocuments(rider.documents, ['APPROVED'], today).length === 0,
+        documentsValid:
+          uncoveredDocuments(rider.documents, rider.vehicleType, ['APPROVED'], today).length === 0,
         termsAccepted: termsAccepted(
           'rider',
           rider.user.consents.map((consent) => consent.version),
@@ -634,16 +667,26 @@ export class DispatchService implements OnModuleInit {
     if (rider?.status !== 'ACTIVE') throw AppError.unprocessable('RIDER_NOT_FOUND');
     // Le dispatcheur peut passer outre le plafond d'espèces ou la charge, jamais une pièce
     // manquante ou expirée (permis, assurance) : le livreur ne doit pas rouler (D4).
-    const missing = uncoveredDocuments(rider.documents, ['APPROVED'], cameroonDate(new Date()));
+    const missing = uncoveredDocuments(
+      rider.documents,
+      rider.vehicleType,
+      ['APPROVED'],
+      cameroonDate(new Date()),
+    );
     if (missing.length > 0) {
       throw AppError.unprocessable('RIDER_NOT_ELIGIBLE', { reasons: missing.join(', ') });
     }
     // Ni un gros objet sur une moto, ni une course à un livreur dont le SOS n'est pas clos.
     const target = await this.prisma.order.findUnique({
       where: { id: orderId },
-      select: { packageSize: true },
+      select: { packageSize: true, pricingGrid: { select: { vehicleType: true } } },
     });
-    if (target && !vehicleCarries(rider.vehicleType, target.packageSize)) {
+    // Le dispatcheur peut envoyer un renfort (voiture sur une course moto), pas plus (R12).
+    const fits =
+      target &&
+      vehicleFits(rider.vehicleType, target.pricingGrid.vehicleType, true) &&
+      !(target.packageSize === 'BULKY' && ['MOTORBIKE', 'CAR'].includes(rider.vehicleType));
+    if (target && !fits) {
       throw AppError.unprocessable('VEHICLE_NOT_SUITABLE');
     }
     const sos = await this.prisma.safetyAlert.count({ where: { riderId, resolvedAt: null } });
@@ -759,9 +802,12 @@ export class DispatchService implements OnModuleInit {
     });
     const byId = new Map(riders.map((rider) => [rider.id, rider]));
     const positions = await this.presence.positions(snapshots.map((s) => s.riderId));
-    const needs = {
+    const needs: CourseNeeds = {
       cash: cashCarried(order),
       packageSize: order.packageSize,
+      vehicle: await wantedVehicle(this.prisma, order.pricingGridId),
+      // Le dispatcheur voit aussi les renforts (voiture sur une course moto).
+      backup: true,
       declaredValue: order.declaredValue,
     };
     return snapshots

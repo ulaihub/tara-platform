@@ -4049,19 +4049,19 @@ abstract class AppLocalizations {
   /// No description provided for @vehicleTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Ma moto'**
+  /// **'Mon véhicule'**
   String get vehicleTitle;
 
   /// No description provided for @vehicleSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Montrée à l\'expéditeur pour vous reconnaître'**
+  /// **'Montré à l\'expéditeur pour vous reconnaître'**
   String get vehicleSubtitle;
 
   /// No description provided for @vehicleHelp.
   ///
   /// In fr, this message translates to:
-  /// **'L\'expéditeur voit votre photo, la marque, la couleur et la plaque : il vous reconnaît tout de suite, même au milieu d\'autres motos.'**
+  /// **'L\'expéditeur voit votre photo, le type de véhicule, la marque, la couleur et la plaque : il vous reconnaît tout de suite.'**
   String get vehicleHelp;
 
   /// No description provided for @vehicleBrand.
@@ -5051,32 +5051,68 @@ abstract class AppLocalizations {
   /// No description provided for @vehicleColorMissing.
   ///
   /// In fr, this message translates to:
-  /// **'Choisissez la couleur de votre moto.'**
+  /// **'Choisissez la couleur de votre véhicule.'**
   String get vehicleColorMissing;
 
   /// No description provided for @vehicleBrandMissing.
   ///
   /// In fr, this message translates to:
-  /// **'Choisissez la marque de votre moto.'**
+  /// **'Choisissez la marque de votre véhicule.'**
   String get vehicleBrandMissing;
 
   /// No description provided for @vehicleBrandOtherMissing.
   ///
   /// In fr, this message translates to:
-  /// **'Tapez la marque de votre moto (2 lettres au moins).'**
+  /// **'Tapez la marque de votre véhicule (2 lettres au moins).'**
   String get vehicleBrandOtherMissing;
 
   /// No description provided for @blockerVehicle.
   ///
   /// In fr, this message translates to:
-  /// **'Indiquez la marque et la couleur de votre moto : l\'expéditeur s\'en sert pour vous reconnaître. Vous pourrez ensuite passer en ligne.'**
+  /// **'Indiquez la marque et la couleur de votre véhicule : l\'expéditeur s\'en sert pour vous reconnaître. Vous pourrez ensuite passer en ligne.'**
   String get blockerVehicle;
 
   /// No description provided for @completeVehicle.
   ///
   /// In fr, this message translates to:
-  /// **'Compléter ma moto'**
+  /// **'Compléter mon véhicule'**
   String get completeVehicle;
+
+  /// No description provided for @vehicleVan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilitaire'**
+  String get vehicleVan;
+
+  /// No description provided for @vehicleVanHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fourgon, camionnette (3,5 t au plus)'**
+  String get vehicleVanHint;
+
+  /// No description provided for @vehicleTypeLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de véhicule'**
+  String get vehicleTypeLabel;
+
+  /// No description provided for @vehicleCarDocs.
+  ///
+  /// In fr, this message translates to:
+  /// **'En voiture ou en utilitaire : permis B et visite technique à envoyer. Vous reprenez les courses dès qu\'ils sont validés.'**
+  String get vehicleCarDocs;
+
+  /// No description provided for @vehicleVanInsurance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseillé : une assurance des marchandises transportées.'**
+  String get vehicleVanInsurance;
+
+  /// No description provided for @documentAdvised.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conseillé'**
+  String get documentAdvised;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

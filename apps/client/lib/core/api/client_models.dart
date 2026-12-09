@@ -690,6 +690,7 @@ class Quote {
     this.discountSource,
     this.proDiscountBps = 0,
     this.vehicleType = 'MOTORBIKE',
+    this.vehicleOptions = const [],
     this.retryFee = 0,
     this.returnFee = 0,
     this.valueFee = 0,
@@ -708,6 +709,7 @@ class Quote {
     discountSource: json['discountSource'] as String?,
     proDiscountBps: (json['proDiscountBps'] as num?)?.toInt() ?? 0,
     vehicleType: json['vehicleType'] as String? ?? 'MOTORBIKE',
+    vehicleOptions: [for (final item in json['vehicleOptions'] as List<Object?>? ?? const []) item! as String],
     retryFee: _field<num>(json, 'retryFee').toInt(),
     returnFee: _field<num>(json, 'returnFee').toInt(),
     valueFee: (json['valueFee'] as num?)?.toInt() ?? 0,
@@ -723,6 +725,7 @@ class Quote {
     'discountSource',
     'proDiscountBps',
     'vehicleType',
+    'vehicleOptions',
     'retryFee',
     'returnFee',
     'valueFee',
@@ -742,8 +745,11 @@ class Quote {
   /// Tarif pro appliqué, en points de base (1000 = 10 %).
   final int proDiscountBps;
 
-  /// MOTORBIKE, ou TRICYCLE pour un gros objet.
+  /// Véhicule dont la grille fait le prix (R12) : MOTORBIKE, CAR, TRICYCLE ou VAN.
   final String vehicleType;
+
+  /// Véhicules que l'expéditeur peut choisir pour ce colis, le moins cher d'abord (R12).
+  final List<String> vehicleOptions;
 
   /// Seulement si la livraison échoue (E6) : nouvelle tentative, retour à l'expéditeur.
   final int retryFee;

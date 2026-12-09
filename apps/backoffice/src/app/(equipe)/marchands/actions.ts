@@ -70,6 +70,13 @@ export async function simulateGrid(
   }
 }
 
+const GRID_NAMES: Record<PricingGrid['vehicleType'], string> = {
+  MOTORBIKE: 'moto',
+  TRICYCLE: 'tricycle',
+  CAR: 'voiture',
+  VAN: 'utilitaire',
+};
+
 /**
  * Nouvelle version de la grille, activée tout de suite : les commandes suivantes l'utilisent,
  * les commandes passées gardent leur prix. Les suppléments de la grille actuelle sont repris.
@@ -94,7 +101,7 @@ export async function saveGrid(_: ActionState, form: FormData): Promise<ActionSt
     await staffApi('/admin/pricing-grids', {
       method: 'POST',
       body: {
-        name: `${current.city} ${current.vehicleType === 'TRICYCLE' ? 'tricycle' : 'moto'} — ${date}`,
+        name: `${current.city} ${GRID_NAMES[current.vehicleType]} — ${date}`,
         city: current.city,
         vehicleType: current.vehicleType,
         riderShareBps: Math.round(grid.riderSharePercent * 100),
@@ -106,10 +113,28 @@ export async function saveGrid(_: ActionState, form: FormData): Promise<ActionSt
           ...(s.percentBps === null ? {} : { percentBps: s.percentBps }),
           active: s.active,
         })),
-        // Une grille pas encore ouverte (gros objets) le reste : enregistrer n'ouvre rien.
+        // Une grille pas encore ouverte (tricycle, voiture, utilitaire) le reste : enregistrer
+        // n'ouvre rien ; « Ouvrir cette offre » le fait.
         activate: current.active,
       },
     });
+  } catch (error) {
+    return failure(error);
+  }
+  revalidatePath('/marchands/tarifs');
+  return { error: null, done: true };
+}
+
+/**
+ * Ouvre une offre en pause (tricycle, voiture, utilitaire, R12) : sa grille entre en vigueur,
+ * les expéditeurs peuvent choisir ce véhicule et les livreurs le recevoir.
+ */
+export async function openGrid(_: ActionState, form: FormData): Promise<ActionState> {
+  await requireStaff(PRICING_ROLES);
+  const gridId = field(form, 'gridId');
+  if (!UUID.test(gridId)) return { error: 'Grille inconnue.', done: false };
+  try {
+    await staffApi(`/admin/pricing-grids/${gridId}/activate`, { method: 'POST' });
   } catch (error) {
     return failure(error);
   }

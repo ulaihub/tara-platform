@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { VehicleTypeEnum } from '../riders/riders.schemas.js';
 import { CameroonMobile } from '../common/phone.js';
 
 export const UserRoleEnum = z
@@ -36,7 +37,7 @@ export const MeDto = z
       .object({
         id: z.uuid(),
         status: z.enum(['PENDING', 'ACTIVE', 'SUSPENDED', 'REJECTED']),
-        vehicleType: z.enum(['MOTORBIKE', 'TRICYCLE', 'CAR']),
+        vehicleType: VehicleTypeEnum,
       })
       .nullable(),
     /**

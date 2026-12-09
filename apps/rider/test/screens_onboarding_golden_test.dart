@@ -44,8 +44,8 @@ void main() {
       await settle(tester);
       expect(find.text('Obligatoire'), findsWidgets);
       // Marque et couleur obligatoires (R11).
-      expect(find.text('Choisissez la couleur de votre moto.'), findsOneWidget);
-      expect(find.text('Choisissez la marque de votre moto.'), findsOneWidget);
+      expect(find.text('Choisissez la couleur de votre véhicule.'), findsOneWidget);
+      expect(find.text('Choisissez la marque de votre véhicule.'), findsOneWidget);
       await expectLater(capture, matchesGoldenFile('goldens/03_profil/complet_erreurs_${brightness.name}.png'));
     });
   }
@@ -90,6 +90,40 @@ void profileBehaviour() {
     expect(api.applications.last, containsPair('vehicleBrand', 'OTHER'));
     expect(api.applications.last, containsPair('vehicleBrandOther', 'Zongshen'));
     expect(api.applications.last, containsPair('vehicleColor', 'VIOLET'));
+  });
+
+  testWidgets('inscription en utilitaire : marques d’utilitaires, pièces annoncées (R12)', (tester) async {
+    final api = FakeRiderApi();
+    await pumpVariant(
+      tester,
+      Variant.matrix.first,
+      ProviderScope(
+        overrides: [
+          keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+          riderApiProvider.overrideWithValue(api),
+        ],
+        child: ProfileScreen(onDone: () {}, onBack: () {}),
+      ),
+    );
+    await settle(tester);
+    await tester.enterText(find.byType(EditableText).at(0), 'Awa');
+    await tester.enterText(find.byType(EditableText).at(1), 'Ngono');
+    await tester.ensureVisible(find.text('Haojue'));
+    await tester.tap(find.text('Haojue'));
+    await tester.ensureVisible(find.text('Utilitaire'));
+    await tester.tap(find.text('Utilitaire'));
+    await settle(tester);
+    expect(find.text('Haojue'), findsNothing);
+    expect(find.textContaining('permis B et visite technique'), findsOneWidget);
+    await tester.ensureVisible(find.text('Blanche'));
+    await tester.tap(find.text('Blanche'));
+    await tester.ensureVisible(find.text('Foton'));
+    await tester.tap(find.text('Foton'));
+    await tester.ensureVisible(find.text('Continuer'));
+    await tester.tap(find.text('Continuer'));
+    await settle(tester);
+    expect(api.applications.last, containsPair('vehicleType', 'VAN'));
+    expect(api.applications.last, containsPair('vehicleBrand', 'FOTON'));
   });
 }
 
@@ -138,10 +172,43 @@ final sampleDocuments = DocumentsState(
   uploads: const {'DRIVING_LICENSE': .62},
 );
 
-Widget documents() => ProviderScope(
+/// Utilitaire (R12) : permis B, visite technique ; assurance des marchandises conseillée.
+final vanDocuments = DocumentsState(
+  requirements: [
+    requirement([('NATIONAL_ID_FRONT', 'CNI (recto)', 'National ID (front)', true)]),
+    requirement([('NATIONAL_ID_BACK', 'CNI (verso)', 'National ID (back)', false)]),
+    requirement([('DRIVING_LICENSE_B', 'Permis de conduire (B)', 'Driving licence (B)', true)]),
+    requirement([
+      ('VEHICLE_REGISTRATION', 'Carte grise', 'Vehicle registration', false),
+      ('VEHICLE_RENTAL_CONTRACT', 'Contrat de location', 'Rental contract', true),
+    ]),
+    requirement([('INSURANCE', 'Assurance', 'Insurance', true)]),
+    requirement([('TECHNICAL_INSPECTION', 'Visite technique', 'Roadworthiness test', true)]),
+    requirement([('SELFIE', 'Photo du visage', 'Selfie', false)]),
+    requirement([('CRIMINAL_RECORD', 'Casier judiciaire', 'Criminal record', false)]),
+    const DocumentRequirement(optional: true, [
+      DocumentOption(
+        type: 'GOODS_INSURANCE',
+        labelFr: 'Assurance des marchandises',
+        labelEn: 'Goods-in-transit insurance',
+        asksExpiry: true,
+      ),
+    ]),
+  ],
+  profile: const RiderProfile(
+    status: 'PENDING',
+    vehicleType: 'VAN',
+    documents: [],
+    missingDocuments: [],
+    emergencyContactName: null,
+    emergencyContactPhone: null,
+  ),
+);
+
+Widget documents([DocumentsState? state]) => ProviderScope(
   overrides: [
     keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
-    documentsControllerProvider.overrideWith(() => FakeDocuments(sampleDocuments)),
+    documentsControllerProvider.overrideWith(() => FakeDocuments(state ?? sampleDocuments)),
   ],
   child: DocumentsScreen(onDone: () {}, onBack: () {}),
 );
@@ -165,6 +232,20 @@ void documentsGoldens() {
       );
       await settle(tester);
       await expectLater(capture, matchesGoldenFile('goldens/04_pieces/complet_${brightness.name}.png'));
+    });
+    goldenTest('04 pièces utilitaire ${brightness.name}', (tester) async {
+      await pumpVariant(
+        tester,
+        Variant(brightness, ScreenSize.regular, 1),
+        documents(vanDocuments),
+        surface: const Size(390, 1700),
+      );
+      await settle(tester);
+      expect(find.text('Conseillé'), findsOneWidget);
+      // 8 pièces exigées : l'assurance des marchandises ne compte pas.
+      expect(vanDocuments.requiredCount, 8);
+      expect(vanDocuments.complete, isFalse);
+      await expectLater(capture, matchesGoldenFile('goldens/04_pieces/utilitaire_${brightness.name}.png'));
     });
   }
 }

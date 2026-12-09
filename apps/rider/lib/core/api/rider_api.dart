@@ -30,8 +30,9 @@ class RiderApi {
 
   Future<RiderProfile> profile() async => RiderProfile.fromJson(await _api.get('/riders/me') as Json);
 
-  Future<List<DocumentRequirement>> requirements() async => [
-    for (final item in await _api.get('/riders/requirements') as List<Object?>)
+  /// Pièces à fournir pour ce véhicule (R12 : permis B et visite technique en voiture).
+  Future<List<DocumentRequirement>> requirements({String? vehicleType}) async => [
+    for (final item in await _api.get('/riders/requirements', query: {'vehicleType': ?vehicleType}) as List<Object?>)
       DocumentRequirement.fromJson(item! as Json),
   ];
 
@@ -84,6 +85,7 @@ class RiderApi {
   /// Marque (et nom tapé avec « Autre »), couleur et plaque, montrées à l'expéditeur pour
   /// reconnaître le livreur.
   Future<RiderProfile> setVehicle({
+    String? type,
     required String brand,
     String? brandOther,
     required String color,
@@ -91,7 +93,7 @@ class RiderApi {
   }) async => RiderProfile.fromJson(
     await _api.put(
       '/riders/me/vehicle',
-      body: {'brand': brand, 'brandOther': ?brandOther, 'color': color, 'plateNumber': ?plateNumber},
+      body: {'type': ?type, 'brand': brand, 'brandOther': ?brandOther, 'color': color, 'plateNumber': ?plateNumber},
     ) as Json,
   );
 

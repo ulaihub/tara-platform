@@ -71,7 +71,7 @@ export default async function RiderPage({ params }: { params: Promise<{ id: stri
   const name = rider.user.closed
     ? 'Ancien livreur'
     : (rider.user.fullName ?? displayPhone(rider.user.phone));
-  const lines = documentLines(rider.documents);
+  const lines = documentLines(rider.documents, rider.vehicleType);
   // Pièces validées qui expirent dans les 30 jours (le livreur a été prévenu, A5).
   const expiring = new Set(
     rider.documents

@@ -3,7 +3,7 @@ import { CameroonMobile } from '../common/phone.js';
 import { PageQuery } from '../common/pagination.js';
 import { AddressDto } from '../geo/geo.schemas.js';
 import { PackageSizeEnum } from '../pricing/pricing.schemas.js';
-import { VehicleBrandEnum, VehicleColorEnum } from '../riders/riders.schemas.js';
+import { VehicleBrandEnum, VehicleColorEnum, VehicleTypeEnum } from '../riders/riders.schemas.js';
 
 export const OrderStatusEnum = z
   .enum([
@@ -80,6 +80,11 @@ export const DeliveryItem = z.object({
   isFragile: z.boolean().default(false),
   /** Gros objet : aide au chargement par deux personnes (supplément manutention). */
   loadingHelp: z.boolean().default(false),
+  /**
+   * Véhicule choisi (R12) : voiture pour un colis fragile ou plusieurs colis, utilitaire pour
+   * un gros objet ; sans choix, le moins cher (moto, tricycle). Sa grille fait le prix.
+   */
+  vehicleType: VehicleTypeEnum.optional(),
   /** Valeur du contenu : plafond du remboursement en cas de perte ou de dommage (500 000 F au plus). */
   declaredValue: Fcfa.max(500_000).optional(),
   /** Photo du colis (POST /media, kind=PARCEL_PHOTO), analysée par POST /orders/parcel-analysis. */
@@ -274,7 +279,7 @@ export const OrderDto = z
       .object({
         name: z.string(),
         phone: z.string().nullable(),
-        vehicleType: z.enum(['MOTORBIKE', 'TRICYCLE', 'CAR']),
+        vehicleType: VehicleTypeEnum,
         plateNumber: z.string().nullable(),
         vehicleBrand: VehicleBrandEnum.nullable(),
         /** Marque tapée par le livreur, à montrer à la place de « Autre ». */
@@ -443,14 +448,18 @@ export const PublicTrackingDto = z
     canRespond: z.boolean(),
     timeline: z.array(z.object({ status: OrderStatusEnum, at: z.iso.datetime() })),
     /**
-     * Livreur : prénom et initiale, véhicule, plaque ; son numéro seulement quand il vient
+     * Livreur : prénom et initiale, véhicule (type, marque, couleur), plaque ; son numéro seulement quand il vient
      * vers le destinataire (colis à bord, ou échec en attente).
      */
     rider: z
       .object({
         name: z.string(),
-        vehicleType: z.enum(['MOTORBIKE', 'TRICYCLE', 'CAR']),
+        vehicleType: VehicleTypeEnum,
         plateNumber: z.string().nullable(),
+        /** Marque et couleur (R12) : « camionnette blanche Toyota · LT 456 CC ». */
+        vehicleBrand: VehicleBrandEnum.nullable(),
+        vehicleBrandOther: z.string().nullable(),
+        vehicleColor: VehicleColorEnum.nullable(),
         phone: z.string().nullable(),
       })
       .nullable(),

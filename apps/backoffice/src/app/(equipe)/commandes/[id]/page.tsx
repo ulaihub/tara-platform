@@ -25,13 +25,8 @@ import {
 } from '@/lib/orders';
 import { displayPhone } from '@/lib/phone';
 import type { AdminOrder, DispatchCandidate } from '@/lib/schemas';
+import { VEHICLE_LABELS } from '@/lib/riders';
 import { AssignButton, CancelForm, NoteForm, ValidateDeliveryForm } from './order-actions';
-
-const VEHICLE_LABELS: Record<NonNullable<AdminOrder['rider']>['vehicleType'], string> = {
-  MOTORBIKE: 'Moto',
-  TRICYCLE: 'Tricycle',
-  CAR: 'Voiture',
-};
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const ACTIVE = new Set([
@@ -344,6 +339,8 @@ export default async function OrderPage({
                     : null,
                 ],
                 ['Taille', SIZE_LABELS[order.parcel.size]],
+                // Véhicule prévu (R12) : celui dont la grille a fait le prix.
+                ['Véhicule', VEHICLE_LABELS[order.parcel.vehicleType]],
                 ['Contenu', order.parcel.contents ? CONTENTS_LABELS[order.parcel.contents] : null],
                 ['Précision', order.parcel.description],
                 ['Fragile', order.parcel.fragile ? 'Oui' : null],

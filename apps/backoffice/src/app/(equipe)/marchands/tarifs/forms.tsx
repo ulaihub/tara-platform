@@ -10,6 +10,7 @@ import {
   type ActionState,
   cancelBoost,
   createBoost,
+  openGrid,
   saveGrid,
   saveSettings,
   simulateGrid,
@@ -414,6 +415,32 @@ export function StopBoost({ boostId }: { boostId: string }) {
         {pending ? 'Arrêt…' : 'Arrêter'}
       </button>
       <Feedback state={state} />
+    </form>
+  );
+}
+
+/** Ouvre une offre en pause (tricycle, voiture, utilitaire), après confirmation (R12). */
+export function OpenGrid({ gridId, label }: { gridId: string; label: string }) {
+  const [state, action, pending] = useActionState(openGrid, IDLE);
+  return (
+    <form
+      action={action}
+      className="flex flex-col items-start"
+      onSubmit={(event) => {
+        if (!window.confirm(`${label} ? Les expéditeurs pourront le choisir tout de suite.`)) {
+          event.preventDefault();
+        }
+      }}
+    >
+      <input type="hidden" name="gridId" value={gridId} />
+      <button
+        type="submit"
+        disabled={pending}
+        className="min-h-10 rounded-xl bg-brand px-4 text-[13px] font-extrabold text-on-brand disabled:opacity-60"
+      >
+        {pending ? 'Ouverture…' : label}
+      </button>
+      <Feedback state={state} done="Offre ouverte." />
     </form>
   );
 }

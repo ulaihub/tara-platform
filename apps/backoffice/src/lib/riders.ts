@@ -40,12 +40,24 @@ export const VEHICLE_LABELS: Record<AdminRider['vehicleType'], string> = {
   MOTORBIKE: 'Moto',
   TRICYCLE: 'Tricycle',
   CAR: 'Voiture',
+  VAN: 'Utilitaire',
 };
+
+/** Icône de chaque véhicule (R12). */
+export const VEHICLE_ICONS = {
+  MOTORBIKE: 'moto',
+  TRICYCLE: 'tricycle',
+  CAR: 'car',
+  VAN: 'van',
+} as const satisfies Record<AdminRider['vehicleType'], string>;
 
 export const DOCUMENT_LABELS: Record<DocumentType, string> = {
   NATIONAL_ID_FRONT: 'CNI (recto)',
   NATIONAL_ID_BACK: 'CNI (verso)',
-  DRIVING_LICENSE: 'Permis de conduire',
+  DRIVING_LICENSE: 'Permis de conduire (A)',
+  DRIVING_LICENSE_B: 'Permis de conduire (B)',
+  TECHNICAL_INSPECTION: 'Visite technique',
+  GOODS_INSURANCE: 'Assurance des marchandises',
   VEHICLE_REGISTRATION: 'Carte grise',
   VEHICLE_RENTAL_CONTRACT: 'Contrat de location',
   INSURANCE: 'Assurance',
@@ -58,21 +70,34 @@ export const DOCUMENT_LABELS: Record<DocumentType, string> = {
  * Pièces exigées, dans l'ordre de la fiche (comme l'API) : pour le véhicule, la carte grise
  * ou le contrat de location suffit. La CNI du garant reste facultative.
  */
-export const REQUIRED_GROUPS: readonly (readonly DocumentType[])[] = [
-  ['NATIONAL_ID_FRONT'],
-  ['NATIONAL_ID_BACK'],
-  ['DRIVING_LICENSE'],
-  ['VEHICLE_REGISTRATION', 'VEHICLE_RENTAL_CONTRACT'],
-  ['INSURANCE'],
-  ['SELFIE'],
-  ['CRIMINAL_RECORD'],
-];
+/**
+ * Pièces exigées selon le véhicule (R12), comme le serveur : permis A pour la moto et le
+ * tricycle ; permis B et visite technique pour la voiture et l'utilitaire.
+ */
+export function requiredGroups(
+  vehicleType: AdminRider['vehicleType'] = 'MOTORBIKE',
+): (readonly DocumentType[])[] {
+  const car = vehicleType === 'CAR' || vehicleType === 'VAN';
+  return [
+    ['NATIONAL_ID_FRONT'],
+    ['NATIONAL_ID_BACK'],
+    [car ? 'DRIVING_LICENSE_B' : 'DRIVING_LICENSE'],
+    ['VEHICLE_REGISTRATION', 'VEHICLE_RENTAL_CONTRACT'],
+    ['INSURANCE'],
+    ...(car ? [['TECHNICAL_INSPECTION'] as const] : []),
+    ['SELFIE'],
+    ['CRIMINAL_RECORD'],
+  ];
+}
 
 /** Pièces dont la date d'expiration compte (rappel avant échéance, A5). */
 export const EXPIRING_TYPES: readonly DocumentType[] = [
   'NATIONAL_ID_FRONT',
   'DRIVING_LICENSE',
+  'DRIVING_LICENSE_B',
+  'TECHNICAL_INSPECTION',
   'INSURANCE',
+  'GOODS_INSURANCE',
   'VEHICLE_RENTAL_CONTRACT',
 ];
 
@@ -104,27 +129,28 @@ export interface DocumentLine {
  * Pièces de la fiche : chaque groupe exigé avec sa dernière pièce (celle qui attend
  * l'examen d'abord, puis la validée, puis la plus récente), puis la CNI du garant si envoyée.
  */
-export function documentLines(documents: readonly KycDocument[]): DocumentLine[] {
+export function documentLines(
+  documents: readonly KycDocument[],
+  vehicleType: AdminRider['vehicleType'] = 'MOTORBIKE',
+): DocumentLine[] {
   const rank = (doc: KycDocument): number =>
     doc.status === 'PENDING' ? 0 : doc.status === 'APPROVED' ? 1 : 2;
   const pick = (types: readonly DocumentType[]): KycDocument | null =>
     documents
       .filter((doc) => types.includes(doc.type))
       .sort((a, b) => rank(a) - rank(b) || b.createdAt.localeCompare(a.createdAt))[0] ?? null;
-  const lines: DocumentLine[] = REQUIRED_GROUPS.map((types) => ({
+  const lines: DocumentLine[] = requiredGroups(vehicleType).map((types) => ({
     types,
     label: types.map((type) => DOCUMENT_LABELS[type]).join(' ou '),
     document: pick(types),
     required: true,
   }));
-  const guarantor = pick(['GUARANTOR_ID']);
-  if (guarantor) {
-    lines.push({
-      types: ['GUARANTOR_ID'],
-      label: DOCUMENT_LABELS.GUARANTOR_ID,
-      document: guarantor,
-      required: false,
-    });
+  // Facultatives : CNI du garant, assurance des marchandises (conseillée pour l'utilitaire).
+  for (const type of ['GUARANTOR_ID', 'GOODS_INSURANCE'] as const) {
+    const document = pick([type]);
+    if (document || (type === 'GOODS_INSURANCE' && vehicleType === 'VAN')) {
+      lines.push({ types: [type], label: DOCUMENT_LABELS[type], document, required: false });
+    }
   }
   return lines;
 }
@@ -132,7 +158,7 @@ export function documentLines(documents: readonly KycDocument[]): DocumentLine[]
 /** Ce qui manque encore pour valider un candidat ; vide : la validation est possible. */
 export function approvalBlockers(rider: AdminRider): string[] {
   const blockers: string[] = [];
-  const lines = documentLines(rider.documents).filter((line) => line.required);
+  const lines = documentLines(rider.documents, rider.vehicleType).filter((line) => line.required);
   const approved = lines.filter((line) => line.document?.status === 'APPROVED').length;
   if (approved < lines.length) {
     blockers.push(`Pièces validées : ${approved} sur ${lines.length}`);
@@ -142,7 +168,7 @@ export function approvalBlockers(rider: AdminRider): string[] {
 
 /** Réactivation : les pièces doivent être valides. */
 export function reactivationBlockers(rider: AdminRider): string[] {
-  const lines = documentLines(rider.documents).filter((line) => line.required);
+  const lines = documentLines(rider.documents, rider.vehicleType).filter((line) => line.required);
   const approved = lines.filter((line) => line.document?.status === 'APPROVED').length;
   return approved < lines.length ? [`Pièces validées : ${approved} sur ${lines.length}`] : [];
 }

@@ -8,7 +8,7 @@ import { AppError } from '../common/errors/app-error.js';
 import { pageOf } from '../common/pagination.js';
 import { cameroonDate } from '../common/time.js';
 import type { KycDocument, Prisma, RiderProfile } from '../generated/prisma/client.js';
-import type { KycDocumentType } from '../generated/prisma/enums.js';
+import type { KycDocumentType, VehicleType } from '../generated/prisma/enums.js';
 import { NotificationService } from '../notifications/notification.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { MediaService, type UploadedMedia } from '../storage/media.service.js';
@@ -21,7 +21,8 @@ import {
   DOCUMENT_LABELS,
   type EmergencyContactBody,
   type KycDocumentDto,
-  REQUIRED_DOCUMENTS,
+  requiredDocuments,
+  brandFits,
   type ReviewDocumentBody,
   type RiderDecisionBody,
   type RiderProfileDto,
@@ -105,13 +106,14 @@ function isValidOn(doc: KycDocument | undefined, statuses: string[], today: stri
 /** Groupes de pièces non couverts par une pièce aux statuts donnés et non expirée. */
 export function uncoveredDocuments(
   documents: KycDocument[],
+  vehicleType: VehicleType,
   statuses: string[],
   today: string,
 ): KycDocumentType[] {
   const latest = latestByType(documents);
-  return REQUIRED_DOCUMENTS.filter(
-    (group) => !group.some((type) => isValidOn(latest.get(type), statuses, today)),
-  ).map((group) => group[0] as KycDocumentType);
+  return requiredDocuments(vehicleType)
+    .filter((group) => !group.some((type) => isValidOn(latest.get(type), statuses, today)))
+    .map((group) => group[0] as KycDocumentType);
 }
 
 @Injectable()
@@ -145,7 +147,12 @@ export class RidersService {
       approvedAt: rider.approvedAt?.toISOString() ?? null,
       suspendedReason: rider.suspendedReason,
       documents: [...latestByType(rider.documents).values()].map(toDocumentDto),
-      missingDocuments: uncoveredDocuments(rider.documents, ['PENDING', 'APPROVED'], today),
+      missingDocuments: uncoveredDocuments(
+        rider.documents,
+        rider.vehicleType,
+        ['PENDING', 'APPROVED'],
+        today,
+      ),
     };
   }
 
@@ -195,10 +202,17 @@ export class RidersService {
     request: Request,
   ): Promise<z.output<typeof RiderProfileDto>> {
     const before = await this.load({ userId: actor.id });
+    const vehicleType = body.type ?? before.vehicleType;
+    if (!brandFits(vehicleType, body.brand)) {
+      throw AppError.unprocessable('VEHICLE_BRAND_MISMATCH');
+    }
     const rider = await this.prisma.$transaction(async (tx) => {
+      // Nouveau type : les pièces de ce véhicule (permis B, visite technique) sont demandées
+      // avant de reprendre les courses (blocage DOCUMENT_… au passage en ligne).
       const updated = await tx.riderProfile.update({
         where: { id: before.id },
         data: {
+          vehicleType,
           vehicleBrand: body.brand,
           vehicleBrandOther: body.brandOther ?? null,
           vehicleColor: body.color,
@@ -213,12 +227,14 @@ export class RidersService {
           entityType: 'rider_profile',
           entityId: before.id,
           before: {
+            vehicleType: before.vehicleType,
             vehicleBrand: before.vehicleBrand,
             vehicleBrandOther: before.vehicleBrandOther,
             vehicleColor: before.vehicleColor,
             plateNumber: before.plateNumber,
           },
           after: {
+            vehicleType: updated.vehicleType,
             vehicleBrand: updated.vehicleBrand,
             vehicleBrandOther: updated.vehicleBrandOther,
             vehicleColor: updated.vehicleColor,
@@ -530,7 +546,12 @@ export class RidersService {
       throw AppError.conflict('RIDER_DECISION_INVALID', { status: rider.status });
     }
     if (body.decision === 'APPROVE' || body.decision === 'REACTIVATE') {
-      const missing = uncoveredDocuments(rider.documents, ['APPROVED'], cameroonDate(new Date()));
+      const missing = uncoveredDocuments(
+        rider.documents,
+        rider.vehicleType,
+        ['APPROVED'],
+        cameroonDate(new Date()),
+      );
       if (missing.length > 0) {
         throw AppError.unprocessable(
           'RIDER_DOCUMENTS_INCOMPLETE',

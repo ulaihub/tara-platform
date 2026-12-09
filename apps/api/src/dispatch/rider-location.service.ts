@@ -69,7 +69,12 @@ export class RiderLocationService {
     if (rider.cashOverdueSince) reasons.push('CASH_OVERDUE');
     // Marque et couleur obligatoires (R11) : les livreurs inscrits avant les donnent une fois.
     if (!vehicleComplete(rider)) reasons.push('VEHICLE');
-    const missing = uncoveredDocuments(rider.documents, ['APPROVED'], cameroonDate(new Date()));
+    const missing = uncoveredDocuments(
+      rider.documents,
+      rider.vehicleType,
+      ['APPROVED'],
+      cameroonDate(new Date()),
+    );
     reasons.push(...missing.map((type) => `DOCUMENT_${type}`));
     return reasons;
   }

@@ -2045,7 +2045,7 @@ abstract class AppLocalizations {
   /// No description provided for @sizeHelpBulky.
   ///
   /// In fr, this message translates to:
-  /// **'Frigo, cuisinière, matelas, meuble : livré en tricycle. Tarif affiché avant de commander.'**
+  /// **'Frigo, cuisinière, matelas, meuble : livré en tricycle ou en camionnette. Tarif affiché avant de commander.'**
   String get sizeHelpBulky;
 
   /// No description provided for @loadingHelpTitle.
@@ -6127,6 +6127,54 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect ou demande refusée. Vérifiez votre solde Orange Money ou MTN MoMo et votre code, puis réessayez (ou rechargez au bureau Tara).'**
   String get paymentOperatorRefused;
+
+  /// No description provided for @vehicleVan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Camionnette'**
+  String get vehicleVan;
+
+  /// No description provided for @vehicleChoiceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Véhicule'**
+  String get vehicleChoiceTitle;
+
+  /// No description provided for @vehicleChoiceMotorbike.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le plus rapide et le moins cher.'**
+  String get vehicleChoiceMotorbike;
+
+  /// No description provided for @vehicleChoiceCar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour un colis fragile ou plusieurs colis : à l\'abri et bien calé.'**
+  String get vehicleChoiceCar;
+
+  /// No description provided for @vehicleChoiceTricycle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le moins cher pour un gros objet.'**
+  String get vehicleChoiceTricycle;
+
+  /// No description provided for @vehicleChoiceVan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fourgon ou camionnette : meubles, électroménager, gros volumes.'**
+  String get vehicleChoiceVan;
+
+  /// No description provided for @priceBaseCar.
+  ///
+  /// In fr, this message translates to:
+  /// **'Course en voiture'**
+  String get priceBaseCar;
+
+  /// No description provided for @priceBaseVan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Course en camionnette'**
+  String get priceBaseVan;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

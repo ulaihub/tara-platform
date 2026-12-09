@@ -17,6 +17,12 @@ Décisions à garder (prises par l'utilisateur, différentes des maquettes) :
 - Pages web : vraie carte, code de livraison : PR 88 (le reste des pages web et le back-office ne sont pas refaits : choix du porteur)
 - Livreur lot A : enlèvement (scan QR + 4 chiffres), en route : PR 89
 - Livreur lot B : livraison impossible, retour du colis : PR 90
+- Voitures et utilitaires (PR 119), **sans maquette** : « Mon véhicule » (`16_mon_vehicule`,
+  pastilles du type en 2 colonnes, puis la grille de la PR 118 ; marques selon le type) ;
+  pièces de l'utilitaire (`04_pieces/utilitaire_*`, « Conseillé » pour l'assurance des
+  marchandises) ; choix « Véhicule » du récapitulatif expéditeur (`05_recapitulatif/
+  camionnette_*`, même composant que le choix de l'adresse). Écarts : pas de maquette pour ces
+  trois écrans ; carte du back-office avec le véhicule écrit (pas de pictogramme).
 - Livreur R11 et R10 (PR 118), **sans maquette** pour Ma moto (écran du profil, style des autres
   sous-écrans) : `16_ma_moto` (grille, « Autre » avec saisie et message d'erreur) ; inscription
   `03_profil` : couleur et marque ajoutées (absentes de la maquette Livreur-Inscription, mêmes

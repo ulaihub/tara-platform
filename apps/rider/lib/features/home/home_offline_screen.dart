@@ -382,7 +382,8 @@ class _HomeOfflineScreenState extends ConsumerState<HomeOfflineScreen> {
 
 /// Libellés des pièces (type → libellé selon la langue), pour les pièces bloquantes.
 final documentLabelsProvider = FutureProvider<Map<String, String Function(String)>>((ref) async {
-  final requirements = await ref.read(riderApiProvider).requirements();
+  final api = ref.read(riderApiProvider);
+  final requirements = await api.requirements(vehicleType: (await api.profile()).vehicleType);
   return {
     for (final requirement in requirements)
       for (final option in requirement.options) option.type: option.label,

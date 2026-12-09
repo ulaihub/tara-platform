@@ -1,13 +1,16 @@
 import { z } from 'zod';
 import { CameroonMobile } from '../common/phone.js';
 import { PageQuery } from '../common/pagination.js';
-import type { KycDocumentType } from '../generated/prisma/enums.js';
+import type { KycDocumentType, VehicleType } from '../generated/prisma/enums.js';
 
 export const KycDocumentTypeEnum = z
   .enum([
     'NATIONAL_ID_FRONT',
     'NATIONAL_ID_BACK',
     'DRIVING_LICENSE',
+    'DRIVING_LICENSE_B',
+    'TECHNICAL_INSPECTION',
+    'GOODS_INSURANCE',
     'VEHICLE_REGISTRATION',
     'VEHICLE_RENTAL_CONTRACT',
     'INSURANCE',
@@ -20,11 +23,14 @@ export const KycDocumentTypeEnum = z
 export const RiderStatusEnum = z
   .enum(['PENDING', 'ACTIVE', 'SUSPENDED', 'REJECTED'])
   .meta({ id: 'RiderStatus' });
-export const VehicleTypeEnum = z.enum(['MOTORBIKE', 'TRICYCLE', 'CAR']).meta({ id: 'VehicleType' });
+/** Véhicules des livreurs : la seule liste du serveur, réutilisée partout (R12). */
+export const VEHICLE_TYPES = ['MOTORBIKE', 'TRICYCLE', 'CAR', 'VAN'] as const;
+export const VehicleTypeEnum = z.enum(VEHICLE_TYPES).meta({ id: 'VehicleType' });
 
 /**
- * Marques courantes au Cameroun (motos chinoises et indiennes surtout) ; « OTHER » sinon.
- * Liste fixe : l'expéditeur lit toujours le même nom, sans faute de frappe.
+ * Marques courantes au Cameroun, toutes catégories ; « OTHER » sinon. Liste fixe :
+ * l'expéditeur lit toujours le même nom, sans faute de frappe. Les marques proposées
+ * dépendent du véhicule (`BRANDS_BY_VEHICLE`).
  */
 export const VehicleBrandEnum = z
   .enum([
@@ -41,9 +47,79 @@ export const VehicleBrandEnum = z
     'TVS',
     'BAJAJ',
     'ZONGSHEN',
+    // Voitures et utilitaires (R12).
+    'TOYOTA',
+    'HYUNDAI',
+    'KIA',
+    'NISSAN',
+    'MERCEDES',
+    'PEUGEOT',
+    'RENAULT',
+    'MITSUBISHI',
+    'VOLKSWAGEN',
+    'ISUZU',
+    'FORD',
+    'FOTON',
     'OTHER',
   ])
   .meta({ id: 'VehicleBrand' });
+
+type Brand = z.output<typeof VehicleBrandEnum>;
+const MOTO_BRANDS: Brand[] = [
+  'NANFANG',
+  'HAOJUE',
+  'SANYA',
+  'LIFAN',
+  'DAYUN',
+  'JIALING',
+  'KYMCO',
+  'HONDA',
+  'YAMAHA',
+  'SUZUKI',
+  'TVS',
+  'BAJAJ',
+  'ZONGSHEN',
+  'OTHER',
+];
+
+/** Marques proposées pour chaque véhicule, dans l'ordre d'affichage (décision du 09/12). */
+export const BRANDS_BY_VEHICLE: Record<VehicleType, Brand[]> = {
+  MOTORBIKE: MOTO_BRANDS,
+  TRICYCLE: MOTO_BRANDS,
+  CAR: [
+    'TOYOTA',
+    'HYUNDAI',
+    'KIA',
+    'NISSAN',
+    'HONDA',
+    'MERCEDES',
+    'PEUGEOT',
+    'RENAULT',
+    'MITSUBISHI',
+    'SUZUKI',
+    'VOLKSWAGEN',
+    'OTHER',
+  ],
+  VAN: [
+    'TOYOTA',
+    'NISSAN',
+    'HYUNDAI',
+    'KIA',
+    'MITSUBISHI',
+    'MERCEDES',
+    'PEUGEOT',
+    'RENAULT',
+    'ISUZU',
+    'FORD',
+    'FOTON',
+    'OTHER',
+  ],
+};
+
+/** La marque est-elle proposée pour ce véhicule ? */
+export function brandFits(vehicleType: VehicleType, brand: Brand): boolean {
+  return BRANDS_BY_VEHICLE[vehicleType].includes(brand);
+}
 
 /** Couleur dominante, en mots simples reconnaissables de loin. */
 export const VehicleColorEnum = z
@@ -66,23 +142,30 @@ export const VehicleBrandOther = z
   )
   .pipe(z.string().min(2).max(30));
 
-/** Marque et couleur complètes : sinon le livreur ne peut pas passer en ligne (R11). */
+/**
+ * Marque et couleur complètes, marque proposée pour son véhicule : sinon le livreur ne peut
+ * pas passer en ligne (R11, R12).
+ */
 export function vehicleComplete(rider: {
+  vehicleType?: VehicleType;
   vehicleBrand: string | null;
   vehicleBrandOther: string | null;
   vehicleColor: string | null;
 }): boolean {
   const brand = VehicleBrandEnum.safeParse(rider.vehicleBrand).data;
   if (!brand || !VehicleColorEnum.safeParse(rider.vehicleColor).success) return false;
+  if (rider.vehicleType && !brandFits(rider.vehicleType, brand)) return false;
   return brand !== 'OTHER' || Boolean(rider.vehicleBrandOther);
 }
 
 /**
- * Véhicule déclaré par le livreur : marque et couleur obligatoires (R11), nom tapé
- * seulement avec « Autre », plaque.
+ * Véhicule déclaré par le livreur : type (R12 ; inchangé s'il n'est pas donné), marque
+ * proposée pour ce type et couleur obligatoires (R11), nom tapé seulement avec « Autre »,
+ * plaque. Changer de type demande les pièces du nouveau véhicule (`requiredDocuments`).
  */
 export const VehicleBody = z
   .object({
+    type: VehicleTypeEnum.optional(),
     brand: VehicleBrandEnum,
     brandOther: VehicleBrandOther.optional(),
     color: VehicleColorEnum,
@@ -93,26 +176,44 @@ export const VehicleBody = z
     path: ['brandOther'],
   });
 
+/** Voiture et utilitaire : permis B et visite technique (décision du 08/12, R12). */
+export function needsCarDocuments(vehicleType: VehicleType): boolean {
+  return vehicleType === 'CAR' || vehicleType === 'VAN';
+}
+
 /**
- * Pièces exigées (A3). Chaque groupe doit être couvert par une pièce validée et non expirée ;
- * pour le véhicule, la carte grise OU le contrat de location suffit. La CNI du garant reste
- * acceptée (type GUARANTOR_ID) sans être exigée.
+ * Pièces exigées (A3), selon le véhicule (R12). Chaque groupe doit être couvert par une pièce
+ * validée et non expirée ; pour le véhicule, la carte grise OU le contrat de location suffit.
+ * Permis A pour la moto et le tricycle, permis B et visite technique pour la voiture et
+ * l'utilitaire. La CNI du garant reste acceptée (type GUARANTOR_ID) sans être exigée.
  */
-export const REQUIRED_DOCUMENTS: KycDocumentType[][] = [
-  ['NATIONAL_ID_FRONT'],
-  ['NATIONAL_ID_BACK'],
-  ['DRIVING_LICENSE'],
-  ['VEHICLE_REGISTRATION', 'VEHICLE_RENTAL_CONTRACT'],
-  ['INSURANCE'],
-  ['SELFIE'],
-  ['CRIMINAL_RECORD'],
-  // Pas de CNI du garant : le garant est facultatif depuis le solde prépayé (décision 36).
-];
+export function requiredDocuments(vehicleType: VehicleType): KycDocumentType[][] {
+  const car = needsCarDocuments(vehicleType);
+  return [
+    ['NATIONAL_ID_FRONT'],
+    ['NATIONAL_ID_BACK'],
+    [car ? 'DRIVING_LICENSE_B' : 'DRIVING_LICENSE'],
+    ['VEHICLE_REGISTRATION', 'VEHICLE_RENTAL_CONTRACT'],
+    ['INSURANCE'],
+    ...(car ? [['TECHNICAL_INSPECTION'] as KycDocumentType[]] : []),
+    ['SELFIE'],
+    ['CRIMINAL_RECORD'],
+    // Pas de CNI du garant : le garant est facultatif depuis le solde prépayé (décision 36).
+  ];
+}
+
+/** Pièces conseillées, jamais exigées : assurance des marchandises pour l'utilitaire. */
+export function advisedDocuments(vehicleType: VehicleType): KycDocumentType[][] {
+  return vehicleType === 'VAN' ? [['GOODS_INSURANCE']] : [];
+}
 
 export const DOCUMENT_LABELS: Record<KycDocumentType, { fr: string; en: string }> = {
   NATIONAL_ID_FRONT: { fr: 'CNI (recto)', en: 'National ID (front)' },
   NATIONAL_ID_BACK: { fr: 'CNI (verso)', en: 'National ID (back)' },
-  DRIVING_LICENSE: { fr: 'Permis de conduire', en: 'Driving licence' },
+  DRIVING_LICENSE: { fr: 'Permis de conduire (A)', en: 'Driving licence (A)' },
+  DRIVING_LICENSE_B: { fr: 'Permis de conduire (B)', en: 'Driving licence (B)' },
+  TECHNICAL_INSPECTION: { fr: 'Visite technique', en: 'Roadworthiness test' },
+  GOODS_INSURANCE: { fr: 'Assurance des marchandises', en: 'Goods-in-transit insurance' },
   VEHICLE_REGISTRATION: { fr: 'Carte grise', en: 'Vehicle registration' },
   VEHICLE_RENTAL_CONTRACT: { fr: 'Contrat de location', en: 'Rental contract' },
   INSURANCE: { fr: 'Assurance', en: 'Insurance' },
@@ -125,7 +226,10 @@ export const DOCUMENT_LABELS: Record<KycDocumentType, { fr: string; en: string }
 export const EXPIRING_DOCUMENTS: KycDocumentType[] = [
   'NATIONAL_ID_FRONT',
   'DRIVING_LICENSE',
+  'DRIVING_LICENSE_B',
+  'TECHNICAL_INSPECTION',
   'INSURANCE',
+  'GOODS_INSURANCE',
   'VEHICLE_RENTAL_CONTRACT',
 ];
 
@@ -139,8 +243,12 @@ export const DocumentRequirementDto = z
         asksExpiry: z.boolean(),
       }),
     ),
+    /** Conseillée seulement (assurance des marchandises de l'utilitaire) : jamais bloquante. */
+    optional: z.boolean(),
   })
   .meta({ id: 'DocumentRequirement' });
+
+export const RequirementsQuery = z.object({ vehicleType: VehicleTypeEnum.default('MOTORBIKE') });
 
 /** Proche prévenu par SMS si le livreur déclenche une alerte de sécurité (facultatif). */
 export const EmergencyContactBody = z.object({
@@ -167,6 +275,10 @@ export const ApplyRiderBody = z
   .refine((body) => body.vehicleBrandOther === undefined || body.vehicleBrand === 'OTHER', {
     message: 'Nom de la marque avec « Autre » seulement',
     path: ['vehicleBrandOther'],
+  })
+  .refine((body) => !body.vehicleBrand || brandFits(body.vehicleType, body.vehicleBrand), {
+    message: 'Marque non proposée pour ce véhicule',
+    path: ['vehicleBrand'],
   });
 
 export const UploadDocumentBody = z.object({

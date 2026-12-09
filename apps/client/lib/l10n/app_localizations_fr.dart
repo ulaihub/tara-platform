@@ -1100,7 +1100,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sizeHelpBulky =>
-      'Frigo, cuisinière, matelas, meuble : livré en tricycle. Tarif affiché avant de commander.';
+      'Frigo, cuisinière, matelas, meuble : livré en tricycle ou en camionnette. Tarif affiché avant de commander.';
 
   @override
   String get loadingHelpTitle => 'Aide pour charger';
@@ -3645,4 +3645,28 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get paymentOperatorRefused =>
       'Paiement refusé par l’opérateur : solde insuffisant, code secret incorrect ou demande refusée. Vérifiez votre solde Orange Money ou MTN MoMo et votre code, puis réessayez (ou rechargez au bureau Tara).';
+
+  @override
+  String get vehicleVan => 'Camionnette';
+
+  @override
+  String get vehicleChoiceTitle => 'Véhicule';
+
+  @override
+  String get vehicleChoiceMotorbike => 'Le plus rapide et le moins cher.';
+
+  @override
+  String get vehicleChoiceCar => 'Pour un colis fragile ou plusieurs colis : à l\'abri et bien calé.';
+
+  @override
+  String get vehicleChoiceTricycle => 'Le moins cher pour un gros objet.';
+
+  @override
+  String get vehicleChoiceVan => 'Fourgon ou camionnette : meubles, électroménager, gros volumes.';
+
+  @override
+  String get priceBaseCar => 'Course en voiture';
+
+  @override
+  String get priceBaseVan => 'Course en camionnette';
 }

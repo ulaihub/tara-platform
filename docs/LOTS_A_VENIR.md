@@ -22,6 +22,12 @@ Déroulé commun à chaque lot :
 
 ## Fait
 
+- **R12 « Voitures et utilitaires »** (PR 119) : « Mon véhicule », pièces selon le véhicule,
+  choix « Véhicule » de l'expéditeur, renfort voiture au prix moto, grilles en pause. Reste
+  possible plus tard : le choix du véhicule pour un envoi de plusieurs colis (aujourd'hui une
+  livraison seule), un pictogramme par véhicule sur la carte du back-office (texte
+  aujourd'hui), une maquette pour le choix du véhicule.
+
 - Mises à jour de paquets (Dependabot, PR 100 à 102) : reprises dans la PR 108 ; méthode pour
   les prochaines vagues ci-dessous.
 - **R1, R2, R3 « Argent et courses bloquées »** (PR 114) : remise toujours avec le code (renvoi
@@ -320,51 +326,6 @@ le cas de **plusieurs** boutons et écrans.
 
 **Question au porteur :** quels écrans et boutons a-t-il remarqués ? (sinon, la planche sert à
 choisir.)
-
-### R12 · Livreurs en voiture et en utilitaire (fourgon, camionnette)
-
-**Décision du porteur (08/12, dans `DECISIONS.md`) :** Tara ajoute la **voiture** et
-l'**utilitaire** (fourgon ou camionnette, jusqu'à 3,5 t). **Pas de petit camion, pas de taille
-« Fret », pas de déménagement** : c'est un autre métier (équipes, devis, rendez-vous, risque
-de casse) ; il ira dans la **V2**, par des transporteurs partenaires (section 3).
-
-**Aujourd'hui :** `VehicleType` = `MOTORBIKE`, `TRICYCLE`, `CAR` (`apps/api/prisma/schema.prisma`
-vers la ligne 118 ; `riders.schemas.ts` ligne 23 et listes recopiées dans `users.schemas.ts`,
-`orders.schemas.ts`, `dispatch.schemas.ts`, `dispatch/rider-scoring.ts`). Le prix ne connaît que
-moto et tricycle : `pricing/pricing.engine.ts` vers la ligne 186 (`vehicleForParcel` : « Gros
-objet » → tricycle ; `vehicleCarries`). Grilles par véhicule déjà possibles en base
-(`PricingGrid.vehicleType` ; grille tricycle créée inactive par `prisma/seed.ts`, réglable au
-back-office, onglet Tarifs). « Ma moto » et couleurs / marques (R11, PR 118) sont pensés pour la
-moto.
-
-**À faire :**
-
-1. Ajouter `VAN` (utilitaire) ; garder `CAR`. Une seule liste côté serveur réutilisée partout,
-   migration, `docs/API.md`, openapi.
-2. Inscription et « Ma moto » → **« Mon véhicule »** : type, puis marque (liste par type +
-   « Autre » avec saisie, fait pour la moto à la PR 118), couleur, plaque ; pièces selon le type (`riders.schemas.ts`
-   vers la ligne 70).
-3. **Attribution** (`dispatch/`) : tailles S à XL → moto d'abord, puis voiture si aucune moto ;
-   colis fragiles ou nombreux : voiture possible ; « Gros objet » (taille existante) →
-   tricycle ou utilitaire. Pas de nouvelle taille de colis.
-4. **Prix** : une grille par véhicule (voiture, utilitaire), créées **inactives** comme la grille
-   tricycle, activées par l'équipe. **Montants validés par le porteur (08/12)**, ci-dessous ; `docs/juridique/` si les conditions parlent des prix.
-5. Affichage : suivi expéditeur et page web (« camionnette blanche Toyota · LT 456 CC »),
-   back-office (carte, livreurs, commandes), icônes par type.
-
-**Prix et pièces validés par le porteur (08/12, dans `DECISIONS.md`) :**
-
-- Prix de départ (à confirmer auprès de transporteurs de Douala) : voiture 2 000 F jusqu'à
-  5 km, 3 000 F jusqu'à 10 km, puis +200 F/km, 70 % au livreur ; utilitaire 5 000 F / 7 500 F
-  / 10 000 F (5 / 10 / 15 km), puis +400 F/km, manutention 2 500 F, **75 %** au livreur
-  (carburant et entretien plus chers).
-- Pièces : pour tous, comme aujourd'hui (CNI recto-verso, photo du visage, casier judiciaire,
-  garant, carte grise ou contrat de location, assurance) ; **permis A** moto et tricycle,
-  **permis B** voiture et utilitaire ; **visite technique** à jour pour voiture et utilitaire ;
-  assurance des marchandises transportées conseillée pour l'utilitaire.
-
-**Vérifier :** tests du serveur (`test:db` : attribution et prix par véhicule), tests et captures
-de l'inscription et de « Mon véhicule », back-office.
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 

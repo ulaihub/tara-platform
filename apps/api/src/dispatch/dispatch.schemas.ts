@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { VehicleTypeEnum } from '../riders/riders.schemas.js';
 import { Latitude, Longitude } from '../geo/geo.schemas.js';
 import { PackageContentsEnum } from '../orders/orders.schemas.js';
 import { PackageSizeEnum } from '../pricing/pricing.schemas.js';
@@ -88,7 +89,7 @@ export const CandidateDto = z
     riderId: z.uuid(),
     name: z.string().nullable(),
     phone: z.string(),
-    vehicleType: z.enum(['MOTORBIKE', 'TRICYCLE', 'CAR']),
+    vehicleType: VehicleTypeEnum,
     distanceMeters: z.int(),
     score: z.int(),
     activeOrders: z.int(),

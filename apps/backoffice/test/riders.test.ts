@@ -86,6 +86,24 @@ describe('livreurs au back-office', () => {
     expect(lines[7]).toMatchObject({ label: 'CNI du garant', required: false });
   });
 
+  it('voiture et utilitaire : permis B et visite technique ; assurance des marchandises conseillée (R12)', () => {
+    const car = documentLines([doc('DRIVING_LICENSE', 'APPROVED')], 'CAR');
+    expect(car.filter((line) => line.required).map((line) => line.label)).toEqual([
+      'CNI (recto)',
+      'CNI (verso)',
+      'Permis de conduire (B)',
+      'Carte grise ou Contrat de location',
+      'Assurance',
+      'Visite technique',
+      'Photo du visage',
+      'Casier judiciaire',
+    ]);
+    const van = documentLines([], 'VAN');
+    expect(van.at(-1)).toMatchObject({ label: 'Assurance des marchandises', required: false });
+    // Un permis A validé ne suffit pas pour passer en voiture.
+    expect(approvalBlockers(rider({ vehicleType: 'CAR' }))).toEqual(['Pièces validées : 6 sur 8']);
+  });
+
   it('ne valide qu’avec toutes les pièces exigées validées', () => {
     expect(approvalBlockers(rider())).toEqual([]);
     expect(approvalBlockers(rider({ documents: ALL_APPROVED.slice(1) }))).toEqual([

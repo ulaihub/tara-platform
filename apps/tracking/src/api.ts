@@ -13,8 +13,12 @@ export interface PublicTracking {
   timeline: { status: OrderStatus; at: string }[];
   rider: {
     name: string;
-    vehicleType: 'MOTORBIKE' | 'TRICYCLE' | 'CAR';
+    vehicleType: VehicleType;
     plateNumber: string | null;
+    /** Marque (liste du serveur, OTHER : nom tapé) et couleur (R12). */
+    vehicleBrand: string | null;
+    vehicleBrandOther: string | null;
+    vehicleColor: string | null;
     phone: string | null;
   } | null;
   eta: { minutes: number; distanceMeters: number; progress: number } | null;
@@ -35,6 +39,8 @@ export interface PublicTracking {
     rider: { latitude: number; longitude: number } | null;
   };
 }
+
+export type VehicleType = 'MOTORBIKE' | 'TRICYCLE' | 'CAR' | 'VAN';
 
 export type OrderStatus =
   | 'CREATED'

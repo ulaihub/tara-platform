@@ -41,6 +41,15 @@ describe('données de la carte', () => {
     ]);
   });
 
+  it('écrit le véhicule à côté du prénom, sauf pour la moto (R12)', () => {
+    const map = liveMap({
+      riders: [rider(), rider({ id: '00000000-0000-4000-8000-000000000004', vehicleType: 'VAN' })],
+    });
+    const labels = ridersData(map, null).features.map((feature) => feature.properties.label);
+    expect(labels[0]).not.toContain('·');
+    expect(labels[1]).toMatch(/ · utilitaire$/);
+  });
+
   it('montre le prochain arrêt de chaque commande', () => {
     const map = liveMap({
       orders: [

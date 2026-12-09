@@ -54,7 +54,7 @@ const fr: Strings = {
   stepFailed: 'Échec',
   stepReturned: 'Rendu',
   stepOffice: 'Chez Tara',
-  vehicle: { MOTORBIKE: 'Moto', TRICYCLE: 'Tricycle', CAR: 'Voiture' },
+  vehicle: { MOTORBIKE: 'Moto', TRICYCLE: 'Tricycle', CAR: 'Voiture', VAN: 'Camionnette' },
   callName: (first: string) => `Appeler ${first}`,
   callLabel: (name: string) => `Appeler ${name}, votre livreur`,
   myPoint: 'Mon point',
@@ -219,7 +219,7 @@ const en: Strings = {
   stepFailed: 'Failed',
   stepReturned: 'Returned',
   stepOffice: 'At Tara',
-  vehicle: { MOTORBIKE: 'Motorbike', TRICYCLE: 'Tricycle', CAR: 'Car' },
+  vehicle: { MOTORBIKE: 'Motorbike', TRICYCLE: 'Tricycle', CAR: 'Car', VAN: 'Van' },
   callName: (first: string) => `Call ${first}`,
   callLabel: (name: string) => `Call ${name}, your rider`,
   myPoint: 'My spot',
@@ -376,7 +376,7 @@ export interface Strings {
   stepFailed: Text;
   stepReturned: Text;
   stepOffice: Text;
-  vehicle: Record<'MOTORBIKE' | 'TRICYCLE' | 'CAR', Text>;
+  vehicle: Record<'MOTORBIKE' | 'TRICYCLE' | 'CAR' | 'VAN', Text>;
   callName: Template;
   callLabel: Template;
   myPoint: Text;

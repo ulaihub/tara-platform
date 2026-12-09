@@ -710,6 +710,7 @@ export class OrdersService implements OnModuleInit {
       scheduledFor: body.scheduledFor,
       promoCode: body.promoCode,
       declaredValue: body.declaredValue,
+      vehicleType: body.vehicleType,
     });
     const pickupCode = randomDigits(4);
 
@@ -810,6 +811,7 @@ export class OrdersService implements OnModuleInit {
         loadingHelp: item.loadingHelp,
         scheduledFor: body.scheduledFor,
         declaredValue: item.declaredValue,
+        vehicleType: item.vehicleType,
       }),
     );
     const pickupCode = randomDigits(4);
@@ -952,6 +954,7 @@ export class OrdersService implements OnModuleInit {
         loadingHelp: item.loadingHelp,
         scheduledFor: shared.scheduledFor,
         declaredValue: item.declaredValue,
+        vehicleType: item.vehicleType,
       });
       const result = await this.prisma.$transaction(async (tx) => {
         const inserted = await this.insert(

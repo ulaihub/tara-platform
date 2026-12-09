@@ -44,11 +44,15 @@ class DocumentsState {
   final Map<String, String> errors;
 
   List<DocumentItem> get items => [for (final requirement in requirements) _item(requirement)];
-  int get doneCount => items.where((item) => item.done).length;
-  bool get complete => doneCount == requirements.length;
+
+  /// Pièces exigées seulement : une pièce conseillée (R12) ne bloque rien.
+  List<DocumentItem> get _required => items.where((item) => !item.requirement.optional).toList();
+  int get doneCount => _required.where((item) => item.done).length;
+  int get requiredCount => _required.length;
+  bool get complete => doneCount == requiredCount;
 
   /// Une pièce est refusée, expirée ou manquante : à renvoyer.
-  bool get needsAttention => items.any(
+  bool get needsAttention => _required.any(
     (item) =>
         item.status == DocumentStatus.rejected ||
         item.status == DocumentStatus.expired ||
@@ -101,8 +105,9 @@ class DocumentsController extends AsyncNotifier<DocumentsState> {
   @override
   Future<DocumentsState> build() async {
     final api = ref.read(riderApiProvider);
-    final requirements = await api.requirements();
+    // Pièces selon le véhicule déclaré (R12).
     final profile = await api.profile();
+    final requirements = await api.requirements(vehicleType: profile.vehicleType);
     return DocumentsState(requirements: requirements, profile: profile);
   }
 

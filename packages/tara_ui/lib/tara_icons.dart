@@ -143,6 +143,36 @@ abstract final class TaraIcons {
     _P('M3.5 11.5h6.5l1.5 2.5'),
   ]);
 
+  /// Voiture du livreur (R12) : absente de la maquette, même trait que la moto.
+  static const car = TaraIconData([
+    _C(7, 17, 2),
+    _C(17, 17, 2),
+    _P('M5 17H3.5v-4.5l2-4.5h10l3.5 4.5H21V17h-2M9 17h6'),
+    _P('M5.5 12.5h13'),
+  ]);
+
+  /// Utilitaire, fourgon ou camionnette (R12) : caisse haute, même trait.
+  static const van = TaraIconData([
+    _C(7, 17.5, 2),
+    _C(17, 17.5, 2),
+    _P('M5 17.5H3V6.5h11.5v11M9 17.5h6M14.5 9.5h3.5l3 3.5v4.5h-2'),
+  ]);
+
+  /// Tricycle de livraison (gros objets) : caisse à l'arrière, même trait.
+  static const tricycle = TaraIconData([
+    _C(5.5, 17, 2.2),
+    _C(18.5, 17, 2.2),
+    _P('M7.7 17h8.6M13 8h8v7.5M13 8v9M5.5 14.8 9 9h4'),
+  ]);
+
+  /// Icône du véhicule d'un livreur : moto, tricycle, voiture ou utilitaire.
+  static TaraIconData vehicle(String type) => switch (type) {
+    'CAR' => car,
+    'VAN' => van,
+    'TRICYCLE' => tricycle,
+    _ => moto,
+  };
+
   /// Avion en papier (lien envoyé au destinataire) : absent de la maquette, même trait.
   static const send = TaraIconData([_P('M21 3L3 10.5l7.5 3L14 21z'), _P('M10.5 13.5L21 3')]);
 
