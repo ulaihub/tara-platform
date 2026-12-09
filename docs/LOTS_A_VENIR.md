@@ -291,9 +291,20 @@ sans perdre les petites agences qui n'ont pas tous leurs papiers le premier jour
    - Pièces avec date de fin : rappel avant expiration (comme pour les livreurs, A5).
 3. **Validation** : chaque pièce validée ou refusée avec motif ; passage de niveau par un
    administrateur ; **date et nom de l'administrateur** gardés (journal d'audit).
-4. **Niveau 1 (démarrage encadré)** : RCCM et NIU à fournir **sous 30 jours** (rappel, puis
-   suspension automatique si absents) ; plafond d'encaissement en espèces et nombre limité de
-   livreurs et de boutiques (**montants à fixer par le porteur**, règle d'argent).
+4. **Niveau 1 (démarrage encadré)**, limites validées le 09/12 : **5 livreurs** et
+   **10 boutiques** au plus ; **150 000 F d'espèces par jour** encaissées par tous les
+   livreurs de l'agence (au-delà, les nouvelles courses en espèces vont aux livreurs Tara ;
+   le plafond de 25 000 F de chaque livreur reste) ; **retraits de l'agence une fois par
+   semaine**. Réglages modifiables dans le back-office.
+   **RCCM et NIU sous 30 jours**, sans coupure brutale :
+   - jours 20 et 27 : SMS au responsable et alerte à l'équipe ;
+   - jour 30 : **mode restreint** : plus d'ajout de livreurs ni de boutiques, **retraits
+     gelés** (l'argent reste sur son compte) ; livreurs et boutiques continuent normalement ;
+     message dans l'espace agence ;
+   - jour 60 : alerte à l'équipe, **aucune suspension automatique** ; si l'équipe suspend,
+     livreurs et boutiques **passent chez Tara** (conditions de Tara, 70 % au livreur) ;
+   - papiers validés : tout se débloque aussitôt ; **une prolongation de 30 jours** possible
+     par l'équipe, avec motif (journal).
 5. **Niveau 2 (vérifiée)** : livreurs et boutiques sans limite, reversements réguliers.
 6. **Flotte** : pour chaque livreur d'agence, CNI et permis (A pour la moto, B voiture et
    utilitaire), carte grise, assurance, visite technique, comme aujourd'hui (pièces du
@@ -302,8 +313,6 @@ sans perdre les petites agences qui n'ont pas tous leurs papiers le premier jour
 7. Registre des traitements (loi n° 2024/017) et `docs/SECURITE.md` ; contrat et CGU agences
    à faire rédiger et relire par l'avocat. Tests serveur et back-office, captures.
 
-Questions ouvertes (porteur) : plafond d'espèces et nombre de livreurs et de boutiques au
-niveau 1 ; ce qui se passe au bout des 30 jours sans RCCM ni NIU (suspension proposée).
 Question pour l'avocat : autorisations exigées des agences et de Tara.
 
 ### H11 · Agences de livraison partenaires

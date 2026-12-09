@@ -381,6 +381,13 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   « agence vérifiée » (RCCM, NIU, ACF ou patente, justificatif du siège, compte bancaire ou
   Mobile Money marchand au nom de l'entreprise). Pièces chiffrées, date et nom de
   l'administrateur qui valide gardés. Autorisations d'exercer : selon l'avis de l'avocat.
+- **Niveau 1 des agences et délai des papiers** (accord du 09/12, lot H11-1b) : au plus
+  **5 livreurs**, **10 boutiques**, **150 000 F d'espèces par jour** pour toute l'agence,
+  **retraits une fois par semaine**. RCCM et NIU sous **30 jours** : rappels aux jours 20 et
+  27 ; au jour 30 **mode restreint** (pas de nouveaux livreurs ni boutiques, retraits gelés,
+  l'activité continue) ; au jour 60, **l'équipe décide**, jamais de suspension automatique ;
+  en cas de suspension, livreurs et boutiques passent chez Tara. Une prolongation de
+  30 jours possible, avec motif.
 - **Validation des livreurs d'agence** (accord du 09/12, lot H11-4) : **l'agence valide
   d'abord** dans son espace (« c'est mon livreur, j'ai vu ses pièces et son véhicule »,
   attestation datée), **puis Tara confirme** (identité, photo, casier, permis) avant la
