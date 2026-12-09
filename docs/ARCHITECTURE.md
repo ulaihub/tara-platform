@@ -321,6 +321,7 @@ Montant positif = débit, négatif = crédit. Les soldes se calculent toujours �
 | `platform:mobile_money`           | Actif   | Argent détenu chez l'agrégateur Mobile Money                           |
 | `platform:office_cash`            | Actif   | Espèces déposées au bureau                                             |
 | `platform:office_receivables`     | Actif   | Frais de retour avancés par Tara pour les colis gardés au bureau       |
+| `platform:revenue_account`        | Actif   | Compte « Recettes Tara » : part de Tara virée chaque lundi (H11a)       |
 | `rider:<id>:cash_held`            | Actif   | Espèces encaissées par le livreur et pas encore déposées (dues à Tara) |
 | `platform:orders_prepaid`         | Passif  | Frais de livraison payés, course pas encore terminée                   |
 | `platform:payouts_in_transit`     | Passif  | Reversements demandés, pas encore confirmés                            |
@@ -334,6 +335,15 @@ Montant positif = débit, négatif = crédit. Les soldes se calculent toujours �
 | `platform:expense:promotions`     | Charge  | Remises financées par Tara                                             |
 | `platform:expense:goodwill`       | Charge  | Avoirs commerciaux                                                     |
 | `platform:expense:unpaid_returns` | Charge  | Frais de retour abandonnés (colis jamais réclamé au bureau)            |
+
+**Virement « Recettes Tara » (H11a).** Chaque lundi, `RevenueSweepService` calcule la part de
+Tara jusqu'au lundi 0 h : produits − charges − solde de `platform:revenue_account` (déjà viré).
+Contrôle avant envoi : `platform:mobile_money` ≥ soldes créditeurs de tous les comptes de
+passif + virement. L'envoi passe par le circuit des reversements (bénéficiaire `PLATFORM`,
+un seul en cours, imposé par la base) : demande `revenue_account` au débit, `payouts_in_transit`
+au crédit ; succès comme un reversement (frais du prestataire en charge, retirés du virement
+suivant) ; échec : le montant revient à la part à virer. Une ligne `revenue_sweeps` par
+semaine garde la décision (envoyé, rien à virer, reporté, bloqué, suspendu, non réglé).
 
 ### Écritures d'une commande
 

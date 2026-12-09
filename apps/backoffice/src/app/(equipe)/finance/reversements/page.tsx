@@ -154,7 +154,11 @@ export default async function PayoutsPage({ searchParams }: { searchParams: Prom
 function PayoutRow({ payout }: { payout: AdminPayout }) {
   const owner = payout.owner;
   const href = ownerHref(payout);
-  const name = owner ? (owner.shopName ?? owner.name ?? displayPhone(owner.phone)) : '—';
+  const name = owner
+    ? (owner.shopName ?? owner.name ?? displayPhone(owner.phone))
+    : payout.beneficiary === 'PLATFORM'
+      ? 'Tara'
+      : '—';
   return (
     <tr className="border-b border-line align-top last:border-0">
       <td className="bg-track px-3 py-3 first:rounded-l-[14px] last:rounded-r-[14px]">

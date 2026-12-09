@@ -14,6 +14,12 @@ const TABS = [
     subtitle: 'À valider, envoyés, en échec',
   },
   {
+    href: '/finance/recettes',
+    label: 'Recettes Tara',
+    title: 'Recettes Tara',
+    subtitle: 'Virement de la part de Tara chaque lundi',
+  },
+  {
     href: '/finance/controle',
     label: 'Contrôle des comptes',
     title: 'Contrôle des comptes',

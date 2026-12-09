@@ -1,3 +1,5 @@
+import { RevenueSweepController } from './revenue-sweep.controller.js';
+import { RevenueSweepService } from './revenue-sweep.service.js';
 import { Module } from '@nestjs/common';
 import { OrdersModule } from '../orders/orders.module.js';
 import {
@@ -16,7 +18,12 @@ import { WalletsService } from './wallets.service.js';
 
 @Module({
   imports: [OrdersModule],
-  controllers: [WalletController, RiderFinanceController, AdminFinanceController],
+  controllers: [
+    WalletController,
+    RiderFinanceController,
+    AdminFinanceController,
+    RevenueSweepController,
+  ],
   providers: [
     OrderFinanceService,
     PayoutsService,
@@ -26,6 +33,7 @@ import { WalletsService } from './wallets.service.js';
     StatementsService,
     CashDisciplineService,
     RiderBalanceService,
+    RevenueSweepService,
   ],
   exports: [
     OrderFinanceService,

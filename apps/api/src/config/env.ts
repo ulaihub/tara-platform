@@ -320,6 +320,15 @@ const envSchema = z
      * ce délai : un compte pris par détournement de carte SIM ne peut pas vider le portefeuille.
      */
     PAYOUT_HOLD_HOURS: z.coerce.number().int().min(0).max(240).default(48),
+    /**
+     * Compte « Recettes Tara » (H11a) : numéro Mobile Money de la société qui reçoit chaque
+     * semaine la part de Tara. Réglé sur le serveur seulement ; sans numéro, rien ne part.
+     */
+    REVENUE_SWEEP_PHONE: CameroonMobile.optional(),
+    /** Nom du titulaire du compte « Recettes Tara », tel que l'opérateur le connaît. */
+    REVENUE_SWEEP_NAME: z.string().min(2).default('Tara'),
+    /** Heure du virement du lundi, heure du Cameroun (décision du 09/12 : 8 h). */
+    REVENUE_SWEEP_HOUR: z.coerce.number().int().min(0).max(23).default(8),
 
     /** Tâches planifiées (expiration des pièces KYC…). Désactivées dans les tests. */
     JOBS_ENABLED: booleanFlag.default(true),

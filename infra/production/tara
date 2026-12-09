@@ -313,6 +313,15 @@ cmd_config() {
     set_var "$API_ENV" PARCEL_VISION_PROVIDER none
   fi
 
+  echo
+  echo "6. Compte « Recettes Tara » : numéro Mobile Money de la société, qui reçoit chaque"
+  echo "   lundi à 8 h la part de Tara. Sans numéro, rien ne part."
+  local sweep_phone sweep_name
+  sweep_phone=$(ask "Numéro du compte (+2376…, vide : inchangé)" "$(get_var "$API_ENV" REVENUE_SWEEP_PHONE)")
+  [[ -z $sweep_phone ]] || set_var "$API_ENV" REVENUE_SWEEP_PHONE "$sweep_phone"
+  sweep_name=$(ask "Nom du titulaire chez l'opérateur" "$(get_var "$API_ENV" REVENUE_SWEEP_NAME)")
+  [[ -z $sweep_name ]] || set_var "$API_ENV" REVENUE_SWEEP_NAME "$sweep_name"
+
   ok "Clés enregistrées"
   if dc ps --status running --services 2>/dev/null | grep -qx api; then
     dc up -d --force-recreate api && ok "API redémarrée avec les nouvelles clés"

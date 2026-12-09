@@ -21,6 +21,11 @@ const GROUPS: { title: string; hint: string; codes: string[] }[] = [
     codes: ['platform:mobile_money', 'platform:office_cash'],
   },
   {
+    title: 'Compte « Recettes Tara »',
+    hint: 'Depuis le début : part de Tara virée chaque lundi au compte de la société.',
+    codes: ['platform:revenue_account'],
+  },
+  {
     title: 'Argent dû par Tara',
     hint: 'Livraisons payées d’avance, reversements en route, paiements à affecter.',
     codes: ['platform:orders_prepaid', 'platform:payouts_in_transit', 'platform:unallocated'],

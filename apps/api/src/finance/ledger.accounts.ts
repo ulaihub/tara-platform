@@ -49,6 +49,11 @@ export const PLATFORM_ACCOUNTS = {
   unpaidReturns: platform('expense:unpaid_returns', 'Frais de retour non payés', 'EXPENSE'),
   /** Primes d'approche et de renfort versées aux livreurs (H4), en plus de leur part. */
   riderBonuses: platform('expense:rider_bonuses', 'Primes des livreurs', 'EXPENSE'),
+  /**
+   * Compte « Recettes Tara » (H11a) : Mobile Money de la société, hors de l'argent en
+   * circulation. Reçoit chaque semaine la part de Tara (virements en cours compris).
+   */
+  revenueAccount: platform('revenue_account', 'Compte « Recettes Tara »', 'ASSET'),
   /** Paiement reçu sans emploi (doublon, commande déjà réglée) : à rembourser ou affecter. */
   unallocated: platform('unallocated', 'Encaissements à affecter', 'LIABILITY'),
 } as const;

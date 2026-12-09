@@ -91,6 +91,9 @@ export class PayoutsService implements OnModuleInit {
         return riderPayable(ownerId);
       case 'CUSTOMER':
         return customerWallet(ownerId);
+      case 'PLATFORM':
+        // Virement « Recettes Tara » : un échec rend le montant à la part de Tara à virer.
+        return PLATFORM_ACCOUNTS.revenueAccount;
     }
   }
 
@@ -124,6 +127,11 @@ export class PayoutsService implements OnModuleInit {
       available < this.env.PAYOUT_MIN_AMOUNT &&
       available >= (await this.minimumFor(beneficiary, ownerId))
     );
+  }
+
+  /** Nom du prestataire des envois (fake, sebpay…). */
+  get providerName(): string {
+    return this.provider.name;
   }
 
   /** Plus petit envoi que le prestataire accepte, en montant reçu (0 : pas de minimum). */
@@ -177,6 +185,8 @@ export class PayoutsService implements OnModuleInit {
         const merchant = await db.merchantProfile.findUnique({ where: { userId: ownerId } });
         return merchant ? (merchant.freePayoutFrom ?? this.env.FREE_PAYOUT_FROM) : null;
       }
+      case 'PLATFORM':
+        return null;
     }
   }
 
@@ -321,7 +331,8 @@ export class PayoutsService implements OnModuleInit {
     return this.prisma.payout.findUniqueOrThrow({ where: { id: payout.id } });
   }
 
-  private async dispatch(id: string): Promise<void> {
+  /** Met un reversement en attente dans la file d'envoi (ou l'envoie tout de suite). */
+  async dispatch(id: string): Promise<void> {
     if (this.queue.workersEnabled) {
       await this.queue.add('payouts', 'process', { id }, { jobId: `payout-${id}`, attempts: 1 });
       return;
@@ -350,7 +361,10 @@ export class PayoutsService implements OnModuleInit {
         phone: payout.phone,
         operator: payout.operator,
         recipientName: await this.recipientName(payout),
-        description: `Tara reversement ${payout.id.slice(0, 8)}`,
+        description:
+          payout.beneficiary === 'PLATFORM'
+            ? `Tara recettes ${payout.id.slice(0, 8)}`
+            : `Tara reversement ${payout.id.slice(0, 8)}`,
       });
       await this.prisma.payout.update({
         where: { id: payout.id },
@@ -372,6 +386,7 @@ export class PayoutsService implements OnModuleInit {
 
   /** Nom du bénéficiaire tel que l'opérateur le connaît le mieux : boutique, livreur, client. */
   private async recipientName(payout: Payout): Promise<string> {
+    if (payout.beneficiary === 'PLATFORM') return this.env.REVENUE_SWEEP_NAME;
     const found = await this.prisma.payout.findUniqueOrThrow({
       where: { id: payout.id },
       select: {

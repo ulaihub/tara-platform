@@ -4,7 +4,14 @@ import { useActionState, useState } from 'react';
 import { Icon } from '@/components/icon';
 import { cx } from '@/components/ui';
 import { exportRange } from '@/lib/finance';
-import { type ActionState, approvePayout, rejectPayout, rerunCheck } from './actions';
+import {
+  type ActionState,
+  approvePayout,
+  pauseSweeps,
+  rejectPayout,
+  rerunCheck,
+  runSweep,
+} from './actions';
 
 const IDLE: ActionState = { error: null, done: false };
 
@@ -172,5 +179,65 @@ export function ExportForm({ from, to }: { from: string; to: string }) {
       </a>
       {invalid ? <p className="w-full text-[13px] font-bold text-warn">{invalid}</p> : null}
     </div>
+  );
+}
+
+/** Suspendre ou reprendre les virements « Recettes Tara » (confirmation en deux temps). */
+export function SweepPause({ paused }: { paused: boolean }) {
+  const [asking, setAsking] = useState(false);
+  const [state, action, pending] = useActionState(pauseSweeps, IDLE);
+  const label = paused ? 'Reprendre les virements' : 'Suspendre les virements';
+  return (
+    <form action={action} className="flex flex-col items-start">
+      <input type="hidden" name="paused" value={paused ? 'false' : 'true'} />
+      {asking ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[13px] font-bold">{label} ?</span>
+          <button
+            type="submit"
+            disabled={pending}
+            className={cx(
+              'min-h-10 rounded-xl px-4 text-[13px] font-extrabold text-white disabled:opacity-60',
+              paused ? 'bg-ok' : 'bg-danger',
+            )}
+          >
+            {pending ? 'Un instant…' : 'Confirmer'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setAsking(false)}
+            className="min-h-10 rounded-xl px-2 text-[13px] font-bold text-muted hover:text-text"
+          >
+            Retour
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setAsking(true)}
+          className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-line bg-panel px-4 text-[13px] font-extrabold hover:border-accent-line"
+        >
+          {label}
+        </button>
+      )}
+      <Feedback state={state} />
+    </form>
+  );
+}
+
+/** Relancer le virement de la semaine : jamais en double (l'API le refuse si déjà envoyé). */
+export function SweepRun() {
+  const [state, action, pending] = useActionState(runSweep, IDLE);
+  return (
+    <form action={action} className="flex flex-col items-start">
+      <button
+        type="submit"
+        disabled={pending}
+        className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-brand px-4 text-[13px] font-extrabold text-on-brand disabled:opacity-60"
+      >
+        {pending ? 'Vérification…' : 'Relancer le virement de la semaine'}
+      </button>
+      <Feedback state={state} done="Virement de la semaine vérifié : voir la première ligne." />
+    </form>
   );
 }

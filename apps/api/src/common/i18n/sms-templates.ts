@@ -71,6 +71,10 @@ const TEMPLATES = {
     fr: 'Tara FINANCE : {rider} ({phone}) n a pas depose ses especes depuis {days} j. Compte suspendu, {offset} FCFA retenus sur ses gains, {amount} FCFA encore dus. Garant : {guarantor} ({guarantorPhone}).',
     en: 'Tara FINANCE: {rider} ({phone}) has not paid back cash for {days} d. Account suspended, {offset} XAF taken from earnings, {amount} XAF still due. Guarantor: {guarantor} ({guarantorPhone}).',
   },
+  OPS_REVENUE_SWEEP_BLOCKED: {
+    fr: 'Tara FINANCE : virement Recettes Tara de la semaine du {week} non envoye ({due} FCFA). Le Mobile Money ({balance} FCFA) ne couvre pas ce qui est du aux autres ({owed} FCFA). Voir le back-office, Finance.',
+    en: 'Tara FINANCE: Tara revenue transfer for the week of {week} not sent ({due} XAF). Mobile Money ({balance} XAF) does not cover what is owed to others ({owed} XAF). See the back-office, Finance.',
+  },
   OPS_RIDER_BOOST: {
     fr: 'Tara ADMIN : {author} a cree une prime de renfort de {amount} FCFA par course ({city}), jusqu au {until}. Motif : {reason}. Arret possible dans le back-office, Tarifs.',
     en: 'Tara ADMIN: {author} created a rider boost of {amount} XAF per delivery ({city}) until {until}. Reason: {reason}. It can be stopped in the back-office, Pricing.',

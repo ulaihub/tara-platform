@@ -187,3 +187,6 @@ Les listes d'écarts ci-dessous datent du premier passage (25 nov.).
 - (à finir : 01-02, 05-06, 08-11)
 
 ## Back-office, pages web : à vérifier
+
+- **Finance › Recettes Tara** (H11a, PR 131) : pas de maquette ; écran construit sur le modèle
+  de « Reversements » (mêmes cartes, tableau, pastilles). À dessiner si le porteur le souhaite.

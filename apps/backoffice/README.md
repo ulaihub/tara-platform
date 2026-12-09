@@ -70,6 +70,13 @@ garde la plus proche d'abord, montant dû et rappels envoyés. « Remis à l'exp
 code de retrait (payé dans l'app) ou les frais reçus en espèces ; la garde finie, « non
 réclamé » avec ce que Tara a fait du colis (frais abandonnés, aucune dette).
 
+## Recettes Tara (Finance › Recettes Tara)
+
+Virement de la part de Tara chaque lundi à 8 h vers le Mobile Money de la société (H11a) :
+état (actifs, suspendus, numéro non réglé), numéro masqué, part à virer à ce jour, une ligne
+par semaine (part due, viré, frais, argent chez Sebpay, dû aux autres, résultat). Boutons
+« Relancer le virement de la semaine » et « Suspendre / Reprendre » (confirmation), relevé CSV.
+
 ## Connexion
 
 1. Numéro de mobile, puis code reçu par SMS (comme dans les apps).

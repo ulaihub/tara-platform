@@ -214,7 +214,7 @@ export const RiderHistoryQuery = PageQuery.extend({
 export const PayoutDto = z
   .object({
     id: z.uuid(),
-    beneficiary: z.enum(['MERCHANT', 'RIDER', 'CUSTOMER']),
+    beneficiary: z.enum(['MERCHANT', 'RIDER', 'CUSTOMER', 'PLATFORM']),
     /** Montant retiré du solde. */
     amount: z.int(),
     /** Frais de retrait retenus (0 au-delà du seuil de retrait gratuit). */
