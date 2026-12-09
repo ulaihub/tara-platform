@@ -135,31 +135,16 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
                 const SizedBox(height: 14),
                 Text(l.signInBody, style: TaraText.body.copyWith(color: c.textPrimary.withValues(alpha: .74))),
                 const SizedBox(height: 14),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(
-                      width: 92,
-                      child: BoxedField(
-                        label: l.countryLabel,
-                        value: dialCode,
-                        valueLeading: const CameroonFlag(width: 16),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: BoxedField(
-                        label: l.phoneLabel,
-                        hint: l.phoneHint,
-                        controller: _phone,
-                        keyboardType: TextInputType.phone,
-                        textInputAction: TextInputAction.done,
-                        autofillHints: const [AutofillHints.telephoneNumberNational],
-                        inputFormatters: [PhoneInputFormatter()],
-                        onSubmitted: (_) => _submit(),
-                      ),
-                    ),
-                  ],
+                PhoneField(
+                  label: l.phoneLabel,
+                  countryLabel: l.countryLabel,
+                  countrySemanticLabel: l.countryCodeLabel(dialCode),
+                  dialCode: dialCode,
+                  hint: l.phoneHint,
+                  controller: _phone,
+                  textInputAction: TextInputAction.done,
+                  inputFormatters: [PhoneInputFormatter()],
+                  onSubmitted: (_) => _submit(),
                 ),
                 if (_error != null) ...[const SizedBox(height: 10), ErrorLine(_error!)],
                 const SizedBox(height: 12),

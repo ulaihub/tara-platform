@@ -2932,4 +2932,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get documentAdvised => 'Advised';
+
+  @override
+  String get countryLabel => 'Country';
 }

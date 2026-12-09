@@ -479,7 +479,7 @@ class _NewOrderFlowState extends ConsumerState<NewOrderFlow> {
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
               child: Row(
                 children: [
-                  GlassIconButton(icon: TaraIcons.chevronLeft, label: l.back, onPressed: _back),
+                  BackButtonRound(label: l.back, onPressed: _back),
                   const SizedBox(width: 10),
                   Expanded(
                     child: MergeSemantics(

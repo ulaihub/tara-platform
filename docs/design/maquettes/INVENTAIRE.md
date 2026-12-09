@@ -31,6 +31,10 @@ Décisions à garder (prises par l'utilisateur, différentes des maquettes) :
   **même design** que la maquette Profil (anneau dégradé qui tourne) : `16_profil/photo_*`,
   `05_accueil_hors_ligne/photo_*`. Pastilles sans mot coupé dans les deux apps (grille à moins
   de colonnes) : `13_recharger` (livreur), `05_adresse_carte` (expéditeur) à 130 %.
+- R7 et R8 (PR 122) : **bouton retour rond** partout (**écart voulu** : maquettes carrées) ;
+  **champ téléphone** avec la case « Pays » à drapeau partout (`PhoneField`), y compris où la
+  maquette dessine « +237 ⌄ » (**écart voulu**) ; « Demander l'adresse » : nom et numéro l'un
+  sous l'autre (maquette : côte à côte). Toutes les captures refaites.
 - Bouton principal (PR 120, R9) : **40 px** partout dans le socle de verre flottant (**écart
   voulu** : les maquettes le dessinent à 58 px dans une barre pleine). Toutes les captures
   des deux apps refaites.

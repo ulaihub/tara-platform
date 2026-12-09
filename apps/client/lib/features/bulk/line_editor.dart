@@ -163,11 +163,7 @@ class _LineEditorState extends ConsumerState<LineEditor> {
             padding: const EdgeInsets.fromLTRB(16, 8, 20, 0),
             child: Row(
               children: [
-                GlassIconButton(
-                  icon: TaraIcons.chevronLeft,
-                  label: l.back,
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
+                BackButtonRound(label: l.back, onPressed: () => Navigator.of(context).pop()),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Semantics(
@@ -195,13 +191,13 @@ class _LineEditorState extends ConsumerState<LineEditor> {
                 ),
                 if (_tried && !_line.validName) ...[const SizedBox(height: 6), ErrorLine(l.recipientNameRequired)],
                 const SizedBox(height: 12),
-                TaraTextField(
+                PhoneField(
                   label: l.recipientPhone,
+                  countryLabel: l.countryLabel,
+                  countrySemanticLabel: l.countryCodeLabel('+237'),
                   hint: l.phoneHint,
                   controller: _phone,
-                  keyboardType: TextInputType.phone,
                   inputFormatters: [PhoneInputFormatter()],
-                  leading: PhonePrefixButton(prefix: '+237', semanticLabel: l.countryCodeLabel('+237')),
                 ),
                 if (_line.rawPhone != null && !_line.validPhone) ...[
                   const SizedBox(height: 6),

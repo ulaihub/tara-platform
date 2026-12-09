@@ -207,11 +207,7 @@ class _AddressEditorState extends ConsumerState<AddressEditor> {
                 padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
                 child: Row(
                   children: [
-                    GlassIconButton(
-                      icon: TaraIcons.chevronLeft,
-                      label: l.back,
-                      onPressed: _saving ? null : widget.onBack,
-                    ),
+                    BackButtonRound(label: l.back, onPressed: _saving ? null : widget.onBack),
                     const SizedBox(width: 10),
                     Expanded(
                       child: MergeSemantics(

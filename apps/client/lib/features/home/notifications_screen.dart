@@ -125,7 +125,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             padding: const EdgeInsets.fromLTRB(20, 10, 12, 0),
             child: Row(
               children: [
-                GlassIconButton(icon: TaraIcons.chevronLeft, label: l.back, onPressed: widget.onBack),
+                BackButtonRound(label: l.back, onPressed: widget.onBack),
                 const SizedBox(width: 10),
                 Expanded(
                   child: MergeSemantics(

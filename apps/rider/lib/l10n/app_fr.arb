@@ -2064,5 +2064,6 @@
   "vehicleTypeLabel": "Type de véhicule",
   "vehicleCarDocs": "En voiture ou en utilitaire : permis B et visite technique à envoyer. Vous reprenez les courses dès qu'ils sont validés.",
   "vehicleVanInsurance": "Conseillé : une assurance des marchandises transportées.",
-  "documentAdvised": "Conseillé"
+  "documentAdvised": "Conseillé",
+  "countryLabel": "Pays"
 }

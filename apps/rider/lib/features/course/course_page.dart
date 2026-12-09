@@ -153,28 +153,7 @@ class CourseHeader extends StatelessWidget {
     final ok = c.isDark ? const Color(0xFF4ADE9B) : const Color(0xFF0E7F57);
     return Row(
       children: [
-        if (onBack != null) ...[
-          Semantics(
-            button: true,
-            label: l.back,
-            excludeSemantics: true,
-            child: GestureDetector(
-              onTap: onBack,
-              child: Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
-                  color: c.textPrimary.withValues(alpha: .07),
-                  border: Border.all(color: c.textPrimary.withValues(alpha: .12)),
-                ),
-                alignment: Alignment.center,
-                child: TaraIcon(TaraIcons.chevronLeft, size: 22, color: c.textPrimary),
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-        ],
+        if (onBack != null) ...[BackButtonRound(label: l.back, onPressed: onBack), const SizedBox(width: 10)],
         Expanded(
           child: Semantics(
             header: true,

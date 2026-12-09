@@ -893,5 +893,6 @@
   "vehicleTypeLabel": "Vehicle type",
   "vehicleCarDocs": "By car or van: send your B licence and roadworthiness test. You get rides again once they are approved.",
   "vehicleVanInsurance": "Advised: goods-in-transit insurance.",
-  "documentAdvised": "Advised"
+  "documentAdvised": "Advised",
+  "countryLabel": "Country"
 }

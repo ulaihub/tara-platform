@@ -668,7 +668,7 @@ class _SubPage extends StatelessWidget {
         children: [
           Row(
             children: [
-              GlassIconButton(icon: TaraIcons.chevronLeft, label: l.back, onPressed: onBack),
+              BackButtonRound(label: l.back, onPressed: onBack),
               const SizedBox(width: 12),
               Expanded(
                 child: Semantics(

@@ -113,13 +113,13 @@ class _EmergencyContactScreenState extends ConsumerState<EmergencyContactScreen>
           ),
           if (_tried && !_nameValid) ...[const SizedBox(height: 6), ErrorLine(l.requiredField)],
           const SizedBox(height: 14),
-          TaraTextField(
+          PhoneField(
             label: l.emergencyPhone,
+            countryLabel: l.countryLabel,
+            countrySemanticLabel: l.countryCodeLabel('+237'),
             hint: l.phoneHint,
             controller: _phone,
-            keyboardType: TextInputType.phone,
             inputFormatters: [PhoneInputFormatter()],
-            leading: PhonePrefixButton(prefix: '+237', semanticLabel: l.countryCodeLabel('+237')),
           ),
           if (_tried && !_phoneValid) ...[const SizedBox(height: 6), ErrorLine(l.phoneInvalid)],
           if (_hasContact) ...[

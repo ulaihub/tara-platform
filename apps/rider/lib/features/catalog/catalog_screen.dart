@@ -226,7 +226,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
         const SizedBox(height: 12),
         Row(
           children: [
-            GlassIconButton(icon: TaraIcons.chevronLeft, label: l.back, onPressed: () {}),
+            BackButtonRound(label: l.back, onPressed: () {}),
             const SizedBox(width: 10),
             GlassIconButton(icon: TaraIcons.navigation, label: l.recenterMap, onPressed: () {}),
             const SizedBox(width: 10),
@@ -249,11 +249,11 @@ class _CatalogScreenState extends State<CatalogScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const TaraTextField(
+        PhoneField(
           label: 'Numéro de téléphone',
+          countryLabel: l.countryLabel,
+          countrySemanticLabel: l.countryCodeLabel('+237'),
           hint: '6XX XX XX XX',
-          keyboardType: TextInputType.phone,
-          leading: PhonePrefixButton(prefix: '+237', semanticLabel: 'Indicatif du Cameroun'),
         ),
         const SizedBox(height: 16),
         CodeCells(length: 6, autofocus: false, digitLabel: (i) => l.digitLabel(i)),

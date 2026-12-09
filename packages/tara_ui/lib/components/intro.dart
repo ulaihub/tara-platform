@@ -394,39 +394,21 @@ class IntroLogoTile extends StatelessWidget {
   );
 }
 
-/// Retour à l'écran précédent : carré de verre 44, coins 14, chevron.
+/// Retour à l'écran précédent : le bouton retour rond commun (R7).
 class _BackButton extends StatelessWidget {
   const _BackButton({required this.label, required this.onPressed});
   final String label;
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) {
-    final c = TaraColors.of(context);
-    return Semantics(
-      button: true,
-      label: label,
-      excludeSemantics: true,
-      child: GestureDetector(
-        key: introBackKey,
-        onTap: () {
-          HapticFeedback.selectionClick();
-          onPressed();
-        },
-        child: Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: c.textPrimary.withValues(alpha: .07),
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: c.textPrimary.withValues(alpha: .12)),
-          ),
-          alignment: Alignment.center,
-          child: TaraIcon(TaraIcons.chevronLeft, size: 20, color: c.textPrimary),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => BackButtonRound(
+    key: introBackKey,
+    label: label,
+    onPressed: () {
+      HapticFeedback.selectionClick();
+      onPressed();
+    },
+  );
 }
 
 /// Point de progression : 8 × 6 gris, 28 × 6 en dégradé qui coule pour l'écran affiché.

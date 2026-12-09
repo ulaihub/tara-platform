@@ -3,7 +3,6 @@ import 'package:flutter/widgets.dart';
 import 'package:tara_ui/components/buttons.dart';
 import 'package:tara_ui/components/glass.dart';
 import 'package:tara_ui/tara_colors.dart';
-import 'package:tara_ui/tara_icons.dart';
 import 'package:tara_ui/tara_typography.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -35,7 +34,7 @@ class CourseHeader extends StatelessWidget {
     );
     return Row(
       children: [
-        GlassIconButton(icon: TaraIcons.chevronLeft, label: l.back, onPressed: onBack),
+        BackButtonRound(label: l.back, onPressed: onBack),
         const SizedBox(width: 10),
         Expanded(
           child: Semantics(

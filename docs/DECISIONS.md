@@ -282,6 +282,13 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   plus petit partout (PR 120) suffit. R4 et R9 sont clos ; ne reprendre un écran que si le
   porteur le redemande précisément.
 
+## R7 et R8 (précisions du 09/12, PR 122)
+
+- Bouton retour rond partout, **y compris** la présentation du premier lancement.
+- Case « Pays » **fixe** (drapeau du Cameroun et +237), **sans flèche ni menu** : seul le
+  Cameroun est proposé. Les petits champs de numéro deviennent un peu plus hauts (même champ
+  partout) ; « Demander l'adresse » : nom puis numéro l'un sous l'autre.
+
 ## Minutes GitHub (décision du 08/12)
 
 - Économiser les minutes GitHub Actions (forfait gratuit, dépôt privé) : contrôles une seule

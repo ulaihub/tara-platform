@@ -182,14 +182,15 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
               if (shop) ...[
                 const SizedBox(height: 14),
                 if (_editPayout)
-                  BoxedField(
+                  PhoneField(
                     label: l.payoutNumber,
-                    helper: l.payoutReceives,
+                    countryLabel: l.countryLabel,
+                    countrySemanticLabel: l.countryCodeLabel('+237'),
                     hint: l.phoneHint,
                     controller: _payout,
-                    keyboardType: TextInputType.phone,
                     inputFormatters: [PhoneInputFormatter()],
                     trailing: operator == null ? null : _OperatorBadge(operator),
+                    helper: l.payoutReceives,
                   )
                 else
                   Semantics(

@@ -414,11 +414,12 @@ class _SummaryStepState extends ConsumerState<SummaryStep> {
             const SizedBox(height: 10),
           ],
           if (draft.momo) ...[
-            BoxedField(
+            PhoneField(
               label: l.payerPhoneLabel,
+              countryLabel: l.countryLabel,
+              countrySemanticLabel: l.countryCodeLabel('+237'),
               hint: l.phoneHint,
               controller: _phone,
-              keyboardType: TextInputType.phone,
               inputFormatters: [PhoneInputFormatter()],
             ),
             if (widget.showErrors && !isCameroonMobile(draft.payerPhone)) ...[

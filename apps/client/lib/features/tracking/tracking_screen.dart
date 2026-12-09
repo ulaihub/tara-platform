@@ -688,7 +688,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                     padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
                     child: Row(
                       children: [
-                        GlassIconButton(icon: TaraIcons.chevronLeft, label: l.back, onPressed: widget.onBack),
+                        BackButtonRound(label: l.back, onPressed: widget.onBack),
                         const SizedBox(width: 10),
                         Expanded(child: _Header(order: order)),
                       ],
@@ -784,7 +784,7 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                   child: Row(
                     children: [
-                      GlassIconButton(icon: TaraIcons.chevronLeft, label: l.back, onPressed: widget.onBack),
+                      BackButtonRound(label: l.back, onPressed: widget.onBack),
                       const SizedBox(width: 10),
                       if (order != null) Expanded(child: _Header(order: order)),
                     ],
@@ -1815,13 +1815,13 @@ class _PayCard extends StatelessWidget {
         children: [
           Text(l.trackPayVia(operator), style: TaraText.label.copyWith(color: c.textSecondary)),
           const SizedBox(height: 10),
-          TaraTextField(
+          PhoneField(
             label: l.payerPhoneLabel,
+            countryLabel: l.countryLabel,
+            countrySemanticLabel: l.countryCodeLabel('+237'),
             hint: l.phoneHint,
             controller: state.phone,
-            keyboardType: TextInputType.phone,
             inputFormatters: [PhoneInputFormatter()],
-            leading: PhonePrefixButton(prefix: '+237', semanticLabel: l.countryCodeLabel('+237')),
           ),
           if (state.pending) ...[
             const SizedBox(height: 10),
@@ -1907,13 +1907,13 @@ class _TopUpCard extends StatelessWidget {
             onSelected: state.pending ? (_) {} : state.onOperator,
           ),
           const SizedBox(height: 10),
-          TaraTextField(
+          PhoneField(
             label: l.payerPhoneLabel,
+            countryLabel: l.countryLabel,
+            countrySemanticLabel: l.countryCodeLabel('+237'),
             hint: l.phoneHint,
             controller: state.phone,
-            keyboardType: TextInputType.phone,
             inputFormatters: [PhoneInputFormatter()],
-            leading: PhonePrefixButton(prefix: '+237', semanticLabel: l.countryCodeLabel('+237')),
           ),
           if (state.pending) ...[
             const SizedBox(height: 10),

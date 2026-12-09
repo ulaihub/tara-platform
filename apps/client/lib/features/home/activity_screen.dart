@@ -13,7 +13,6 @@ import 'package:tara_ui/format.dart';
 import 'package:tara_ui/motion/effects.dart';
 import 'package:tara_ui/motion/liquid_background.dart';
 import 'package:tara_ui/tara_colors.dart';
-import 'package:tara_ui/tara_icons.dart';
 import 'package:tara_ui/tara_typography.dart';
 
 import '../../app/providers.dart';
@@ -78,7 +77,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
         children: [
           Row(
             children: [
-              GlassIconButton(icon: TaraIcons.chevronLeft, label: l.back, onPressed: widget.onBack),
+              BackButtonRound(label: l.back, onPressed: widget.onBack),
               const SizedBox(width: 12),
               Expanded(
                 child: MergeSemantics(

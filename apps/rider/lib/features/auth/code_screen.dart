@@ -164,7 +164,7 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
         content: [
           Align(
             alignment: Alignment.centerLeft,
-            child: GlassIconButton(icon: TaraIcons.chevronLeft, label: l.back, onPressed: widget.onBack),
+            child: BackButtonRound(label: l.back, onPressed: widget.onBack),
           ),
           const SizedBox(height: 24),
           Semantics(

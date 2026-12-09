@@ -13,7 +13,7 @@ ici, jamais dans une seule app. Polices : `packages/tara_ui/Sora` et
 du serveur), bouton de demande Mobile Money `MoneyActionButton` (orange, liquide pendant
 l'attente, vert une fois payé), encadré vert `DoneBox`, fond `moneyBlobs`.
 
-En-tête des maquettes (`components/title_bar.dart`, PR 98) : `TitleBar`, bouton retour carré,
+En-tête des maquettes (`components/title_bar.dart`, PR 98) : `TitleBar`, bouton retour rond `BackButtonRound` (R7, PR 122, partout),
 titre, sous-titre et action facultative à droite (« Vider »).
 
 Ajouts de la PR 99 : bouton vert `WhatsAppButton` (`buttons.dart`, logo `TaraIcons.whatsapp`
@@ -30,3 +30,6 @@ Ajouts de la PR 119 : `vehicleTypes`, marques par type (`vehicleBrandsFor`, `car
 Bouton principal `PrimaryButton` : **une seule hauteur, 40 px** (`PrimaryButton.height`, PR 120,
 R9), aussi utilisée par `MoneyActionButton` et le bouton « Suivant » de la présentation ;
 ne pas passer de hauteur écran par écran.
+
+Champ téléphone `PhoneField` (`inputs.dart`, R8, PR 122) : case « Pays » fixe (drapeau + « +237 »)
+puis le numéro, partout où l'on tape un numéro ; `PhonePrefixButton` est retiré.
