@@ -57,9 +57,10 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 09/12/2026, PR 126)
+## État et suite (mis à jour le 09/12/2026, PR 127)
 
-Fait récemment : **paquets de notifications à jour** (PR 126, L4 : firebase_core 5.2.0,
+Fait récemment : **liste de recette** (PR 127, L3 : `docs/RECETTE.md`, 9 faits, 4 pas
+faits, 5 en attente du porteur, 11 à vérifier sur 29), **paquets de notifications à jour** (PR 126, L4 : firebase_core 5.2.0,
 firebase_messaging 17.1.0, dans les deux apps ; Dependabot 85 et 86 à fermer), **trois tests qui échouaient parfois rendus fiables** (PR 125, L2 :
 notifications, simulateur accéléré 20 fois au lieu de 40, Mobile Money), **trajet des courses non modifiable, même par le propriétaire de la table**
 (PR 124, L1 : déclencheur en base), **bouton retour rond et champ téléphone à drapeau partout** (PR 122, R7 et
@@ -74,13 +75,17 @@ captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`, section 1) :
 
 1. Lots qui ne dépendent pas de lui, **dans cet ordre, une conversation par lot** :
-   L3 (liste de recette), L5 (Google Play en test fermé).
+   L5 (Google Play en test fermé), L11 (position à 60 s à l'arrêt), L6 (sauvegardes 30 jours et
+   restauration), L7 (plantages et alertes), L8 (mesures), L9 (couverture des tests), L10
+   (protections du téléphone). Phase 7 finie quand `docs/RECETTE.md` est tout coché.
    Remarques des essais R1 à R12 toutes traitées.
 2. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
    soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
    nouvelle validation).
 
-À lui rappeler : faire relire par l'avocat les conditions 2026-12.1 (expéditeurs et destinataires) et 2026-12.2
+À lui rappeler : essai de 100 courses sur 3 téléphones de 2 Go et démonstration complète
+(recette C1 et C2) ; déclaration APDP, avis sur l'hébergement, test d'intrusion externe, comptes
+au nom de sa société (`docs/RECETTE.md`) ; faire relire par l'avocat les conditions 2026-12.1 (expéditeurs et destinataires) et 2026-12.2
 (livreurs) et donner l'adresse définitive du bureau ; restreindre les deux
 clés Firebase dans la console Google Cloud (`docs/SECURITE.md`, « Secrets et clés ») ; au
 prochain refus Sebpay réel, regarder dans le journal du serveur où arrive la raison ; vérifier
