@@ -154,8 +154,7 @@ String vehicleDescription(
     // Tricycle : masculin ; moto, voiture, camionnette : féminin.
     final colorName = color == null
         ? null
-        : (vehicleType == 'TRICYCLE' ? _masculineColorNames[color] : vehicleColorName(color, locale))
-              ?.toLowerCase();
+        : (vehicleType == 'TRICYCLE' ? _masculineColorNames[color] : vehicleColorName(color, locale))?.toLowerCase();
     model = [type, ?colorName, ?brandName].join(' ');
   }
   return [model, ?plate].join(' · ');
