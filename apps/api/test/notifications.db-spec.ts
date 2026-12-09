@@ -8,7 +8,7 @@ import {
 } from '../src/notifications/whatsapp.provider.js';
 import { createTestApp, type SignedIn, staffUser, type TestContext } from './helpers/app.js';
 import { merchant, placeOrder, setupDouala, type TestMerchant } from './helpers/orders.js';
-import { activeRider } from './helpers/riders.js';
+import { activeRider, goOnline, resetPresence } from './helpers/riders.js';
 
 describe('Notifications push, WhatsApp et SMS (F3)', () => {
   describe('WhatsApp d’abord, SMS en repli', () => {
@@ -18,6 +18,8 @@ describe('Notifications push, WhatsApp et SMS (F3)', () => {
     let whatsapp: FakeWhatsAppProvider;
 
     beforeAll(async () => {
+      // Aucun livreur resté en ligne d'un test précédent ne reçoit les commandes d'ici.
+      await resetPresence();
       ctx = await createTestApp({ WHATSAPP_PROVIDER: 'fake' });
       admin = await staffUser(ctx, ['ADMIN']);
       await setupDouala(ctx, admin);
@@ -53,8 +55,10 @@ describe('Notifications push, WhatsApp et SMS (F3)', () => {
       whatsapp.failingNumbers.add(phone);
       const order = await placeOrder(ctx, shop, { recipientPhone: phone });
       expect(ctx.sms.lastTo(phone)?.text).toContain(order.reference);
+      // Seuls les messages du destinataire : la proposition faite à un livreur proche est
+      // aussi une notification de la commande.
       const rows = await ctx.prisma.notification.findMany({
-        where: { orderId: order.id },
+        where: { orderId: order.id, recipientPhone: phone, template: 'RECIPIENT_CONFIRMATION' },
         orderBy: { createdAt: 'asc' },
       });
       expect(rows.map((row) => [row.channel, row.status])).toEqual([
@@ -62,6 +66,32 @@ describe('Notifications push, WhatsApp et SMS (F3)', () => {
         ['SMS', 'SENT'],
       ]);
       expect(rows[1]?.fallbackForId).toBe(rows[0]?.id);
+    });
+
+    it('bascule sur SMS même quand un livreur en ligne reçoit la course', async () => {
+      const phone = '+237655000333';
+      whatsapp.failingNumbers.add(phone);
+      const rider = await activeRider(ctx);
+      const pickup = await ctx.prisma.address.findUniqueOrThrow({ where: { id: shop.pickupId } });
+      await goOnline(ctx, rider, { latitude: pickup.latitude, longitude: pickup.longitude });
+      try {
+        const order = await placeOrder(ctx, shop, { recipientPhone: phone });
+        const offered = await ctx.prisma.notification.count({
+          where: { orderId: order.id, userId: rider.userId, template: 'OFFER_NEW' },
+        });
+        expect(offered).toBe(1);
+        const rows = await ctx.prisma.notification.findMany({
+          where: { orderId: order.id, recipientPhone: phone, template: 'RECIPIENT_CONFIRMATION' },
+          orderBy: { createdAt: 'asc' },
+        });
+        expect(rows.map((row) => [row.channel, row.status])).toEqual([
+          ['WHATSAPP', 'FAILED'],
+          ['SMS', 'SENT'],
+        ]);
+        expect(rows[1]?.fallbackForId).toBe(rows[0]?.id);
+      } finally {
+        await resetPresence();
+      }
     });
 
     it('n’enregistre jamais le code de livraison en clair', async () => {

@@ -6,6 +6,7 @@ import { RealtimeService } from '../src/realtime/realtime.service.js';
 import { OrderSupportService } from '../src/rider-app/order-support.service.js';
 import {
   createTestApp,
+  randomPhone,
   type SignedIn,
   signIn,
   staffUser,
@@ -467,7 +468,7 @@ describe('Actions du livreur (E2 à E9)', () => {
     await request(ctx.http)
       .post(`/v1/rider/orders/${order.id}/collect`)
       .set(rider.auth)
-      .send({ method: 'MOBILE_MONEY', phone: '677001122', operator: 'MTN' })
+      .send({ method: 'MOBILE_MONEY', phone: randomPhone(), operator: 'MTN' }) // Numéro neuf : au plus 5 invites sans réponse par numéro en 10 min.
       .expect(200);
     const asked = await request(ctx.http).get(`/v1/public/tracking/${token}`).expect(200);
     expect(asked.body.paymentPending).toEqual({ amount: total + 12_500 });

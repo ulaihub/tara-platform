@@ -271,6 +271,13 @@ tara-platform/
     `main` après la fusion ; « Run workflow » pour relancer sur `main`), et `ci.yml` ne tourne
     pas pour des notes seules (`docs/**`, `*.md`, sauf `docs/juridique/**`, copié dans l'API).
     Les tests complets passent d'abord en local, avant d'ouvrir la PR.
+38. **Tests base de données indépendants les uns des autres** (PR 125, L2). Les fichiers
+    partagent la même base et le même Redis : un test ne compte que les lignes qui le
+    concernent (par exemple les messages du destinataire, pas la proposition faite à un
+    livreur), repart sans livreur en ligne quand une proposition gênerait (`resetPresence`),
+    et prend un numéro neuf (`randomPhone`) quand l'appli limite les envois par numéro. Le
+    simulateur de 50 livreurs accélère le temps 20 fois (1 min = 3 s), pas davantage : la
+    lenteur de la machine y est multipliée d'autant. Pas d'attente fixe, seuil de 95 % gardé.
 
 ## Cycle de vie d'une commande
 

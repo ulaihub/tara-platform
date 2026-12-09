@@ -57,9 +57,10 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 09/12/2026, PR 124)
+## État et suite (mis à jour le 09/12/2026, PR 125)
 
-Fait récemment : **trajet des courses non modifiable, même par le propriétaire de la table**
+Fait récemment : **trois tests qui échouaient parfois rendus fiables** (PR 125, L2 :
+notifications, simulateur accéléré 20 fois au lieu de 40, Mobile Money), **trajet des courses non modifiable, même par le propriétaire de la table**
 (PR 124, L1 : déclencheur en base), **bouton retour rond et champ téléphone à drapeau partout** (PR 122, R7 et
 R8), **bouton principal à 40 px partout et présentation sans chevauchement**
 (PR 120, R9 et R6 ; R4 clos : pas de retouche des écrans),
@@ -72,8 +73,7 @@ captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter 
 À faire, dans l'ordre proposé (instructions complètes : `docs/LOTS_A_VENIR.md`, section 1) :
 
 1. Lots qui ne dépendent pas de lui, **dans cet ordre, une conversation par lot** :
-   L2 (deux tests qui échouent parfois), L3 (liste de
-   recette), L4 (mises à jour Dependabot 85 et 86), L5 (Google Play en test fermé).
+   L3 (liste de recette), L4 (mises à jour Dependabot 85 et 86), L5 (Google Play en test fermé).
    Remarques des essais R1 à R12 toutes traitées.
 2. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
    soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
