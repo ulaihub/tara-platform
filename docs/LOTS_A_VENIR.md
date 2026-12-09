@@ -270,6 +270,16 @@ configuration sur le serveur (`docs/DEPLOIEMENT.md`), jamais dans le dépôt. Te
 Mettre à jour `docs/API.md`, `docs/ARCHITECTURE.md`, `docs/SECURITE.md`, conditions et
 contrat agence (avocat). Seule la marque Tara est visible.
 
+### H11b · Tableaux de bord : évolution de Tara et des agences (après H11)
+
+**But** (validé le 09/12) : dans « Indicateurs », une partie « Évolution de Tara » : gains
+mois par mois et leur origine (courses Tara, agences, frais d'encaissement), coûts (frais
+Mobile Money, promotions), croissance d'un mois sur l'autre (courses, gains, nouveaux
+expéditeurs et livreurs), classement des agences, virements « Recettes Tara ». Dans l'espace
+agence : ses courses, son chiffre d'affaires et sa part versée à Tara par mois, part faite
+par ses livreurs et par les livreurs Tara, meilleurs livreurs (délais, notes), solde et
+historique. Calculs sur le grand livre ; graphiques fidèles au style existant ; tests.
+
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 
 - **Autre agrégateur de paiement** (décision du 30/11) : quand les papiers d'entreprise de Tara

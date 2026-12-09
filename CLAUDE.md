@@ -57,9 +57,9 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 09/12/2026, PR 128)
+## État et suite (mis à jour le 09/12/2026, PR 129)
 
-Fait récemment : **Google Play préparé** (PR 128, L5 : `tara aab` fabrique les deux apps
+Fait récemment : **agences partenaires cadrées** (PR 129 : décisions H11, lots H11a, H11 et H11b), **Google Play préparé** (PR 128, L5 : `tara aab` fabrique les deux apps
 signées avec la clé d'envoi, version qui monte ; fiche `docs/PLAY_STORE.md`), **liste de recette** (PR 127, L3 : `docs/RECETTE.md`, 9 faits, 4 pas
 faits, 5 en attente du porteur, 11 à vérifier sur 29), **paquets de notifications à jour** (PR 126, L4 : firebase_core 5.2.0,
 firebase_messaging 17.1.0, dans les deux apps ; Dependabot 85 et 86 à fermer), **trois tests qui échouaient parfois rendus fiables** (PR 125, L2 :
@@ -80,6 +80,8 @@ captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter 
    restauration), L7 (plantages et alertes), L8 (mesures), L9 (couverture des tests), L10
    (protections du téléphone). Phase 7 finie quand `docs/RECETTE.md` est tout coché.
    Remarques des essais R1 à R12 toutes traitées.
+   Puis V2 lancée par le porteur : **H11a** (compte « Recettes Tara », virement Mobile Money
+   chaque semaine), **H11** (agences partenaires, 4 PR), **H11b** (tableaux de bord).
 2. Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
    soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
    nouvelle validation).

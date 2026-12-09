@@ -356,6 +356,8 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   courses terminées (commissions et frais d'encaissement, moins frais Mobile Money et
   promotions). Avant chaque virement, l'app vérifie que le compte Sebpay couvre tout ce qui
   est dû aux autres ; sinon, pas de virement et alerte. Relevé et export dans Finance.
+- **Tableaux de bord** (lot H11b) : évolution de Tara (gains, coûts, croissance mensuelle,
+  agences) et, pour chaque agence, l'évolution de son activité avec Tara.
 - Contrat « agence partenaire » et conditions à faire relire par l'avocat.
 
 ## Façon de travailler
