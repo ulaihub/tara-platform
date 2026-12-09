@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
-# Construit une app (APP=rider ou client) pointant vers API_URL, en une seule APK pour tous
-# les téléphones Android 8+, signée avec la clé de test (installation hors Google Play).
+# Construit une app (APP=rider ou client) pointant vers API_URL.
+# - FORMAT=apk (par défaut, `tara apk`) : une seule APK pour tous les téléphones Android 8+,
+#   signée avec la clé de test (installation hors Google Play).
+# - FORMAT=aab (`tara aab`) : fichier .aab pour Google Play, signé avec la clé d'envoi
+#   (TARA_<APP>_KEYSTORE_BASE64… fournies par `tara aab`, jamais dans le dépôt), numéro de
+#   version BUILD_NUMBER (il doit monter à chaque envoi).
 set -euo pipefail
 : "${APP:?rider ou client}" "${API_URL:?}"
+FORMAT=${FORMAT:-apk}
+name=$([[ $APP == rider ]] && echo tara-livreur || echo tara-expediteur)
 work=/tmp/tara
 rm -rf "$work" && mkdir -p "$work"
 # Copie du code (le dépôt est monté en lecture seule).
@@ -20,8 +26,22 @@ kotlin.daemon.jvmargs=-Xmx1g
 PROPS
 cd "$work/apps/$APP"
 flutter pub get --enforce-lockfile
+
+if [[ $FORMAT == aab ]]; then
+  : "${BUILD_NUMBER:?numéro de version}"
+  key_var="TARA_${APP^^}_KEYSTORE_BASE64"
+  # Sans clé d'envoi, Gradle signerait avec la clé de test : Google Play refuserait le fichier.
+  [[ -n ${!key_var:-} ]] || { echo "Clé d'envoi absente ($key_var)" >&2; exit 1; }
+  flutter build appbundle --release --build-number="$BUILD_NUMBER" --dart-define=TARA_API_URL="$API_URL"
+  out="/out/$name-$BUILD_NUMBER.aab"
+  cp build/app/outputs/bundle/release/app-release.aab "$out.tmp"
+  unzip -tq "$out.tmp" >/dev/null || { rm -f "$out.tmp"; echo "Fichier .aab abîmé" >&2; exit 1; }
+  mv -f "$out.tmp" "$out"
+  echo "OK : $out ($(du -h "$out" | cut -f1))"
+  exit 0
+fi
+
 flutter build apk --release --dart-define=TARA_API_URL="$API_URL"
-name=$([[ $APP == rider ]] && echo tara-livreur || echo tara-expediteur)
 # Publication sans fichier à moitié écrit : copie à côté, vérification de l'archive, puis
 # remplacement d'un coup (un téléchargement en cours finit avec l'ancienne version, intacte).
 tmp="/out/.$name.apk.tmp"
