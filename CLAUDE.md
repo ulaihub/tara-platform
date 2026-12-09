@@ -57,7 +57,7 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 09/12/2026, PR 120)
+## État et suite (mis à jour le 09/12/2026, PR 121)
 
 Fait récemment : **bouton principal à 40 px partout et présentation sans chevauchement**
 (PR 120, R9 et R6 ; R4 clos : pas de retouche des écrans),
