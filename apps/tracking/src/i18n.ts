@@ -98,6 +98,7 @@ const fr: Strings = {
   refresh: 'Actualiser',
   liveHint: 'La page se met à jour toute seule.',
   footer: 'Tara · livraison à la demande à Douala',
+  privacyTitle: 'Politique de confidentialité · Tara',
   switchLang: 'English',
   notFoundTitle: 'Lien introuvable',
   notFoundBody: 'Ce lien de suivi n’existe pas ou a expiré. Vérifiez le SMS reçu.',
@@ -263,6 +264,8 @@ const en: Strings = {
   refresh: 'Refresh',
   liveHint: 'This page updates by itself.',
   footer: 'Tara · on-demand delivery in Douala',
+  // Texte en français tant que l'avocat n'a pas fourni la traduction.
+  privacyTitle: 'Privacy policy · Tara',
   switchLang: 'Français',
   notFoundTitle: 'Link not found',
   notFoundBody: 'This tracking link doesn’t exist or has expired. Check the SMS you received.',
@@ -408,6 +411,7 @@ export interface Strings {
   refresh: Text;
   liveHint: Text;
   footer: Text;
+  privacyTitle: string;
   switchLang: Text;
   notFoundTitle: Text;
   notFoundBody: Text;

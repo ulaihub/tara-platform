@@ -27,6 +27,8 @@ export const Layout: FC<{
   realMap?: boolean;
   /** Styles propres à la page (page agence), ajoutés aux styles communs. */
   extraCss?: string;
+  /** Page publique à laisser lire aux moteurs (politique de confidentialité). */
+  indexable?: boolean;
   children: Child;
 }> = ({
   t,
@@ -42,6 +44,7 @@ export const Layout: FC<{
   blobs,
   realMap,
   extraCss,
+  indexable,
   children,
 }) => (
   <>
@@ -50,7 +53,7 @@ export const Layout: FC<{
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="robots" content="noindex" />
+        {indexable ? null : <meta name="robots" content="noindex" />}
         <meta name="theme-color" content="#F6F2EC" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#0A0A0F" media="(prefers-color-scheme: dark)" />
         <title>{title ?? (reference ? `${t.title} · ${reference}` : t.title)}</title>
