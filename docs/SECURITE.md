@@ -52,6 +52,15 @@ Principes : défense en profondeur (chaque risque est couvert par au moins deux 
   d'agence sous zéro, même lancée à la main.
 - Nouvelle donnée : numéro Mobile Money de retrait de l'agence (registre, traitement 9).
 
+### Espace agence (H11-4)
+
+- L'agence ne voit que les livreurs rattachés à elle (requête filtrée par son identifiant,
+  testée) : nom, téléphone, véhicule, état, photo du visage ; jamais les pièces, le garant
+  ni le contact d'urgence. Photo servie sans cache (`no-store`).
+- Reconnaissance du livreur et attestation gardées au journal d'audit, datées, avec le
+  numéro du responsable masqué ; Tara ne peut valider un livreur d'agence qu'après.
+- Alerte de solde : au plus un SMS par jour, écrit d'abord en base (jamais deux envois).
+
 ## Contrôles automatiques à chaque pull request
 
 - Audit des dépendances de production : la CI échoue sur une vulnérabilité élevée ou critique.

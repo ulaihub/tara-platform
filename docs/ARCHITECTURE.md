@@ -356,6 +356,13 @@ est d'agence (`orders.agency_id`, taux et SMS figés) et règle sa fin ; `Agency
 Un déclencheur différé (`ledger_postings_agency_not_negative`) refuse toute écriture qui
 mettrait un compte d'agence sous zéro.
 
+**Espace agence (H11-4).** `AgencyRidersService` sert « Mes livreurs » de la page `/agence`
+(session par code SMS) : `rider_profiles.agency_vouched_at` est posé quand l'agence reconnaît
+le livreur, remis à null si l'agence change ; `RidersService.decide` refuse `APPROVE` sans
+lui. `AgencyBalanceAlertService` (toutes les 15 min, 7 h à 20 h) compare le solde au seuil
+de `AgencyWalletService.lowBalanceThreshold` (10 × part mise de côté moyenne sur 30 jours,
+sinon 10 × part d'une course de 1 500 F) et note `agencies.low_balance_alerted_at`.
+
 **Répartition des courses d'agence (H11-3).** `DispatchService.runRound` ne propose une
 course d'agence (`orders.agency_id`) qu'aux livreurs de cette agence pendant
 `DISPATCH_AGENCY_FIRST_SECONDS` (120 s) après le début de la recherche, puis à tous ; sans

@@ -118,6 +118,12 @@ retraits, mouvements liés à ses courses. Finalité : payer l'agence et prendre
 Tara. Vus par le responsable (page `/agence`) et par l'équipe Tara (opérations, finance,
 administrateurs). Pièces comptables : 10 ans (comme les autres écritures).
 
+Ajout H11-4 : **l'agence voit ses livreurs** (nom, téléphone, véhicule, photo du visage,
+état de l'inscription) pour les reconnaître ; **attestation datée** du responsable (« pièces
+et véhicule vus ») et son numéro, au journal. Finalité : vérifier que le livreur travaille
+bien pour l'agence avant sa validation par Tara. Durée : celle du compte livreur. **À faire
+relire par l'avocat** (information des livreurs d'agence).
+
 ## Transferts hors du Cameroun
 
 | Prestataire                        | Pays                                           | Données                                                | Pourquoi                                                                        |

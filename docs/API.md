@@ -410,6 +410,24 @@ Page publique (en-tête `x-agency-session`, agence du numéro de la session) :
   `PAYOUT_ON_HOLD`, `AGENCY_WITHDRAWAL_LIMIT { perWeek }` (niveau 1),
   `AGENCY_WITHDRAWALS_FROZEN` (mode restreint), `PAYOUT_TOO_SMALL`, `INSUFFICIENT_BALANCE`.
 
+**Mes livreurs et alerte de solde (H11-4)**, même session `x-agency-session` :
+
+- `GET /public/agency-portal/riders` → `AgencyRiderList` : livreurs inscrits avec le code de
+  l'agence (nom, téléphone, véhicule, `state` `TO_CONFIRM` | `WAITING_TARA` | `ACTIVE` |
+  `SUSPENDED` | `REJECTED`, `vouchedAt`) ; jamais leurs pièces.
+- `GET /public/agency-portal/riders/:id/photo` : dernière photo du visage (non refusée),
+  `Cache-Control: no-store` ; `404` hors de l'agence.
+- `POST /public/agency-portal/riders/attestation` `{ checksRiders: true }` → 204 : attestation
+  « je vérifie les pièces de mes livreurs », datée (`AgencyPortal.agency.ridersAttestedAt`).
+- `POST /public/agency-portal/riders/:id/vouch` `{ seen: true }` → 204 : « c'est mon livreur,
+  pièces et véhicule vus ». `422 AGENCY_ATTESTATION_REQUIRED`, `409
+  AGENCY_RIDER_ALREADY_VOUCHED`, `404 AGENCY_RIDER_NOT_FOUND`, `409 AGENCY_SUSPENDED`.
+- `POST /public/agency-portal/riders/:id/disown` → 204 : le livreur quitte l'agence et
+  redevient livreur de Tara (SMS `RIDER_AGENCY_DISOWNED`).
+- `AgencyAccount.lowBalance { threshold, below }` : seuil de 10 courses en espèces.
+- Back-office : `AdminRider.agencyVouchedAt` ; `POST /admin/riders/:id/decision`
+  `APPROVE` d'un livreur d'agence non reconnu : `422 RIDER_AGENCY_NOT_VOUCHED`.
+
 Back-office (ADMIN, DISPATCHER, FINANCE) : `GET /admin/agencies/{id}/account` et
 `GET /admin/agencies/{id}/account/history`. `AgencySettings.smsFeePerOrder` (50 F) dans
 `GET|PATCH /admin/agencies/settings`. `AdminPayout.beneficiary` peut valoir `AGENCY` (le nom

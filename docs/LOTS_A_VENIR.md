@@ -177,7 +177,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 2b | ~~H11-1b~~ ✓ | Pièces, page « Devenir agence partenaire », deux niveaux : fait (branche `claude/h11-1b-launch-xvbr3k`) | — |
 | 3 | ~~H11-2~~ ✓ | Compte de l'agence, code PIN, recharge, retraits, part de Tara mise de côté : fait (branche `ulaihub/relaxed-heisenberg-cnl5jj`) | H11-1 |
 | 4 | ~~H11-3~~ ✓ | Répartition : 2 min aux livreurs de l'agence, puis à tous ; plafond 150 000 F ; solde du livreur d'agence : fait (PR 135) | H11-2 |
-| 5 | H11-4 | Espace agence du back-office et alertes de solde | H11-3 |
+| 5 | ~~H11-4~~ ✓ | Mes livreurs (l'agence reconnaît avant Tara), attestation, alerte de solde : fait (branche `ulaihub/epic-johnson-2xh8xi`) ; autorisations d'exercer en attente de l'avocat | H11-3 |
 | 6 | H11b | Tableaux de bord : évolution de Tara et de chaque agence | H11-4 |
 | 7 | L12 | Page web de la politique de confidentialité (bloque Google Play) | rien |
 | 8 | L11 | Position du livreur toutes les 60 s à l'arrêt | rien |
@@ -285,14 +285,10 @@ sur `main` (vu le 09/12) : calcul de la journée à revoir dans les tests.
    restée de Tara (solde trop bas, plafond atteint) proposée tout de suite à tous ; plafond
    de 150 000 F par jour au niveau 1 ; frais en espèces de l'agence hors du solde de son
    livreur ; livreurs d'agence sur les courses Tara.
-4. (H11-4) Espace agence du back-office (rôle limité à ses données) et alertes de solde.
-   Partir de la page `/agence` (H11-1b : session par code SMS, dépôt des pièces) ; y ajouter
-   l'attestation datée « je vérifie les pièces de mes livreurs » et les autorisations
-   d'exercer une fois l'avis de l'avocat reçu.
-   L'agence voit les livreurs qui ont tapé son code et **les valide d'abord** (attestation
-   datée : pièces et véhicule vus) ; ensuite seulement Tara confirme (décision du 09/12).
-   Un livreur que l'agence ne reconnaît pas : refusé pour l'agence (il peut rester livreur
-   de Tara).
+4. ~~(H11-4)~~ fait : « Mes livreurs » sur la page `/agence` (reconnaître ou refuser,
+   attestation datée), validation par Tara seulement ensuite, alerte de solde bas.
+   **Reste, à l'avis de l'avocat** : les autorisations d'exercer de l'agence (pièce à
+   ajouter au niveau 2 ou 1 selon son avis) et le texte d'information des livreurs d'agence.
 Mettre à jour `docs/API.md`, `docs/ARCHITECTURE.md`, `docs/SECURITE.md`, conditions et
 contrat agence (avocat). Seule la marque Tara est visible.
 

@@ -398,6 +398,14 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   d'abord** dans son espace (« c'est mon livreur, j'ai vu ses pièces et son véhicule »,
   attestation datée), **puis Tara confirme** (identité, photo, casier, permis) avant la
   première course. Un livreur non reconnu par l'agence est refusé ou rendu à Tara.
+- **Espace agence : réglages** (accord du 10/12, lot H11-4) : alerte de solde quand le compte
+  couvre moins de **10 courses en espèces**, calculé sur la **part de Tara moyenne des 30
+  derniers jours** (sans course : 3 500 F à 20 %), SMS au plus un par jour, bandeau sur la
+  page ; elle n'empêche rien. Livreurs d'agence **déjà décidés par Tara** avant le lot :
+  rien ne change ; ceux en attente passent d'abord par leur agence. L'agence voit **le
+  minimum** : nom, photo, téléphone, véhicule, état ; **jamais les pièces**. « Je ne le
+  connais pas » : le livreur redevient livreur de Tara (SMS). L'agence est prévenue par SMS
+  quand un livreur tape son code.
 - **Tableaux de bord** (lot H11b) : évolution de Tara (gains, coûts, croissance mensuelle,
   agences) et, pour chaque agence, l'évolution de son activité avec Tara.
 - Contrat « agence partenaire » et conditions à faire relire par l'avocat.
