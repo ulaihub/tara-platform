@@ -44,11 +44,13 @@ export const BENEFICIARY_LABELS: Record<AdminPayout['beneficiary'], string> = {
   RIDER: 'Livreur',
   CUSTOMER: 'Client remboursé',
   PLATFORM: 'Compte « Recettes Tara »',
+  AGENCY: 'Agence partenaire',
 };
 
 /** Lien vers la fiche du bénéficiaire quand le back-office en a une. */
 export function ownerHref(payout: AdminPayout): string | null {
   if (!payout.owner) return null;
+  if (payout.beneficiary === 'AGENCY') return `/marchands/agences/${payout.owner.id}`;
   return payout.beneficiary === 'RIDER' ? `/livreurs/${payout.owner.id}` : null;
 }
 

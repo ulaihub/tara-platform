@@ -378,14 +378,45 @@ au-delà des limites ou en mode restreint (inscription par code, rattachement pa
   DISPATCHER) : dépôt par l'équipe ; `GET /admin/agency-documents/{id}/file` (consultation
   tracée) ; `POST /admin/agency-documents/{id}/review` `{ decision, rejectionReason?, expiresOn? }`.
 - `GET|PATCH /admin/agencies/settings` : limites du niveau 1 (`starterMaxRiders` 5,
-  `starterMaxMerchants` 10, `starterDailyCashLimit` 150 000, `starterWithdrawalsPerWeek` 1 ;
-  les deux dernières appliquées avec H11-3 et H11-2).
+  `starterMaxMerchants` 10, `starterDailyCashLimit` 150 000 (appliqué avec H11-3),
+  `starterWithdrawalsPerWeek` 1, `smsFeePerOrder` 50).
 - Page publique (sans compte, en-tête `x-agency-session`) : `POST /public/agency-portal/code`
   `{ phone }` (code SMS), `POST /public/agency-portal/session` `{ challengeId, code }` (session
   de 2 h), `DELETE /public/agency-portal/session`, `GET /public/agency-portal/me`,
   `POST /public/agency-portal/agency` `{ name, managerName, address, rccm?, niu?,
   acceptedNotice: true }` (une agence par numéro), `POST /public/agency-portal/documents`
   (multipart, 20 pièces en attente au plus).
+
+## Compte des agences partenaires (H11-2)
+
+Page publique (en-tête `x-agency-session`, agence du numéro de la session) :
+
+- `GET /public/agency-portal/account` → `AgencyAccount` : `balance`, `reserved` (part de Tara
+  mise de côté), `cashWithRiders`, `taraSharePercent`, `smsFeePerOrder`, `payoutPhone`,
+  `payoutOperator`, `payoutHoldUntil`, `minimumWithdrawal`, `withdrawalsPerWeek` et
+  `withdrawalsLeft` (niveau 1 ; `null` : sans limite), `frozen` (`RESTRICTED` ou `null`),
+  `openPayout`, `pin { set, lockedUntil }`.
+- `GET /public/agency-portal/account/history?limit&cursor` → mouvements (`WalletLine`).
+- `PUT /public/agency-portal/account/pin` `{ pin, currentPin? | challengeId? + code? }` : le
+  premier librement, ensuite avec l'actuel ou un code SMS (`POST /public/agency-portal/code`).
+  `400 PIN_TOO_SIMPLE`, `403 PIN_INVALID { remaining }`, `403 AGENCY_PIN_LOCKED { until }`
+  (5 erreurs : 30 minutes).
+- `POST /public/agency-portal/account/topups` `{ amount ≥ 1000, phone, operator, key }` →
+  `Payment` (`AGENCY_TOPUP`, frais Mobile Money en plus).
+- `PUT /public/agency-portal/account/payout-phone` `{ phone, operator, pin }` : un changement
+  gèle les retraits `PAYOUT_HOLD_HOURS`.
+- `POST /public/agency-portal/account/withdrawals` `{ amount?, pin, key }` → `Payout`
+  (`AGENCY`, frais de retrait payés par l'agence). `422 AGENCY_PAYOUT_PHONE_REQUIRED`,
+  `PAYOUT_ON_HOLD`, `AGENCY_WITHDRAWAL_LIMIT { perWeek }` (niveau 1),
+  `AGENCY_WITHDRAWALS_FROZEN` (mode restreint), `PAYOUT_TOO_SMALL`, `INSUFFICIENT_BALANCE`.
+
+Back-office (ADMIN, DISPATCHER, FINANCE) : `GET /admin/agencies/{id}/account` et
+`GET /admin/agencies/{id}/account/history`. `AgencySettings.smsFeePerOrder` (50 F) dans
+`GET|PATCH /admin/agencies/settings`. `AdminPayout.beneficiary` peut valoir `AGENCY` (le nom
+de l'agence dans `owner.shopName`).
+
+Commandes : une course d'un expéditeur rattaché à une agence active est réglée comme décrit
+dans `docs/DECISIONS.md` (« Compte de l'agence »), sans changement des routes de commande.
 
 ## Gros objets (frigo, cuisinière, matelas…)
 

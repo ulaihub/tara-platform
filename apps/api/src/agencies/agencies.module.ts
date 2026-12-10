@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { FinanceModule } from '../finance/finance.module.js';
+import { AgencyAccountService } from './agency-account.service.js';
 import { AdminAgenciesController } from './agencies.controller.js';
 import { AgenciesService } from './agencies.service.js';
 import { AgencyPapersService } from './agency-papers.service.js';
@@ -6,8 +8,9 @@ import { AgencyPortalController } from './agency-portal.controller.js';
 import { AgencyPortalService } from './agency-portal.service.js';
 
 @Module({
+  imports: [FinanceModule],
   controllers: [AdminAgenciesController, AgencyPortalController],
-  providers: [AgenciesService, AgencyPortalService, AgencyPapersService],
+  providers: [AgenciesService, AgencyPortalService, AgencyPapersService, AgencyAccountService],
   exports: [AgenciesService],
 })
 export class AgenciesModule {}

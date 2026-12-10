@@ -244,6 +244,7 @@ export async function updateAgencySettings(_: ActionState, form: FormData): Prom
     'starterMaxMerchants',
     'starterDailyCashLimit',
     'starterWithdrawalsPerWeek',
+    'smsFeePerOrder',
   ]) {
     const raw = field(form, name).replace(/\s/g, '');
     if (!/^\d{1,9}$/.test(raw)) return { error: 'Des nombres entiers, sans signe.', done: false };

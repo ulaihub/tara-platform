@@ -325,6 +325,7 @@ describe('Agences partenaires : pièces et niveaux (H11-1b)', () => {
       starterMaxMerchants: 1,
       starterDailyCashLimit: 150_000,
       starterWithdrawalsPerWeek: 1,
+      smsFeePerOrder: 50,
     });
 
     await request(ctx.http)

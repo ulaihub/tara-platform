@@ -23,6 +23,7 @@ import { RealtimeService } from '../realtime/realtime.service.js';
 import { QueueService } from '../redis/queue.service.js';
 import {
   type AccountSpec,
+  agencyWallet,
   customerWallet,
   merchantPayable,
   PLATFORM_ACCOUNTS,
@@ -94,7 +95,14 @@ export class PayoutsService implements OnModuleInit {
       case 'PLATFORM':
         // Virement « Recettes Tara » : un échec rend le montant à la part de Tara à virer.
         return PLATFORM_ACCOUNTS.revenueAccount;
+      case 'AGENCY':
+        return agencyWallet(ownerId);
     }
+  }
+
+  /** Propriétaire d'un reversement enregistré (marchand, livreur, client ou agence). */
+  private ownerOf(payout: Pick<Payout, 'merchantId' | 'riderId' | 'userId' | 'agencyId'>): string {
+    return payout.merchantId ?? payout.riderId ?? payout.userId ?? payout.agencyId ?? '';
   }
 
   /**
@@ -186,6 +194,7 @@ export class PayoutsService implements OnModuleInit {
         return merchant ? (merchant.freePayoutFrom ?? this.env.FREE_PAYOUT_FROM) : null;
       }
       case 'PLATFORM':
+      case 'AGENCY':
         return null;
     }
   }
@@ -245,6 +254,8 @@ export class PayoutsService implements OnModuleInit {
     amount: number,
     db: Prisma.TransactionClient | PrismaService = this.prisma,
   ): Promise<number> {
+    // Décision du 09/12 : l'agence paie ses frais de paiement, retraits compris.
+    if (beneficiary === 'AGENCY') return payoutCharge(amount, this.env.PAYOUT_FEE_BPS);
     const freeFrom = await this.freePayoutFrom(beneficiary, ownerId, db);
     if (freeFrom === null || amount >= freeFrom) return 0;
     return Math.floor(
@@ -289,6 +300,7 @@ export class PayoutsService implements OnModuleInit {
             merchantId: input.beneficiary === 'MERCHANT' ? input.ownerId : null,
             riderId: input.beneficiary === 'RIDER' ? input.ownerId : null,
             userId: input.beneficiary === 'CUSTOMER' ? input.ownerId : null,
+            agencyId: input.beneficiary === 'AGENCY' ? input.ownerId : null,
             amount,
             charge,
             phone: input.phone,
@@ -393,9 +405,11 @@ export class PayoutsService implements OnModuleInit {
         merchant: { select: { shopName: true, user: { select: { fullName: true } } } },
         rider: { select: { user: { select: { fullName: true } } } },
         user: { select: { fullName: true } },
+        agency: { select: { name: true } },
       },
     });
     return (
+      found.agency?.name ??
       found.merchant?.user.fullName ??
       found.merchant?.shopName ??
       found.rider?.user.fullName ??
@@ -426,10 +440,7 @@ export class PayoutsService implements OnModuleInit {
         },
       });
       if (count !== 1) return null;
-      const account = this.account(
-        current.beneficiary,
-        current.merchantId ?? current.riderId ?? current.userId ?? '',
-      );
+      const account = this.account(current.beneficiary, this.ownerOf(current));
       if (status === 'SUCCEEDED') {
         await this.ledger.post(tx, {
           kind: 'PAYOUT_SENT',
@@ -705,10 +716,7 @@ export class PayoutsService implements OnModuleInit {
         postings: [
           { account: PLATFORM_ACCOUNTS.payoutsInTransit, amount: current.amount },
           {
-            account: this.account(
-              current.beneficiary,
-              current.merchantId ?? current.riderId ?? current.userId ?? '',
-            ),
+            account: this.account(current.beneficiary, this.ownerOf(current)),
             amount: -current.amount,
           },
         ],

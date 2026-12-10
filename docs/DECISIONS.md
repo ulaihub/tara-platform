@@ -401,6 +401,24 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - **Tableaux de bord** (lot H11b) : évolution de Tara (gains, coûts, croissance mensuelle,
   agences) et, pour chaque agence, l'évolution de son activité avec Tara.
 - Contrat « agence partenaire » et conditions à faire relire par l'avocat.
+- **Compte de l'agence : réglages** (accord du 10/12, lot H11-2) : **frais de SMS fixes de
+  50 F par course**, modifiables dans le back-office (Boutiques › Agences, réglages) ; **frais
+  de paiement** : les vrais frais Mobile Money de chaque course restés à la charge de Tara
+  (le plus souvent 0 : l'expéditeur paie déjà la ligne « Frais Mobile Money »), rien pour une
+  course en espèces ; **recharges et retraits** : frais Mobile Money payés par l'agence ;
+  **espèces encaissées par un livreur d'agence sur une course de son agence** : elles sont à
+  l'agence et ne comptent pas dans le plafond de 25 000 F du livreur (le plafond de
+  150 000 F par jour de l'agence viendra avec H11-3).
+- **Compte de l'agence : fonctionnement** (lot H11-2) : une course est « d'agence » si
+  l'expéditeur est rattaché à une agence au niveau 1 ou 2 ; course en espèces (expéditeur en
+  espèces ou destinataire qui paie) : part de Tara (taux de l'agence + 50 F) mise de côté à
+  la création, sinon course de Tara. Faite par un livreur de l'agence : l'agence reçoit le
+  prix moins cette part ; ses frais d'attente, d'annulation et de nouvelle tentative sont
+  partagés au même taux (80 % agence, 20 % Tara). Faite par un livreur Tara : course de Tara,
+  part rendue. Pas de primes d'approche ni de renfort sur les courses d'agence (l'agence paie
+  ses livreurs). Tara ne prend jamais plus que ce que la course apporte. Code PIN de 4
+  chiffres choisi sur la page `/agence` (5 erreurs : 30 minutes) ; nouveau code par SMS si
+  oublié. Changement du numéro de retrait : retraits gelés 48 h (comme les boutiques).
 
 ## Façon de travailler
 

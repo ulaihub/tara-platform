@@ -61,7 +61,7 @@ h2{font-weight:800;font-size:17px;margin:0}
 .step{margin:8px 0 12px}
 .field{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-top:12px}
 .field+textarea{margin-top:6px}
-input[type=text],input[type=tel]{display:block;width:100%;min-height:48px;margin:6px 0 0;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit}
+input[type=text],input[type=tel],input[type=number],input[type=password]{display:block;width:100%;min-height:48px;margin:6px 0 0;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit}
 .status{margin:10px 0 0;font-size:14px;color:var(--muted)}.status:empty{display:none}
 .status.ok{color:var(--ok);font-weight:800}.status.warn{color:var(--accent);font-weight:800}.status.err{color:var(--danger);font-weight:800}
 .note.error{background:var(--danger-bg);border-color:transparent;color:var(--danger);font-weight:800}
@@ -194,4 +194,14 @@ export const AGENCY_CSS = `
 .t-rejected,.t-expired{background:var(--danger-bg);color:var(--danger)}
 .why{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--danger)}
 .upload .btn{margin-top:10px;min-height:44px}
+.account h3{font-size:15px;font-weight:800;margin:18px 0 4px}
+.account .sub .btn{margin-top:12px}
+.account select{display:block;width:100%;min-height:48px;margin:6px 0 0}
+.account details{margin-top:12px}.account summary{cursor:pointer;font-weight:800;font-size:14px;color:var(--accent)}
+.balance{display:flex;flex-direction:column;gap:2px}.balance b{font-size:30px;font-weight:800}
+.figures,.lines{list-style:none;margin:8px 0;padding:0}
+.figures li,.lines li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.figures li:first-child,.lines li:first-child{border-top:0}
+.lines .plus{color:var(--ok)}.lines .minus{color:var(--text)}
+.figures b,.lines b{white-space:nowrap;flex-shrink:0}
 `;

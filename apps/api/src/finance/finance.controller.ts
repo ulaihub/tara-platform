@@ -176,6 +176,7 @@ const PAYOUT_PEOPLE = {
   },
   rider: { select: { id: true, user: { select: { fullName: true, phone: true } } } },
   user: { select: { id: true, fullName: true, phone: true } },
+  agency: { select: { id: true, name: true, managerName: true, managerPhone: true } },
   approvedBy: { select: { fullName: true, phone: true } },
 } as const satisfies Prisma.PayoutInclude;
 
@@ -219,7 +220,15 @@ function toAdminPayoutDto(
             phone: payout.user.phone,
             shopName: null,
           }
-        : null;
+        : payout.agency
+          ? {
+              id: payout.agency.id,
+              name: payout.agency.managerName,
+              phone: payout.agency.managerPhone,
+              // Retrait d'une agence (H11-2) : son nom à la place de celui de la boutique.
+              shopName: payout.agency.name,
+            }
+          : null;
   return {
     ...toPayoutDto(payout),
     owner,

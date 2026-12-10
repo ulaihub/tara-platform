@@ -184,6 +184,22 @@ export const ERROR_MESSAGES = {
     fr: 'Cette pièce a déjà été vérifiée.',
     en: 'This document has already been reviewed.',
   },
+  AGENCY_PIN_LOCKED: {
+    fr: 'Code PIN bloqué après 5 erreurs. Réessayez après {until}, ou choisissez un nouveau code avec un code reçu par SMS.',
+    en: 'PIN blocked after 5 errors. Try again after {until}, or choose a new PIN with a code sent by SMS.',
+  },
+  AGENCY_PAYOUT_PHONE_REQUIRED: {
+    fr: 'Donnez d’abord le numéro Mobile Money qui recevra vos retraits.',
+    en: 'First give the Mobile Money number that will receive your withdrawals.',
+  },
+  AGENCY_WITHDRAWAL_LIMIT: {
+    fr: 'Au niveau 1, {perWeek} retrait(s) par semaine. Réessayez dans quelques jours.',
+    en: 'At level 1, {perWeek} withdrawal(s) per week. Try again in a few days.',
+  },
+  AGENCY_WITHDRAWALS_FROZEN: {
+    fr: 'Retraits gelés : le RCCM et le NIU n’ont pas été validés à temps. Votre argent reste sur votre compte.',
+    en: 'Withdrawals frozen: RCCM and NIU were not approved in time. Your money stays in your account.',
+  },
   AGENCY_PORTAL_SESSION_EXPIRED: {
     fr: 'Votre session a expiré. Recevez un nouveau code par SMS.',
     en: 'Your session has expired. Get a new code by SMS.',

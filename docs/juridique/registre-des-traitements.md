@@ -113,6 +113,11 @@ opérations et les administrateurs seulement, chaque ouverture au journal d'audi
 Information affichée sur la page et case « J'ai lu » gardée au journal (avec l'adresse IP).
 **Texte de l'information à faire relire par l'avocat.** Même durée que ci-dessus.
 
+Ajout H11-2 : **compte de l'agence** : numéro Mobile Money de retrait, recharges et
+retraits, mouvements liés à ses courses. Finalité : payer l'agence et prendre la part de
+Tara. Vus par le responsable (page `/agence`) et par l'équipe Tara (opérations, finance,
+administrateurs). Pièces comptables : 10 ans (comme les autres écritures).
+
 ## Transferts hors du Cameroun
 
 | Prestataire                        | Pays                                           | Données                                                | Pourquoi                                                                        |

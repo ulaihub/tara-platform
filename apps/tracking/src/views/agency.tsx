@@ -1,5 +1,10 @@
-import type { FC } from 'hono/jsx';
-import type { AgencyDocumentType, PortalAgency } from '../agency-api.js';
+import type { Child, FC } from 'hono/jsx';
+import type {
+  AccountLine,
+  AgencyAccount,
+  AgencyDocumentType,
+  PortalAgency,
+} from '../agency-api.js';
 
 /**
  * Page « Devenir agence partenaire » (H11-1b), en français : le responsable confirme son
@@ -239,12 +244,256 @@ function shortDate(iso: string): string {
   }).format(new Date(iso));
 }
 
+const fcfa = (amount: number): string =>
+  `${new Intl.NumberFormat('fr-FR').format(amount).replace(/\u202f|\u00a0/g, ' ')} F`;
+
+function shortDateTime(iso: string): string {
+  return new Intl.DateTimeFormat('fr-FR', {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Africa/Douala',
+  }).format(new Date(iso));
+}
+
+const PinInput: FC<{ id: string; name?: string; label: string }> = ({ id, name, label }) => (
+  <>
+    <label class="field" for={id}>
+      {label}
+    </label>
+    <input
+      id={id}
+      name={name ?? 'pin'}
+      type="password"
+      inputmode="numeric"
+      autocomplete="off"
+      pattern="[0-9]{4}"
+      maxlength={4}
+      required
+    />
+  </>
+);
+
+const OperatorSelect: FC<{ id: string; value?: string | null }> = ({ id, value }) => (
+  <>
+    <label class="field" for={id}>
+      Opérateur
+    </label>
+    <select id={id} name="operator" required>
+      <option value="MTN" selected={value !== 'ORANGE'}>
+        MTN Mobile Money
+      </option>
+      <option value="ORANGE" selected={value === 'ORANGE'}>
+        Orange Money
+      </option>
+    </select>
+  </>
+);
+
+/** « 6 77 12 34 56 » */
+const shownPhone = (phone: string): string =>
+  phone.replace(/^\+237/, '').replace(/^(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/, '$1 $2 $3 $4 $5');
+
+/**
+ * Compte de l'agence (H11-2) : solde, part de Tara mise de côté, recharge par Mobile Money,
+ * numéro de retrait et retrait avec le code PIN, derniers mouvements.
+ */
+export const AgencyAccountSection: FC<{
+  account: AgencyAccount;
+  lines: AccountLine[];
+  /** Clé de la demande, générée à l'affichage : un double envoi ne débite qu'une fois. */
+  formKey: string;
+  /** Code PIN oublié : un code SMS vient d'être envoyé. */
+  resetting: boolean;
+}> = ({ account, lines, formKey, resetting }) => (
+  <section class="card account" id="compte">
+    <h2>Mon compte</h2>
+    <div class="balance">
+      <span class="small">Solde disponible</span>
+      <b>{fcfa(account.balance)}</b>
+    </div>
+    <ul class="figures">
+      <li>
+        <span>Part de Tara mise de côté (courses en espèces en cours)</span>
+        <b>{fcfa(account.reserved)}</b>
+      </li>
+      <li>
+        <span>Espèces des courses en cours chez vos livreurs</span>
+        <b>{fcfa(account.cashWithRiders)}</b>
+      </li>
+    </ul>
+    <p class="small">
+      Par course : {account.taraSharePercent} % pour Tara et {fcfa(account.smsFeePerOrder)} de SMS.
+      Pour une course en espèces, cette part est mise de côté sur votre compte avant la course :
+      sans solde suffisant, la course est confiée aux livreurs Tara.
+    </p>
+    {account.frozen === 'RESTRICTED' ? (
+      <p class="note error">
+        Retraits gelés tant que le RCCM et le NIU ne sont pas validés. Votre argent reste sur votre
+        compte.
+      </p>
+    ) : null}
+
+    <h3>Recharger</h3>
+    <form method="post" action="/agence/recharge" class="sub">
+      <input type="hidden" name="key" value={formKey} />
+      <label class="field" for="topup-amount">
+        Montant (1 000 F au moins)
+      </label>
+      <input id="topup-amount" name="amount" type="number" min={1000} step={1} required />
+      <label class="field" for="topup-phone">
+        Numéro Mobile Money qui paie
+      </label>
+      <input id="topup-phone" name="phone" type="tel" inputmode="tel" maxlength={20} required />
+      <OperatorSelect id="topup-op" />
+      <p class="small">Les frais Mobile Money s’ajoutent au montant.</p>
+      <button type="submit" class="btn primary block">
+        Recharger
+      </button>
+    </form>
+
+    {!account.pin.set ? (
+      <>
+        <h3>Choisir votre code PIN</h3>
+        <p class="small">4 chiffres, demandés pour chaque retrait et pour changer de numéro.</p>
+        <form method="post" action="/agence/pin" class="sub">
+          <PinInput id="pin-new" label="Code PIN" />
+          <PinInput id="pin-again" name="pinAgain" label="Retapez le code" />
+          <button type="submit" class="btn primary block">
+            Enregistrer le code
+          </button>
+        </form>
+      </>
+    ) : (
+      <>
+        {account.pin.lockedUntil ? (
+          <p class="note error">
+            Code PIN bloqué après 5 erreurs jusqu’à {shortDateTime(account.pin.lockedUntil)}.
+          </p>
+        ) : null}
+        <h3>Retirer</h3>
+        {account.payoutPhone ? (
+          <p class="small">
+            Vers le {shownPhone(account.payoutPhone)} (
+            {account.payoutOperator === 'ORANGE' ? 'Orange Money' : 'MTN Mobile Money'}). Retrait
+            minimum : {fcfa(account.minimumWithdrawal)}, frais Mobile Money retenus.
+            {account.withdrawalsLeft !== null
+              ? ` Niveau 1 : ${account.withdrawalsPerWeek} retrait par semaine (reste ${account.withdrawalsLeft}).`
+              : ''}
+          </p>
+        ) : (
+          <p class="small">Donnez d’abord le numéro qui recevra vos retraits.</p>
+        )}
+        {account.payoutHoldUntil ? (
+          <p class="note">
+            Numéro changé récemment : retraits possibles à partir du{' '}
+            {shortDateTime(account.payoutHoldUntil)}.
+          </p>
+        ) : null}
+        {account.openPayout ? (
+          <p class="note">Retrait de {fcfa(account.openPayout.amount)} en cours.</p>
+        ) : account.payoutPhone && account.frozen === null ? (
+          <form method="post" action="/agence/retrait" class="sub">
+            <input type="hidden" name="key" value={formKey} />
+            <label class="field" for="out-amount">
+              Montant <span class="soft">(vide : tout le solde)</span>
+            </label>
+            <input id="out-amount" name="amount" type="number" min={1} step={1} />
+            <PinInput id="out-pin" label="Code PIN" />
+            <button type="submit" class="btn primary block">
+              Retirer
+            </button>
+          </form>
+        ) : null}
+        <details>
+          <summary>
+            {account.payoutPhone ? 'Changer le numéro de retrait' : 'Numéro de retrait'}
+          </summary>
+          <form method="post" action="/agence/numero" class="sub">
+            <label class="field" for="payout-phone">
+              Numéro Mobile Money de l’agence
+            </label>
+            <input
+              id="payout-phone"
+              name="phone"
+              type="tel"
+              inputmode="tel"
+              maxlength={20}
+              required
+            />
+            <OperatorSelect id="payout-op" value={account.payoutOperator} />
+            <PinInput id="payout-pin" label="Code PIN" />
+            <p class="small">Après un changement, les retraits attendent 48 heures (sécurité).</p>
+            <button type="submit" class="btn ghost block">
+              Enregistrer le numéro
+            </button>
+          </form>
+        </details>
+        <details open={resetting}>
+          <summary>Code PIN oublié ou bloqué</summary>
+          {resetting ? (
+            <form method="post" action="/agence/pin" class="sub">
+              <label class="field" for="reset-code">
+                Code reçu par SMS
+              </label>
+              <input
+                id="reset-code"
+                name="code"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                pattern="[0-9]{6}"
+                maxlength={6}
+                required
+              />
+              <PinInput id="reset-pin" label="Nouveau code PIN" />
+              <PinInput id="reset-again" name="pinAgain" label="Retapez le code" />
+              <button type="submit" class="btn primary block">
+                Enregistrer le nouveau code
+              </button>
+            </form>
+          ) : (
+            <form method="post" action="/agence/pin-oublie" class="sub">
+              <p class="small">Un code vous est envoyé par SMS pour choisir un nouveau code PIN.</p>
+              <button type="submit" class="btn ghost block">
+                Recevoir un code par SMS
+              </button>
+            </form>
+          )}
+        </details>
+      </>
+    )}
+
+    <h3>Derniers mouvements</h3>
+    {lines.length === 0 ? (
+      <p class="small">Aucun mouvement pour l’instant.</p>
+    ) : (
+      <ul class="lines">
+        {lines.map((line) => (
+          <li>
+            <span>
+              {line.description}
+              <span class="soft"> · {shortDateTime(line.at)}</span>
+            </span>
+            <b class={line.amount >= 0 ? 'plus' : 'minus'}>
+              {line.amount >= 0 ? '+' : '−'}
+              {fcfa(Math.abs(line.amount))}
+            </b>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+);
+
 /** Suivi de l'agence : niveau, code, délai des papiers, pièces par niveau. */
 export const AgencyDashboard: FC<{
   view: PortalAgency & { agency: NonNullable<PortalAgency['agency']> };
   error?: string | null;
   ok?: string | null;
-}> = ({ view, error, ok }) => {
+  /** Compte de l'agence (H11-2), montré dès le niveau 1. */
+  account?: Child;
+}> = ({ view, error, ok, account }) => {
   const { agency } = view;
   const levels = [1, 2] as const;
   return (
@@ -277,6 +526,8 @@ export const AgencyDashboard: FC<{
       {agency.status === 'SUSPENDED' ? (
         <p class="note error">Votre agence est suspendue. Contactez Tara.</p>
       ) : null}
+
+      {account ?? null}
 
       {levels.map((level) => (
         <section class="card level" id={level === 1 ? 'pieces' : undefined}>

@@ -61,6 +61,8 @@ const PUBLIC_ROUTES = [
   'DELETE /public/agency-portal/session',
   'GET /health',
   'GET /legal/:document',
+  'GET /public/agency-portal/account',
+  'GET /public/agency-portal/account/history',
   'GET /public/agency-portal/me',
   'GET /public/config',
   'GET /public/landmarks',
@@ -73,6 +75,8 @@ const PUBLIC_ROUTES = [
   'POST /auth/otp',
   'POST /auth/otp/verify',
   'POST /auth/refresh',
+  'POST /public/agency-portal/account/topups',
+  'POST /public/agency-portal/account/withdrawals',
   'POST /public/agency-portal/agency',
   'POST /public/agency-portal/code',
   'POST /public/agency-portal/documents',
@@ -82,6 +86,8 @@ const PUBLIC_ROUTES = [
   'POST /public/tracking/:token/response',
   'POST /webhooks/payments/:provider',
   'POST /webhooks/whatsapp',
+  'PUT /public/agency-portal/account/payout-phone',
+  'PUT /public/agency-portal/account/pin',
 ];
 
 describe('Garde des routes (revue de sécurité)', () => {

@@ -40,6 +40,18 @@ Principes : défense en profondeur (chaque risque est couvert par au moins deux 
   contenu ; pièces chiffrées comme celles des livreurs (rotation de clé comprise).
 - Le responsable ne voit que son agence et l'état de ses pièces, jamais le nom de l'équipe.
 
+### Compte des agences (H11-2)
+
+- Code PIN de l'agence (4 chiffres, codes trop simples refusés) haché avec scrypt et le secret
+  du serveur, comme celui des utilisateurs ; 5 erreurs : bloqué 30 minutes ; nouveau code
+  seulement avec le code actuel ou un code SMS reçu sur le numéro du responsable.
+- PIN demandé pour retirer et pour changer le numéro de retrait ; un changement de numéro
+  gèle les retraits 48 h ; un seul retrait en cours par agence (index unique en base) ; clé
+  de demande à usage unique (un double envoi ne retire qu'une fois).
+- Aucune dette : un déclencheur en base refuse toute écriture qui mettrait un compte
+  d'agence sous zéro, même lancée à la main.
+- Nouvelle donnée : numéro Mobile Money de retrait de l'agence (registre, traitement 9).
+
 ## Contrôles automatiques à chaque pull request
 
 - Audit des dépendances de production : la CI échoue sur une vulnérabilité élevée ou critique.

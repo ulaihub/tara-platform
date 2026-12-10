@@ -25,6 +25,7 @@ export const PaymentDto = z
       'SUBSCRIPTION',
       'WALLET_TOPUP',
       'RIDER_TOPUP',
+      'AGENCY_TOPUP',
     ]),
     status: z.enum(['PENDING', 'SUCCEEDED', 'FAILED', 'CANCELLED']),
     /** Montant dû à Tara (course, recharge, encaissement). */
@@ -214,7 +215,7 @@ export const RiderHistoryQuery = PageQuery.extend({
 export const PayoutDto = z
   .object({
     id: z.uuid(),
-    beneficiary: z.enum(['MERCHANT', 'RIDER', 'CUSTOMER', 'PLATFORM']),
+    beneficiary: z.enum(['MERCHANT', 'RIDER', 'CUSTOMER', 'PLATFORM', 'AGENCY']),
     /** Montant retiré du solde. */
     amount: z.int(),
     /** Frais de retrait retenus (0 au-delà du seuil de retrait gratuit). */

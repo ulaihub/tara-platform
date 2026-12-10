@@ -61,6 +61,11 @@ les vérifications. Session de l'API dans un cookie HttpOnly limité à `/agence
 seulement, aucun script. Code : `src/agency-routes.tsx`, `src/agency-api.ts`,
 `src/views/agency.tsx`.
 
+Dès le niveau 1, « Mon compte » (H11-2) : solde, part de Tara mise de côté, recharge par
+Mobile Money, code PIN (oublié : code SMS), numéro de retrait et retrait, 15 derniers
+mouvements. Chaque formulaire d'argent porte une clé tirée à l'affichage : un double envoi
+ne débite qu'une fois.
+
 ## Lancer
 
 ```sh

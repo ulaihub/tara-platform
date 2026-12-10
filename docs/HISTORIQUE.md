@@ -151,3 +151,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [131](historique/PR-131.md) | 2026-12-09 | Compte « Recettes Tara » : virement de la part de Tara chaque lundi à 8 h (H11a) |
 | [132](historique/PR-132.md) | 2026-12-09 | Agences partenaires en base, code d'agence à l'inscription du livreur, fiche de l'agence (H11-1) |
 | [133](historique/PR-133.md) | 2026-12-09 | Pièces des agences et deux niveaux, page « Devenir agence partenaire » (H11-1b) |
+| [134](historique/PR-134.md) | 2026-12-10 | Compte des agences partenaires : code PIN, recharge, retraits, part de Tara mise de côté (H11-2) |

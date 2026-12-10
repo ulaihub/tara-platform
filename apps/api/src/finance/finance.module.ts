@@ -15,6 +15,8 @@ import { PayoutsService } from './payouts.service.js';
 import { ReconciliationService } from './reconciliation.service.js';
 import { StatementsService } from './statements.service.js';
 import { WalletsService } from './wallets.service.js';
+import { AgencyOrdersService } from './agency-orders.service.js';
+import { AgencyWalletService } from './agency-wallet.service.js';
 
 @Module({
   imports: [OrdersModule],
@@ -34,8 +36,11 @@ import { WalletsService } from './wallets.service.js';
     CashDisciplineService,
     RiderBalanceService,
     RevenueSweepService,
+    AgencyOrdersService,
+    AgencyWalletService,
   ],
   exports: [
+    AgencyWalletService,
     OrderFinanceService,
     PayoutsService,
     WalletsService,

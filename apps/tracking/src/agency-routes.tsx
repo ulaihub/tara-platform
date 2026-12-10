@@ -1,12 +1,14 @@
+import { randomUUID } from 'node:crypto';
 import type { Context, Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import type { Child } from 'hono/jsx';
-import type { AgencyDocumentType, AgencyPortalApi, Failure } from './agency-api.js';
+import type { AgencyDocumentType, AgencyPortalApi, Failure, Operator } from './agency-api.js';
 import { ApiUnavailableError } from './api.js';
 import { cameroonMobile } from './cameroon-mobile.js';
 import { strings } from './i18n.js';
 import { renderPage } from './render.js';
 import {
+  AgencyAccountSection,
   AgencyCodeStep,
   AgencyDashboard,
   AgencyPhoneStep,
@@ -18,6 +20,8 @@ import { Message } from './views/message.js';
 /** Cookies de la page agence : session (2 h) et demande de code en cours (10 min). */
 const SESSION_COOKIE = 'tara_agence';
 const CHALLENGE_COOKIE = 'tara_agence_code';
+/** Demande de code SMS pour un code PIN oublié (10 min). */
+const PIN_RESET_COOKIE = 'tara_agence_pin';
 const SESSION_SECONDS = 2 * 3600;
 const CHALLENGE_SECONDS = 10 * 60;
 const MAX_FILE_BYTES = 5_000_000;
@@ -52,7 +56,19 @@ const EMPTY_REGISTER: RegisterValues = {
 const OK_MESSAGES: Record<string, string> = {
   inscrite: 'Agence inscrite. Déposez maintenant les pièces du niveau 1.',
   piece: 'Pièce envoyée. Tara la vérifie et vous prévient par SMS en cas de refus.',
+  pin: 'Code PIN enregistré.',
+  numero: 'Numéro de retrait enregistré.',
+  retrait: 'Retrait demandé : l’argent arrive sur votre Mobile Money.',
+  'pin-sms': 'Code envoyé par SMS : tapez-le ci-dessous avec votre nouveau code PIN.',
 };
+
+/** « 51 547 F », espaces ordinaires. */
+const francs = (amount: number): string =>
+  `${new Intl.NumberFormat('fr-FR').format(amount).replace(/\u202f|\u00a0/g, ' ')} F`;
+
+const PIN = /^\d{4}$/;
+const FORM_KEY = /^[A-Za-z0-9_-]{8,64}$/;
+const OPERATORS = new Set<Operator>(['MTN', 'ORANGE']);
 
 /** « 6 77 12 34 56 » : numéro lisible pour l'écran du code. */
 function displayPhone(phone: string): string {
@@ -128,12 +144,30 @@ export function mountAgencyPortal(
         status,
       );
     }
+    // Compte de l'agence (H11-2) : dès que l'agence est au niveau 1.
+    let account = null;
+    if (view.agency.status !== 'PENDING') {
+      const [wallet, lines] = await Promise.all([
+        portal.account(token, clientIp(c)),
+        portal.history(token, clientIp(c)),
+      ]);
+      if (wallet === 'expired' || lines === 'expired') return expired(c);
+      account = (
+        <AgencyAccountSection
+          account={wallet}
+          lines={lines}
+          formKey={randomUUID().replaceAll('-', '')}
+          resetting={Boolean(getCookie(c, PIN_RESET_COOKIE))}
+        />
+      );
+    }
     return page(
       c,
       <AgencyDashboard
         view={{ ...view, agency: view.agency }}
         error={extra.error ?? null}
         ok={extra.ok ?? null}
+        account={account}
       />,
       status,
     );
@@ -283,6 +317,144 @@ export function mountAgencyPortal(
       if (result === 'expired') return expired(c);
       if (result !== 'ok') return home(c, { error: result.error }, 422);
       return c.redirect('/agence?ok=piece#pieces', 303);
+    }),
+  );
+
+  // --- Compte de l'agence (H11-2) ----------------------------------------------------------
+
+  /** Champs texte d'un formulaire, bornés. */
+  const fieldsOf = async (c: Context) => {
+    const form = await c.req.parseBody();
+    return (name: string, max = 40) => {
+      const value = form[name];
+      return typeof value === 'string' ? value.trim().slice(0, max) : '';
+    };
+  };
+  const operatorOf = (value: string): Operator | null =>
+    OPERATORS.has(value as Operator) ? (value as Operator) : null;
+  const amountOf = (value: string): number | null => {
+    const digits = value.replace(/[\s.]/g, '');
+    return /^\d{1,9}$/.test(digits) ? Number(digits) : null;
+  };
+  /** Erreur affichée sur la page, ou retour à la partie « Mon compte » avec un message. */
+  const after = (c: Context, result: 'ok' | Failure | object, ok: string) =>
+    result === 'expired'
+      ? expired(c)
+      : typeof result === 'object' && 'error' in result
+        ? home(c, { error: result.error }, 422)
+        : c.redirect(`/agence?ok=${ok}#compte`, 303);
+
+  app.post(
+    '/agence/pin',
+    guarded(async (c) => {
+      const token = session(c);
+      if (!token) return c.redirect('/agence', 303);
+      const field = await fieldsOf(c);
+      const pin = field('pin');
+      if (!PIN.test(pin)) return home(c, { error: 'Le code PIN a 4 chiffres.' }, 422);
+      if (pin !== field('pinAgain')) {
+        return home(c, { error: 'Les deux codes ne sont pas les mêmes.' }, 422);
+      }
+      const code = field('code').replace(/\D/g, '');
+      const challengeId = getCookie(c, PIN_RESET_COOKIE) ?? '';
+      const reset = code !== '' && UUID.test(challengeId);
+      const result = await portal.setPin(
+        token,
+        reset ? { pin, challengeId, code } : { pin },
+        clientIp(c),
+      );
+      if (result === 'ok' && reset) deleteCookie(c, PIN_RESET_COOKIE, { path: '/agence' });
+      return after(c, result, 'pin');
+    }),
+  );
+
+  app.post(
+    '/agence/pin-oublie',
+    guarded(async (c) => {
+      const token = session(c);
+      if (!token) return c.redirect('/agence', 303);
+      const view = await portal.me(token, clientIp(c));
+      if (view === 'expired') return expired(c);
+      const result = await portal.requestCode(view.phone, clientIp(c));
+      if (typeof result === 'string' || 'error' in result) {
+        return home(c, { error: errorOf(result) ?? 'Réessayez.' }, 422);
+      }
+      cookie(c, PIN_RESET_COOKIE, result.challengeId, CHALLENGE_SECONDS);
+      return c.redirect('/agence?ok=pin-sms#compte', 303);
+    }),
+  );
+
+  app.post(
+    '/agence/recharge',
+    guarded(async (c) => {
+      const token = session(c);
+      if (!token) return c.redirect('/agence', 303);
+      const field = await fieldsOf(c);
+      const amount = amountOf(field('amount', 12));
+      const phone = cameroonMobile(field('phone', 20));
+      const operator = operatorOf(field('operator'));
+      const key = field('key', 64);
+      const problem =
+        amount === null || amount < 1000
+          ? 'Rechargez 1 000 F au moins.'
+          : !phone
+            ? 'Tapez un numéro de mobile camerounais.'
+            : !operator
+              ? 'Choisissez l’opérateur.'
+              : !FORM_KEY.test(key)
+                ? 'Rechargez la page et réessayez.'
+                : null;
+      if (problem || amount === null || !phone || !operator) {
+        return home(c, { error: problem ?? 'Réessayez.' }, 422);
+      }
+      const result = await portal.topUp(token, { amount, phone, operator, key }, clientIp(c));
+      if (result === 'expired') return expired(c);
+      if ('error' in result) return home(c, { error: result.error }, 422);
+      return home(c, {
+        ok: `Validez le paiement de ${francs(result.total)} sur le téléphone (dont ${francs(result.mobileMoneyFee)} de frais Mobile Money). Le solde se met à jour dès la confirmation.`,
+      });
+    }),
+  );
+
+  app.post(
+    '/agence/numero',
+    guarded(async (c) => {
+      const token = session(c);
+      if (!token) return c.redirect('/agence', 303);
+      const field = await fieldsOf(c);
+      const phone = cameroonMobile(field('phone', 20));
+      const operator = operatorOf(field('operator'));
+      const pin = field('pin');
+      if (!phone) return home(c, { error: 'Tapez un numéro de mobile camerounais.' }, 422);
+      if (!operator) return home(c, { error: 'Choisissez l’opérateur.' }, 422);
+      if (!PIN.test(pin)) return home(c, { error: 'Tapez votre code PIN (4 chiffres).' }, 422);
+      return after(
+        c,
+        await portal.setPayoutPhone(token, { phone, operator, pin }, clientIp(c)),
+        'numero',
+      );
+    }),
+  );
+
+  app.post(
+    '/agence/retrait',
+    guarded(async (c) => {
+      const token = session(c);
+      if (!token) return c.redirect('/agence', 303);
+      const field = await fieldsOf(c);
+      const typed = field('amount', 12);
+      const amount = typed === '' ? undefined : amountOf(typed);
+      const pin = field('pin');
+      const key = field('key', 64);
+      if (amount === null || amount === 0) return home(c, { error: 'Montant invalide.' }, 422);
+      if (!PIN.test(pin)) return home(c, { error: 'Tapez votre code PIN (4 chiffres).' }, 422);
+      if (!FORM_KEY.test(key)) return home(c, { error: 'Rechargez la page et réessayez.' }, 422);
+      const result = await portal.withdraw(
+        token,
+        { ...(amount !== undefined ? { amount } : {}), pin, key },
+        clientIp(c),
+      );
+      return after(c, result, 'retrait');
     }),
   );
 

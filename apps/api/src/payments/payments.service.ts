@@ -42,6 +42,8 @@ export interface CollectionInput {
   /** Lot de livraisons payé en une fois (C4). */
   batchId?: string | null;
   riderId?: string | null;
+  /** Agence qui recharge son compte (H11-2). */
+  agencyId?: string | null;
   payerId?: string | null;
   method?: 'MOMO_MTN' | 'MOMO_ORANGE';
 }
@@ -153,6 +155,7 @@ export class PaymentsService {
           orderId: input.orderId ?? null,
           batchId: input.batchId ?? null,
           riderId: input.riderId ?? null,
+          agencyId: input.agencyId ?? null,
           provider: this.provider.name,
           idempotencyKey: input.idempotencyKey,
         },
