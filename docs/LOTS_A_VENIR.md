@@ -178,7 +178,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 3   | ~~H11-2~~ ✓  | Compte de l'agence, code PIN, recharge, retraits, part de Tara mise de côté : fait (branche `ulaihub/relaxed-heisenberg-cnl5jj`)            | H11-1     |
 | 4   | ~~H11-3~~ ✓  | Répartition : 2 min aux livreurs de l'agence, puis à tous ; plafond 150 000 F ; solde du livreur d'agence : fait (PR 135)                   | H11-2     |
 | 5   | ~~H11-4~~ ✓  | Mes livreurs (l'agence reconnaît avant Tara), attestation, alerte de solde : fait (PR 136) ; autorisations d'exercer en attente de l'avocat | H11-3     |
-| 6   | ~~H11b~~ ✓   | Tableaux de bord : « Évolution de Tara » dans Indicateurs, « Mon activité » sur `/agence` : fait (branche `claude/h11b-launch-qng5xo`)      | H11-4     |
+| 6   | ~~H11b~~ ✓   | Tableaux de bord : « Évolution de Tara » dans Indicateurs, « Mon activité » sur `/agence` : fait (PR 137)                                   | H11-4     |
 | 7   | L12          | Page web de la politique de confidentialité (bloque Google Play)                                                                            | rien      |
 | 8   | L11          | Position du livreur toutes les 60 s à l'arrêt                                                                                               | rien      |
 | 9   | L6           | Sauvegardes 30 jours et restauration testée                                                                                                 | rien      |
