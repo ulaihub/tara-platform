@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { MetricsModule } from '../metrics/metrics.module.js';
 import { FinanceModule } from '../finance/finance.module.js';
 import { AgencyAccountService } from './agency-account.service.js';
 import { AdminAgenciesController } from './agencies.controller.js';
@@ -10,7 +11,7 @@ import { AgencyBalanceAlertService } from './agency-balance-alert.service.js';
 import { AgencyPortalService } from './agency-portal.service.js';
 
 @Module({
-  imports: [FinanceModule],
+  imports: [FinanceModule, MetricsModule],
   controllers: [AdminAgenciesController, AgencyPortalController],
   providers: [
     AgenciesService,

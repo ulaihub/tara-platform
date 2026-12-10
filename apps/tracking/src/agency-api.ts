@@ -148,6 +148,35 @@ export interface AccountLine {
   orderReference: string | null;
 }
 
+/** « Mon activité » (H11b, schéma `AgencyActivity`) : ses chiffres seulement. */
+export interface AgencyActivity {
+  months: {
+    month: string;
+    byOwnRiders: number;
+    byTaraRiders: number;
+    turnover: number;
+    taraShare: number;
+    net: number;
+  }[];
+  topRiders: {
+    riderId: string;
+    fullName: string | null;
+    delivered: number;
+    deliveryMinutes: number | null;
+    rating: number | null;
+  }[];
+}
+
+/** Champs lus dans `AgencyActivity` et dans ses mois (contrôlés contre le contrat de l'API). */
+export const AGENCY_ACTIVITY_MONTH_FIELDS = [
+  'month',
+  'byOwnRiders',
+  'byTaraRiders',
+  'turnover',
+  'taraShare',
+  'net',
+] as const;
+
 export type Operator = 'MTN' | 'ORANGE';
 
 /** Échec expliqué par l'API (message en français), ou session expirée. */
@@ -194,6 +223,8 @@ export interface AgencyPortalApi {
   ): Promise<{ amount: number; received: number } | Failure>;
   /** Mes livreurs (H11-4). */
   riders(token: string, clientIp?: string): Promise<AgencyRider[] | 'expired'>;
+  /** Mon activité (H11b) : 6 derniers mois et meilleurs livreurs. */
+  activity(token: string, clientIp?: string): Promise<AgencyActivity | 'expired'>;
   riderPhoto(
     token: string,
     riderId: string,
@@ -346,6 +377,12 @@ export function httpAgencyPortalApi(
       if (response.status === 401) return 'expired';
       if (!response.ok) throw new ApiUnavailableError(`API : ${response.status}`);
       return ((await response.json()) as { items: AgencyRider[] }).items;
+    },
+    async activity(token, clientIp) {
+      const response = await call('/activity', { headers: headers(clientIp, token) });
+      if (response.status === 401) return 'expired';
+      if (!response.ok) throw new ApiUnavailableError(`API : ${response.status}`);
+      return (await response.json()) as AgencyActivity;
     },
     async riderPhoto(token, riderId, clientIp) {
       const response = await call(`/riders/${encodeURIComponent(riderId)}/photo`, {

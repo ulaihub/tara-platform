@@ -178,7 +178,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 3   | ~~H11-2~~ ✓  | Compte de l'agence, code PIN, recharge, retraits, part de Tara mise de côté : fait (branche `ulaihub/relaxed-heisenberg-cnl5jj`)            | H11-1     |
 | 4   | ~~H11-3~~ ✓  | Répartition : 2 min aux livreurs de l'agence, puis à tous ; plafond 150 000 F ; solde du livreur d'agence : fait (PR 135)                   | H11-2     |
 | 5   | ~~H11-4~~ ✓  | Mes livreurs (l'agence reconnaît avant Tara), attestation, alerte de solde : fait (PR 136) ; autorisations d'exercer en attente de l'avocat | H11-3     |
-| 6   | H11b         | Tableaux de bord : évolution de Tara et de chaque agence                                                                                    | H11-4     |
+| 6   | ~~H11b~~ ✓   | Tableaux de bord : « Évolution de Tara » dans Indicateurs, « Mon activité » sur `/agence` : fait (branche `claude/h11b-launch-qng5xo`)      | H11-4     |
 | 7   | L12          | Page web de la politique de confidentialité (bloque Google Play)                                                                            | rien      |
 | 8   | L11          | Position du livreur toutes les 60 s à l'arrêt                                                                                               | rien      |
 | 9   | L6           | Sauvegardes 30 jours et restauration testée                                                                                                 | rien      |
@@ -292,16 +292,6 @@ sur `main` (vu le 09/12) : calcul de la journée à revoir dans les tests.
    ajouter au niveau 2 ou 1 selon son avis) et le texte d'information des livreurs d'agence.
    Mettre à jour `docs/API.md`, `docs/ARCHITECTURE.md`, `docs/SECURITE.md`, conditions et
    contrat agence (avocat). Seule la marque Tara est visible.
-
-### H11b · Tableaux de bord : évolution de Tara et des agences (après H11)
-
-**But** (validé le 09/12) : dans « Indicateurs », une partie « Évolution de Tara » : gains
-mois par mois et leur origine (courses Tara, agences, frais d'encaissement), coûts (frais
-Mobile Money, promotions), croissance d'un mois sur l'autre (courses, gains, nouveaux
-expéditeurs et livreurs), classement des agences, virements « Recettes Tara ». Dans l'espace
-agence : ses courses, son chiffre d'affaires et sa part versée à Tara par mois, part faite
-par ses livreurs et par les livreurs Tara, meilleurs livreurs (délais, notes), solde et
-historique. Calculs sur le grand livre ; graphiques fidèles au style existant ; tests.
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 

@@ -9,6 +9,7 @@ import { strings } from './i18n.js';
 import { renderPage } from './render.js';
 import {
   AgencyAccountSection,
+  AgencyActivitySection,
   AgencyCodeStep,
   AgencyDashboard,
   AgencyPhoneStep,
@@ -151,13 +152,17 @@ export function mountAgencyPortal(
     // Compte de l'agence (H11-2) et ses livreurs (H11-4) : dès que l'agence est au niveau 1.
     let account = null;
     let riders = null;
+    let activity = null;
     if (view.agency.status !== 'PENDING') {
-      const [wallet, lines, list] = await Promise.all([
+      const [wallet, lines, list, figures] = await Promise.all([
         portal.account(token, clientIp(c)),
         portal.history(token, clientIp(c)),
         portal.riders(token, clientIp(c)),
+        portal.activity(token, clientIp(c)),
       ]);
       if (wallet === 'expired' || lines === 'expired' || list === 'expired') return expired(c);
+      if (figures === 'expired') return expired(c);
+      activity = <AgencyActivitySection activity={figures} />;
       riders = (
         <AgencyRidersSection
           riders={list}
@@ -182,6 +187,7 @@ export function mountAgencyPortal(
         ok={extra.ok ?? null}
         account={account}
         riders={riders}
+        activity={activity}
       />,
       status,
     );

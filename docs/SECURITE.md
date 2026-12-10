@@ -61,6 +61,13 @@ Principes : défense en profondeur (chaque risque est couvert par au moins deux 
   numéro du responsable masqué ; Tara ne peut valider un livreur d'agence qu'après.
 - Alerte de solde : au plus un SMS par jour, écrit d'abord en base (jamais deux envois).
 
+### Tableaux de bord (H11b)
+
+- « Mon activité » (`GET /public/agency-portal/activity`) : filtrée par l'agence de la
+  session ; ses livreurs seulement, jamais ceux d'une autre agence ni les livreurs Tara (testé).
+- « Évolution de Tara » (`GET /admin/metrics/growth`) : de l'argent, donc **direction et
+  finance** seulement (refusé aux autres rôles, testé ; la partie n'est pas montrée).
+
 ## Contrôles automatiques à chaque pull request
 
 - Audit des dépendances de production : la CI échoue sur une vulnérabilité élevée ou critique.

@@ -63,6 +63,7 @@ const PUBLIC_ROUTES = [
   'GET /legal/:document',
   'GET /public/agency-portal/account',
   'GET /public/agency-portal/account/history',
+  'GET /public/agency-portal/activity',
   'GET /public/agency-portal/me',
   'GET /public/agency-portal/riders',
   'GET /public/agency-portal/riders/:id/photo',

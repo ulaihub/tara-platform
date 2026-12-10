@@ -406,8 +406,16 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   minimum** : nom, photo, téléphone, véhicule, état ; **jamais les pièces**. « Je ne le
   connais pas » : le livreur redevient livreur de Tara (SMS). L'agence est prévenue par SMS
   quand un livreur tape son code.
-- **Tableaux de bord** (lot H11b) : évolution de Tara (gains, coûts, croissance mensuelle,
-  agences) et, pour chaque agence, l'évolution de son activité avec Tara.
+- **Tableaux de bord** (accord du 10/12, lot H11b) : dans Indicateurs, « Évolution de
+  Tara » (6 ou 12 mois) : gains par origine (courses Tara, agences, SMS des agences, frais
+  d'encaissement, frais Mobile Money facturés), coûts, reste net, croissance du **dernier
+  mois terminé** comparé au précédent (le mois en cours n'est pas comparé), classement des
+  agences du mois, virements « Recettes Tara ». Réservé à la **direction et la finance**.
+  Sur la page `/agence`, « Mon activité » : courses par mois (ses livreurs / livreurs Tara),
+  chiffre d'affaires, part versée à Tara, ce qui lui revient, et ses **meilleurs livreurs :
+  les siens seulement** (jamais les livreurs Tara). Tout est lu dans le grand livre ; aucune
+  règle d'argent changée. Ce que l'agence voit de ses livreurs (notes, délais) : à faire
+  relire par l'avocat avec l'attestation H11-4.
 - Contrat « agence partenaire » et conditions à faire relire par l'avocat.
 - **Compte de l'agence : réglages** (accord du 10/12, lot H11-2) : **frais de SMS fixes de
   50 F par course**, modifiables dans le back-office (Boutiques › Agences, réglages) ; **frais

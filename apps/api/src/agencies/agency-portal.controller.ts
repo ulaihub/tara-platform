@@ -60,6 +60,8 @@ import {
   PortalSessionDto,
   UploadAgencyDocumentBody,
 } from './agencies.schemas.js';
+import { AgencyActivityDto, AgencyActivityQuery } from '../metrics/growth.schemas.js';
+import { GrowthService } from '../metrics/growth.service.js';
 import { AgencyAccountService } from './agency-account.service.js';
 import { AgencyPortalService } from './agency-portal.service.js';
 import { AgencyRidersService } from './agency-riders.service.js';
@@ -81,6 +83,7 @@ export class AgencyPortalController {
     private readonly portal: AgencyPortalService,
     private readonly account: AgencyAccountService,
     private readonly riders: AgencyRidersService,
+    private readonly growth: GrowthService,
   ) {}
 
   /** Code à 6 chiffres envoyé par SMS au numéro du responsable. */
@@ -231,6 +234,20 @@ export class AgencyPortalController {
     @ValidBody(AgencyWithdrawBody) body: z.output<typeof AgencyWithdrawBody>,
   ): Promise<z.output<typeof PayoutDto>> {
     return this.account.withdraw(await this.portal.phoneOf(token), body);
+  }
+
+  // --- Mon activité (H11b) --------------------------------------------------------------------
+
+  /** Courses, chiffre d'affaires, part de Tara par mois et meilleurs livreurs de l'agence. */
+  @Get('activity')
+  @ApiZodQuery(AgencyActivityQuery)
+  @ApiZodResponse(AgencyActivityDto)
+  async activity(
+    @Headers(SESSION_HEADER) token: string | undefined,
+    @ValidQuery(AgencyActivityQuery) query: z.output<typeof AgencyActivityQuery>,
+  ): Promise<z.output<typeof AgencyActivityDto>> {
+    const agency = await this.portal.requireAgency(await this.portal.phoneOf(token));
+    return this.growth.agencyActivity(agency.id, query.months);
   }
 
   // --- Mes livreurs (H11-4) -------------------------------------------------------------------
