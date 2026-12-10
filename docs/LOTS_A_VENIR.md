@@ -176,7 +176,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 2 | ~~H11-1~~ ✓ | Agences en base, code d'agence à l'inscription, validation par Tara : fait (PR 132) | — |
 | 2b | ~~H11-1b~~ ✓ | Pièces, page « Devenir agence partenaire », deux niveaux : fait (branche `claude/h11-1b-launch-xvbr3k`) | — |
 | 3 | ~~H11-2~~ ✓ | Compte de l'agence, code PIN, recharge, retraits, part de Tara mise de côté : fait (branche `ulaihub/relaxed-heisenberg-cnl5jj`) | H11-1 |
-| 4 | H11-3 | Répartition : 2 min aux livreurs de l'agence, puis à tous ; bascule si solde trop bas | H11-2 |
+| 4 | ~~H11-3~~ ✓ | Répartition : 2 min aux livreurs de l'agence, puis à tous ; plafond 150 000 F ; solde du livreur d'agence : fait (branche `claude/h11-3-launch-b3v13q`) | H11-2 |
 | 5 | H11-4 | Espace agence du back-office et alertes de solde | H11-3 |
 | 6 | H11b | Tableaux de bord : évolution de Tara et de chaque agence | H11-4 |
 | 7 | L12 | Page web de la politique de confidentialité (bloque Google Play) | rien |
@@ -281,16 +281,10 @@ sur `main` (vu le 09/12) : calcul de la journée à revoir dans les tests.
 1. ~~(H11-1)~~ fait (PR 132) : agences, code d'agence à l'inscription, correction par l'équipe.
 2. ~~(H11-2)~~ fait : compte de l'agence, code PIN, recharge, retraits (1 par semaine au
    niveau 1, gelés en mode restreint), part de Tara mise de côté, aucune dette (base).
-3. (H11-3) Répartition : 2 minutes réservées aux livreurs de l'agence, puis tous ; bascule
-   directe vers Tara si le solde ne suffit pas ; livreurs d'agence sur les courses Tara.
-   **Repris de H11-1b** : plafond `AgencySettings.starterDailyCashLimit` (150 000 F par jour,
-   tous les livreurs d'une agence au niveau 1) ; au-delà, les nouvelles courses en espèces
-   vont aux livreurs Tara (le plafond de 25 000 F de chaque livreur reste).
-   **Repris de H11-2** : aujourd'hui, un livreur d'agence qui accepte une course en espèces
-   de son agence a encore l'argent « mis de côté » sur son propre solde prépayé
-   (`RiderBalanceService`), comme un livreur Tara ; à retirer pour ces courses (les espèces
-   sont à l'agence, décision du 10/12). Une course d'agence en espèces qui n'a pas pu être
-   mise de côté (solde trop bas) doit aller directement aux livreurs Tara.
+3. ~~(H11-3)~~ fait : 2 minutes réservées aux livreurs de l'agence, puis tous ; course
+   restée de Tara (solde trop bas, plafond atteint) proposée tout de suite à tous ; plafond
+   de 150 000 F par jour au niveau 1 ; frais en espèces de l'agence hors du solde de son
+   livreur ; livreurs d'agence sur les courses Tara.
 4. (H11-4) Espace agence du back-office (rôle limité à ses données) et alertes de solde.
    Partir de la page `/agence` (H11-1b : session par code SMS, dépôt des pièces) ; y ajouter
    l'attestation datée « je vérifie les pièces de mes livreurs » et les autorisations

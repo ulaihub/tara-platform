@@ -144,9 +144,13 @@ export class RiderBalanceService implements OnModuleInit {
     tx: Prisma.TransactionClient,
     order: Order,
     riderId: string,
-    amount = cashCarried(order),
+    wanted = cashCarried(order),
   ): Promise<void> {
-    if (amount <= 0) return;
+    const amount = await this.fromBalance(tx, order, riderId, wanted);
+    if (amount <= 0) {
+      await this.release(tx, order.id);
+      return;
+    }
     // Deux acceptations simultanées ne peuvent pas engager le même solde.
     await this.ledger.lock(tx, [riderPayable(riderId), riderCashHeld(riderId)]);
     await this.release(tx, order.id);
@@ -155,6 +159,25 @@ export class RiderBalanceService implements OnModuleInit {
       throw AppError.unprocessable('RIDER_BALANCE_TOO_LOW', { available, required: amount });
     }
     await tx.riderBalanceHold.create({ data: { riderId, orderId: order.id, amount } });
+  }
+
+  /**
+   * Part de l'argent à encaisser prise sur le solde du livreur (H11-3) : un livreur d'agence
+   * sur une course de son agence ne répond que du contre-remboursement ; les frais en
+   * espèces sont à l'agence, dont la part de Tara est déjà mise de côté (H11-2).
+   */
+  private async fromBalance(
+    tx: Prisma.TransactionClient,
+    order: Order,
+    riderId: string,
+    amount: number,
+  ): Promise<number> {
+    if (!order.agencyId) return amount;
+    const rider = await tx.riderProfile.findUnique({
+      where: { id: riderId },
+      select: { agencyId: true },
+    });
+    return rider?.agencyId === order.agencyId ? Math.min(amount, order.codAmount) : amount;
   }
 
   /** Ramène le montant mis de côté à `amount` (jamais plus haut). */

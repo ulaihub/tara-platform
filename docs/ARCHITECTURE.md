@@ -356,6 +356,19 @@ est d'agence (`orders.agency_id`, taux et SMS figés) et règle sa fin ; `Agency
 Un déclencheur différé (`ledger_postings_agency_not_negative`) refuse toute écriture qui
 mettrait un compte d'agence sous zéro.
 
+**Répartition des courses d'agence (H11-3).** `DispatchService.runRound` ne propose une
+course d'agence (`orders.agency_id`) qu'aux livreurs de cette agence pendant
+`DISPATCH_AGENCY_FIRST_SECONDS` (120 s) après le début de la recherche, puis à tous ; sans
+livreur de l'agence, le tour suivant revient au plus tard à la fin de cette fenêtre. Une
+course restée « de Tara » (solde de l'agence trop bas, plafond du jour atteint) part tout de
+suite à tous. Les livreurs d'agence reçoivent les courses de Tara comme les autres. Pour un
+livreur de l'agence sur une course de son agence, les frais en espèces (`agencyFeeCash`)
+ne passent ni par le choix du livreur ni par la mise de côté de son solde
+(`RiderBalanceService`) : seul le contre-remboursement y reste. Niveau 1 : à la création,
+`AgencyOrdersService` additionne, sous le verrou du compte de l'agence, les frais en espèces
+de ses courses du jour (hors annulées) ; au-delà de `starterDailyCashLimit` (150 000 F),
+la course est une course de Tara.
+
 ### Écritures d'une commande
 
 | Moment                              | Écriture                                                                                                                              |

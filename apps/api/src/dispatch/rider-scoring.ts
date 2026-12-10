@@ -39,6 +39,8 @@ export interface RiderSnapshot {
   ratingCount: number;
   /** Courses livrées depuis l'inscription : la confiance se gagne course après course. */
   deliveredCount: number;
+  /** Agence partenaire du livreur (H11-1) ; null pour un livreur de Tara. */
+  agencyId: string | null;
 }
 
 export type Ineligibility =
@@ -70,6 +72,22 @@ export interface CourseNeeds {
   declaredValue?: number | null;
   /** Tournée : nombre de colis proposés ensemble ; seul un livreur libre la reçoit. */
   tourSize?: number;
+  /** Agence de la course (H11-2) ; null ou absent pour une course de Tara. */
+  agencyId?: string | null;
+  /**
+   * Part de `cash` qui revient à l'agence quand son propre livreur fait la course (frais de
+   * livraison en espèces, H11-3) : elle n'est pas prise sur le solde de ce livreur.
+   */
+  agencyCash?: number;
+}
+
+/** Espèces que la course demande au solde de ce livreur (H11-3). */
+export function cashFromBalance(
+  rider: Pick<RiderSnapshot, 'agencyId'>,
+  needs: CourseNeeds,
+): number {
+  const ownAgency = !!needs.agencyId && rider.agencyId === needs.agencyId;
+  return ownAgency ? Math.max(0, needs.cash - (needs.agencyCash ?? 0)) : needs.cash;
 }
 
 /**
@@ -120,7 +138,7 @@ export function ineligibilities(
   rules: ValueRules = DEFAULT_VALUE_RULES,
 ): Ineligibility[] {
   const reasons: Ineligibility[] = [];
-  const orderCash = needs.cash;
+  const orderCash = cashFromBalance(rider, needs);
   if (rider.safetyAlertOpen) reasons.push('SAFETY_ALERT');
   const wanted = needs.vehicle ?? (needs.packageSize === 'BULKY' ? 'TRICYCLE' : 'MOTORBIKE');
   const bulkyOnSmall =
@@ -156,6 +174,18 @@ export function cashCarried(order: {
   feePaymentMethod: string;
 }): number {
   return order.codAmount + (order.feePaymentMethod === 'CASH' ? order.totalPrice : 0);
+}
+
+/**
+ * Frais de livraison payés en espèces sur une course d'agence (H11-3) : quand un livreur de
+ * l'agence la fait, ils sont à l'agence (H11-2) et ne passent pas par son solde.
+ */
+export function agencyFeeCash(order: {
+  agencyId: string | null;
+  totalPrice: number;
+  feePaymentMethod: string;
+}): number {
+  return order.agencyId && order.feePaymentMethod === 'CASH' ? order.totalPrice : 0;
 }
 
 /** Nombre de livreurs sollicités à un tour : un seul, puis plusieurs après N refus (D2). */
