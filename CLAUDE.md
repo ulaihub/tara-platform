@@ -78,8 +78,8 @@ conversation par ligne : H11b (tableaux de
 bord), puis L12, L11, L6, L7, L8, L9, L10. Phase 7 finie quand `docs/RECETTE.md` est tout coché.
 
 Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
-   soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
-   nouvelle validation).
+soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
+nouvelle validation).
 
 À lui rappeler : faire relire par l'avocat l'attestation des agences et ce qu'elles voient de leurs livreurs (H11-4), et lui demander les autorisations d'exercer ; faire relire par l'avocat les règles d'argent du compte agence (`docs/juridique/README.md`) avant de le mettre en service ; faire relire par l'avocat le texte « Vos données » de la page `/agence` ; après `tara update`, ses agences déjà créées sont « en attente » (pièces à valider, puis « Valider le niveau 1 ») ; demander à l'avocat quelles autorisations une agence (et Tara) doit avoir, et faire rédiger le contrat et les CGU agences ; créer ses agences dans Boutiques › Agences et donner à chacune son code (après `tara update`) ; régler le numéro « Recettes Tara » par `tara config` (partie 6) après `tara update` ; Google Play (`docs/PLAY_STORE.md` : compte, relire la fiche, `tara aab`,
 copier `/opt/tara/play/cles` hors du serveur, testeurs, désinstaller les apps de test) ; essai de 100 courses sur 3 téléphones de 2 Go et démonstration complète

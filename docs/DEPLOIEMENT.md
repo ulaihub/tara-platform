@@ -182,11 +182,11 @@ courses terminées, moins frais Mobile Money et promotions) part vers le Mobile 
 société, si l'argent chez Sebpay couvre tout ce qui est dû aux autres. Réglage par
 `tara config`, partie 6 (dans `/opt/tara/api.env`, jamais dans le dépôt) :
 
-| Variable              | Défaut | Rôle                                                              |
-| --------------------- | ------ | ----------------------------------------------------------------- |
+| Variable              | Défaut | Rôle                                                                |
+| --------------------- | ------ | ------------------------------------------------------------------- |
 | `REVENUE_SWEEP_PHONE` | aucun  | numéro Mobile Money de la société (+2376…) ; sans lui, rien ne part |
-| `REVENUE_SWEEP_NAME`  | Tara   | nom du titulaire tel que l'opérateur le connaît                   |
-| `REVENUE_SWEEP_HOUR`  | 8      | heure du virement du lundi (heure du Cameroun)                    |
+| `REVENUE_SWEEP_NAME`  | Tara   | nom du titulaire tel que l'opérateur le connaît                     |
+| `REVENUE_SWEEP_HOUR`  | 8      | heure du virement du lundi (heure du Cameroun)                      |
 
 Suivi, suspension, relance et relevé CSV : back-office, Finance, onglet « Recettes Tara ».
 Une alerte SMS part vers `OPS_ALERT_PHONES` quand un virement est bloqué.

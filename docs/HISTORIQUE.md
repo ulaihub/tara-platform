@@ -146,11 +146,11 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [126](historique/PR-126.md) | 2026-12-09 | Notifications : firebase_core 5.2.0 et firebase_messaging 17.1.0 dans les deux apps (L4)                                       |
 | [127](historique/PR-127.md) | 2026-12-09 | Liste de recette du cahier des charges : ce qui est fait, ce qui manque, lots L6 à L11 (L3)                                    |
 | [128](historique/PR-128.md) | 2026-12-09 | Google Play : `tara aab` (apps signées avec la clé d'envoi) et fiche du Play Store (L5)                                        |
-| [129](historique/PR-129.md) | 2026-12-09 | Agences partenaires cadrées : décisions H11, compte « Recettes Tara », lots H11a, H11 et H11b |
-| [130](historique/PR-130.md) | 2026-12-09 | Ordre de travail : une conversation par lot, agences (H11a à H11b) en premier |
-| [131](historique/PR-131.md) | 2026-12-09 | Compte « Recettes Tara » : virement de la part de Tara chaque lundi à 8 h (H11a) |
-| [132](historique/PR-132.md) | 2026-12-09 | Agences partenaires en base, code d'agence à l'inscription du livreur, fiche de l'agence (H11-1) |
-| [133](historique/PR-133.md) | 2026-12-09 | Pièces des agences et deux niveaux, page « Devenir agence partenaire » (H11-1b) |
-| [134](historique/PR-134.md) | 2026-12-10 | Compte des agences partenaires : code PIN, recharge, retraits, part de Tara mise de côté (H11-2) |
-| [135](historique/PR-135.md) | 2026-12-10 | Répartition des courses d'agence : 2 minutes à ses livreurs, plafond du niveau 1 (H11-3) |
-| [136](historique/PR-136.md) | 2026-12-10 | Espace agence : livreurs reconnus par l'agence avant Tara, alerte de solde bas (H11-4) |
+| [129](historique/PR-129.md) | 2026-12-09 | Agences partenaires cadrées : décisions H11, compte « Recettes Tara », lots H11a, H11 et H11b                                  |
+| [130](historique/PR-130.md) | 2026-12-09 | Ordre de travail : une conversation par lot, agences (H11a à H11b) en premier                                                  |
+| [131](historique/PR-131.md) | 2026-12-09 | Compte « Recettes Tara » : virement de la part de Tara chaque lundi à 8 h (H11a)                                               |
+| [132](historique/PR-132.md) | 2026-12-09 | Agences partenaires en base, code d'agence à l'inscription du livreur, fiche de l'agence (H11-1)                               |
+| [133](historique/PR-133.md) | 2026-12-09 | Pièces des agences et deux niveaux, page « Devenir agence partenaire » (H11-1b)                                                |
+| [134](historique/PR-134.md) | 2026-12-10 | Compte des agences partenaires : code PIN, recharge, retraits, part de Tara mise de côté (H11-2)                               |
+| [135](historique/PR-135.md) | 2026-12-10 | Répartition des courses d'agence : 2 minutes à ses livreurs, plafond du niveau 1 (H11-3)                                       |
+| [136](historique/PR-136.md) | 2026-12-10 | Espace agence : livreurs reconnus par l'agence avant Tara, alerte de solde bas (H11-4)                                         |
