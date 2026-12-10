@@ -2198,6 +2198,192 @@
         ]
       }
     },
+    "/v1/public/agency-portal/riders": {
+      "get": {
+        "operationId": "AgencyPortal_riderList",
+        "parameters": [
+          {
+            "name": "x-agency-session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyRiderList"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Public · agences partenaires"
+        ]
+      }
+    },
+    "/v1/public/agency-portal/riders/{id}/photo": {
+      "get": {
+        "operationId": "AgencyPortal_riderPhoto",
+        "parameters": [
+          {
+            "name": "x-agency-session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Photo du livreur",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Public · agences partenaires"
+        ]
+      }
+    },
+    "/v1/public/agency-portal/riders/attestation": {
+      "post": {
+        "operationId": "AgencyPortal_attest",
+        "parameters": [
+          {
+            "name": "x-agency-session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgencyAttest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Public · agences partenaires"
+        ]
+      }
+    },
+    "/v1/public/agency-portal/riders/{id}/vouch": {
+      "post": {
+        "operationId": "AgencyPortal_vouch",
+        "parameters": [
+          {
+            "name": "x-agency-session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgencyVouch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Public · agences partenaires"
+        ]
+      }
+    },
+    "/v1/public/agency-portal/riders/{id}/disown": {
+      "post": {
+        "operationId": "AgencyPortal_disown",
+        "parameters": [
+          {
+            "name": "x-agency-session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Public · agences partenaires"
+        ]
+      }
+    },
     "/v1/me/merchant/statements/{month}": {
       "get": {
         "operationId": "Wallet_statement",
@@ -14174,6 +14360,11 @@
               }
             ]
           },
+          "agencyVouchedAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
           "user": {
             "type": "object",
             "properties": {
@@ -14276,6 +14467,7 @@
           "documents",
           "missingDocuments",
           "agency",
+          "agencyVouchedAt",
           "user",
           "createdAt",
           "documentHistory",
@@ -14992,6 +15184,22 @@
               "lockedUntil"
             ],
             "additionalProperties": false
+          },
+          "lowBalance": {
+            "type": "object",
+            "properties": {
+              "threshold": {
+                "type": "integer"
+              },
+              "below": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "threshold",
+              "below"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
@@ -15008,9 +15216,24 @@
           "withdrawalsLeft",
           "frozen",
           "openPayout",
-          "pin"
+          "pin",
+          "lowBalance"
         ],
         "additionalProperties": false
+      },
+      "AgencyAttest": {
+        "type": "object",
+        "properties": {
+          "checksRiders": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "checksRiders"
+        ]
       },
       "AgencyDetail": {
         "type": "object",
@@ -15383,6 +15606,11 @@
                 "items": {
                   "$ref": "#/components/schemas/AgencyRequirement"
                 }
+              },
+              "ridersAttestedAt": {
+                "nullable": true,
+                "type": "string",
+                "format": "date-time"
               }
             },
             "required": [
@@ -15392,7 +15620,8 @@
               "papersDueAt",
               "restricted",
               "documents",
-              "requirements"
+              "requirements",
+              "ridersAttestedAt"
             ],
             "additionalProperties": false
           }
@@ -15481,6 +15710,102 @@
         ],
         "additionalProperties": false
       },
+      "AgencyRider": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "nullable": true,
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "hasPhoto": {
+            "type": "boolean"
+          },
+          "vehicleType": {
+            "type": "string",
+            "enum": [
+              "MOTORBIKE",
+              "TRICYCLE",
+              "CAR",
+              "VAN"
+            ]
+          },
+          "vehicleBrand": {
+            "nullable": true,
+            "type": "string"
+          },
+          "vehicleBrandOther": {
+            "nullable": true,
+            "type": "string"
+          },
+          "vehicleColor": {
+            "nullable": true,
+            "type": "string"
+          },
+          "plateNumber": {
+            "nullable": true,
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/AgencyRiderState"
+          },
+          "vouchedAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "fullName",
+          "phone",
+          "hasPhoto",
+          "vehicleType",
+          "vehicleBrand",
+          "vehicleBrandOther",
+          "vehicleColor",
+          "plateNumber",
+          "state",
+          "vouchedAt",
+          "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "AgencyRiderList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgencyRider"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "AgencyRiderState": {
+        "type": "string",
+        "enum": [
+          "TO_CONFIRM",
+          "WAITING_TARA",
+          "ACTIVE",
+          "SUSPENDED",
+          "REJECTED"
+        ]
+      },
       "AgencySettings": {
         "type": "object",
         "properties": {
@@ -15555,6 +15880,20 @@
           "operator",
           "amount",
           "key"
+        ]
+      },
+      "AgencyVouch": {
+        "type": "object",
+        "properties": {
+          "seen": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "seen"
         ]
       },
       "AgencyWithdrawBody": {
@@ -16739,6 +17078,10 @@
                   "ACCOUNT_SUSPENDED",
                   "REFRESH_TOKEN_INVALID",
                   "RIDER_ALREADY_APPLIED",
+                  "AGENCY_RIDER_NOT_FOUND",
+                  "AGENCY_ATTESTATION_REQUIRED",
+                  "AGENCY_RIDER_ALREADY_VOUCHED",
+                  "RIDER_AGENCY_NOT_VOUCHED",
                   "AGENCY_NOT_FOUND",
                   "AGENCY_SUSPENDED",
                   "AGENCY_CODE_UNKNOWN",

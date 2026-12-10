@@ -66,6 +66,11 @@ Mobile Money, code PIN (oublié : code SMS), numéro de retrait et retrait, 15 d
 mouvements. Chaque formulaire d'argent porte une clé tirée à l'affichage : un double envoi
 ne débite qu'une fois.
 
+Mes livreurs (H11-4) : liste des livreurs inscrits avec le code de l'agence, attestation
+« je vérifie les pièces de mes livreurs », puis « C'est mon livreur » (case « pièces et
+véhicule vus ») ou « Je ne le connais pas » ; photo servie par `/agence/livreurs/:id/photo`
+sans cache. Bandeau « Solde bas » sur le compte sous le seuil de 10 courses.
+
 ## Lancer
 
 ```sh

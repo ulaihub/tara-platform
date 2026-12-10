@@ -350,7 +350,7 @@ destinataires ni à la page de suivi.
   adresse facultatifs (texte vide : non renseigné) ; code tiré au hasard
   (« ABC-2345 », sans O, 0, I ni 1) ; 20 % par défaut.
 - `PATCH /admin/agencies/{id}` `{ name?, taraShareBps?, status?, managerName?, managerPhone?,
-  rccm?, niu?, address? }` (ADMIN) : journalisé (avant et après).
+rccm?, niu?, address? }` (ADMIN) : journalisé (avant et après).
 - `PUT /admin/riders/{riderId}/agency` `{ agencyId | null }` (ADMIN, DISPATCHER) : correction
   par l'équipe ; `409 AGENCY_SUSPENDED` vers une agence suspendue. Journalisé
   (`rider.agency_changed`). `AdminRider.agency` : `{ id, name, code }` ou `null`.
@@ -370,7 +370,7 @@ au-delà des limites ou en mode restreint (inscription par code, rattachement pa
 - `PATCH /admin/agencies/{id}` : `status` n'accepte plus que `SUSPENDED` ; livreurs et
   boutiques passent chez Tara (`agency.suspended`, nombre au journal).
 - `POST /admin/agencies/{id}/level` `{ level: STARTER | VERIFIED }` (ADMIN) : `409
-  AGENCY_DOCUMENTS_MISSING` (liste des pièces) ; niveau 1 : délai de 30 jours pour RCCM et NIU,
+AGENCY_DOCUMENTS_MISSING` (liste des pièces) ; niveau 1 : délai de 30 jours pour RCCM et NIU,
   code envoyé par SMS au responsable.
 - `POST /admin/agencies/{id}/extension` `{ reason }` (ADMIN) : +30 jours, une seule fois
   (`409 AGENCY_EXTENSION_USED`).
@@ -384,7 +384,7 @@ au-delà des limites ou en mode restreint (inscription par code, rattachement pa
   `{ phone }` (code SMS), `POST /public/agency-portal/session` `{ challengeId, code }` (session
   de 2 h), `DELETE /public/agency-portal/session`, `GET /public/agency-portal/me`,
   `POST /public/agency-portal/agency` `{ name, managerName, address, rccm?, niu?,
-  acceptedNotice: true }` (une agence par numéro), `POST /public/agency-portal/documents`
+acceptedNotice: true }` (une agence par numéro), `POST /public/agency-portal/documents`
   (multipart, 20 pièces en attente au plus).
 
 ## Compte des agences partenaires (H11-2)
@@ -409,6 +409,24 @@ Page publique (en-tête `x-agency-session`, agence du numéro de la session) :
   (`AGENCY`, frais de retrait payés par l'agence). `422 AGENCY_PAYOUT_PHONE_REQUIRED`,
   `PAYOUT_ON_HOLD`, `AGENCY_WITHDRAWAL_LIMIT { perWeek }` (niveau 1),
   `AGENCY_WITHDRAWALS_FROZEN` (mode restreint), `PAYOUT_TOO_SMALL`, `INSUFFICIENT_BALANCE`.
+
+**Mes livreurs et alerte de solde (H11-4)**, même session `x-agency-session` :
+
+- `GET /public/agency-portal/riders` → `AgencyRiderList` : livreurs inscrits avec le code de
+  l'agence (nom, téléphone, véhicule, `state` `TO_CONFIRM` | `WAITING_TARA` | `ACTIVE` |
+  `SUSPENDED` | `REJECTED`, `vouchedAt`) ; jamais leurs pièces.
+- `GET /public/agency-portal/riders/:id/photo` : dernière photo du visage (non refusée),
+  `Cache-Control: no-store` ; `404` hors de l'agence.
+- `POST /public/agency-portal/riders/attestation` `{ checksRiders: true }` → 204 : attestation
+  « je vérifie les pièces de mes livreurs », datée (`AgencyPortal.agency.ridersAttestedAt`).
+- `POST /public/agency-portal/riders/:id/vouch` `{ seen: true }` → 204 : « c'est mon livreur,
+  pièces et véhicule vus ». `422 AGENCY_ATTESTATION_REQUIRED`, `409
+AGENCY_RIDER_ALREADY_VOUCHED`, `404 AGENCY_RIDER_NOT_FOUND`, `409 AGENCY_SUSPENDED`.
+- `POST /public/agency-portal/riders/:id/disown` → 204 : le livreur quitte l'agence et
+  redevient livreur de Tara (SMS `RIDER_AGENCY_DISOWNED`).
+- `AgencyAccount.lowBalance { threshold, below }` : seuil de 10 courses en espèces.
+- Back-office : `AdminRider.agencyVouchedAt` ; `POST /admin/riders/:id/decision`
+  `APPROVE` d'un livreur d'agence non reconnu : `422 RIDER_AGENCY_NOT_VOUCHED`.
 
 Back-office (ADMIN, DISPATCHER, FINANCE) : `GET /admin/agencies/{id}/account` et
 `GET /admin/agencies/{id}/account/history`. `AgencySettings.smsFeePerOrder` (50 F) dans

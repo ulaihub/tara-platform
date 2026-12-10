@@ -97,11 +97,11 @@ Les informations sur la société, à renseigner, sont marquées **[À COMPLÉTE
 
 ### 9. Agences partenaires (H11-1)
 
-| Rubrique      | Contenu                                                                                                                                  |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Rubrique      | Contenu                                                                                                                                 |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | Données       | nom et téléphone du responsable de l'agence ; RCCM, NIU et adresse de l'agence (facultatifs) ; agence de chaque livreur et boutique     |
 | Finalité      | gérer le partenariat : alertes de solde par SMS, accès à l'espace agence, contrat et factures ; rattacher les livreurs et les boutiques |
-| Base légale   | exécution du contrat « agence partenaire » (à faire relire par l'avocat)                                                                 |
+| Base légale   | exécution du contrat « agence partenaire » (à faire relire par l'avocat)                                                                |
 | Destinataires | équipe Tara (administrateurs, opérations, finance) ; jamais montrées aux expéditeurs ni aux destinataires                               |
 | Durée         | durée du partenariat, puis 5 ans (prescription commerciale)                                                                             |
 
@@ -117,6 +117,12 @@ Ajout H11-2 : **compte de l'agence** : numéro Mobile Money de retrait, recharge
 retraits, mouvements liés à ses courses. Finalité : payer l'agence et prendre la part de
 Tara. Vus par le responsable (page `/agence`) et par l'équipe Tara (opérations, finance,
 administrateurs). Pièces comptables : 10 ans (comme les autres écritures).
+
+Ajout H11-4 : **l'agence voit ses livreurs** (nom, téléphone, véhicule, photo du visage,
+état de l'inscription) pour les reconnaître ; **attestation datée** du responsable (« pièces
+et véhicule vus ») et son numéro, au journal. Finalité : vérifier que le livreur travaille
+bien pour l'agence avant sa validation par Tara. Durée : celle du compte livreur. **À faire
+relire par l'avocat** (information des livreurs d'agence).
 
 ## Transferts hors du Cameroun
 

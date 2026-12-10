@@ -39,6 +39,7 @@ function rider(overrides: Partial<AdminRider> = {}): AdminRider {
     status: 'PENDING',
     vehicleType: 'MOTORBIKE',
     agency: null,
+    agencyVouchedAt: null,
     plateNumber: 'LT 123 AB',
     vehicleBrand: null,
     vehicleBrandOther: null,
@@ -103,6 +104,20 @@ describe('livreurs au back-office', () => {
     expect(van.at(-1)).toMatchObject({ label: 'Assurance des marchandises', required: false });
     // Un permis A validé ne suffit pas pour passer en voiture.
     expect(approvalBlockers(rider({ vehicleType: 'CAR' }))).toEqual(['Pièces validées : 6 sur 8']);
+  });
+
+  it('livreur d’agence : validé seulement après la reconnaissance par l’agence (H11-4)', () => {
+    const agency = {
+      id: '0193a5b2-3333-7aaa-8bbb-123456789abc',
+      name: 'Rapide Ndokoti',
+      code: 'KMR-4825',
+    };
+    expect(approvalBlockers(rider({ agency, agencyVouchedAt: null }))).toEqual([
+      'Pas encore reconnu par l’agence Rapide Ndokoti',
+    ]);
+    expect(
+      approvalBlockers(rider({ agency, agencyVouchedAt: '2026-12-10T09:00:00.000Z' })),
+    ).toEqual([]);
   });
 
   it('ne valide qu’avec toutes les pièces exigées validées', () => {

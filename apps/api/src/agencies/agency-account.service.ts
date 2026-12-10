@@ -167,10 +167,12 @@ export class AgencyAccountService {
     const open = await this.wallet.openPayout(agencyId);
     const holdUntil = this.wallet.holdUntil(agency.payoutPhoneChangedAt, now);
     const frozen = (await this.restricted(agency, now)) ? 'RESTRICTED' : null;
+    const smsFee = settings?.smsFeePerOrder ?? 50;
+    const threshold = await this.wallet.lowBalanceThreshold(agency, smsFee, now);
     return {
       ...balances,
       taraSharePercent: agency.taraShareBps / 100,
-      smsFeePerOrder: settings?.smsFeePerOrder ?? 50,
+      smsFeePerOrder: smsFee,
       payoutPhone: agency.payoutPhone,
       payoutOperator: agency.payoutOperator,
       payoutHoldUntil: holdUntil?.toISOString() ?? null,
@@ -186,6 +188,7 @@ export class AgencyAccountService {
             ? agency.pinLockedUntil.toISOString()
             : null,
       },
+      lowBalance: { threshold, below: balances.balance < threshold },
     };
   }
 

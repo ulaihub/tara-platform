@@ -13,6 +13,7 @@ import {
   AgencyDashboard,
   AgencyPhoneStep,
   AgencyRegisterStep,
+  AgencyRidersSection,
   type RegisterValues,
 } from './views/agency.js';
 import { Message } from './views/message.js';
@@ -60,6 +61,9 @@ const OK_MESSAGES: Record<string, string> = {
   numero: 'Numéro de retrait enregistré.',
   retrait: 'Retrait demandé : l’argent arrive sur votre Mobile Money.',
   'pin-sms': 'Code envoyé par SMS : tapez-le ci-dessous avec votre nouveau code PIN.',
+  atteste: 'Attestation enregistrée. Vous pouvez reconnaître vos livreurs.',
+  reconnu: 'Livreur reconnu. Tara vérifie ses pièces avant sa première course.',
+  retire: 'Livreur retiré de l’agence : il est prévenu par SMS.',
 };
 
 /** « 51 547 F », espaces ordinaires. */
@@ -144,14 +148,23 @@ export function mountAgencyPortal(
         status,
       );
     }
-    // Compte de l'agence (H11-2) : dès que l'agence est au niveau 1.
+    // Compte de l'agence (H11-2) et ses livreurs (H11-4) : dès que l'agence est au niveau 1.
     let account = null;
+    let riders = null;
     if (view.agency.status !== 'PENDING') {
-      const [wallet, lines] = await Promise.all([
+      const [wallet, lines, list] = await Promise.all([
         portal.account(token, clientIp(c)),
         portal.history(token, clientIp(c)),
+        portal.riders(token, clientIp(c)),
       ]);
-      if (wallet === 'expired' || lines === 'expired') return expired(c);
+      if (wallet === 'expired' || lines === 'expired' || list === 'expired') return expired(c);
+      riders = (
+        <AgencyRidersSection
+          riders={list}
+          attestedAt={view.agency.ridersAttestedAt}
+          suspended={view.agency.status === 'SUSPENDED'}
+        />
+      );
       account = (
         <AgencyAccountSection
           account={wallet}
@@ -168,6 +181,7 @@ export function mountAgencyPortal(
         error={extra.error ?? null}
         ok={extra.ok ?? null}
         account={account}
+        riders={riders}
       />,
       status,
     );
@@ -455,6 +469,71 @@ export function mountAgencyPortal(
         clientIp(c),
       );
       return after(c, result, 'retrait');
+    }),
+  );
+
+  // --- Mes livreurs (H11-4) -------------------------------------------------------------------
+
+  const toRiders = (c: Context, result: 'ok' | Failure, ok: string) =>
+    result === 'expired'
+      ? expired(c)
+      : typeof result === 'object'
+        ? home(c, { error: result.error }, 422)
+        : c.redirect(`/agence?ok=${ok}#livreurs`, 303);
+
+  app.post(
+    '/agence/attestation',
+    guarded(async (c) => {
+      const token = session(c);
+      if (!token) return c.redirect('/agence', 303);
+      const field = await fieldsOf(c);
+      if (field('checksRiders') !== '1') {
+        return home(c, { error: 'Cochez la case pour attester.' }, 422);
+      }
+      return toRiders(c, await portal.attest(token, clientIp(c)), 'atteste');
+    }),
+  );
+
+  app.post(
+    '/agence/livreurs/:id/reconnaitre',
+    guarded(async (c) => {
+      const token = session(c);
+      if (!token) return c.redirect('/agence', 303);
+      const id = c.req.param('id') ?? '';
+      if (!UUID.test(id)) return c.redirect('/agence', 303);
+      const field = await fieldsOf(c);
+      if (field('seen') !== '1') {
+        return home(c, { error: 'Cochez « J’ai vu ses pièces et son véhicule ».' }, 422);
+      }
+      return toRiders(c, await portal.vouch(token, id, clientIp(c)), 'reconnu');
+    }),
+  );
+
+  app.post(
+    '/agence/livreurs/:id/refuser',
+    guarded(async (c) => {
+      const token = session(c);
+      if (!token) return c.redirect('/agence', 303);
+      const id = c.req.param('id') ?? '';
+      if (!UUID.test(id)) return c.redirect('/agence', 303);
+      return toRiders(c, await portal.disown(token, id, clientIp(c)), 'retire');
+    }),
+  );
+
+  /** Photo du visage du livreur, jamais mise en cache. */
+  app.get(
+    '/agence/livreurs/:id/photo',
+    guarded(async (c) => {
+      const token = session(c);
+      const id = c.req.param('id') ?? '';
+      if (!token || !UUID.test(id)) return c.body(null, 404);
+      const photo = await portal.riderPhoto(token, id, clientIp(c));
+      if (!photo || photo === 'expired') return c.body(null, 404);
+      return c.body(photo.body, 200, {
+        'content-type': photo.type,
+        'cache-control': 'private, no-store',
+        'x-content-type-options': 'nosniff',
+      });
     }),
   );
 

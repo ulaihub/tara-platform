@@ -316,29 +316,29 @@ bureau, remise, colis non réclamé, rappels) ; l'argent reste dans `OrderFinanc
 
 Montant positif = débit, négatif = crédit. Les soldes se calculent toujours à partir des lignes.
 
-| Code                              | Type    | Sens                                                                   |
-| --------------------------------- | ------- | ---------------------------------------------------------------------- |
-| `platform:mobile_money`           | Actif   | Argent détenu chez l'agrégateur Mobile Money                           |
-| `platform:office_cash`            | Actif   | Espèces déposées au bureau                                             |
-| `platform:office_receivables`     | Actif   | Frais de retour avancés par Tara pour les colis gardés au bureau       |
-| `platform:revenue_account`        | Actif   | Compte « Recettes Tara » : part de Tara virée chaque lundi (H11a)       |
-| `rider:<id>:cash_held`            | Actif   | Espèces encaissées par le livreur et pas encore déposées (dues à Tara) |
-| `platform:orders_prepaid`         | Passif  | Frais de livraison payés, course pas encore terminée                   |
-| `platform:payouts_in_transit`     | Passif  | Reversements demandés, pas encore confirmés                            |
-| `platform:unallocated`            | Passif  | Paiements reçus sans emploi, à rembourser ou affecter                  |
-| `merchant:<id>:payable`           | Passif  | Portefeuille du marchand (encaissements nets, avoirs)                  |
-| `rider:<id>:payable`              | Passif  | Gains dus au livreur                                                   |
-| `customer:<id>:wallet`            | Passif  | Solde Tara d'un client (recharges, avoirs)                             |
-| `agency:<id>:wallet`              | Passif  | Compte d'une agence partenaire (H11-2), jamais négatif (base)          |
-| `agency:<id>:reserved`            | Passif  | Part de Tara mise de côté pour ses courses en espèces en cours         |
-| `agency:<id>:cash`                | Actif   | Frais encaissés en espèces par ses livreurs, course pas encore finie   |
-| `platform:revenue:agency_sms_fees`| Produit | Frais de SMS payés par les agences (50 F par course)                   |
-| `platform:revenue:commission`     | Produit | Commission sur les livraisons                                          |
-| `platform:revenue:cod_fees`       | Produit | Frais d'encaissement (2 %, minimum 250 FCFA)                           |
-| `platform:expense:provider_fees`  | Charge  | Frais Mobile Money                                                     |
-| `platform:expense:promotions`     | Charge  | Remises financées par Tara                                             |
-| `platform:expense:goodwill`       | Charge  | Avoirs commerciaux                                                     |
-| `platform:expense:unpaid_returns` | Charge  | Frais de retour abandonnés (colis jamais réclamé au bureau)            |
+| Code                               | Type    | Sens                                                                   |
+| ---------------------------------- | ------- | ---------------------------------------------------------------------- |
+| `platform:mobile_money`            | Actif   | Argent détenu chez l'agrégateur Mobile Money                           |
+| `platform:office_cash`             | Actif   | Espèces déposées au bureau                                             |
+| `platform:office_receivables`      | Actif   | Frais de retour avancés par Tara pour les colis gardés au bureau       |
+| `platform:revenue_account`         | Actif   | Compte « Recettes Tara » : part de Tara virée chaque lundi (H11a)      |
+| `rider:<id>:cash_held`             | Actif   | Espèces encaissées par le livreur et pas encore déposées (dues à Tara) |
+| `platform:orders_prepaid`          | Passif  | Frais de livraison payés, course pas encore terminée                   |
+| `platform:payouts_in_transit`      | Passif  | Reversements demandés, pas encore confirmés                            |
+| `platform:unallocated`             | Passif  | Paiements reçus sans emploi, à rembourser ou affecter                  |
+| `merchant:<id>:payable`            | Passif  | Portefeuille du marchand (encaissements nets, avoirs)                  |
+| `rider:<id>:payable`               | Passif  | Gains dus au livreur                                                   |
+| `customer:<id>:wallet`             | Passif  | Solde Tara d'un client (recharges, avoirs)                             |
+| `agency:<id>:wallet`               | Passif  | Compte d'une agence partenaire (H11-2), jamais négatif (base)          |
+| `agency:<id>:reserved`             | Passif  | Part de Tara mise de côté pour ses courses en espèces en cours         |
+| `agency:<id>:cash`                 | Actif   | Frais encaissés en espèces par ses livreurs, course pas encore finie   |
+| `platform:revenue:agency_sms_fees` | Produit | Frais de SMS payés par les agences (50 F par course)                   |
+| `platform:revenue:commission`      | Produit | Commission sur les livraisons                                          |
+| `platform:revenue:cod_fees`        | Produit | Frais d'encaissement (2 %, minimum 250 FCFA)                           |
+| `platform:expense:provider_fees`   | Charge  | Frais Mobile Money                                                     |
+| `platform:expense:promotions`      | Charge  | Remises financées par Tara                                             |
+| `platform:expense:goodwill`        | Charge  | Avoirs commerciaux                                                     |
+| `platform:expense:unpaid_returns`  | Charge  | Frais de retour abandonnés (colis jamais réclamé au bureau)            |
 
 **Virement « Recettes Tara » (H11a).** Chaque lundi, `RevenueSweepService` calcule la part de
 Tara jusqu'au lundi 0 h : produits − charges − solde de `platform:revenue_account` (déjà viré).
@@ -356,6 +356,13 @@ est d'agence (`orders.agency_id`, taux et SMS figés) et règle sa fin ; `Agency
 Un déclencheur différé (`ledger_postings_agency_not_negative`) refuse toute écriture qui
 mettrait un compte d'agence sous zéro.
 
+**Espace agence (H11-4).** `AgencyRidersService` sert « Mes livreurs » de la page `/agence`
+(session par code SMS) : `rider_profiles.agency_vouched_at` est posé quand l'agence reconnaît
+le livreur, remis à null si l'agence change ; `RidersService.decide` refuse `APPROVE` sans
+lui. `AgencyBalanceAlertService` (toutes les 15 min, 7 h à 20 h) compare le solde au seuil
+de `AgencyWalletService.lowBalanceThreshold` (10 × part mise de côté moyenne sur 30 jours,
+sinon 10 × part d'une course de 1 500 F) et note `agencies.low_balance_alerted_at`.
+
 **Répartition des courses d'agence (H11-3).** `DispatchService.runRound` ne propose une
 course d'agence (`orders.agency_id`) qu'aux livreurs de cette agence pendant
 `DISPATCH_AGENCY_FIRST_SECONDS` (120 s) après le début de la recherche, puis à tous ; sans
@@ -371,23 +378,23 @@ la course est une course de Tara.
 
 ### Écritures d'une commande
 
-| Moment                              | Écriture                                                                                                                              |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Prépaiement Mobile Money            | Mobile Money ↑ / livraisons payées ↑                                                                                                  |
-| Prépaiement par le solde            | Solde de l'expéditeur ↓ / livraisons payées ↑                                                                                         |
-| Frais en espèces à l'enlèvement     | Espèces du livreur ↑ / livraisons payées ↑                                                                                            |
-| Encaissement à la porte             | Espèces du livreur ou Mobile Money ↑ / livraisons payées ↑ (frais du destinataire), marchand ↑ (COD − frais), frais d'encaissement ↑  |
-| Livraison ou retour                 | Livraisons payées ↓ / gains du livreur ↑, commission ↑ (ou promotions ↓) ; puis le livreur garde sa part sur les espèces de la course |
-| Annulation après prépaiement        | Livraisons payées ↓ / solde de l'expéditeur ↑ (avoir)                                                                                 |
-| Retour choisi et payé               | Solde Tara puis ventes positives de l'expéditeur ↓ (jamais sous zéro) / livraisons payées ↑ (course impayée, frais de retour)         |
-| Dépôt au bureau (retour non payé)   | Frais à recevoir du bureau ↑ / livraisons payées ↑ ; puis comme un retour (part du livreur, commission)                               |
-| Frais du bureau payés               | Solde de l'expéditeur ↓ ou espèces du bureau ↑ / frais à recevoir ↓                                                                   |
-| Colis non réclamé                   | Frais de retour non payés (charge) ↑ / frais à recevoir ↓ : rien n'est dû par l'expéditeur                                            |
-| Reversement demandé, envoyé, échoué | Portefeuille ↓ / en cours ↑ ; puis en cours ↓ / Mobile Money ↓ ; ou en cours ↓ / portefeuille ↑                                       |
-| Course d'agence en espèces, créée   | Compte de l'agence ↓ / part mise de côté ↑ (taux de l'agence + SMS) ; solde insuffisant : course de Tara, rien n'est écrit           |
-| Espèces encaissées par son livreur  | Espèces de l'agence ↑ / livraisons payées ↑ (au lieu du solde du livreur)                                                             |
-| Course d'agence finie (son livreur) | Livraisons payées ↓, espèces de l'agence ↓, part mise de côté ↓ / compte de l'agence ↑ (le reste), commission ↑, SMS ↑, frais MoMo ↑ |
-| Annulée, ou faite par un livreur Tara | Part mise de côté ↓ / compte de l'agence ↑ ; la course suit ensuite les écritures de Tara                                           |
+| Moment                                | Écriture                                                                                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Prépaiement Mobile Money              | Mobile Money ↑ / livraisons payées ↑                                                                                                  |
+| Prépaiement par le solde              | Solde de l'expéditeur ↓ / livraisons payées ↑                                                                                         |
+| Frais en espèces à l'enlèvement       | Espèces du livreur ↑ / livraisons payées ↑                                                                                            |
+| Encaissement à la porte               | Espèces du livreur ou Mobile Money ↑ / livraisons payées ↑ (frais du destinataire), marchand ↑ (COD − frais), frais d'encaissement ↑  |
+| Livraison ou retour                   | Livraisons payées ↓ / gains du livreur ↑, commission ↑ (ou promotions ↓) ; puis le livreur garde sa part sur les espèces de la course |
+| Annulation après prépaiement          | Livraisons payées ↓ / solde de l'expéditeur ↑ (avoir)                                                                                 |
+| Retour choisi et payé                 | Solde Tara puis ventes positives de l'expéditeur ↓ (jamais sous zéro) / livraisons payées ↑ (course impayée, frais de retour)         |
+| Dépôt au bureau (retour non payé)     | Frais à recevoir du bureau ↑ / livraisons payées ↑ ; puis comme un retour (part du livreur, commission)                               |
+| Frais du bureau payés                 | Solde de l'expéditeur ↓ ou espèces du bureau ↑ / frais à recevoir ↓                                                                   |
+| Colis non réclamé                     | Frais de retour non payés (charge) ↑ / frais à recevoir ↓ : rien n'est dû par l'expéditeur                                            |
+| Reversement demandé, envoyé, échoué   | Portefeuille ↓ / en cours ↑ ; puis en cours ↓ / Mobile Money ↓ ; ou en cours ↓ / portefeuille ↑                                       |
+| Course d'agence en espèces, créée     | Compte de l'agence ↓ / part mise de côté ↑ (taux de l'agence + SMS) ; solde insuffisant : course de Tara, rien n'est écrit            |
+| Espèces encaissées par son livreur    | Espèces de l'agence ↑ / livraisons payées ↑ (au lieu du solde du livreur)                                                             |
+| Course d'agence finie (son livreur)   | Livraisons payées ↓, espèces de l'agence ↓, part mise de côté ↓ / compte de l'agence ↑ (le reste), commission ↑, SMS ↑, frais MoMo ↑  |
+| Annulée, ou faite par un livreur Tara | Part mise de côté ↓ / compte de l'agence ↑ ; la course suit ensuite les écritures de Tara                                             |
 
 ## Développement local
 

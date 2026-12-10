@@ -274,9 +274,9 @@ export default async function RiderPage({ params }: { params: Promise<{ id: stri
               {rider.agency ? (
                 <>
                   Rattaché à <strong>{rider.agency.name}</strong>
-                  {rider.status === 'PENDING'
-                    ? ' (code tapé à l’inscription) : à vérifier à l’entretien.'
-                    : '.'}
+                  {rider.agencyVouchedAt
+                    ? `. Reconnu par l’agence le ${dateTime(rider.agencyVouchedAt)} (pièces et véhicule vus).`
+                    : ' (code tapé à l’inscription) : l’agence doit d’abord le reconnaître sur sa page.'}
                 </>
               ) : (
                 'Livreur de Tara, sans agence partenaire.'
@@ -356,7 +356,20 @@ function Decision({ rider }: { rider: AdminRider }) {
     const blockers = approvalBlockers(rider);
     return (
       <Section title="Décision">
-        <Checklist items={[['Toutes les pièces validées', blockers.length === 0]]} />
+        <Checklist
+          items={[
+            [
+              'Toutes les pièces validées',
+              !blockers.some((blocker) => blocker.startsWith('Pièces')),
+            ],
+            ...(rider.agency
+              ? ([['Reconnu par son agence', rider.agencyVouchedAt !== null]] as [
+                  string,
+                  boolean,
+                ][])
+              : []),
+          ]}
+        />
         {blockers.length > 0 ? (
           <p className="mt-3 text-[13px] font-bold text-warn">{blockers.join(' · ')}</p>
         ) : null}

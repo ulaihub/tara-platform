@@ -137,6 +137,22 @@ export const ERROR_MESSAGES = {
   },
 
   // Agences partenaires (H11-1)
+  AGENCY_RIDER_NOT_FOUND: {
+    fr: 'Ce livreur n’est pas inscrit avec le code de votre agence.',
+    en: 'This rider did not sign up with your agency code.',
+  },
+  AGENCY_ATTESTATION_REQUIRED: {
+    fr: 'Cochez d’abord « Je vérifie les pièces de mes livreurs ».',
+    en: 'First tick “I check my riders’ documents”.',
+  },
+  AGENCY_RIDER_ALREADY_VOUCHED: {
+    fr: 'Ce livreur est déjà reconnu par votre agence.',
+    en: 'This rider is already confirmed by your agency.',
+  },
+  RIDER_AGENCY_NOT_VOUCHED: {
+    fr: 'L’agence de ce livreur ne l’a pas encore reconnu : elle doit le faire sur sa page avant la validation.',
+    en: 'This rider’s agency has not confirmed them yet: it must do so on its page before approval.',
+  },
   AGENCY_NOT_FOUND: { fr: 'Agence introuvable.', en: 'Agency not found.' },
   AGENCY_SUSPENDED: {
     fr: 'Cette agence est suspendue.',

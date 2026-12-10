@@ -692,6 +692,86 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/public/agency-portal/riders': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AgencyPortal_riderList'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/agency-portal/riders/{id}/photo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AgencyPortal_riderPhoto'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/agency-portal/riders/attestation': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AgencyPortal_attest'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/agency-portal/riders/{id}/vouch': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AgencyPortal_vouch'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/agency-portal/riders/{id}/disown': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AgencyPortal_disown'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/me/merchant/statements/{month}': {
     parameters: {
       query?: never;
@@ -3950,6 +4030,8 @@ export interface components {
       documents: components['schemas']['KycDocument'][];
       missingDocuments: components['schemas']['KycDocumentType'][];
       agency: components['schemas']['AgencyRef'] | null;
+      /** Format: date-time */
+      agencyVouchedAt: string | null;
       user: {
         /** Format: uuid */
         id: string;
@@ -4157,6 +4239,14 @@ export interface components {
         /** Format: date-time */
         lockedUntil: string | null;
       };
+      lowBalance: {
+        threshold: number;
+        below: boolean;
+      };
+    };
+    AgencyAttest: {
+      /** @enum {boolean} */
+      checksRiders: true;
     };
     AgencyDetail: {
       /** Format: uuid */
@@ -4268,6 +4358,8 @@ export interface components {
           createdAt: string;
         }[];
         requirements: components['schemas']['AgencyRequirement'][];
+        /** Format: date-time */
+        ridersAttestedAt: string | null;
       } | null;
     };
     AgencyPortalSession: {
@@ -4287,6 +4379,29 @@ export interface components {
       level: 1 | 2;
       met: boolean;
     };
+    AgencyRider: {
+      /** Format: uuid */
+      id: string;
+      fullName: string | null;
+      phone: string;
+      hasPhoto: boolean;
+      /** @enum {string} */
+      vehicleType: 'MOTORBIKE' | 'TRICYCLE' | 'CAR' | 'VAN';
+      vehicleBrand: string | null;
+      vehicleBrandOther: string | null;
+      vehicleColor: string | null;
+      plateNumber: string | null;
+      state: components['schemas']['AgencyRiderState'];
+      /** Format: date-time */
+      vouchedAt: string | null;
+      /** Format: date-time */
+      createdAt: string;
+    };
+    AgencyRiderList: {
+      items: components['schemas']['AgencyRider'][];
+    };
+    /** @enum {string} */
+    AgencyRiderState: 'TO_CONFIRM' | 'WAITING_TARA' | 'ACTIVE' | 'SUSPENDED' | 'REJECTED';
     AgencySettings: {
       starterMaxRiders: number;
       starterMaxMerchants: number;
@@ -4305,6 +4420,10 @@ export interface components {
       operator: components['schemas']['MobileMoneyOperator'];
       amount: number;
       key: string;
+    };
+    AgencyVouch: {
+      /** @enum {boolean} */
+      seen: true;
     };
     AgencyWithdrawBody: {
       amount?: number;
@@ -4646,6 +4765,10 @@ export interface components {
           | 'ACCOUNT_SUSPENDED'
           | 'REFRESH_TOKEN_INVALID'
           | 'RIDER_ALREADY_APPLIED'
+          | 'AGENCY_RIDER_NOT_FOUND'
+          | 'AGENCY_ATTESTATION_REQUIRED'
+          | 'AGENCY_RIDER_ALREADY_VOUCHED'
+          | 'RIDER_AGENCY_NOT_VOUCHED'
           | 'AGENCY_NOT_FOUND'
           | 'AGENCY_SUSPENDED'
           | 'AGENCY_CODE_UNKNOWN'
@@ -7649,6 +7772,123 @@ export interface operations {
         content: {
           'application/json': components['schemas']['Payout'];
         };
+      };
+    };
+  };
+  AgencyPortal_riderList: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyRiderList'];
+        };
+      };
+    };
+  };
+  AgencyPortal_riderPhoto: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Photo du livreur */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/jpeg': string;
+          'image/png': string;
+          'image/webp': string;
+        };
+      };
+    };
+  };
+  AgencyPortal_attest: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AgencyAttest'];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AgencyPortal_vouch: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AgencyVouch'];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AgencyPortal_disown: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

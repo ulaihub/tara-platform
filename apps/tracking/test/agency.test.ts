@@ -2,8 +2,10 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   AGENCY_ACCOUNT_FIELDS,
+  AGENCY_RIDER_FIELDS,
   type AccountLine,
   type AgencyAccount,
+  type AgencyRider,
   type AgencyPortalApi,
   httpAgencyPortalApi,
   PORTAL_AGENCY_FIELDS,
@@ -58,7 +60,12 @@ class FakePortal implements AgencyPortalApi {
     frozen: null,
     openPayout: null,
     pin: { set: false, lockedUntil: null },
+    lowBalance: { threshold: 3_500, below: false },
   };
+  riderList: AgencyRider[] = [];
+  attested = 0;
+  vouched: string[] = [];
+  disowned: string[] = [];
   lines: AccountLine[] = [
     {
       id: 'l1',
@@ -98,6 +105,7 @@ class FakePortal implements AgencyPortalApi {
       restricted: false,
       documents: [],
       requirements: REQUIREMENTS,
+      ridersAttestedAt: null,
     };
     return Promise.resolve('ok' as const);
   }
@@ -144,7 +152,32 @@ class FakePortal implements AgencyPortalApi {
     this.withdrawals.push(body);
     return Promise.resolve({ amount: 10_000, received: 9_800 });
   }
+  riders(token: string) {
+    return Promise.resolve(token === SESSION ? this.riderList : ('expired' as const));
+  }
+  riderPhoto(_token: string, riderId: string) {
+    return Promise.resolve(
+      riderId === RIDER_ID
+        ? { body: new Uint8Array([0xff, 0xd8, 0xff]).buffer, type: 'image/jpeg' }
+        : null,
+    );
+  }
+  attest() {
+    this.attested += 1;
+    if (this.agency) this.agency.ridersAttestedAt = '2026-12-10T09:00:00.000Z';
+    return Promise.resolve('ok' as const);
+  }
+  vouch(_token: string, riderId: string) {
+    this.vouched.push(riderId);
+    return Promise.resolve('ok' as const);
+  }
+  disown(_token: string, riderId: string) {
+    this.disowned.push(riderId);
+    return Promise.resolve('ok' as const);
+  }
 }
+
+const RIDER_ID = '0193a5b2-2222-7aaa-8bbb-123456789abc';
 
 function setup(portal = new FakePortal()) {
   const app = createApp({ api: new FakeApi(), agencyPortal: portal, now: () => NOW });
@@ -301,6 +334,7 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
         },
       ],
       requirements: REQUIREMENTS,
+      ridersAttestedAt: null,
     };
     const { app } = setup(portal);
     const page = text(await (await app.request('/agence', { headers: withSession })).text());
@@ -308,7 +342,7 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
     expect(page).toContain('avant le 8 janvier 2027');
     expect(page).toContain('Motif : Photo floue');
 
-    portal.agency.restricted = true;
+    portal.agency!.restricted = true;
     const restricted = text(await (await app.request('/agence', { headers: withSession })).text());
     expect(restricted).toContain('retraits gelés');
   });
@@ -370,6 +404,7 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
       restricted: false,
       documents: [],
       requirements: REQUIREMENTS,
+      ridersAttestedAt: null,
     };
     const { app } = setup(portal);
     const page = text(await (await app.request('/agence', { headers: withSession })).text());
@@ -438,6 +473,7 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
       restricted: false,
       documents: [],
       requirements: REQUIREMENTS,
+      ridersAttestedAt: null,
     };
     const { app } = setup(portal);
     const page = text(await (await app.request('/agence', { headers: withSession })).text());
@@ -450,6 +486,104 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
     ) as { components: { schemas: Record<string, { properties?: Record<string, unknown> }> } };
     expect(Object.keys(contract.components.schemas['AgencyAccount']?.properties ?? {})).toEqual(
       expect.arrayContaining([...AGENCY_ACCOUNT_FIELDS]),
+    );
+  });
+
+  it('mes livreurs (H11-4) : attestation, puis reconnaître ou refuser chaque livreur', async () => {
+    const portal = new FakePortal();
+    portal.agency = {
+      name: 'Rapide Ndokoti',
+      status: 'STARTER',
+      code: 'KMR-4825',
+      papersDueAt: '2027-01-08T09:00:00.000Z',
+      restricted: false,
+      documents: [],
+      requirements: REQUIREMENTS,
+      ridersAttestedAt: null,
+    };
+    portal.riderList = [
+      {
+        id: RIDER_ID,
+        fullName: 'Paul Essomba',
+        phone: '+237677112233',
+        hasPhoto: true,
+        vehicleType: 'MOTORBIKE',
+        vehicleBrand: 'HONDA',
+        vehicleBrandOther: null,
+        vehicleColor: 'RED',
+        plateNumber: 'LT 123 AB',
+        state: 'TO_CONFIRM',
+        vouchedAt: null,
+        createdAt: '2026-12-09T08:00:00.000Z',
+      },
+    ];
+    const { app } = setup(portal);
+    const post = (path: string, fields: Record<string, string>) =>
+      app.request(path, {
+        method: 'POST',
+        headers: { ...withSession, 'content-type': 'application/x-www-form-urlencoded' },
+        body: form(fields),
+      });
+
+    const before = text(await (await app.request('/agence', { headers: withSession })).text());
+    expect(before).toContain('Mes livreurs');
+    expect(before).toContain('1 à reconnaître');
+    expect(before).toContain('Paul Essomba');
+    expect(before).toContain('Moto rouge Honda · LT 123 AB');
+    // Sans attestation, pas de bouton « C'est mon livreur ».
+    expect(before).not.toContain('C’est mon livreur');
+    expect((await post('/agence/attestation', {})).status).toBe(422);
+    expect((await post('/agence/attestation', { checksRiders: '1' })).status).toBe(303);
+    expect(portal.attested).toBe(1);
+
+    const after = text(await (await app.request('/agence', { headers: withSession })).text());
+    expect(after).toContain('C’est mon livreur');
+    expect(after).toContain('Je ne le connais pas');
+    // La case « pièces et véhicule vus » est obligatoire.
+    expect((await post(`/agence/livreurs/${RIDER_ID}/reconnaitre`, {})).status).toBe(422);
+    const vouched = await post(`/agence/livreurs/${RIDER_ID}/reconnaitre`, { seen: '1' });
+    expect(vouched.headers.get('location')).toBe('/agence?ok=reconnu#livreurs');
+    expect(portal.vouched).toEqual([RIDER_ID]);
+    expect((await post(`/agence/livreurs/${RIDER_ID}/refuser`, {})).status).toBe(303);
+    expect(portal.disowned).toEqual([RIDER_ID]);
+    // Adresse inventée : rien n'est envoyé à l'API.
+    expect((await post('/agence/livreurs/pas-un-id/refuser', {})).status).toBe(303);
+    expect(portal.disowned).toHaveLength(1);
+
+    const photo = await app.request(`/agence/livreurs/${RIDER_ID}/photo`, { headers: withSession });
+    expect(photo.status).toBe(200);
+    expect(photo.headers.get('content-type')).toBe('image/jpeg');
+    expect(photo.headers.get('cache-control')).toContain('no-store');
+    expect((await app.request(`/agence/livreurs/${RIDER_ID}/photo`)).status).toBe(404);
+  });
+
+  it('alerte de solde bas (H11-4) : bandeau sur le compte', async () => {
+    const portal = new FakePortal();
+    portal.agency = {
+      name: 'Rapide Ndokoti',
+      status: 'VERIFIED',
+      code: 'KMR-4825',
+      papersDueAt: null,
+      restricted: false,
+      documents: [],
+      requirements: REQUIREMENTS,
+      ridersAttestedAt: '2026-12-10T09:00:00.000Z',
+    };
+    portal.wallet.balance = 1_200;
+    portal.wallet.lowBalance = { threshold: 3_500, below: true };
+    const { app } = setup(portal);
+    const page = text(await (await app.request('/agence', { headers: withSession })).text());
+    expect(page).toContain('Solde bas');
+    expect(page).toContain('3 500 F');
+    expect(page).toContain('Aucun livreur pour l’instant');
+  });
+
+  it('les livreurs lus sont publiés par le contrat de l’API', () => {
+    const contract = JSON.parse(
+      readFileSync(new URL('../../api/openapi.json', import.meta.url), 'utf8'),
+    ) as { components: { schemas: Record<string, { properties?: Record<string, unknown> }> } };
+    expect(Object.keys(contract.components.schemas['AgencyRider']?.properties ?? {})).toEqual(
+      expect.arrayContaining([...AGENCY_RIDER_FIELDS]),
     );
   });
 });

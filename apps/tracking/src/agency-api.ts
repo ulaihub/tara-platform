@@ -40,6 +40,7 @@ export interface PortalAgency {
       level: 1 | 2;
       met: boolean;
     }[];
+    ridersAttestedAt: string | null;
   } | null;
 }
 
@@ -52,6 +53,7 @@ export const PORTAL_AGENCY_FIELDS = [
   'restricted',
   'documents',
   'requirements',
+  'ridersAttestedAt',
 ] as const;
 
 export interface PortalRegister {
@@ -79,6 +81,8 @@ export interface AgencyAccount {
   frozen: 'RESTRICTED' | null;
   openPayout: { amount: number; received: number; status: string } | null;
   pin: { set: boolean; lockedUntil: string | null };
+  /** Alerte de solde (H11-4) : environ 10 courses en espèces. */
+  lowBalance: { threshold: number; below: boolean };
 }
 
 /** Champs du compte lus par la page (vérifiés contre le contrat de l'API par les tests). */
@@ -97,6 +101,42 @@ export const AGENCY_ACCOUNT_FIELDS = [
   'frozen',
   'openPayout',
   'pin',
+  'lowBalance',
+] as const;
+
+/** Où en est un livreur de l'agence (schéma `AgencyRiderState`, H11-4). */
+export type AgencyRiderState = 'TO_CONFIRM' | 'WAITING_TARA' | 'ACTIVE' | 'SUSPENDED' | 'REJECTED';
+
+/** Livreur vu par son agence (schéma `AgencyRider`). */
+export interface AgencyRider {
+  id: string;
+  fullName: string | null;
+  phone: string;
+  hasPhoto: boolean;
+  vehicleType: 'MOTORBIKE' | 'TRICYCLE' | 'CAR' | 'VAN';
+  vehicleBrand: string | null;
+  vehicleBrandOther: string | null;
+  vehicleColor: string | null;
+  plateNumber: string | null;
+  state: AgencyRiderState;
+  vouchedAt: string | null;
+  createdAt: string;
+}
+
+/** Champs d'un livreur lus par la page (vérifiés contre le contrat de l'API par les tests). */
+export const AGENCY_RIDER_FIELDS = [
+  'id',
+  'fullName',
+  'phone',
+  'hasPhoto',
+  'vehicleType',
+  'vehicleBrand',
+  'vehicleBrandOther',
+  'vehicleColor',
+  'plateNumber',
+  'state',
+  'vouchedAt',
+  'createdAt',
 ] as const;
 
 /** Mouvement du compte (schéma `WalletLine`). */
@@ -152,6 +192,16 @@ export interface AgencyPortalApi {
     body: { amount?: number; pin: string; key: string },
     clientIp?: string,
   ): Promise<{ amount: number; received: number } | Failure>;
+  /** Mes livreurs (H11-4). */
+  riders(token: string, clientIp?: string): Promise<AgencyRider[] | 'expired'>;
+  riderPhoto(
+    token: string,
+    riderId: string,
+    clientIp?: string,
+  ): Promise<{ body: ArrayBuffer; type: string } | 'expired' | null>;
+  attest(token: string, clientIp?: string): Promise<'ok' | Failure>;
+  vouch(token: string, riderId: string, clientIp?: string): Promise<'ok' | Failure>;
+  disown(token: string, riderId: string, clientIp?: string): Promise<'ok' | Failure>;
 }
 
 const TIMEOUT_MS = 6_000;
@@ -290,6 +340,47 @@ export function httpAgencyPortalApi(
       });
       if (!response.ok) return failure(response);
       return (await response.json()) as { amount: number; received: number };
+    },
+    async riders(token, clientIp) {
+      const response = await call('/riders', { headers: headers(clientIp, token) });
+      if (response.status === 401) return 'expired';
+      if (!response.ok) throw new ApiUnavailableError(`API : ${response.status}`);
+      return ((await response.json()) as { items: AgencyRider[] }).items;
+    },
+    async riderPhoto(token, riderId, clientIp) {
+      const response = await call(`/riders/${encodeURIComponent(riderId)}/photo`, {
+        headers: { ...headers(clientIp, token), accept: 'image/*' },
+      });
+      if (response.status === 401) return 'expired';
+      if (!response.ok) return null;
+      const type = response.headers.get('content-type') ?? '';
+      if (!/^image\/(jpeg|png|webp)$/.test(type)) return null;
+      return { body: await response.arrayBuffer(), type };
+    },
+    async attest(token, clientIp) {
+      const { body, ...type } = json({ checksRiders: true });
+      const response = await call('/riders/attestation', {
+        method: 'POST',
+        headers: { ...headers(clientIp, token), ...type },
+        body,
+      });
+      return response.ok ? 'ok' : failure(response);
+    },
+    async vouch(token, riderId, clientIp) {
+      const { body, ...type } = json({ seen: true });
+      const response = await call(`/riders/${encodeURIComponent(riderId)}/vouch`, {
+        method: 'POST',
+        headers: { ...headers(clientIp, token), ...type },
+        body,
+      });
+      return response.ok ? 'ok' : failure(response);
+    },
+    async disown(token, riderId, clientIp) {
+      const response = await call(`/riders/${encodeURIComponent(riderId)}/disown`, {
+        method: 'POST',
+        headers: headers(clientIp, token),
+      });
+      return response.ok ? 'ok' : failure(response);
     },
     async close(token) {
       await call('/session', { method: 'DELETE', headers: headers(undefined, token) }).catch(

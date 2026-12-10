@@ -333,6 +333,11 @@ export const RiderProfileDto = z
 export const AdminRiderDto = RiderProfileDto.extend({
   /** Agence partenaire avec son code, pour l'équipe (H11-1) ; null : livreur de Tara. */
   agency: AgencyRefDto.nullable(),
+  /**
+   * L'agence a reconnu ce livreur (H11-4, « pièces et véhicule vus ») ; null : pas encore,
+   * et la validation par Tara attend. Toujours null pour un livreur de Tara.
+   */
+  agencyVouchedAt: z.iso.datetime().nullable(),
   user: z.object({
     id: z.uuid(),
     phone: z.string(),
