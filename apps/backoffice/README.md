@@ -72,6 +72,10 @@ réclamé » avec ce que Tara a fait du colis (frais abandonnés, aucune dette).
 
 ## Recettes Tara (Finance › Recettes Tara)
 
+Fiche d'une agence (Boutiques › Agences) : « Compte de l'agence » (H11-2), soldes, numéro de
+retrait, limites et derniers mouvements ; frais de SMS par course dans les réglages ; ses
+retraits apparaissent dans Finance › Reversements.
+
 Virement de la part de Tara chaque lundi à 8 h vers le Mobile Money de la société (H11a) :
 état (actifs, suspendus, numéro non réglé), numéro masqué, part à virer à ce jour, une ligne
 par semaine (part due, viré, frais, argent chez Sebpay, dû aux autres, résultat). Boutons

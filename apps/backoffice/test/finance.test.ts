@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { discrepancyLabel, exportRange, lastCheck, payoutView, sweepOutcome } from '@/lib/finance';
+import {
+  discrepancyLabel,
+  exportRange,
+  lastCheck,
+  ownerHref,
+  payoutView,
+  sweepOutcome,
+} from '@/lib/finance';
+import type { AdminPayout } from '@/lib/schemas';
 
 describe('finance au back-office', () => {
   it('ouvre « à valider » par défaut', () => {
@@ -7,6 +15,15 @@ describe('finance au back-office', () => {
     expect(payoutView('in-progress')).toBe('IN_PROGRESS');
     expect(payoutView('sent')).toBe('SENT');
     expect(payoutView('nimporte')).toBe('TO_APPROVE');
+  });
+
+  it('mène au retrait d’une agence sur sa fiche (H11-2)', () => {
+    const owner = { id: 'a1', name: 'Responsable', phone: '+237677000111', shopName: 'Agence' };
+    const payout = (beneficiary: AdminPayout['beneficiary']) =>
+      ({ beneficiary, owner }) as unknown as AdminPayout;
+    expect(ownerHref(payout('AGENCY'))).toBe('/marchands/agences/a1');
+    expect(ownerHref(payout('RIDER'))).toBe('/livreurs/a1');
+    expect(ownerHref(payout('MERCHANT'))).toBeNull();
   });
 
   it('explique chaque écart, et garde le code s’il est inconnu', () => {

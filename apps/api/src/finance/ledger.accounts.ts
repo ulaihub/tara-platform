@@ -54,6 +54,8 @@ export const PLATFORM_ACCOUNTS = {
    * circulation. Reçoit chaque semaine la part de Tara (virements en cours compris).
    */
   revenueAccount: platform('revenue_account', 'Compte « Recettes Tara »', 'ASSET'),
+  /** Frais de SMS payés par les agences sur chaque course de leurs expéditeurs (H11-2). */
+  agencySmsFees: platform('revenue:agency_sms_fees', 'Frais de SMS des agences', 'REVENUE'),
   /** Paiement reçu sans emploi (doublon, commande déjà réglée) : à rembourser ou affecter. */
   unallocated: platform('unallocated', 'Encaissements à affecter', 'LIABILITY'),
 } as const;
@@ -89,6 +91,41 @@ export const customerWallet = (userId: string): AccountSpec => ({
   ownerType: 'CUSTOMER',
   ownerId: userId,
 });
+
+/** Compte d'une agence partenaire (H11-2) : ce qu'elle peut retirer. Jamais négatif (base). */
+export const agencyWallet = (agencyId: string): AccountSpec => ({
+  code: `agency:${agencyId}:wallet`,
+  name: 'Compte de l’agence',
+  type: 'LIABILITY',
+  ownerType: 'AGENCY',
+  ownerId: agencyId,
+});
+
+/** Part de Tara mise de côté pour les courses en espèces de l'agence, en attendant la fin. */
+export const agencyReserved = (agencyId: string): AccountSpec => ({
+  code: `agency:${agencyId}:reserved`,
+  name: 'Part de Tara mise de côté',
+  type: 'LIABILITY',
+  ownerType: 'AGENCY',
+  ownerId: agencyId,
+});
+
+/**
+ * Frais de livraison encaissés en espèces par un livreur de l'agence : cet argent est à
+ * l'agence (elle paie ses livreurs), il n'entre jamais dans les espèces dues à Tara.
+ */
+export const agencyCash = (agencyId: string): AccountSpec => ({
+  code: `agency:${agencyId}:cash`,
+  name: 'Espèces des courses encaissées par les livreurs de l’agence',
+  type: 'ASSET',
+  ownerType: 'AGENCY',
+  ownerId: agencyId,
+});
+
+/** Part de Tara sur une course d'agence : arrondie au franc le plus proche. */
+export function agencyTaraShare(totalPrice: number, bps: number): number {
+  return Math.round((totalPrice * bps) / 10_000);
+}
 
 /** Solde « naturel » d'un compte : positif quand il est dans son sens normal. */
 export function naturalBalance(type: LedgerAccountType, signedSum: number): number {

@@ -440,12 +440,16 @@ export function AgencySettingsForm({ settings }: { settings: AgencySettings }) {
     {
       name: 'starterWithdrawalsPerWeek',
       label: 'Retraits par semaine',
-      hint: 'avec le compte de l’agence (H11-2)',
+    },
+    {
+      name: 'smsFeePerOrder',
+      label: 'Frais de SMS par course (F)',
+      hint: 'à toutes les agences, niveau 1 et 2',
     },
   ];
   return (
     <form action={action}>
-      <div className="grid gap-3 md:grid-cols-4">
+      <div className="grid gap-3 md:grid-cols-5">
         {fields.map((item) => (
           <label key={item.name} className="block">
             <span className="text-[12px] font-bold text-muted">{item.label}</span>
@@ -463,10 +467,10 @@ export function AgencySettingsForm({ settings }: { settings: AgencySettings }) {
       </div>
       <div className="mt-3 flex justify-end">
         <button type="submit" disabled={pending} className={BUTTON}>
-          {pending ? 'Enregistrement…' : 'Enregistrer les limites'}
+          {pending ? 'Enregistrement…' : 'Enregistrer les réglages'}
         </button>
       </div>
-      <Feedback state={state} done="Limites enregistrées." />
+      <Feedback state={state} done="Réglages enregistrés." />
     </form>
   );
 }

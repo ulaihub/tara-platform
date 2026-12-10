@@ -1,5 +1,8 @@
 import { z } from 'zod';
 import { CameroonMobile } from '../common/phone.js';
+import { PageQuery } from '../common/pagination.js';
+import { MobileMoneyPayer, PayoutDto } from '../finance/finance.schemas.js';
+import { PinCode } from '../pin/pin.schemas.js';
 
 /** En attente, démarrage encadré (niveau 1), vérifiée (niveau 2), suspendue (H11-1b). */
 export const AgencyStatusEnum = z
@@ -168,8 +171,10 @@ export const AgencySettingsDto = z
     starterMaxMerchants: z.int().min(0).max(1000),
     /** F CFA par jour, tous livreurs de l'agence (appliqué avec H11-3). */
     starterDailyCashLimit: z.int().min(0).max(100_000_000),
-    /** Appliqué avec H11-2. */
+    /** Retraits de l'agence par semaine au niveau 1 (H11-2). */
     starterWithdrawalsPerWeek: z.int().min(0).max(7),
+    /** Frais de SMS payés par l'agence sur chaque course (H11-2, 50 F au départ). */
+    smsFeePerOrder: z.int().min(0).max(1000),
   })
   .meta({ id: 'AgencySettings' });
 
@@ -247,3 +252,68 @@ export const AgencyLookupQuery = z.object({ code: z.string().max(40) });
 export const AgencyLookupDto = z
   .object({ code: z.string(), name: z.string() })
   .meta({ id: 'AgencyLookup' });
+
+// --- Compte de l'agence (H11-2) ---------------------------------------------------------------
+
+export const AgencyAccountDto = z
+  .object({
+    /** Ce que l'agence peut retirer ou engager sur de nouvelles courses en espèces. */
+    balance: z.int(),
+    /** Part de Tara mise de côté pour ses courses en espèces en cours. */
+    reserved: z.int(),
+    /** Frais de livraison encaissés en espèces par ses livreurs, courses pas encore finies. */
+    cashWithRiders: z.int(),
+    /** Part de Tara sur chaque course (20 par défaut). */
+    taraSharePercent: z.number(),
+    /** Frais de SMS payés par l'agence sur chaque course. */
+    smsFeePerOrder: z.int(),
+    payoutPhone: z.string().nullable(),
+    payoutOperator: z.enum(['MTN', 'ORANGE']).nullable(),
+    /** Retraits gelés jusqu'à cette date après un changement du numéro. */
+    payoutHoldUntil: z.iso.datetime().nullable(),
+    minimumWithdrawal: z.int(),
+    /** Retraits permis par semaine (niveau 1) ; null : sans limite. */
+    withdrawalsPerWeek: z.int().nullable(),
+    withdrawalsLeft: z.int().nullable(),
+    /** RESTRICTED : mode restreint, retraits gelés (l'argent reste sur le compte). */
+    frozen: z.enum(['RESTRICTED']).nullable(),
+    openPayout: PayoutDto.nullable(),
+    pin: z.object({ set: z.boolean(), lockedUntil: z.iso.datetime().nullable() }),
+  })
+  .meta({ id: 'AgencyAccount' });
+
+export const AgencyPinBody = z
+  .object({
+    pin: PinCode,
+    /** Changement : code actuel… */
+    currentPin: PinCode.optional(),
+    /** … ou code oublié : nouveau code reçu par SMS (`POST /public/agency-portal/code`). */
+    challengeId: z.uuid().optional(),
+    code: z
+      .string()
+      .regex(/^\d{6}$/)
+      .optional(),
+  })
+  .meta({ id: 'AgencyPinBody' });
+
+/** Recharge du compte : 1 000 F au moins (frais Mobile Money en plus, payés par l'agence). */
+export const AgencyTopUpBody = MobileMoneyPayer.extend({
+  amount: z.int().min(1000).max(5_000_000),
+  /** Clé de la demande (un double envoi ne débite qu'une fois). */
+  key: z.string().regex(/^[A-Za-z0-9_-]{8,64}$/),
+}).meta({ id: 'AgencyTopUpBody' });
+
+export const AgencyPayoutPhoneBody = MobileMoneyPayer.extend({ pin: PinCode }).meta({
+  id: 'AgencyPayoutPhoneBody',
+});
+
+export const AgencyWithdrawBody = z
+  .object({
+    /** Montant retiré du compte ; absent : tout le solde. */
+    amount: z.int().min(1).max(5_000_000).optional(),
+    pin: PinCode,
+    key: z.string().regex(/^[A-Za-z0-9_-]{8,64}$/),
+  })
+  .meta({ id: 'AgencyWithdrawBody' });
+
+export const AgencyHistoryQuery = PageQuery;

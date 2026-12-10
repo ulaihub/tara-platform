@@ -63,6 +63,53 @@ export interface PortalRegister {
   acceptedNotice: true;
 }
 
+/** Compte de l'agence (schéma `AgencyAccount`, H11-2). */
+export interface AgencyAccount {
+  balance: number;
+  reserved: number;
+  cashWithRiders: number;
+  taraSharePercent: number;
+  smsFeePerOrder: number;
+  payoutPhone: string | null;
+  payoutOperator: 'MTN' | 'ORANGE' | null;
+  payoutHoldUntil: string | null;
+  minimumWithdrawal: number;
+  withdrawalsPerWeek: number | null;
+  withdrawalsLeft: number | null;
+  frozen: 'RESTRICTED' | null;
+  openPayout: { amount: number; received: number; status: string } | null;
+  pin: { set: boolean; lockedUntil: string | null };
+}
+
+/** Champs du compte lus par la page (vérifiés contre le contrat de l'API par les tests). */
+export const AGENCY_ACCOUNT_FIELDS = [
+  'balance',
+  'reserved',
+  'cashWithRiders',
+  'taraSharePercent',
+  'smsFeePerOrder',
+  'payoutPhone',
+  'payoutOperator',
+  'payoutHoldUntil',
+  'minimumWithdrawal',
+  'withdrawalsPerWeek',
+  'withdrawalsLeft',
+  'frozen',
+  'openPayout',
+  'pin',
+] as const;
+
+/** Mouvement du compte (schéma `WalletLine`). */
+export interface AccountLine {
+  id: string;
+  at: string;
+  description: string;
+  amount: number;
+  orderReference: string | null;
+}
+
+export type Operator = 'MTN' | 'ORANGE';
+
 /** Échec expliqué par l'API (message en français), ou session expirée. */
 export type Failure = { error: string } | 'expired';
 
@@ -82,6 +129,29 @@ export interface AgencyPortalApi {
     clientIp?: string,
   ): Promise<'ok' | Failure>;
   close(token: string): Promise<void>;
+  /** Compte de l'agence et ses derniers mouvements (H11-2). */
+  account(token: string, clientIp?: string): Promise<AgencyAccount | 'expired'>;
+  history(token: string, clientIp?: string): Promise<AccountLine[] | 'expired'>;
+  setPin(
+    token: string,
+    body: { pin: string; currentPin?: string; challengeId?: string; code?: string },
+    clientIp?: string,
+  ): Promise<'ok' | Failure>;
+  topUp(
+    token: string,
+    body: { amount: number; phone: string; operator: Operator; key: string },
+    clientIp?: string,
+  ): Promise<{ mobileMoneyFee: number; total: number } | Failure>;
+  setPayoutPhone(
+    token: string,
+    body: { phone: string; operator: Operator; pin: string },
+    clientIp?: string,
+  ): Promise<'ok' | Failure>;
+  withdraw(
+    token: string,
+    body: { amount?: number; pin: string; key: string },
+    clientIp?: string,
+  ): Promise<{ amount: number; received: number } | Failure>;
 }
 
 const TIMEOUT_MS = 6_000;
@@ -168,6 +238,58 @@ export function httpAgencyPortalApi(
         UPLOAD_TIMEOUT_MS,
       );
       return response.ok ? 'ok' : failure(response);
+    },
+    async account(token, clientIp) {
+      const response = await call('/account', { headers: headers(clientIp, token) });
+      if (response.status === 401) return 'expired';
+      if (!response.ok) throw new ApiUnavailableError(`API : ${response.status}`);
+      return (await response.json()) as AgencyAccount;
+    },
+    async history(token, clientIp) {
+      const response = await call('/account/history?limit=15', {
+        headers: headers(clientIp, token),
+      });
+      if (response.status === 401) return 'expired';
+      if (!response.ok) throw new ApiUnavailableError(`API : ${response.status}`);
+      return ((await response.json()) as { items: AccountLine[] }).items;
+    },
+    async setPin(token, input, clientIp) {
+      const { body, ...type } = json(input);
+      const response = await call('/account/pin', {
+        method: 'PUT',
+        headers: { ...headers(clientIp, token), ...type },
+        body,
+      });
+      return response.ok ? 'ok' : failure(response);
+    },
+    async topUp(token, input, clientIp) {
+      const { body, ...type } = json(input);
+      const response = await call('/account/topups', {
+        method: 'POST',
+        headers: { ...headers(clientIp, token), ...type },
+        body,
+      });
+      if (!response.ok) return failure(response);
+      return (await response.json()) as { mobileMoneyFee: number; total: number };
+    },
+    async setPayoutPhone(token, input, clientIp) {
+      const { body, ...type } = json(input);
+      const response = await call('/account/payout-phone', {
+        method: 'PUT',
+        headers: { ...headers(clientIp, token), ...type },
+        body,
+      });
+      return response.ok ? 'ok' : failure(response);
+    },
+    async withdraw(token, input, clientIp) {
+      const { body, ...type } = json(input);
+      const response = await call('/account/withdrawals', {
+        method: 'POST',
+        headers: { ...headers(clientIp, token), ...type },
+        body,
+      });
+      if (!response.ok) return failure(response);
+      return (await response.json()) as { amount: number; received: number };
     },
     async close(token) {
       await call('/session', { method: 'DELETE', headers: headers(undefined, token) }).catch(

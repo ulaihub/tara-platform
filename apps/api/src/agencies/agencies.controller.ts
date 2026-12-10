@@ -27,7 +27,13 @@ import {
   ValidBody,
   ZodValidationPipe,
 } from '../common/validation/zod.js';
+import { pageSchema } from '../common/pagination.js';
+import { ApiZodQuery, ValidQuery } from '../common/validation/zod.js';
+import { WalletLineDto } from '../finance/finance.schemas.js';
+import { AgencyAccountService } from './agency-account.service.js';
 import {
+  AgencyAccountDto,
+  AgencyHistoryQuery,
   AgencyDetailDto,
   AgencyDocumentDto,
   AgencyDto,
@@ -50,7 +56,10 @@ import { AgenciesService } from './agencies.service.js';
 @Roles('ADMIN', 'DISPATCHER', 'FINANCE')
 @Controller('admin')
 export class AdminAgenciesController {
-  constructor(private readonly agencies: AgenciesService) {}
+  constructor(
+    private readonly agencies: AgenciesService,
+    private readonly account: AgencyAccountService,
+  ) {}
 
   @Get('agencies')
   @ApiZodResponse(AgencyListDto)
@@ -84,6 +93,27 @@ export class AdminAgenciesController {
     @Param('agencyId', ParseUUIDPipe) agencyId: string,
   ): Promise<z.output<typeof AgencyDetailDto>> {
     return this.agencies.detail(agencyId);
+  }
+
+  /** Compte de l'agence (H11-2) : soldes, numéro de retrait, limites. */
+  @Get('agencies/:agencyId/account')
+  @ApiZodResponse(AgencyAccountDto)
+  async accountView(
+    @Param('agencyId', ParseUUIDPipe) agencyId: string,
+  ): Promise<z.output<typeof AgencyAccountDto>> {
+    if (!(await this.agencies.exists(agencyId))) throw AppError.notFound('AGENCY_NOT_FOUND');
+    return this.account.view(agencyId);
+  }
+
+  /** Mouvements du compte de l'agence. */
+  @Get('agencies/:agencyId/account/history')
+  @ApiZodQuery(AgencyHistoryQuery)
+  @ApiZodResponse(pageSchema(WalletLineDto))
+  accountHistory(
+    @Param('agencyId', ParseUUIDPipe) agencyId: string,
+    @ValidQuery(AgencyHistoryQuery) query: z.output<typeof AgencyHistoryQuery>,
+  ) {
+    return this.account.historyOf(agencyId, query);
   }
 
   /** Passage au niveau 1 (démarrage encadré) ou 2 (vérifiée), pièces validées. */

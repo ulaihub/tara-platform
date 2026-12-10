@@ -513,6 +513,10 @@ export class AgenciesService {
     return this.prisma.agencySettings.upsert({ where: { id: 1 }, create: {}, update: {} });
   }
 
+  async exists(agencyId: string): Promise<boolean> {
+    return (await this.prisma.agency.count({ where: { id: agencyId } })) > 0;
+  }
+
   async getSettings(): Promise<z.output<typeof AgencySettingsDto>> {
     return pickSettings(await this.settings());
   }
@@ -716,5 +720,6 @@ function pickSettings(settings: AgencySettings): z.output<typeof AgencySettingsD
     starterMaxMerchants: settings.starterMaxMerchants,
     starterDailyCashLimit: settings.starterDailyCashLimit,
     starterWithdrawalsPerWeek: settings.starterWithdrawalsPerWeek,
+    smsFeePerOrder: settings.smsFeePerOrder,
   };
 }

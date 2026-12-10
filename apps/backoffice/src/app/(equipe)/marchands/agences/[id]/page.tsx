@@ -13,7 +13,7 @@ import {
 } from '@/lib/agencies';
 import { requireStaff, staffApi } from '@/lib/dal';
 import { longDate } from '@/lib/douala';
-import { dateTime } from '@/lib/format';
+import { dateTime, money } from '@/lib/format';
 import { percent } from '@/lib/merchants';
 import {
   calendarDate,
@@ -21,7 +21,7 @@ import {
   DOCUMENT_STATUS_TONE,
   RIDER_ROLES,
 } from '@/lib/riders';
-import type { AgencyDetail } from '@/lib/schemas';
+import type { AgencyAccount, AgencyDetail, WalletLine } from '@/lib/schemas';
 import {
   AgencyDetailsForm,
   AgencyDocumentReview,
@@ -136,6 +136,76 @@ function Level({ detail, level }: { detail: AgencyDetail; level: 1 | 2 }) {
   );
 }
 
+/** Compte de l'agence (H11-2) : soldes, retraits, derniers mouvements. Lecture seule. */
+function Account({ account, lines }: { account: AgencyAccount; lines: WalletLine[] }) {
+  const figures: [string, number][] = [
+    ['Solde disponible', account.balance],
+    ['Part de Tara mise de côté', account.reserved],
+    ['Espèces chez ses livreurs', account.cashWithRiders],
+  ];
+  return (
+    <Section
+      title="Compte de l’agence"
+      aside={`${account.taraSharePercent} % pour Tara + ${money(account.smsFeePerOrder)} de SMS par course`}
+    >
+      <dl className="grid gap-3 sm:grid-cols-3">
+        {figures.map(([label, value]) => (
+          <div key={label} className="rounded-2xl border border-line px-4 py-3">
+            <dt className="text-[12px] font-bold text-muted">{label}</dt>
+            <dd className="font-display text-[22px] font-bold tabular-nums">{money(value)}</dd>
+          </div>
+        ))}
+      </dl>
+      <ul className="mt-3 space-y-1 text-[14px]">
+        <li>
+          Retraits vers{' '}
+          {account.payoutPhone
+            ? `${account.payoutPhone} (${account.payoutOperator === 'ORANGE' ? 'Orange Money' : 'MTN'})`
+            : 'aucun numéro pour l’instant'}
+          {account.withdrawalsLeft !== null
+            ? ` · niveau 1 : ${account.withdrawalsPerWeek} par semaine, reste ${account.withdrawalsLeft}`
+            : ''}
+          .
+        </li>
+        {account.frozen ? (
+          <li className="font-bold text-danger">Retraits gelés (mode restreint).</li>
+        ) : null}
+        {account.payoutHoldUntil ? (
+          <li>Numéro changé : retraits possibles après le {dateTime(account.payoutHoldUntil)}.</li>
+        ) : null}
+        {account.openPayout ? (
+          <li>Retrait de {money(account.openPayout.amount)} en cours (Finance › Reversements).</li>
+        ) : null}
+        <li className="text-muted">
+          Code PIN {account.pin.set ? 'choisi' : 'pas encore choisi'}
+          {account.pin.lockedUntil ? `, bloqué jusqu’au ${dateTime(account.pin.lockedUntil)}` : ''}.
+        </li>
+      </ul>
+      <h3 className="mt-4 mb-1 text-[14px] font-bold">Derniers mouvements</h3>
+      {lines.length === 0 ? (
+        <p className="text-[13px] text-muted">Aucun mouvement.</p>
+      ) : (
+        <ul className="divide-y divide-line text-[13px]">
+          {lines.map((line) => (
+            <li key={line.id} className="flex justify-between gap-3 py-1.5">
+              <span>
+                {line.description}
+                <span className="text-muted"> · {dateTime(line.at)}</span>
+              </span>
+              <span
+                className={cx('font-bold tabular-nums', line.amount >= 0 ? 'text-ok' : 'text-text')}
+              >
+                {line.amount >= 0 ? '+' : '−'}
+                {money(Math.abs(line.amount))}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Section>
+  );
+}
+
 /**
  * Fiche d'une agence partenaire (H11-1, H11-1b) : niveau et délai des papiers, pièces à
  * vérifier (consultation tracée), dépôt par l'équipe, informations et suspension.
@@ -146,7 +216,11 @@ export default async function AgencyPage({ params }: { params: Promise<{ id: str
   const isAdmin = session.roles.includes('ADMIN');
   const { id } = await params;
   if (!UUID.test(id)) notFound();
-  const agency = await staffApi<AgencyDetail>(`/admin/agencies/${id}`);
+  const [agency, account, history] = await Promise.all([
+    staffApi<AgencyDetail>(`/admin/agencies/${id}`),
+    staffApi<AgencyAccount>(`/admin/agencies/${id}/account`),
+    staffApi<{ items: WalletLine[] }>(`/admin/agencies/${id}/account/history?limit=15`),
+  ]);
   const daysLeft = agency.papersDueAt ? papersDaysLeft(agency.papersDueAt) : null;
 
   return (
@@ -247,6 +321,8 @@ export default async function AgencyPage({ params }: { params: Promise<{ id: str
             </div>
           ) : null}
         </Section>
+
+        <Account account={account} lines={history.items} />
 
         <Level detail={agency} level={1} />
         <Level detail={agency} level={2} />

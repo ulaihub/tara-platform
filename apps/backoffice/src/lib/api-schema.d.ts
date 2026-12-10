@@ -388,6 +388,38 @@ export interface paths {
     patch: operations['AdminAgencies_update'];
     trace?: never;
   };
+  '/v1/admin/agencies/{agencyId}/account': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminAgencies_accountView'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/agencies/{agencyId}/account/history': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminAgencies_accountHistory'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/admin/agencies/{agencyId}/level': {
     parameters: {
       query?: never;
@@ -564,14 +596,14 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/v1/riders/agency': {
+  '/v1/public/agency-portal/account': {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    get: operations['Riders_agency'];
+    get: operations['AgencyPortal_accountView'];
     put?: never;
     post?: never;
     delete?: never;
@@ -580,7 +612,39 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/v1/riders/apply': {
+  '/v1/public/agency-portal/account/history': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AgencyPortal_history'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/agency-portal/account/pin': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AgencyPortal_setPin'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/agency-portal/account/topups': {
     parameters: {
       query?: never;
       header?: never;
@@ -589,46 +653,14 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    post: operations['Riders_apply'];
+    post: operations['AgencyPortal_topUp'];
     delete?: never;
     options?: never;
     head?: never;
     patch?: never;
     trace?: never;
   };
-  '/v1/riders/requirements': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Riders_requirements'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/riders/me': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Riders_me'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/riders/me/emergency-contact': {
+  '/v1/public/agency-portal/account/payout-phone': {
     parameters: {
       query?: never;
       header?: never;
@@ -636,23 +668,7 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    put: operations['Riders_setEmergencyContact'];
-    post?: never;
-    delete: operations['Riders_removeEmergencyContact'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/riders/me/vehicle': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: operations['Riders_setVehicle'];
+    put: operations['AgencyPortal_setPayoutPhone'];
     post?: never;
     delete?: never;
     options?: never;
@@ -660,7 +676,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/v1/riders/me/documents': {
+  '/v1/public/agency-portal/account/withdrawals': {
     parameters: {
       query?: never;
       header?: never;
@@ -669,1015 +685,7 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    post: operations['Riders_uploadDocument'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/riders': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminRiders_list'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/riders/{riderId}/reliability': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminRiders_riderReliability'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/riders/{riderId}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminRiders_get'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/riders/{riderId}/agency': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put: operations['AdminRiders_setAgency'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/riders/{riderId}/decision': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['AdminRiders_decide'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/kyc-documents/{documentId}/file': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminRiders_documentFile'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/kyc-documents/{documentId}/review': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['AdminRiders_review'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/map/zones': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Addresses_mapZones'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/zones': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Addresses_zones'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/zones/locate': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Addresses_locate'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/addresses': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Addresses_list'];
-    put?: never;
-    post: operations['Addresses_create'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/addresses/{id}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Addresses_get'];
-    put?: never;
-    post?: never;
-    delete: operations['Addresses_remove'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/map/landmarks': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Landmarks_list'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/landmarks': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminLandmarks_list'];
-    put?: never;
-    post: operations['AdminLandmarks_create'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/landmarks/pending': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminLandmarks_pending'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/landmarks/{id}/approve': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['AdminLandmarks_approve'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/landmarks/{id}/reject': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['AdminLandmarks_reject'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/landmarks/{id}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete: operations['AdminLandmarks_remove'];
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/public/landmarks': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['PublicLandmarks_list'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/rider/landmarks': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['RiderLandmarks_propose'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/location-links': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['LocationLinks_list'];
-    put?: never;
-    post: operations['LocationLinks_create'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/location-links/{id}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['LocationLinks_get'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/public/location-links/{token}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['PublicLocationLinks_view'];
-    put?: never;
-    post: operations['PublicLocationLinks_submit'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/zones': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminZones_list'];
-    put?: never;
-    post: operations['AdminZones_create'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/zones/map': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminZones_map'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/zones/{id}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch: operations['AdminZones_patch'];
-    trace?: never;
-  };
-  '/v1/orders/quote': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['Quote_quote'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/quotes': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['Quote_quoteMany'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/pricing-grids/simulate': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['AdminPricing_simulate'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/pricing-settings/{city}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminPricing_pricingSettings'];
-    put: operations['AdminPricing_updatePricingSettings'];
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/rider-boosts': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminPricing_boosts'];
-    put?: never;
-    post: operations['AdminPricing_createBoost'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/rider-boosts/{id}/cancel': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['AdminPricing_cancelBoost'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/pricing-grids': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminPricing_list'];
-    put?: never;
-    post: operations['AdminPricing_create'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/pricing-grids/{id}/activate': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['AdminPricing_activate'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/pricing-grids/{id}/surcharges/{code}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch: operations['AdminPricing_toggleSurcharge'];
-    trace?: never;
-  };
-  '/v1/admin/promo-codes': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminPricing_promos'];
-    put?: never;
-    post: operations['AdminPricing_createPromo'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/promo-codes/{id}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch: operations['AdminPricing_patchPromo'];
-    trace?: never;
-  };
-  '/v1/orders': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Orders_list'];
-    put?: never;
-    post: operations['Orders_create'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/batch': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['Orders_createBatch'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/pending': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Orders_listPending'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/pending/{id}/cancel': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['Orders_cancelPending'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/pending/{id}/resend': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['Orders_resendPending'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/pending/{id}/release': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['Orders_releasePending'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/{id}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Orders_get'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/{id}/rider-photo': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Orders_riderPhoto'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/{id}/proof-photo': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Orders_proofPhoto'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/{id}/route': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Orders_route'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/{id}/cancel': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['Orders_cancel'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/{id}/rating': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['Orders_rate'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/{id}/pickup-code': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['Orders_regeneratePickupCode'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/recipients': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Recipients_list'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/orders/{id}/transition': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['AdminOrders_transition'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/me/merchant/activity': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['MerchantActivity_get'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/{id}/messages': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Messages_list'];
-    put?: never;
-    post: operations['Messages_send'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/orders/parcel-analysis': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['ParcelAnalysis_analyze'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/public/tracking/{token}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['PublicTracking_view'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/public/tracking/{token}/delivery-code': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['PublicTracking_resendCode'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/public/tracking/{token}/response': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['PublicTracking_respond'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/public/receipts/{code}': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['PublicReceipt_verify'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/rider/orders/{id}/track': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['RiderTrack_batch'];
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/orders/{id}/track': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminTrack_view'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/course-alerts': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['AdminTrack_alerts'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/course-alerts/{id}/acknowledge': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get?: never;
-    put?: never;
-    post: operations['AdminTrack_acknowledge'];
+    post: operations['AgencyPortal_withdraw'];
     delete?: never;
     options?: never;
     head?: never;
@@ -2238,6 +1246,1126 @@ export interface paths {
     get?: never;
     put?: never;
     post: operations['RevenueSweep_run'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Orders_list'];
+    put?: never;
+    post: operations['Orders_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/batch': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Orders_createBatch'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/pending': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Orders_listPending'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/pending/{id}/cancel': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Orders_cancelPending'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/pending/{id}/resend': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Orders_resendPending'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/pending/{id}/release': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Orders_releasePending'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Orders_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/{id}/rider-photo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Orders_riderPhoto'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/{id}/proof-photo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Orders_proofPhoto'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/{id}/route': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Orders_route'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/{id}/cancel': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Orders_cancel'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/{id}/rating': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Orders_rate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/{id}/pickup-code': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Orders_regeneratePickupCode'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/recipients': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Recipients_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/orders/{id}/transition': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminOrders_transition'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/me/merchant/activity': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['MerchantActivity_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/map/zones': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Addresses_mapZones'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/zones': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Addresses_zones'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/zones/locate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Addresses_locate'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/addresses': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Addresses_list'];
+    put?: never;
+    post: operations['Addresses_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/addresses/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Addresses_get'];
+    put?: never;
+    post?: never;
+    delete: operations['Addresses_remove'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/map/landmarks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Landmarks_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/landmarks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminLandmarks_list'];
+    put?: never;
+    post: operations['AdminLandmarks_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/landmarks/pending': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminLandmarks_pending'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/landmarks/{id}/approve': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminLandmarks_approve'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/landmarks/{id}/reject': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminLandmarks_reject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/landmarks/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['AdminLandmarks_remove'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/landmarks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['PublicLandmarks_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/rider/landmarks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['RiderLandmarks_propose'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/location-links': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['LocationLinks_list'];
+    put?: never;
+    post: operations['LocationLinks_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/location-links/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['LocationLinks_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/location-links/{token}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['PublicLocationLinks_view'];
+    put?: never;
+    post: operations['PublicLocationLinks_submit'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/zones': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminZones_list'];
+    put?: never;
+    post: operations['AdminZones_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/zones/map': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminZones_map'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/zones/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['AdminZones_patch'];
+    trace?: never;
+  };
+  '/v1/orders/quote': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Quote_quote'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/quotes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Quote_quoteMany'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/pricing-grids/simulate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminPricing_simulate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/pricing-settings/{city}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminPricing_pricingSettings'];
+    put: operations['AdminPricing_updatePricingSettings'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/rider-boosts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminPricing_boosts'];
+    put?: never;
+    post: operations['AdminPricing_createBoost'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/rider-boosts/{id}/cancel': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminPricing_cancelBoost'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/pricing-grids': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminPricing_list'];
+    put?: never;
+    post: operations['AdminPricing_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/pricing-grids/{id}/activate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminPricing_activate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/pricing-grids/{id}/surcharges/{code}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['AdminPricing_toggleSurcharge'];
+    trace?: never;
+  };
+  '/v1/admin/promo-codes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminPricing_promos'];
+    put?: never;
+    post: operations['AdminPricing_createPromo'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/promo-codes/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['AdminPricing_patchPromo'];
+    trace?: never;
+  };
+  '/v1/riders/agency': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Riders_agency'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/riders/apply': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Riders_apply'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/riders/requirements': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Riders_requirements'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/riders/me': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Riders_me'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/riders/me/emergency-contact': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['Riders_setEmergencyContact'];
+    post?: never;
+    delete: operations['Riders_removeEmergencyContact'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/riders/me/vehicle': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['Riders_setVehicle'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/riders/me/documents': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Riders_uploadDocument'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/riders': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminRiders_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/riders/{riderId}/reliability': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminRiders_riderReliability'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/riders/{riderId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminRiders_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/riders/{riderId}/agency': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminRiders_setAgency'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/riders/{riderId}/decision': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminRiders_decide'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/kyc-documents/{documentId}/file': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminRiders_documentFile'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/kyc-documents/{documentId}/review': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminRiders_review'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/{id}/messages': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Messages_list'];
+    put?: never;
+    post: operations['Messages_send'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/orders/parcel-analysis': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['ParcelAnalysis_analyze'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/tracking/{token}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['PublicTracking_view'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/tracking/{token}/delivery-code': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['PublicTracking_resendCode'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/tracking/{token}/response': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['PublicTracking_respond'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/receipts/{code}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['PublicReceipt_verify'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/rider/orders/{id}/track': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['RiderTrack_batch'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/orders/{id}/track': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminTrack_view'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/course-alerts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminTrack_alerts'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/course-alerts/{id}/acknowledge': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminTrack_acknowledge'];
     delete?: never;
     options?: never;
     head?: never;
@@ -3761,7 +3889,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       /** @enum {string} */
-      beneficiary: 'MERCHANT' | 'RIDER' | 'CUSTOMER' | 'PLATFORM';
+      beneficiary: 'MERCHANT' | 'RIDER' | 'CUSTOMER' | 'PLATFORM' | 'AGENCY';
       amount: number;
       withdrawalFee: number;
       received: number;
@@ -4007,6 +4135,29 @@ export interface components {
       /** Format: date-time */
       createdAt: string;
     };
+    AgencyAccount: {
+      balance: number;
+      reserved: number;
+      cashWithRiders: number;
+      taraSharePercent: number;
+      smsFeePerOrder: number;
+      payoutPhone: string | null;
+      /** @enum {string|null} */
+      payoutOperator: 'MTN' | 'ORANGE' | null;
+      /** Format: date-time */
+      payoutHoldUntil: string | null;
+      minimumWithdrawal: number;
+      withdrawalsPerWeek: number | null;
+      withdrawalsLeft: number | null;
+      /** @enum {string|null} */
+      frozen: 'RESTRICTED' | null;
+      openPayout: components['schemas']['Payout'] | null;
+      pin: {
+        set: boolean;
+        /** Format: date-time */
+        lockedUntil: string | null;
+      };
+    };
     AgencyDetail: {
       /** Format: uuid */
       id: string;
@@ -4078,6 +4229,22 @@ export interface components {
       code: string;
       name: string;
     };
+    AgencyPayoutPhoneBody: {
+      /**
+       * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+       * @example +237690000000
+       */
+      phone: string;
+      operator: components['schemas']['MobileMoneyOperator'];
+      pin: string;
+    };
+    AgencyPinBody: {
+      pin: string;
+      currentPin?: string;
+      /** Format: uuid */
+      challengeId?: string;
+      code?: string;
+    };
     AgencyPortal: {
       phone: string;
       agency: {
@@ -4125,9 +4292,25 @@ export interface components {
       starterMaxMerchants: number;
       starterDailyCashLimit: number;
       starterWithdrawalsPerWeek: number;
+      smsFeePerOrder: number;
     };
     /** @enum {string} */
     AgencyStatus: 'PENDING' | 'STARTER' | 'VERIFIED' | 'SUSPENDED';
+    AgencyTopUpBody: {
+      /**
+       * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+       * @example +237690000000
+       */
+      phone: string;
+      operator: components['schemas']['MobileMoneyOperator'];
+      amount: number;
+      key: string;
+    };
+    AgencyWithdrawBody: {
+      amount?: number;
+      pin: string;
+      key: string;
+    };
     AppConfig: {
       country: {
         code: string;
@@ -4476,6 +4659,10 @@ export interface components {
           | 'AGENCY_TOO_MANY_DOCUMENTS'
           | 'AGENCY_DOCUMENT_NOT_FOUND'
           | 'AGENCY_DOCUMENT_ALREADY_REVIEWED'
+          | 'AGENCY_PIN_LOCKED'
+          | 'AGENCY_PAYOUT_PHONE_REQUIRED'
+          | 'AGENCY_WITHDRAWAL_LIMIT'
+          | 'AGENCY_WITHDRAWALS_FROZEN'
           | 'AGENCY_PORTAL_SESSION_EXPIRED'
           | 'AGENCY_CODE_LOCKED'
           | 'TICKET_NOT_FOUND'
@@ -5300,7 +5487,8 @@ export interface components {
         | 'RIDER_CASH_DEPOSIT'
         | 'SUBSCRIPTION'
         | 'WALLET_TOPUP'
-        | 'RIDER_TOPUP';
+        | 'RIDER_TOPUP'
+        | 'AGENCY_TOPUP';
       /** @enum {string} */
       status: 'PENDING' | 'SUCCEEDED' | 'FAILED' | 'CANCELLED';
       amount: number;
@@ -5326,7 +5514,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       /** @enum {string} */
-      beneficiary: 'MERCHANT' | 'RIDER' | 'CUSTOMER' | 'PLATFORM';
+      beneficiary: 'MERCHANT' | 'RIDER' | 'CUSTOMER' | 'PLATFORM' | 'AGENCY';
       amount: number;
       withdrawalFee: number;
       received: number;
@@ -6851,6 +7039,7 @@ export interface operations {
           starterMaxMerchants?: number;
           starterDailyCashLimit?: number;
           starterWithdrawalsPerWeek?: number;
+          smsFeePerOrder?: number;
         };
       };
     };
@@ -6924,6 +7113,57 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['Agency'];
+        };
+      };
+    };
+  };
+  AdminAgencies_accountView: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        agencyId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyAccount'];
+        };
+      };
+    };
+  };
+  AdminAgencies_accountHistory: {
+    parameters: {
+      query?: {
+        limit?: number;
+        cursor?: string;
+      };
+      header?: never;
+      path: {
+        agencyId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            items: components['schemas']['WalletLine'][];
+            /** Format: uuid */
+            nextCursor: string | null;
+          };
         };
       };
     };
@@ -7263,12 +7503,12 @@ export interface operations {
       };
     };
   };
-  Riders_agency: {
+  AgencyPortal_accountView: {
     parameters: {
-      query: {
-        code: string;
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
       };
-      header?: never;
       path?: never;
       cookie?: never;
     };
@@ -7280,43 +7520,75 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['AgencyLookup'];
+          'application/json': components['schemas']['AgencyAccount'];
         };
       };
     };
   };
-  Riders_apply: {
+  AgencyPortal_history: {
+    parameters: {
+      query?: {
+        limit?: number;
+        cursor?: string;
+      };
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            items: components['schemas']['WalletLine'][];
+            /** Format: uuid */
+            nextCursor: string | null;
+          };
+        };
+      };
+    };
+  };
+  AgencyPortal_setPin: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
       path?: never;
       cookie?: never;
     };
     requestBody: {
       content: {
-        'application/json': {
-          /** @default MOTORBIKE */
-          vehicleType?: components['schemas']['VehicleType'];
-          plateNumber?: string;
-          vehicleBrand?: components['schemas']['VehicleBrand'];
-          vehicleBrandOther?: string;
-          vehicleColor?: components['schemas']['VehicleColor'];
-          guarantorName?: string;
-          /**
-           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
-           * @example +237690000000
-           */
-          guarantorPhone?: string;
-          emergencyContact?: {
-            name: string;
-            /**
-             * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
-             * @example +237690000000
-             */
-            phone: string;
-          };
-          agencyCode?: string;
+        'application/json': components['schemas']['AgencyPinBody'];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
         };
+        content?: never;
+      };
+    };
+  };
+  AgencyPortal_topUp: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AgencyTopUpBody'];
       };
     };
     responses: {
@@ -7326,34 +7598,83 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['RiderProfile'];
+          'application/json': components['schemas']['Payment'];
         };
       };
     };
   };
-  Riders_requirements: {
+  AgencyPortal_setPayoutPhone: {
     parameters: {
-      query?: {
-        vehicleType?: components['schemas']['VehicleType'];
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
       };
-      header?: never;
       path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AgencyPayoutPhoneBody'];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AgencyPortal_withdraw: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AgencyWithdrawBody'];
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Payout'];
+        };
+      };
+    };
+  };
+  Wallet_statement: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        month: string;
+      };
       cookie?: never;
     };
     requestBody?: never;
     responses: {
-      /** @description Succès */
+      /** @description Relevé PDF */
       200: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['DocumentRequirement'][];
+          'application/pdf': string;
         };
       };
     };
   };
-  Riders_me: {
+  Wallet_wallet: {
     parameters: {
       query?: never;
       header?: never;
@@ -7368,12 +7689,40 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['RiderProfile'];
+          'application/json': components['schemas']['Wallet'];
         };
       };
     };
   };
-  Riders_setEmergencyContact: {
+  Wallet_transactions: {
+    parameters: {
+      query?: {
+        limit?: number;
+        cursor?: string;
+        account?: 'customer' | 'merchant';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            items: components['schemas']['WalletLine'][];
+            /** Format: uuid */
+            nextCursor: string | null;
+          };
+        };
+      };
+    };
+  };
+  Wallet_setReserve: {
     parameters: {
       query?: never;
       header?: never;
@@ -7383,15 +7732,134 @@ export interface operations {
     requestBody: {
       content: {
         'application/json': {
-          name: string;
+          amount: number;
+        };
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  Wallet_topUp: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
+        'Idempotency-Key': string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
           /**
            * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
            * @example +237690000000
            */
           phone: string;
+          operator: components['schemas']['MobileMoneyOperator'];
+          amount: number;
         };
       };
     };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Payment'];
+        };
+      };
+    };
+  };
+  Wallet_refund: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
+        'Idempotency-Key': string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          amount?: number;
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          phone: string;
+          operator: components['schemas']['MobileMoneyOperator'];
+          pin?: string;
+          biometricKey?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Payout'];
+        };
+      };
+    };
+  };
+  Wallet_merchantPayout: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
+        'Idempotency-Key': string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          pin?: string;
+          biometricKey?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Payout'];
+        };
+      };
+    };
+  };
+  Wallet_myPayouts: {
+    parameters: {
+      query?: {
+        limit?: number;
+        cursor?: string;
+        status?:
+          'PENDING' | 'AWAITING_APPROVAL' | 'PROCESSING' | 'SUCCEEDED' | 'FAILED' | 'CANCELLED';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
     responses: {
       /** @description Succès */
       200: {
@@ -7399,12 +7867,104 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['RiderProfile'];
+          'application/json': {
+            items: components['schemas']['Payout'][];
+            /** Format: uuid */
+            nextCursor: string | null;
+          };
         };
       };
     };
   };
-  Riders_removeEmergencyContact: {
+  Wallet_payOrder: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          phone: string;
+          operator: components['schemas']['MobileMoneyOperator'];
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Payment'];
+        };
+      };
+    };
+  };
+  Wallet_payBatch: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          phone: string;
+          operator: components['schemas']['MobileMoneyOperator'];
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Payment'];
+        };
+      };
+    };
+  };
+  Wallet_payment: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Payment'];
+        };
+      };
+    };
+  };
+  RiderFinance_wallet: {
     parameters: {
       query?: never;
       header?: never;
@@ -7419,29 +7979,23 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['RiderProfile'];
+          'application/json': components['schemas']['RiderWallet'];
         };
       };
     };
   };
-  Riders_setVehicle: {
+  RiderFinance_transactions: {
     parameters: {
-      query?: never;
+      query?: {
+        limit?: number;
+        cursor?: string;
+        account?: 'earnings' | 'cash';
+      };
       header?: never;
       path?: never;
       cookie?: never;
     };
-    requestBody: {
-      content: {
-        'application/json': {
-          type?: components['schemas']['VehicleType'];
-          brand: components['schemas']['VehicleBrand'];
-          brandOther?: string;
-          color: components['schemas']['VehicleColor'];
-          plateNumber?: string | null;
-        };
-      };
-    };
+    requestBody?: never;
     responses: {
       /** @description Succès */
       200: {
@@ -7449,26 +8003,37 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['RiderProfile'];
+          'application/json': {
+            items: components['schemas']['WalletLine'][];
+            /** Format: uuid */
+            nextCursor: string | null;
+          };
         };
       };
     };
   };
-  Riders_uploadDocument: {
+  RiderFinance_withdraw: {
     parameters: {
       query?: never;
-      header?: never;
+      header: {
+        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
+        'Idempotency-Key': string;
+      };
       path?: never;
       cookie?: never;
     };
     requestBody: {
       content: {
-        'multipart/form-data': {
-          /** Format: binary */
-          file: string;
-          type: components['schemas']['KycDocumentType'];
-          /** Format: date */
-          expiresOn?: string;
+        'application/json': {
+          amount?: number;
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          phone: string;
+          operator: components['schemas']['MobileMoneyOperator'];
+          pin?: string;
+          biometricKey?: string;
         };
       };
     };
@@ -7479,18 +8044,1038 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['KycDocument'];
+          'application/json': components['schemas']['Payout'];
         };
       };
     };
   };
-  AdminRiders_list: {
+  RiderFinance_topUp: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
+        'Idempotency-Key': string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          phone: string;
+          operator: components['schemas']['MobileMoneyOperator'];
+          amount: number;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Payment'];
+        };
+      };
+    };
+  };
+  RiderFinance_deposit: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
+        'Idempotency-Key': string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          phone: string;
+          operator: components['schemas']['MobileMoneyOperator'];
+          amount: number;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Payment'];
+        };
+      };
+    };
+  };
+  RiderFinance_collection: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Collection'];
+        };
+      };
+    };
+  };
+  RiderFinance_collect: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json':
+          | {
+              /** @enum {string} */
+              method: 'CASH';
+              clientEventId?: string;
+              /** Format: date-time */
+              occurredAt?: string;
+              latitude?: number;
+              longitude?: number;
+            }
+          | {
+              /** @enum {string} */
+              method: 'MOBILE_MONEY';
+              /**
+               * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+               * @example +237690000000
+               */
+              phone: string;
+              operator: components['schemas']['MobileMoneyOperator'];
+              clientEventId?: string;
+              /** Format: date-time */
+              occurredAt?: string;
+              latitude?: number;
+              longitude?: number;
+            };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Collection'];
+        };
+      };
+    };
+  };
+  AdminFinance_reconciliations: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Reconciliation'][];
+        };
+      };
+    };
+  };
+  AdminFinance_runReconciliation: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        day: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Reconciliation'];
+        };
+      };
+    };
+  };
+  AdminFinance_journalCsv: {
+    parameters: {
+      query: {
+        to: unknown;
+        from: unknown;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Journal au format CSV (séparateur point-virgule) */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'text/csv': string;
+        };
+      };
+    };
+  };
+  AdminFinance_freePayout: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        kind: string;
+        ownerId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FreePayout'];
+        };
+      };
+    };
+  };
+  AdminFinance_setFreePayout: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        kind: string;
+        ownerId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          freeFrom: number | null;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FreePayout'];
+        };
+      };
+    };
+  };
+  AdminFinance_merchantStatement: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        merchantId: string;
+        month: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Relevé PDF */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/pdf': string;
+        };
+      };
+    };
+  };
+  AdminFinance_overview: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['FinanceOverview'];
+        };
+      };
+    };
+  };
+  AdminFinance_list: {
     parameters: {
       query?: {
         limit?: number;
         cursor?: string;
-        status?: components['schemas']['RiderStatus'];
-        view?: components['schemas']['AdminRiderView'];
+        status?:
+          'PENDING' | 'AWAITING_APPROVAL' | 'PROCESSING' | 'SUCCEEDED' | 'FAILED' | 'CANCELLED';
+        view?: components['schemas']['AdminPayoutView'];
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPayoutPage'];
+        };
+      };
+    };
+  };
+  AdminFinance_approve: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Payout'];
+        };
+      };
+    };
+  };
+  AdminFinance_reject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          reason: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Payout'];
+        };
+      };
+    };
+  };
+  AdminFinance_topUpAtOffice: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
+        'Idempotency-Key': string;
+      };
+      path: {
+        riderId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          amount: number;
+          note: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** Format: uuid */
+            entryId: string;
+            balance: number;
+          };
+        };
+      };
+    };
+  };
+  AdminFinance_depositAtOffice: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
+        'Idempotency-Key': string;
+      };
+      path: {
+        riderId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          amount: number;
+          note: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** Format: uuid */
+            entryId: string;
+            cashHeld: number;
+          };
+        };
+      };
+    };
+  };
+  AdminFinance_treasuryTransfer: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
+        'Idempotency-Key': string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** @enum {string} */
+          direction: 'OFFICE_TO_MOBILE_MONEY' | 'MOBILE_MONEY_TO_OFFICE';
+          amount: number;
+          note: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** Format: uuid */
+            entryId: string;
+          };
+        };
+      };
+    };
+  };
+  AdminFinance_credit: {
+    parameters: {
+      query?: never;
+      header: {
+        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
+        'Idempotency-Key': string;
+      };
+      path: {
+        userId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          amount: number;
+          reason: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            /** Format: uuid */
+            entryId: string;
+            balance: number;
+          };
+        };
+      };
+    };
+  };
+  RevenueSweep_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RevenueSweepPage'];
+        };
+      };
+    };
+  };
+  RevenueSweep_csv: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Relevé CSV des virements */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'text/csv': string;
+        };
+      };
+    };
+  };
+  RevenueSweep_pause: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          paused: boolean;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RevenueSweepPage'];
+        };
+      };
+    };
+  };
+  RevenueSweep_run: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RevenueSweep'];
+        };
+      };
+    };
+  };
+  Orders_list: {
+    parameters: {
+      query?: {
+        limit?: number;
+        cursor?: string;
+        status?: components['schemas']['OrderStatus'];
+        scope?: 'active' | 'history';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': {
+            items: components['schemas']['OrderSummary'][];
+            /** Format: uuid */
+            nextCursor: string | null;
+          };
+        };
+      };
+    };
+  };
+  Orders_create: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description Identifiant unique généré par l’app (UUID conseillé). Renvoyer la même requête après une coupure réseau renvoie la commande déjà créée. */
+        'Idempotency-Key'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** Format: uuid */
+          dropoffAddressId: string;
+          recipientName: string;
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          recipientPhone: string;
+          packageSize: components['schemas']['PackageSize'];
+          /** @default OTHER */
+          packageContents?: components['schemas']['PackageContents'];
+          packageDescription?: string;
+          /** @default false */
+          isFragile?: boolean;
+          /** @default false */
+          loadingHelp?: boolean;
+          vehicleType?: components['schemas']['VehicleType'];
+          declaredValue?: number;
+          parcelPhotoKey?: string;
+          /** @default 0 */
+          codAmount?: number;
+          instructions?: string;
+          /** Format: uuid */
+          pickupAddressId: string;
+          /** @default false */
+          isExpress?: boolean;
+          /** Format: date-time */
+          scheduledFor?: string;
+          /** @default SENDER */
+          feePayer?: components['schemas']['FeePayer'];
+          feePaymentMethod: components['schemas']['PaymentMethod'];
+          promoCode?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CreatedOrder'];
+        };
+      };
+    };
+  };
+  Orders_createBatch: {
+    parameters: {
+      query?: never;
+      header?: {
+        /** @description Identifiant unique généré par l’app (UUID conseillé). Renvoyer la même requête après une coupure réseau renvoie la commande déjà créée. */
+        'Idempotency-Key'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** Format: uuid */
+          pickupAddressId: string;
+          /** @default false */
+          isExpress?: boolean;
+          /** Format: date-time */
+          scheduledFor?: string;
+          /** @default SENDER */
+          feePayer?: components['schemas']['FeePayer'];
+          feePaymentMethod: components['schemas']['PaymentMethod'];
+          items: {
+            /** Format: uuid */
+            dropoffAddressId?: string;
+            recipientName: string;
+            /**
+             * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+             * @example +237690000000
+             */
+            recipientPhone: string;
+            packageSize: components['schemas']['PackageSize'];
+            /** @default OTHER */
+            packageContents?: components['schemas']['PackageContents'];
+            packageDescription?: string;
+            /** @default false */
+            isFragile?: boolean;
+            /** @default false */
+            loadingHelp?: boolean;
+            vehicleType?: components['schemas']['VehicleType'];
+            declaredValue?: number;
+            parcelPhotoKey?: string;
+            /** @default 0 */
+            codAmount?: number;
+            instructions?: string;
+            /** @default false */
+            askAddress?: boolean;
+          }[];
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CreatedBatch'];
+        };
+      };
+    };
+  };
+  Orders_listPending: {
+    parameters: {
+      query?: {
+        open?: 'true' | 'false';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PendingDelivery'][];
+        };
+      };
+    };
+  };
+  Orders_cancelPending: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PendingDelivery'];
+        };
+      };
+    };
+  };
+  Orders_resendPending: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PendingDelivery'];
+        };
+      };
+    };
+  };
+  Orders_releasePending: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          feePaymentMethod?: components['schemas']['PaymentMethod'];
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PendingDelivery'];
+        };
+      };
+    };
+  };
+  Orders_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Order'];
+        };
+      };
+    };
+  };
+  Orders_riderPhoto: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Photo du livreur */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/jpeg': string;
+          'image/png': string;
+          'image/webp': string;
+        };
+      };
+    };
+  };
+  Orders_proofPhoto: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Photo de preuve */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/jpeg': string;
+          'image/png': string;
+          'image/webp': string;
+        };
+      };
+    };
+  };
+  Orders_route: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OrderRoute'];
+        };
+      };
+    };
+  };
+  Orders_cancel: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          reason: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Order'];
+        };
+      };
+    };
+  };
+  Orders_rate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          score: number;
+          comment?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Rating'];
+        };
+      };
+    };
+  };
+  Orders_regeneratePickupCode: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PickupCode'];
+        };
+      };
+    };
+  };
+  Recipients_list: {
+    parameters: {
+      query?: {
         q?: string;
       };
       header?: never;
@@ -7505,69 +9090,28 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['AdminRiderPage'];
+          'application/json': components['schemas']['Recipient'][];
         };
       };
     };
   };
-  AdminRiders_riderReliability: {
+  AdminOrders_transition: {
     parameters: {
       query?: never;
       header?: never;
       path: {
-        riderId: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['RiderReliability'];
-        };
-      };
-    };
-  };
-  AdminRiders_get: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        riderId: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AdminRider'];
-        };
-      };
-    };
-  };
-  AdminRiders_setAgency: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        riderId: string;
+        id: string;
       };
       cookie?: never;
     };
     requestBody: {
       content: {
         'application/json': {
+          to: components['schemas']['OrderStatus'];
           /** Format: uuid */
-          agencyId: string | null;
+          riderId?: string;
+          failureReason?: components['schemas']['FailureReason'];
+          note?: string;
         };
       };
     };
@@ -7578,88 +9122,29 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['AdminRider'];
+          'application/json': components['schemas']['Order'];
         };
       };
     };
   };
-  AdminRiders_decide: {
+  MerchantActivity_get: {
     parameters: {
-      query?: never;
+      query?: {
+        period?: components['schemas']['ActivityPeriod'];
+      };
       header?: never;
-      path: {
-        riderId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          /** @enum {string} */
-          decision: 'APPROVE' | 'REJECT' | 'SUSPEND' | 'REACTIVATE';
-          reason?: string;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AdminRider'];
-        };
-      };
-    };
-  };
-  AdminRiders_documentFile: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        documentId: string;
-      };
+      path?: never;
       cookie?: never;
     };
     requestBody?: never;
     responses: {
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  AdminRiders_review: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        documentId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          /** @enum {string} */
-          decision: 'APPROVED' | 'REJECTED';
-          rejectionReason?: string;
-          /** Format: date */
-          expiresOn?: string;
-        };
-      };
-    };
-    responses: {
       /** @description Succès */
       200: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['KycDocument'];
+          'application/json': components['schemas']['MerchantActivity'];
         };
       };
     };
@@ -8722,13 +10207,10 @@ export interface operations {
       };
     };
   };
-  Orders_list: {
+  Riders_agency: {
     parameters: {
-      query?: {
-        limit?: number;
-        cursor?: string;
-        status?: components['schemas']['OrderStatus'];
-        scope?: 'active' | 'history';
+      query: {
+        code: string;
       };
       header?: never;
       path?: never;
@@ -8742,123 +10224,42 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': {
-            items: components['schemas']['OrderSummary'][];
-            /** Format: uuid */
-            nextCursor: string | null;
-          };
+          'application/json': components['schemas']['AgencyLookup'];
         };
       };
     };
   };
-  Orders_create: {
+  Riders_apply: {
     parameters: {
       query?: never;
-      header?: {
-        /** @description Identifiant unique généré par l’app (UUID conseillé). Renvoyer la même requête après une coupure réseau renvoie la commande déjà créée. */
-        'Idempotency-Key'?: string;
-      };
+      header?: never;
       path?: never;
       cookie?: never;
     };
     requestBody: {
       content: {
         'application/json': {
-          /** Format: uuid */
-          dropoffAddressId: string;
-          recipientName: string;
+          /** @default MOTORBIKE */
+          vehicleType?: components['schemas']['VehicleType'];
+          plateNumber?: string;
+          vehicleBrand?: components['schemas']['VehicleBrand'];
+          vehicleBrandOther?: string;
+          vehicleColor?: components['schemas']['VehicleColor'];
+          guarantorName?: string;
           /**
            * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
            * @example +237690000000
            */
-          recipientPhone: string;
-          packageSize: components['schemas']['PackageSize'];
-          /** @default OTHER */
-          packageContents?: components['schemas']['PackageContents'];
-          packageDescription?: string;
-          /** @default false */
-          isFragile?: boolean;
-          /** @default false */
-          loadingHelp?: boolean;
-          vehicleType?: components['schemas']['VehicleType'];
-          declaredValue?: number;
-          parcelPhotoKey?: string;
-          /** @default 0 */
-          codAmount?: number;
-          instructions?: string;
-          /** Format: uuid */
-          pickupAddressId: string;
-          /** @default false */
-          isExpress?: boolean;
-          /** Format: date-time */
-          scheduledFor?: string;
-          /** @default SENDER */
-          feePayer?: components['schemas']['FeePayer'];
-          feePaymentMethod: components['schemas']['PaymentMethod'];
-          promoCode?: string;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['CreatedOrder'];
-        };
-      };
-    };
-  };
-  Orders_createBatch: {
-    parameters: {
-      query?: never;
-      header?: {
-        /** @description Identifiant unique généré par l’app (UUID conseillé). Renvoyer la même requête après une coupure réseau renvoie la commande déjà créée. */
-        'Idempotency-Key'?: string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          /** Format: uuid */
-          pickupAddressId: string;
-          /** @default false */
-          isExpress?: boolean;
-          /** Format: date-time */
-          scheduledFor?: string;
-          /** @default SENDER */
-          feePayer?: components['schemas']['FeePayer'];
-          feePaymentMethod: components['schemas']['PaymentMethod'];
-          items: {
-            /** Format: uuid */
-            dropoffAddressId?: string;
-            recipientName: string;
+          guarantorPhone?: string;
+          emergencyContact?: {
+            name: string;
             /**
              * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
              * @example +237690000000
              */
-            recipientPhone: string;
-            packageSize: components['schemas']['PackageSize'];
-            /** @default OTHER */
-            packageContents?: components['schemas']['PackageContents'];
-            packageDescription?: string;
-            /** @default false */
-            isFragile?: boolean;
-            /** @default false */
-            loadingHelp?: boolean;
-            vehicleType?: components['schemas']['VehicleType'];
-            declaredValue?: number;
-            parcelPhotoKey?: string;
-            /** @default 0 */
-            codAmount?: number;
-            instructions?: string;
-            /** @default false */
-            askAddress?: boolean;
-          }[];
+            phone: string;
+          };
+          agencyCode?: string;
         };
       };
     };
@@ -8869,15 +10270,15 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['CreatedBatch'];
+          'application/json': components['schemas']['RiderProfile'];
         };
       };
     };
   };
-  Orders_listPending: {
+  Riders_requirements: {
     parameters: {
       query?: {
-        open?: 'true' | 'false';
+        vehicleType?: components['schemas']['VehicleType'];
       };
       header?: never;
       path?: never;
@@ -8891,18 +10292,16 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['PendingDelivery'][];
+          'application/json': components['schemas']['DocumentRequirement'][];
         };
       };
     };
   };
-  Orders_cancelPending: {
+  Riders_me: {
     parameters: {
       query?: never;
       header?: never;
-      path: {
-        id: string;
-      };
+      path?: never;
       cookie?: never;
     };
     requestBody?: never;
@@ -8913,46 +10312,27 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['PendingDelivery'];
+          'application/json': components['schemas']['RiderProfile'];
         };
       };
     };
   };
-  Orders_resendPending: {
+  Riders_setEmergencyContact: {
     parameters: {
       query?: never;
       header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['PendingDelivery'];
-        };
-      };
-    };
-  };
-  Orders_releasePending: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
+      path?: never;
       cookie?: never;
     };
     requestBody: {
       content: {
         'application/json': {
-          feePaymentMethod?: components['schemas']['PaymentMethod'];
+          name: string;
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          phone: string;
         };
       };
     };
@@ -8963,18 +10343,16 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['PendingDelivery'];
+          'application/json': components['schemas']['RiderProfile'];
         };
       };
     };
   };
-  Orders_get: {
+  Riders_removeEmergencyContact: {
     parameters: {
       query?: never;
       header?: never;
-      path: {
-        id: string;
-      };
+      path?: never;
       cookie?: never;
     };
     requestBody?: never;
@@ -8985,94 +10363,26 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['Order'];
+          'application/json': components['schemas']['RiderProfile'];
         };
       };
     };
   };
-  Orders_riderPhoto: {
+  Riders_setVehicle: {
     parameters: {
       query?: never;
       header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Photo du livreur */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'image/jpeg': string;
-          'image/png': string;
-          'image/webp': string;
-        };
-      };
-    };
-  };
-  Orders_proofPhoto: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Photo de preuve */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'image/jpeg': string;
-          'image/png': string;
-          'image/webp': string;
-        };
-      };
-    };
-  };
-  Orders_route: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['OrderRoute'];
-        };
-      };
-    };
-  };
-  Orders_cancel: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
+      path?: never;
       cookie?: never;
     };
     requestBody: {
       content: {
         'application/json': {
-          reason: string;
+          type?: components['schemas']['VehicleType'];
+          brand: components['schemas']['VehicleBrand'];
+          brandOther?: string;
+          color: components['schemas']['VehicleColor'];
+          plateNumber?: string | null;
         };
       };
     };
@@ -9083,65 +10393,48 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['Order'];
+          'application/json': components['schemas']['RiderProfile'];
         };
       };
     };
   };
-  Orders_rate: {
+  Riders_uploadDocument: {
     parameters: {
       query?: never;
       header?: never;
-      path: {
-        id: string;
-      };
+      path?: never;
       cookie?: never;
     };
     requestBody: {
       content: {
-        'application/json': {
-          score: number;
-          comment?: string;
+        'multipart/form-data': {
+          /** Format: binary */
+          file: string;
+          type: components['schemas']['KycDocumentType'];
+          /** Format: date */
+          expiresOn?: string;
         };
       };
     };
     responses: {
       /** @description Succès */
-      200: {
+      201: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['Rating'];
+          'application/json': components['schemas']['KycDocument'];
         };
       };
     };
   };
-  Orders_regeneratePickupCode: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['PickupCode'];
-        };
-      };
-    };
-  };
-  Recipients_list: {
+  AdminRiders_list: {
     parameters: {
       query?: {
+        limit?: number;
+        cursor?: string;
+        status?: components['schemas']['RiderStatus'];
+        view?: components['schemas']['AdminRiderView'];
         q?: string;
       };
       header?: never;
@@ -9156,50 +10449,18 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['Recipient'][];
+          'application/json': components['schemas']['AdminRiderPage'];
         };
       };
     };
   };
-  AdminOrders_transition: {
+  AdminRiders_riderReliability: {
     parameters: {
       query?: never;
       header?: never;
       path: {
-        id: string;
+        riderId: string;
       };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          to: components['schemas']['OrderStatus'];
-          /** Format: uuid */
-          riderId?: string;
-          failureReason?: components['schemas']['FailureReason'];
-          note?: string;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Order'];
-        };
-      };
-    };
-  };
-  MerchantActivity_get: {
-    parameters: {
-      query?: {
-        period?: components['schemas']['ActivityPeriod'];
-      };
-      header?: never;
-      path?: never;
       cookie?: never;
     };
     requestBody?: never;
@@ -9210,7 +10471,139 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['MerchantActivity'];
+          'application/json': components['schemas']['RiderReliability'];
+        };
+      };
+    };
+  };
+  AdminRiders_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        riderId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminRider'];
+        };
+      };
+    };
+  };
+  AdminRiders_setAgency: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        riderId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** Format: uuid */
+          agencyId: string | null;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminRider'];
+        };
+      };
+    };
+  };
+  AdminRiders_decide: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        riderId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** @enum {string} */
+          decision: 'APPROVE' | 'REJECT' | 'SUSPEND' | 'REACTIVATE';
+          reason?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminRider'];
+        };
+      };
+    };
+  };
+  AdminRiders_documentFile: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        documentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AdminRiders_review: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        documentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** @enum {string} */
+          decision: 'APPROVED' | 'REJECTED';
+          rejectionReason?: string;
+          /** Format: date */
+          expiresOn?: string;
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['KycDocument'];
         };
       };
     };
@@ -9487,1010 +10880,6 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['CourseAlert'];
-        };
-      };
-    };
-  };
-  Wallet_statement: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        month: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Relevé PDF */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/pdf': string;
-        };
-      };
-    };
-  };
-  Wallet_wallet: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Wallet'];
-        };
-      };
-    };
-  };
-  Wallet_transactions: {
-    parameters: {
-      query?: {
-        limit?: number;
-        cursor?: string;
-        account?: 'customer' | 'merchant';
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['WalletLine'][];
-            /** Format: uuid */
-            nextCursor: string | null;
-          };
-        };
-      };
-    };
-  };
-  Wallet_setReserve: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          amount: number;
-        };
-      };
-    };
-    responses: {
-      204: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content?: never;
-      };
-    };
-  };
-  Wallet_topUp: {
-    parameters: {
-      query?: never;
-      header: {
-        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
-        'Idempotency-Key': string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          /**
-           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
-           * @example +237690000000
-           */
-          phone: string;
-          operator: components['schemas']['MobileMoneyOperator'];
-          amount: number;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Payment'];
-        };
-      };
-    };
-  };
-  Wallet_refund: {
-    parameters: {
-      query?: never;
-      header: {
-        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
-        'Idempotency-Key': string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          amount?: number;
-          /**
-           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
-           * @example +237690000000
-           */
-          phone: string;
-          operator: components['schemas']['MobileMoneyOperator'];
-          pin?: string;
-          biometricKey?: string;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Payout'];
-        };
-      };
-    };
-  };
-  Wallet_merchantPayout: {
-    parameters: {
-      query?: never;
-      header: {
-        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
-        'Idempotency-Key': string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          pin?: string;
-          biometricKey?: string;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Payout'];
-        };
-      };
-    };
-  };
-  Wallet_myPayouts: {
-    parameters: {
-      query?: {
-        limit?: number;
-        cursor?: string;
-        status?:
-          'PENDING' | 'AWAITING_APPROVAL' | 'PROCESSING' | 'SUCCEEDED' | 'FAILED' | 'CANCELLED';
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['Payout'][];
-            /** Format: uuid */
-            nextCursor: string | null;
-          };
-        };
-      };
-    };
-  };
-  Wallet_payOrder: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          /**
-           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
-           * @example +237690000000
-           */
-          phone: string;
-          operator: components['schemas']['MobileMoneyOperator'];
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Payment'];
-        };
-      };
-    };
-  };
-  Wallet_payBatch: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          /**
-           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
-           * @example +237690000000
-           */
-          phone: string;
-          operator: components['schemas']['MobileMoneyOperator'];
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Payment'];
-        };
-      };
-    };
-  };
-  Wallet_payment: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Payment'];
-        };
-      };
-    };
-  };
-  RiderFinance_wallet: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['RiderWallet'];
-        };
-      };
-    };
-  };
-  RiderFinance_transactions: {
-    parameters: {
-      query?: {
-        limit?: number;
-        cursor?: string;
-        account?: 'earnings' | 'cash';
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            items: components['schemas']['WalletLine'][];
-            /** Format: uuid */
-            nextCursor: string | null;
-          };
-        };
-      };
-    };
-  };
-  RiderFinance_withdraw: {
-    parameters: {
-      query?: never;
-      header: {
-        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
-        'Idempotency-Key': string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          amount?: number;
-          /**
-           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
-           * @example +237690000000
-           */
-          phone: string;
-          operator: components['schemas']['MobileMoneyOperator'];
-          pin?: string;
-          biometricKey?: string;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Payout'];
-        };
-      };
-    };
-  };
-  RiderFinance_topUp: {
-    parameters: {
-      query?: never;
-      header: {
-        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
-        'Idempotency-Key': string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          /**
-           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
-           * @example +237690000000
-           */
-          phone: string;
-          operator: components['schemas']['MobileMoneyOperator'];
-          amount: number;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Payment'];
-        };
-      };
-    };
-  };
-  RiderFinance_deposit: {
-    parameters: {
-      query?: never;
-      header: {
-        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
-        'Idempotency-Key': string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          /**
-           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
-           * @example +237690000000
-           */
-          phone: string;
-          operator: components['schemas']['MobileMoneyOperator'];
-          amount: number;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Payment'];
-        };
-      };
-    };
-  };
-  RiderFinance_collection: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Collection'];
-        };
-      };
-    };
-  };
-  RiderFinance_collect: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json':
-          | {
-              /** @enum {string} */
-              method: 'CASH';
-              clientEventId?: string;
-              /** Format: date-time */
-              occurredAt?: string;
-              latitude?: number;
-              longitude?: number;
-            }
-          | {
-              /** @enum {string} */
-              method: 'MOBILE_MONEY';
-              /**
-               * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
-               * @example +237690000000
-               */
-              phone: string;
-              operator: components['schemas']['MobileMoneyOperator'];
-              clientEventId?: string;
-              /** Format: date-time */
-              occurredAt?: string;
-              latitude?: number;
-              longitude?: number;
-            };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Collection'];
-        };
-      };
-    };
-  };
-  AdminFinance_reconciliations: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Reconciliation'][];
-        };
-      };
-    };
-  };
-  AdminFinance_runReconciliation: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        day: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Reconciliation'];
-        };
-      };
-    };
-  };
-  AdminFinance_journalCsv: {
-    parameters: {
-      query: {
-        to: unknown;
-        from: unknown;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Journal au format CSV (séparateur point-virgule) */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'text/csv': string;
-        };
-      };
-    };
-  };
-  AdminFinance_freePayout: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        kind: string;
-        ownerId: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['FreePayout'];
-        };
-      };
-    };
-  };
-  AdminFinance_setFreePayout: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        kind: string;
-        ownerId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          freeFrom: number | null;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['FreePayout'];
-        };
-      };
-    };
-  };
-  AdminFinance_merchantStatement: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        merchantId: string;
-        month: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Relevé PDF */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/pdf': string;
-        };
-      };
-    };
-  };
-  AdminFinance_overview: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['FinanceOverview'];
-        };
-      };
-    };
-  };
-  AdminFinance_list: {
-    parameters: {
-      query?: {
-        limit?: number;
-        cursor?: string;
-        status?:
-          'PENDING' | 'AWAITING_APPROVAL' | 'PROCESSING' | 'SUCCEEDED' | 'FAILED' | 'CANCELLED';
-        view?: components['schemas']['AdminPayoutView'];
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['AdminPayoutPage'];
-        };
-      };
-    };
-  };
-  AdminFinance_approve: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Payout'];
-        };
-      };
-    };
-  };
-  AdminFinance_reject: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path: {
-        id: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          reason: string;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Payout'];
-        };
-      };
-    };
-  };
-  AdminFinance_topUpAtOffice: {
-    parameters: {
-      query?: never;
-      header: {
-        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
-        'Idempotency-Key': string;
-      };
-      path: {
-        riderId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          amount: number;
-          note: string;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            /** Format: uuid */
-            entryId: string;
-            balance: number;
-          };
-        };
-      };
-    };
-  };
-  AdminFinance_depositAtOffice: {
-    parameters: {
-      query?: never;
-      header: {
-        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
-        'Idempotency-Key': string;
-      };
-      path: {
-        riderId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          amount: number;
-          note: string;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            /** Format: uuid */
-            entryId: string;
-            cashHeld: number;
-          };
-        };
-      };
-    };
-  };
-  AdminFinance_treasuryTransfer: {
-    parameters: {
-      query?: never;
-      header: {
-        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
-        'Idempotency-Key': string;
-      };
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          /** @enum {string} */
-          direction: 'OFFICE_TO_MOBILE_MONEY' | 'MOBILE_MONEY_TO_OFFICE';
-          amount: number;
-          note: string;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            /** Format: uuid */
-            entryId: string;
-          };
-        };
-      };
-    };
-  };
-  AdminFinance_credit: {
-    parameters: {
-      query?: never;
-      header: {
-        /** @description Identifiant unique de l’opération (UUID). Renvoyer la même requête après une coupure réseau ne refait pas l’opération. */
-        'Idempotency-Key': string;
-      };
-      path: {
-        userId: string;
-      };
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          amount: number;
-          reason: string;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      201: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': {
-            /** Format: uuid */
-            entryId: string;
-            balance: number;
-          };
-        };
-      };
-    };
-  };
-  RevenueSweep_list: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['RevenueSweepPage'];
-        };
-      };
-    };
-  };
-  RevenueSweep_csv: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Relevé CSV des virements */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'text/csv': string;
-        };
-      };
-    };
-  };
-  RevenueSweep_pause: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody: {
-      content: {
-        'application/json': {
-          paused: boolean;
-        };
-      };
-    };
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['RevenueSweepPage'];
-        };
-      };
-    };
-  };
-  RevenueSweep_run: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['RevenueSweep'];
         };
       };
     };

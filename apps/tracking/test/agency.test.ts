@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  AGENCY_ACCOUNT_FIELDS,
+  type AccountLine,
+  type AgencyAccount,
   type AgencyPortalApi,
   httpAgencyPortalApi,
   PORTAL_AGENCY_FIELDS,
@@ -40,6 +43,35 @@ class FakePortal implements AgencyPortalApi {
   uploads: { type: string; name: string; size: number; expiresOn?: string }[] = [];
   closed: string[] = [];
   codeError: string | null = null;
+  wallet: AgencyAccount = {
+    balance: 42_500,
+    reserved: 350,
+    cashWithRiders: 1_500,
+    taraSharePercent: 20,
+    smsFeePerOrder: 50,
+    payoutPhone: null,
+    payoutOperator: null,
+    payoutHoldUntil: null,
+    minimumWithdrawal: 500,
+    withdrawalsPerWeek: 1,
+    withdrawalsLeft: 1,
+    frozen: null,
+    openPayout: null,
+    pin: { set: false, lockedUntil: null },
+  };
+  lines: AccountLine[] = [
+    {
+      id: 'l1',
+      at: '2026-12-10T09:00:00.000Z',
+      description: 'Part de Tara mise de côté pour la course TR-ABC123 (espèces)',
+      amount: -350,
+      orderReference: 'TR-ABC123',
+    },
+  ];
+  pins: Record<string, string>[] = [];
+  topUps: Record<string, unknown>[] = [];
+  phones: Record<string, string>[] = [];
+  withdrawals: Record<string, unknown>[] = [];
 
   requestCode(phone: string) {
     if (this.codeError) return Promise.resolve({ error: this.codeError });
@@ -85,6 +117,32 @@ class FakePortal implements AgencyPortalApi {
   close(token: string) {
     this.closed.push(token);
     return Promise.resolve();
+  }
+  account(token: string) {
+    return Promise.resolve(token === SESSION ? this.wallet : ('expired' as const));
+  }
+  history(token: string) {
+    return Promise.resolve(token === SESSION ? this.lines : ('expired' as const));
+  }
+  setPin(_token: string, body: Record<string, string>) {
+    this.pins.push(body);
+    this.wallet.pin.set = true;
+    return Promise.resolve('ok' as const);
+  }
+  topUp(_token: string, body: { amount: number }) {
+    this.topUps.push(body);
+    return Promise.resolve({ mobileMoneyFee: 1_547, total: body.amount + 1_547 });
+  }
+  setPayoutPhone(_token: string, body: Record<string, string>) {
+    if (body['pin'] !== '2580') {
+      return Promise.resolve({ error: 'Code secret incorrect. Encore 4 essai(s) avant blocage.' });
+    }
+    this.phones.push(body);
+    return Promise.resolve('ok' as const);
+  }
+  withdraw(_token: string, body: Record<string, unknown>) {
+    this.withdrawals.push(body);
+    return Promise.resolve({ amount: 10_000, received: 9_800 });
   }
 }
 
@@ -299,6 +357,99 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
     const agency = contract.components.schemas['AgencyPortal']?.properties?.['agency'];
     expect(Object.keys(agency?.properties ?? {})).toEqual(
       expect.arrayContaining([...PORTAL_AGENCY_FIELDS]),
+    );
+  });
+
+  it('compte de l’agence (H11-2) : solde, code PIN, recharge, numéro et retrait', async () => {
+    const portal = new FakePortal();
+    portal.agency = {
+      name: 'Rapide Ndokoti',
+      status: 'STARTER',
+      code: 'KMR-4825',
+      papersDueAt: '2027-01-08T09:00:00.000Z',
+      restricted: false,
+      documents: [],
+      requirements: REQUIREMENTS,
+    };
+    const { app } = setup(portal);
+    const page = text(await (await app.request('/agence', { headers: withSession })).text());
+    expect(page).toContain('Mon compte');
+    expect(page).toContain('42 500 F');
+    expect(page).toContain('20 % pour Tara et 50 F de SMS');
+    expect(page).toContain('Choisir votre code PIN');
+    expect(page).toContain('Part de Tara mise de côté pour la course TR-ABC123');
+
+    const post = (path: string, fields: Record<string, string>) =>
+      app.request(path, {
+        method: 'POST',
+        headers: { ...withSession, 'content-type': 'application/x-www-form-urlencoded' },
+        body: form(fields),
+      });
+    expect((await post('/agence/pin', { pin: '2580', pinAgain: '2581' })).status).toBe(422);
+    const pin = await post('/agence/pin', { pin: '2580', pinAgain: '2580' });
+    expect(pin.status).toBe(303);
+    expect(portal.pins).toEqual([{ pin: '2580' }]);
+
+    const topUp = await post('/agence/recharge', {
+      amount: '50 000',
+      phone: '677 00 01 11',
+      operator: 'MTN',
+      key: 'cle-de-test-0001',
+    });
+    expect(text(await topUp.text())).toContain('dont 1 547 F de frais Mobile Money');
+    expect(portal.topUps).toEqual([
+      { amount: 50_000, phone: '+237677000111', operator: 'MTN', key: 'cle-de-test-0001' },
+    ]);
+
+    const wrong = await post('/agence/numero', {
+      phone: '699000111',
+      operator: 'ORANGE',
+      pin: '0000',
+    });
+    expect(wrong.status).toBe(422);
+    expect(text(await wrong.text())).toContain('Encore 4 essai(s)');
+    expect(
+      (await post('/agence/numero', { phone: '699000111', operator: 'ORANGE', pin: '2580' }))
+        .status,
+    ).toBe(303);
+
+    portal.wallet.payoutPhone = '+237699000111';
+    portal.wallet.payoutOperator = 'ORANGE';
+    const ready = text(await (await app.request('/agence', { headers: withSession })).text());
+    expect(ready).toContain('Vers le 6 99 00 01 11 (Orange Money)');
+    expect(ready).toContain('1 retrait par semaine (reste 1)');
+    const out = await post('/agence/retrait', { amount: '', pin: '2580', key: 'cle-de-test-0002' });
+    expect(out.status).toBe(303);
+    expect(portal.withdrawals).toEqual([{ pin: '2580', key: 'cle-de-test-0002' }]);
+
+    portal.wallet.frozen = 'RESTRICTED';
+    const frozen = text(await (await app.request('/agence', { headers: withSession })).text());
+    expect(frozen).toContain('Retraits gelés');
+    expect(frozen).not.toContain('Montant (vide');
+  });
+
+  it('agence en attente : pas encore de compte', async () => {
+    const portal = new FakePortal();
+    portal.agency = {
+      name: 'Nouvelle',
+      status: 'PENDING',
+      code: null,
+      papersDueAt: null,
+      restricted: false,
+      documents: [],
+      requirements: REQUIREMENTS,
+    };
+    const { app } = setup(portal);
+    const page = text(await (await app.request('/agence', { headers: withSession })).text());
+    expect(page).not.toContain('Mon compte');
+  });
+
+  it('le compte lit des champs que le contrat de l’API publie', () => {
+    const contract = JSON.parse(
+      readFileSync(new URL('../../api/openapi.json', import.meta.url), 'utf8'),
+    ) as { components: { schemas: Record<string, { properties?: Record<string, unknown> }> } };
+    expect(Object.keys(contract.components.schemas['AgencyAccount']?.properties ?? {})).toEqual(
+      expect.arrayContaining([...AGENCY_ACCOUNT_FIELDS]),
     );
   });
 });

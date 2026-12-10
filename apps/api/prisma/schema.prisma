@@ -334,6 +334,8 @@ enum PaymentPurpose {
   WALLET_TOPUP
   /// Recharge du solde prépayé du livreur (frais Mobile Money payés par Tara).
   RIDER_TOPUP
+  /// Recharge du compte d'une agence (frais Mobile Money payés par l'agence, H11-2).
+  AGENCY_TOPUP
 
   @@map("payment_purpose")
 }
@@ -354,6 +356,8 @@ enum PayoutBeneficiary {
   CUSTOMER
   /// Virement hebdomadaire de la part de Tara vers le compte « Recettes Tara » (H11a).
   PLATFORM
+  /// Retrait d'une agence partenaire vers son Mobile Money (H11-2).
+  AGENCY
 
   @@map("payout_beneficiary")
 }
@@ -385,6 +389,8 @@ enum LedgerOwnerType {
   MERCHANT
   RIDER
   CUSTOMER
+  /// Agence partenaire (H11-2) : son compte, sa part de Tara mise de côté.
+  AGENCY
 
   @@map("ledger_owner_type")
 }
@@ -420,6 +426,12 @@ enum JournalEntryKind {
   OFFICE_RETURN_PAID
   /// Colis jamais réclamé : frais de retour abandonnés (aucune dette).
   OFFICE_RETURN_WRITTEN_OFF
+  /// Course en espèces d'une agence : part de Tara mise de côté sur son compte (H11-2).
+  AGENCY_SHARE_HELD
+  /// Course d'agence annulée ou faite par un livreur Tara : part mise de côté rendue.
+  AGENCY_SHARE_RELEASED
+  /// Course d'agence terminée : part de l'agence versée, part de Tara prise.
+  AGENCY_SETTLED
 
   @@map("journal_entry_kind")
 }
@@ -550,9 +562,9 @@ model User {
   ticketsRequested         Ticket[]               @relation("TicketRequester")
   ticketMessages           TicketMessage[]
   mediaFiles               MediaFile[]
-  agencyLevelChanges       Agency[]          @relation("AgencyLevelChangedBy")
-  agencyDocumentsUploaded  AgencyDocument[]  @relation("AgencyDocumentUploadedBy")
-  agencyDocumentsReviewed  AgencyDocument[]  @relation("AgencyDocumentReviewedBy")
+  agencyLevelChanges       Agency[]               @relation("AgencyLevelChangedBy")
+  agencyDocumentsUploaded  AgencyDocument[]       @relation("AgencyDocumentUploadedBy")
+  agencyDocumentsReviewed  AgencyDocument[]       @relation("AgencyDocumentReviewedBy")
   safetyAlertsHandled      SafetyAlert[]          @relation("SafetyAlertHandledBy")
   safetyAlertsPoliceCalled SafetyAlert[]          @relation("SafetyAlertPoliceCalledBy")
   payoutsReceived          Payout[]               @relation("PayoutUser")
@@ -1146,8 +1158,17 @@ model Order {
   officePaidAt         DateTime?        @map("office_paid_at") @db.Timestamptz(3)
   unclaimedAt          DateTime?        @map("unclaimed_at") @db.Timestamptz(3)
   cancelledAt          DateTime?        @map("cancelled_at") @db.Timestamptz(3)
+  /// Course d'une agence partenaire (H11-2), figée à la création : expéditeur de l'agence et,
+  /// pour une course en espèces, sa part de Tara mise de côté. Null : course de Tara.
+  agencyId             String?          @map("agency_id") @db.Uuid
+  /// Part de Tara (points de base) et frais de SMS, figés à la création.
+  agencyShareBps       Int              @default(0) @map("agency_share_bps")
+  agencySmsFee         Int              @default(0) @map("agency_sms_fee")
+  /// Montant mis de côté sur le compte de l'agence (0 : course payée en ligne).
+  agencyHold           Int              @default(0) @map("agency_hold")
 
   sender          User               @relation(fields: [senderId], references: [id])
+  agency          Agency?            @relation(fields: [agencyId], references: [id])
   merchant        MerchantProfile?   @relation(fields: [merchantId], references: [id])
   batch           OrderBatch?        @relation(fields: [batchId], references: [id])
   pickupAddress   Address            @relation("OrderPickup", fields: [pickupAddressId], references: [id])
@@ -1178,6 +1199,7 @@ model Order {
   @@index([riderId, status])
   @@index([senderId, createdAt])
   @@index([merchantId, createdAt])
+  @@index([agencyId, createdAt])
   @@index([recipientPhone])
   @@index([tourId])
   @@index([status, officeUntil])
@@ -1519,6 +1541,8 @@ model Payment {
   /// Lot de livraisons payé en une fois (C4) : réparti ensuite sur chaque commande.
   batchId           String?             @map("batch_id") @db.Uuid
   riderId           String?             @map("rider_id") @db.Uuid
+  /// Agence qui recharge son compte (AGENCY_TOPUP).
+  agencyId          String?             @map("agency_id") @db.Uuid
   /// Code du prestataire : "fake", "aggregator", "mtn_momo", "orange_money", "cash".
   provider          String
   providerReference String?             @map("provider_reference")
@@ -1542,6 +1566,7 @@ model Payment {
   order          Order?         @relation(fields: [orderId], references: [id])
   batch          OrderBatch?    @relation(fields: [batchId], references: [id])
   rider          RiderProfile?  @relation(fields: [riderId], references: [id])
+  agency         Agency?        @relation(fields: [agencyId], references: [id])
   codCollection  CodCollection?
   journalEntries JournalEntry[]
 
@@ -1613,6 +1638,8 @@ model Payout {
 
   /// Client remboursé (bénéficiaire CUSTOMER).
   userId        String?   @map("user_id") @db.Uuid
+  /// Agence qui retire (bénéficiaire AGENCY).
+  agencyId      String?   @map("agency_id") @db.Uuid
   approvedById  String?   @map("approved_by_id") @db.Uuid
   approvedAt    DateTime? @map("approved_at") @db.Timestamptz(3)
   /// Dernière interrogation du prestataire (reversement au statut incertain).
@@ -1621,6 +1648,7 @@ model Payout {
   merchant       MerchantProfile? @relation(fields: [merchantId], references: [id])
   rider          RiderProfile?    @relation(fields: [riderId], references: [id])
   user           User?            @relation("PayoutUser", fields: [userId], references: [id])
+  agency         Agency?          @relation(fields: [agencyId], references: [id])
   approvedBy     User?            @relation("PayoutApprover", fields: [approvedById], references: [id])
   journalEntries JournalEntry[]
   revenueSweep   RevenueSweep?
@@ -1690,45 +1718,57 @@ enum AgencyStatus {
 /// Agence de livraison partenaire (H11) : garde ses expéditeurs et ses livreurs, utilise Tara
 /// comme outil. Jamais montrée aux expéditeurs ni aux destinataires (seule la marque Tara).
 model Agency {
-  id           String       @id @default(uuid(7)) @db.Uuid
-  name         String
+  id                   String               @id @default(uuid(7)) @db.Uuid
+  name                 String
   /// Code donné par l'agence à ses livreurs (« KMR-4825 ») : sans O, 0, I ni 1.
-  code         String       @unique
+  code                 String               @unique
   /// Part de Tara sur chaque course, en points de base (2000 = 20 %, décision du 09/12).
-  taraShareBps Int          @default(2000) @map("tara_share_bps")
+  taraShareBps         Int                  @default(2000) @map("tara_share_bps")
   /// En attente, démarrage encadré, vérifiée ou suspendue (H11-1b).
-  status       AgencyStatus @default(PENDING)
+  status               AgencyStatus         @default(PENDING)
   /// Responsable de l'agence (H11-1) : alertes de solde par SMS (H11-2), accès à l'espace
   /// agence (H11-4). Données personnelles : registre des traitements.
-  managerName  String       @map("manager_name")
+  managerName          String               @map("manager_name")
   /// Mobile camerounais au format international (+237…).
-  managerPhone String       @map("manager_phone")
-  rccm         String?
-  niu          String?
+  managerPhone         String               @map("manager_phone")
+  rccm                 String?
+  niu                  String?
   /// Adresse ou quartier du bureau de l'agence.
-  address      String?
+  address              String?
   /// Inscrite par son responsable sur la page « Devenir agence partenaire » (sinon par l'équipe).
-  selfRegistered Boolean   @default(false) @map("self_registered")
+  selfRegistered       Boolean              @default(false) @map("self_registered")
   /// Passage au niveau 1 : départ des 30 jours pour le RCCM et le NIU.
-  starterAt      DateTime? @map("starter_at") @db.Timestamptz(3)
+  starterAt            DateTime?            @map("starter_at") @db.Timestamptz(3)
   /// Date limite du RCCM et du NIU (30 jours, 60 après la prolongation unique).
-  papersDueAt    DateTime? @map("papers_due_at") @db.Timestamptz(3)
+  papersDueAt          DateTime?            @map("papers_due_at") @db.Timestamptz(3)
   /// Dernière alerte envoyée : 0 aucune, 1 jour 20, 2 jour 27, 3 jour 30, 4 jour 60.
-  papersAlertStage Int     @default(0) @map("papers_alert_stage")
+  papersAlertStage     Int                  @default(0) @map("papers_alert_stage")
   /// Prolongation unique de 30 jours accordée par l'équipe, avec son motif.
-  extendedAt      DateTime? @map("extended_at") @db.Timestamptz(3)
-  extensionReason String?   @map("extension_reason")
-  verifiedAt      DateTime? @map("verified_at") @db.Timestamptz(3)
+  extendedAt           DateTime?            @map("extended_at") @db.Timestamptz(3)
+  extensionReason      String?              @map("extension_reason")
+  verifiedAt           DateTime?            @map("verified_at") @db.Timestamptz(3)
   /// Dernier administrateur qui a changé le niveau (le détail est au journal d'audit).
-  levelChangedById String?  @map("level_changed_by_id") @db.Uuid
-  levelChangedAt   DateTime? @map("level_changed_at") @db.Timestamptz(3)
-  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+  levelChangedById     String?              @map("level_changed_by_id") @db.Uuid
+  levelChangedAt       DateTime?            @map("level_changed_at") @db.Timestamptz(3)
+  /// Code PIN du compte (H11-2) : haché comme celui des utilisateurs, demandé pour retirer
+  /// et changer le numéro de retrait. 5 erreurs : bloqué 30 minutes.
+  pinHash              String?              @map("pin_hash")
+  pinFailedAttempts    Int                  @default(0) @map("pin_failed_attempts")
+  pinLockedUntil       DateTime?            @map("pin_locked_until") @db.Timestamptz(3)
+  /// Numéro Mobile Money des retraits ; un changement gèle les retraits PAYOUT_HOLD_HOURS.
+  payoutPhone          String?              @map("payout_phone")
+  payoutOperator       MobileMoneyOperator? @map("payout_operator")
+  payoutPhoneChangedAt DateTime?            @map("payout_phone_changed_at") @db.Timestamptz(3)
+  createdAt            DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt            DateTime             @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   riders         RiderProfile[]
   merchants      MerchantProfile[]
   documents      AgencyDocument[]
-  levelChangedBy User?          @relation("AgencyLevelChangedBy", fields: [levelChangedById], references: [id])
+  orders         Order[]
+  payments       Payment[]
+  payouts        Payout[]
+  levelChangedBy User?             @relation("AgencyLevelChangedBy", fields: [levelChangedById], references: [id])
 
   @@index([managerPhone])
   @@map("agencies")
@@ -1781,14 +1821,16 @@ model AgencyDocument {
 
 /// Réglage unique (id = 1) des limites du démarrage encadré (niveau 1), validées le 09/12.
 model AgencySettings {
-  id                   Int      @id @default(1)
-  starterMaxRiders     Int      @default(5) @map("starter_max_riders")
-  starterMaxMerchants  Int      @default(10) @map("starter_max_merchants")
+  id                        Int      @id @default(1)
+  starterMaxRiders          Int      @default(5) @map("starter_max_riders")
+  starterMaxMerchants       Int      @default(10) @map("starter_max_merchants")
   /// Espèces encaissées par jour par tous les livreurs de l'agence (appliqué avec H11-3).
-  starterDailyCashLimit Int     @default(150000) @map("starter_daily_cash_limit")
+  starterDailyCashLimit     Int      @default(150000) @map("starter_daily_cash_limit")
   /// Retraits de l'agence par semaine (appliqué avec H11-2).
-  starterWithdrawalsPerWeek Int @default(1) @map("starter_withdrawals_per_week")
-  updatedAt            DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  starterWithdrawalsPerWeek Int      @default(1) @map("starter_withdrawals_per_week")
+  /// Frais de SMS payés par l'agence sur chaque course de ses expéditeurs (décision du 10/12).
+  smsFeePerOrder            Int      @default(50) @map("sms_fee_per_order")
+  updatedAt                 DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   @@map("agency_settings")
 }

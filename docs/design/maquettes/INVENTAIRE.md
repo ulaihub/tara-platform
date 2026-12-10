@@ -198,3 +198,5 @@ Les listes d'écarts ci-dessous datent du premier passage (25 nov.).
   sur « Vérifier un reçu » (fond à taches, cartes, boutons). En français seulement.
 - **App livreur, `03_profil`** (H11-1, PR 132) : bloc « Agence partenaire » ajouté (absent de
   la maquette Livreur-Inscription), mêmes cartes et boutons ; capture `agence_*`.
+- **« Mon compte » de la page agence et « Compte de l'agence » du back-office** (H11-2) : pas de
+  maquette ; mêmes cartes, champs et boutons que le reste de la page et de la fiche.

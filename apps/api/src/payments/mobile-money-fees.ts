@@ -9,11 +9,13 @@ import type { PaymentPurpose } from '../generated/prisma/enums.js';
  * Taux en points de base (600 = 6 %), réglés par MOBILE_MONEY_FEE_BPS et PAYOUT_FEE_BPS.
  */
 
-/** Paiements des clients : les recharges et dépôts des livreurs restent à la charge de Tara. */
+/** Paiements des clients et des agences : recharges et dépôts des livreurs restent à la charge de Tara. */
 export const SURCHARGED_PURPOSES: ReadonlySet<PaymentPurpose> = new Set<PaymentPurpose>([
   'DELIVERY_FEE',
   'COD',
   'WALLET_TOPUP',
+  // Décision du 10/12 : l'agence paie les frais Mobile Money de ses recharges.
+  'AGENCY_TOPUP',
 ]);
 
 /**

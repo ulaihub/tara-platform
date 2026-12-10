@@ -329,6 +329,10 @@ Montant positif = débit, négatif = crédit. Les soldes se calculent toujours �
 | `merchant:<id>:payable`           | Passif  | Portefeuille du marchand (encaissements nets, avoirs)                  |
 | `rider:<id>:payable`              | Passif  | Gains dus au livreur                                                   |
 | `customer:<id>:wallet`            | Passif  | Solde Tara d'un client (recharges, avoirs)                             |
+| `agency:<id>:wallet`              | Passif  | Compte d'une agence partenaire (H11-2), jamais négatif (base)          |
+| `agency:<id>:reserved`            | Passif  | Part de Tara mise de côté pour ses courses en espèces en cours         |
+| `agency:<id>:cash`                | Actif   | Frais encaissés en espèces par ses livreurs, course pas encore finie   |
+| `platform:revenue:agency_sms_fees`| Produit | Frais de SMS payés par les agences (50 F par course)                   |
 | `platform:revenue:commission`     | Produit | Commission sur les livraisons                                          |
 | `platform:revenue:cod_fees`       | Produit | Frais d'encaissement (2 %, minimum 250 FCFA)                           |
 | `platform:expense:provider_fees`  | Charge  | Frais Mobile Money                                                     |
@@ -345,6 +349,13 @@ au crédit ; succès comme un reversement (frais du prestataire en charge, retir
 suivant) ; échec : le montant revient à la part à virer. Une ligne `revenue_sweeps` par
 semaine garde la décision (envoyé, rien à virer, reporté, bloqué, suspendu, non réglé).
 
+**Compte des agences (H11-2).** `AgencyOrdersService` décide à la création si une course
+est d'agence (`orders.agency_id`, taux et SMS figés) et règle sa fin ; `AgencyWalletService`
+(soldes, recharge `AGENCY_TOPUP`, retraits bénéficiaire `AGENCY`) ; `AgencyAccountService`
+(code PIN de l'agence, niveau 1, mode restreint) sert la page `/agence` et le back-office.
+Un déclencheur différé (`ledger_postings_agency_not_negative`) refuse toute écriture qui
+mettrait un compte d'agence sous zéro.
+
 ### Écritures d'une commande
 
 | Moment                              | Écriture                                                                                                                              |
@@ -360,6 +371,10 @@ semaine garde la décision (envoyé, rien à virer, reporté, bloqué, suspendu,
 | Frais du bureau payés               | Solde de l'expéditeur ↓ ou espèces du bureau ↑ / frais à recevoir ↓                                                                   |
 | Colis non réclamé                   | Frais de retour non payés (charge) ↑ / frais à recevoir ↓ : rien n'est dû par l'expéditeur                                            |
 | Reversement demandé, envoyé, échoué | Portefeuille ↓ / en cours ↑ ; puis en cours ↓ / Mobile Money ↓ ; ou en cours ↓ / portefeuille ↑                                       |
+| Course d'agence en espèces, créée   | Compte de l'agence ↓ / part mise de côté ↑ (taux de l'agence + SMS) ; solde insuffisant : course de Tara, rien n'est écrit           |
+| Espèces encaissées par son livreur  | Espèces de l'agence ↑ / livraisons payées ↑ (au lieu du solde du livreur)                                                             |
+| Course d'agence finie (son livreur) | Livraisons payées ↓, espèces de l'agence ↓, part mise de côté ↓ / compte de l'agence ↑ (le reste), commission ↑, SMS ↑, frais MoMo ↑ |
+| Annulée, ou faite par un livreur Tara | Part mise de côté ↓ / compte de l'agence ↑ ; la course suit ensuite les écritures de Tara                                           |
 
 ## Développement local
 

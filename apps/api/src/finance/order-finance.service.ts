@@ -27,6 +27,7 @@ import { waitingFeeFor, waitingFeeMax } from '../orders/waiting-fee.js';
 import type { ActorRole, PaymentFailureCode } from '../generated/prisma/enums.js';
 import { LedgerService, type PostingInput } from './ledger.service.js';
 import { RiderBalanceService } from './rider-balance.service.js';
+import { AgencyOrdersService } from './agency-orders.service.js';
 
 export interface CollectionDue {
   /** Frais de livraison à payer par le destinataire. */
@@ -114,6 +115,7 @@ export class OrderFinanceService implements OnModuleInit {
     private readonly transitions: OrderTransitionsService,
     private readonly realtime: RealtimeService,
     private readonly riderBalance: RiderBalanceService,
+    private readonly agencyOrders: AgencyOrdersService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -154,6 +156,12 @@ export class OrderFinanceService implements OnModuleInit {
   // --- Création : prépaiement par le solde ---------------------------------------------------
 
   private async onCreated(tx: Prisma.TransactionClient, order: Order): Promise<void> {
+    await this.chargeOnCreate(tx, order);
+    // Course d'une agence partenaire : part de Tara mise de côté si elle est en espèces (H11-2).
+    await this.agencyOrders.onCreated(tx, order);
+  }
+
+  private async chargeOnCreate(tx: Prisma.TransactionClient, order: Order): Promise<void> {
     if (order.feePayer === 'SENDER' && order.feePaymentMethod === 'WALLET') {
       await this.ledger.lock(tx, payingAccounts(order));
       // Boutique : solde Tara et ventes ensemble (le solde Tara d'abord).
@@ -396,9 +404,13 @@ export class OrderFinanceService implements OnModuleInit {
       description: `Frais de livraison ${order.reference} payés en espèces à l'enlèvement`,
       idempotencyKey: `order:${order.id}:fee-cash`,
       orderId: order.id,
-      // Solde prépayé : le livreur garde les espèces, le montant est pris sur son solde.
+      // Solde prépayé : le livreur garde les espèces, le montant est pris sur son solde ;
+      // livreur d'une agence sur une course de l'agence : les espèces sont à l'agence (H11-2).
       postings: [
-        { account: riderPayable(order.riderId), amount: order.totalPrice },
+        {
+          account: await this.agencyOrders.cashFeeAccount(tx, order, order.riderId),
+          amount: order.totalPrice,
+        },
         { account: PLATFORM_ACCOUNTS.ordersPrepaid, amount: -order.totalPrice },
       ],
     });
@@ -529,6 +541,7 @@ export class OrderFinanceService implements OnModuleInit {
       // Solde prépayé : le livreur garde les espèces, le montant est pris sur son solde
       // (mis de côté à l'acceptation) et le marchand est crédité aussitôt.
       await this.postCollection(tx, fresh, due, riderPayable(rider.id), {
+        feeDebit: await this.agencyOrders.cashFeeAccount(tx, fresh, rider.id),
         idempotencyKey: `order:${orderId}:collect-cash`,
         paymentId: null,
         method: 'CASH',
@@ -568,6 +581,8 @@ export class OrderFinanceService implements OnModuleInit {
     due: CollectionDue,
     debit: AccountSpec,
     context: {
+      /** Compte débité des frais de livraison s'il diffère (espèces d'une agence). */
+      feeDebit?: AccountSpec;
       idempotencyKey: string;
       paymentId: string | null;
       method: Payment['method'];
@@ -575,7 +590,11 @@ export class OrderFinanceService implements OnModuleInit {
     },
   ): Promise<void> {
     const fee = codFee(due.cod);
-    const postings: PostingInput[] = [{ account: debit, amount: due.total }];
+    const feeDebit = context.feeDebit ?? debit;
+    const postings: PostingInput[] = [
+      { account: feeDebit, amount: due.fee },
+      { account: debit, amount: due.cod },
+    ];
     if (due.fee > 0) postings.push({ account: PLATFORM_ACCOUNTS.ordersPrepaid, amount: -due.fee });
     if (due.cod > 0) {
       if (!order.merchantId)
@@ -652,6 +671,17 @@ export class OrderFinanceService implements OnModuleInit {
     if (!returned && order.codAmount > 0) {
       const collected = await tx.codCollection.findUnique({ where: { orderId: order.id } });
       if (!collected) throw AppError.conflict('COLLECTION_REQUIRED', { amount: order.codAmount });
+    }
+
+    // Course d'agence faite par son livreur : l'agence est payée, pas le livreur (H11-2).
+    const riderId = order.riderId;
+    if (
+      await this.agencyOrders.settle(tx, order, riderId, (code) =>
+        this.orderSum(tx, order.id, code),
+      )
+    ) {
+      await this.shareFailureFees(tx, order);
+      return;
     }
 
     const postings: PostingInput[] = [
@@ -764,7 +794,14 @@ export class OrderFinanceService implements OnModuleInit {
       where: { id: order.pricingGridId },
       select: { riderShareBps: true },
     });
-    const riderPart = Math.floor((fee * grid.riderShareBps) / 10_000);
+    const share = await this.agencyOrders.feeShare(
+      tx,
+      order,
+      riderId,
+      fee,
+      Math.floor((fee * grid.riderShareBps) / 10_000),
+    );
+    const riderPart = share.part;
     await this.ledger.post(tx, {
       kind: 'DELIVERY_COMPLETED',
       description: `Déplacement de ${order.reference} partagé`,
@@ -772,7 +809,7 @@ export class OrderFinanceService implements OnModuleInit {
       orderId: order.id,
       postings: [
         { account: PLATFORM_ACCOUNTS.ordersPrepaid, amount: fee },
-        { account: riderPayable(riderId), amount: -riderPart },
+        { account: share.account, amount: -riderPart },
         { account: PLATFORM_ACCOUNTS.commission, amount: -(fee - riderPart) },
       ],
     });
@@ -976,7 +1013,14 @@ export class OrderFinanceService implements OnModuleInit {
       where: { id: order.pricingGridId },
       select: { riderShareBps: true },
     });
-    const riderPart = Math.floor((held * grid.riderShareBps) / 10_000);
+    const share = await this.agencyOrders.feeShare(
+      tx,
+      order,
+      order.riderId,
+      held,
+      Math.floor((held * grid.riderShareBps) / 10_000),
+    );
+    const riderPart = share.part;
     await this.ledger.post(tx, {
       kind: 'DELIVERY_COMPLETED',
       description: `Frais d'échec de ${order.reference} partagés`,
@@ -984,7 +1028,7 @@ export class OrderFinanceService implements OnModuleInit {
       orderId: order.id,
       postings: [
         { account: PLATFORM_ACCOUNTS.ordersPrepaid, amount: held },
-        { account: riderPayable(order.riderId), amount: -riderPart },
+        { account: share.account, amount: -riderPart },
         { account: PLATFORM_ACCOUNTS.commission, amount: -(held - riderPart) },
       ],
     });
@@ -999,6 +1043,7 @@ export class OrderFinanceService implements OnModuleInit {
     by: ActorRole,
   ): Promise<void> {
     await this.releasePrepaid(tx, order);
+    await this.agencyOrders.release(tx, order, 'course annulée');
     if (by === 'SENDER' && before) await this.chargeCancellation(tx, before);
   }
 
@@ -1066,6 +1111,14 @@ export class OrderFinanceService implements OnModuleInit {
     },
   ): Promise<void> {
     await this.ledger.lock(tx, payingAccounts(order));
+    // Livreur d'une agence sur une course de l'agence : la part va à l'agence (H11-2).
+    const share = await this.agencyOrders.feeShare(
+      tx,
+      order,
+      riderId,
+      charge.fee,
+      charge.riderPart,
+    );
     await this.ledger.post(tx, {
       kind: charge.kind,
       description: charge.description,
@@ -1073,9 +1126,9 @@ export class OrderFinanceService implements OnModuleInit {
       orderId: order.id,
       postings: [
         ...(await this.debitPostings(tx, order, charge.fee)),
-        { account: riderPayable(riderId), amount: -charge.riderPart },
-        ...(charge.fee > charge.riderPart
-          ? [{ account: PLATFORM_ACCOUNTS.commission, amount: -(charge.fee - charge.riderPart) }]
+        { account: share.account, amount: -share.part },
+        ...(charge.fee > share.part
+          ? [{ account: PLATFORM_ACCOUNTS.commission, amount: -(charge.fee - share.part) }]
           : []),
       ],
     });

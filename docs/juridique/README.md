@@ -80,6 +80,18 @@ consommateur et de l'Acte uniforme OHADA portant organisation des sûretés (201
   prestataire de paiement agréé (règlement n° 04/18/CEMAC/UMAC/COBAC relatif aux services de
   paiement : seuls les établissements agréés fournissent des services de paiement).
 
+## Compte des agences partenaires (H11-2, à mettre dans le contrat « agence partenaire »)
+
+Règles d'argent appliquées par l'app, à reprendre dans le contrat de l'agence et à faire
+relire par l'avocat : part de Tara de 20 % par course (modifiable par agence) ; **frais de
+SMS de 50 F par course** ; frais Mobile Money restés à la charge de Tara repris sur la course ;
+recharges et retraits : frais Mobile Money payés par l'agence ; pour une course en espèces,
+part de Tara mise de côté sur le compte de l'agence avant la course, rendue si la course est
+annulée ou faite par un livreur Tara ; sans solde suffisant, la course est confiée aux
+livreurs Tara aux conditions de Tara ; aucune dette ; espèces encaissées par les livreurs de
+l'agence : à l'agence, qui paie ses livreurs ; code PIN ; un retrait par semaine au niveau 1 ;
+retraits gelés en mode restreint (l'argent reste sur le compte).
+
 ## À faire confirmer par un avocat avant l'ouverture au public
 
 1. Texte exact des articles cités : le Journal officiel de l'OHADA et celui du Cameroun
