@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { periodStart } from '../common/time.js';
 import type { Order, Prisma } from '../generated/prisma/client.js';
 import {
   type AccountSpec,
@@ -59,9 +60,22 @@ export class AgencyOrdersService {
     const smsFee = settings?.smsFeePerOrder ?? 50;
     let hold = 0;
     if (needsAgencyHold(order)) {
-      hold = agencyTaraShare(order.totalPrice, agency.taraShareBps) + smsFee;
+      // Verrou du compte : deux créations simultanées ne dépassent ni le solde ni le plafond.
       const wallet = agencyWallet(agency.id);
       await this.ledger.lock(tx, [wallet]);
+      // Niveau 1 : espèces de la journée plafonnées pour toute l'agence (H11-3) ; au-delà, la
+      // course va aux livreurs Tara.
+      if (agency.status === 'STARTER') {
+        const limit = settings?.starterDailyCashLimit ?? 150_000;
+        const today = await this.cashToday(tx, agency.id, order.id);
+        if (today + order.totalPrice > limit) {
+          this.logger.log(
+            `Course ${order.reference} : plafond d'espèces du jour de l'agence ${agency.id} atteint (${today} F), course de Tara`,
+          );
+          return;
+        }
+      }
+      hold = agencyTaraShare(order.totalPrice, agency.taraShareBps) + smsFee;
       const balance = await this.ledger.balance(wallet, tx);
       if (balance < hold) {
         // Solde trop bas : la course est une course de Tara (décision du 09/12).
@@ -92,6 +106,24 @@ export class AgencyOrdersService {
         agencyHold: hold,
       },
     });
+  }
+
+  /**
+   * Frais de livraison en espèces des courses de l'agence créées aujourd'hui (heure du
+   * Cameroun), hors courses annulées. Appelé sous le verrou du compte de l'agence.
+   */
+  private async cashToday(tx: Tx, agencyId: string, exceptOrderId: string): Promise<number> {
+    const sum = await tx.order.aggregate({
+      where: {
+        agencyId,
+        id: { not: exceptOrderId },
+        agencyHold: { gt: 0 },
+        status: { not: 'CANCELLED' },
+        createdAt: { gte: periodStart('day', new Date()) },
+      },
+      _sum: { totalPrice: true },
+    });
+    return sum._sum.totalPrice ?? 0;
   }
 
   /** Agence de la course si ce livreur en fait partie ; sinon null (course de Tara). */

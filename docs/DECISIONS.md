@@ -419,6 +419,11 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   ses livreurs). Tara ne prend jamais plus que ce que la course apporte. Code PIN de 4
   chiffres choisi sur la page `/agence` (5 erreurs : 30 minutes) ; nouveau code par SMS si
   oublié. Changement du numéro de retrait : retraits gelés 48 h (comme les boutiques).
+- **Répartition des courses d'agence** (accord du 10/12, lot H11-3) : le plafond de
+  150 000 F par jour du niveau 1 compte les **frais de livraison payés en espèces** des
+  courses de l'agence créées dans la journée (annulées non comptées ; le contre-remboursement
+  des boutiques n'en fait pas partie). Un livreur d'agence qui **rend** une course : l'agence
+  a de nouveau 2 minutes avant les livreurs Tara.
 
 ## Façon de travailler
 

@@ -57,9 +57,9 @@ Rester court : ce fichier est relu à chaque message.
   `tools/arb_ins.py` puis `flutter gen-l10n`.
 - Serveur de production (VPS) : `tara update` puis `tara apk` (voir `docs/DEPLOIEMENT.md`).
 
-## État et suite (mis à jour le 10/12/2026, H11-2)
+## État et suite (mis à jour le 10/12/2026, H11-3)
 
-Fait récemment : **compte des agences** (H11-2 : compte avec code PIN sur la page `/agence`, recharge, retraits 1 par semaine au niveau 1 et gelés en mode restreint, part de Tara 20 % + 50 F de SMS mise de côté pour les courses en espèces, l'agence payée à la fin quand son livreur fait la course, aucune dette imposée par la base, fiche Agences du back-office), **pièces des agences et deux niveaux** (PR 133, H11-1b : page « Devenir agence partenaire » `/agence` avec code SMS, pièces chiffrées vérifiées dans Boutiques › Agences, en attente / démarrage encadré / vérifiée, limites 5 livreurs et 10 boutiques, RCCM et NIU sous 30 jours avec rappels et mode restreint), **agences partenaires en base** (PR 132, H11-1 : code d'agence à l'inscription avec « C'est bien votre agence ? », blocage d'une heure après 5 erreurs, onglet Boutiques › Agences avec fiche (responsable, RCCM, NIU, adresse), agence corrigée par l'équipe sur les fiches livreur et boutique), **compte « Recettes Tara »** (PR 131, H11a : virement de la part de Tara chaque lundi 8 h, contrôle Sebpay, report sous 30 000 F, Finance › Recettes Tara), **agences partenaires cadrées** (PR 129 : décisions H11, lots H11a, H11 et H11b), **Google Play préparé** (PR 128, L5 : `tara aab` fabrique les deux apps
+Fait récemment : **répartition des courses d'agence** (PR 135, H11-3 : 2 minutes réservées aux livreurs de l'agence puis à tous, plafond de 150 000 F d'espèces par jour au niveau 1, frais en espèces de l'agence hors du solde de son livreur), **compte des agences** (H11-2 : compte avec code PIN sur la page `/agence`, recharge, retraits 1 par semaine au niveau 1 et gelés en mode restreint, part de Tara 20 % + 50 F de SMS mise de côté pour les courses en espèces, l'agence payée à la fin quand son livreur fait la course, aucune dette imposée par la base, fiche Agences du back-office), **pièces des agences et deux niveaux** (PR 133, H11-1b : page « Devenir agence partenaire » `/agence` avec code SMS, pièces chiffrées vérifiées dans Boutiques › Agences, en attente / démarrage encadré / vérifiée, limites 5 livreurs et 10 boutiques, RCCM et NIU sous 30 jours avec rappels et mode restreint), **agences partenaires en base** (PR 132, H11-1 : code d'agence à l'inscription avec « C'est bien votre agence ? », blocage d'une heure après 5 erreurs, onglet Boutiques › Agences avec fiche (responsable, RCCM, NIU, adresse), agence corrigée par l'équipe sur les fiches livreur et boutique), **compte « Recettes Tara »** (PR 131, H11a : virement de la part de Tara chaque lundi 8 h, contrôle Sebpay, report sous 30 000 F, Finance › Recettes Tara), **agences partenaires cadrées** (PR 129 : décisions H11, lots H11a, H11 et H11b), **Google Play préparé** (PR 128, L5 : `tara aab` fabrique les deux apps
 signées avec la clé d'envoi, version qui monte ; fiche `docs/PLAY_STORE.md`), **liste de recette** (PR 127, L3 : `docs/RECETTE.md`, 9 faits, 4 pas
 faits, 5 en attente du porteur, 11 à vérifier sur 29), **paquets de notifications à jour** (PR 126, L4 : firebase_core 5.2.0,
 firebase_messaging 17.1.0, dans les deux apps ; Dependabot 85 et 86 à fermer), **trois tests qui échouaient parfois rendus fiables** (PR 125, L2 :
@@ -74,7 +74,7 @@ expéditeur** (PR 116, R5), **argent et courses bloquées** (PR 114 : R1 à R3).
 captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
 
 À faire : **suivre le tableau « Ordre de travail » en tête de `docs/LOTS_A_VENIR.md`**, une
-conversation par ligne : H11-3 et H11-4 (agences partenaires), H11b (tableaux de
+conversation par ligne : H11-4 (agences partenaires), H11b (tableaux de
 bord), puis L12, L11, L6, L7, L8, L9, L10. Phase 7 finie quand `docs/RECETTE.md` est tout coché.
 
 Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits

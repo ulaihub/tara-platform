@@ -207,6 +207,8 @@ const envSchema = z
     DISPATCH_BROADCAST_SIZE: z.coerce.number().int().min(2).max(20).default(5),
     DISPATCH_RADII_METERS: z.string().default('3000,5000,8000,12000'),
     DISPATCH_RETRY_SECONDS: z.coerce.number().min(0.2).max(300).default(20),
+    /** Course d'agence : réservée à ses livreurs pendant ce temps (H11-3, 2 minutes). */
+    DISPATCH_AGENCY_FIRST_SECONDS: z.coerce.number().min(0).max(900).default(120),
     DISPATCH_ALERT_AFTER_SECONDS: z.coerce.number().min(1).max(3600).default(300),
     /** Confiance progressive selon la valeur déclarée du colis (voir rider-scoring.ts). */
     DISPATCH_NEW_RIDER_DELIVERIES: z.coerce.number().int().min(0).max(1000).default(20),

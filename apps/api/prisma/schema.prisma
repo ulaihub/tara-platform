@@ -1824,7 +1824,8 @@ model AgencySettings {
   id                        Int      @id @default(1)
   starterMaxRiders          Int      @default(5) @map("starter_max_riders")
   starterMaxMerchants       Int      @default(10) @map("starter_max_merchants")
-  /// Espèces encaissées par jour par tous les livreurs de l'agence (appliqué avec H11-3).
+  /// Niveau 1 : frais de livraison en espèces des courses du jour de toute l'agence (H11-3) ;
+  /// au-delà, les nouvelles courses en espèces vont aux livreurs Tara.
   starterDailyCashLimit     Int      @default(150000) @map("starter_daily_cash_limit")
   /// Retraits de l'agence par semaine (appliqué avec H11-2).
   starterWithdrawalsPerWeek Int      @default(1) @map("starter_withdrawals_per_week")

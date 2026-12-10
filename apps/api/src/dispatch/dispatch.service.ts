@@ -25,6 +25,7 @@ import type { CandidateDto, OfferDto } from './dispatch.schemas.js';
 import { PresenceService, type RiderPosition } from './presence.service.js';
 import { stopOrder, tourMembers, tourMeters } from './tour.js';
 import {
+  agencyFeeCash,
   cashCarried,
   type CourseNeeds,
   type Ineligibility,
@@ -246,14 +247,27 @@ export class DispatchService implements OnModuleInit {
         packageSize: order.packageSize === 'BULKY' ? 'BULKY' : largest(tour),
         declaredValue: Math.max(0, ...tour.map((parcel) => parcel.declaredValue ?? 0)) || null,
         tourSize: tour.length,
+        agencyId: order.agencyId,
+        agencyCash: tour.reduce((sum, parcel) => sum + agencyFeeCash(parcel), 0),
       };
-      let candidates = await this.findCandidates(order, needs, excluded, silent, size);
+      // Course d'agence (H11-3) : d'abord à ses livreurs seuls, puis à tous les livreurs.
+      const agencyUntil = order.agencyId
+        ? since.getTime() + this.env.DISPATCH_AGENCY_FIRST_SECONDS * 1000
+        : 0;
+      const onlyAgency = now.getTime() < agencyUntil ? order.agencyId : null;
+      let candidates = await this.findCandidates(order, needs, excluded, silent, size, onlyAgency);
       // Aucun livreur du véhicule prévu aux alentours : les renforts sans attendre (R12).
       if (candidates.length === 0 && !needs.backup) {
         needs.backup = true;
-        candidates = await this.findCandidates(order, needs, excluded, silent, size);
+        candidates = await this.findCandidates(order, needs, excluded, silent, size, onlyAgency);
       }
-      if (candidates.length === 0) return { kind: 'none', closed, order } as const;
+      if (candidates.length === 0) {
+        // Personne dans l'agence : on revient au plus tard à la fin de ses 2 minutes.
+        const retryMs = onlyAgency
+          ? Math.min(this.env.DISPATCH_RETRY_SECONDS * 1000, agencyUntil - now.getTime())
+          : this.env.DISPATCH_RETRY_SECONDS * 1000;
+        return { kind: 'none', closed, order, retryMs } as const;
+      }
 
       const expiresAt = new Date(now.getTime() + this.env.DISPATCH_OFFER_TIMEOUT_SECONDS * 1000);
       // Primes annoncées avant d'accepter (H4) : approche selon la distance, renfort en cours.
@@ -276,7 +290,14 @@ export class DispatchService implements OnModuleInit {
         })),
         skipDuplicates: true,
       });
-      if (offers.length === 0) return { kind: 'none', closed, order } as const;
+      if (offers.length === 0) {
+        return {
+          kind: 'none',
+          closed,
+          order,
+          retryMs: this.env.DISPATCH_RETRY_SECONDS * 1000,
+        } as const;
+      }
       const userOf = new Map(candidates.map((candidate) => [candidate.riderId, candidate.userId]));
       return {
         kind: 'offered',
@@ -295,7 +316,7 @@ export class DispatchService implements OnModuleInit {
         await this.schedule(result.order.id, result.nextExpiry.getTime() - now.getTime(), 'expiry');
         break;
       case 'none':
-        await this.schedule(result.order.id, this.env.DISPATCH_RETRY_SECONDS * 1000, 'retry');
+        await this.schedule(result.order.id, result.retryMs, 'retry');
         break;
       case 'offered':
         await this.schedule(
@@ -361,6 +382,8 @@ export class DispatchService implements OnModuleInit {
     excluded: Set<string>,
     silent: Set<string>,
     size: number,
+    /** Pendant les 2 premières minutes d'une course d'agence : ses livreurs seulement. */
+    onlyAgency: string | null = null,
   ): Promise<Candidate[]> {
     const seen = new Set<string>();
     let eligible: Candidate[] = [];
@@ -379,7 +402,11 @@ export class DispatchService implements OnModuleInit {
       // « une offre en attente par livreur » tranche si un livreur est sollicité entre-temps.
       const snapshots = await this.snapshots(this.prisma, fresh);
       eligible = eligible.concat(
-        snapshots.filter((rider) => ineligibilities(rider, needs, this.valueRules).length === 0),
+        snapshots.filter(
+          (rider) =>
+            (!onlyAgency || rider.agencyId === onlyAgency) &&
+            ineligibilities(rider, needs, this.valueRules).length === 0,
+        ),
       );
       const preferred = eligible.filter((rider) => !silent.has(rider.riderId));
       if (preferred.length >= size) break;
@@ -485,6 +512,7 @@ export class DispatchService implements OnModuleInit {
         ratingSum: rider.ratingSum,
         ratingCount: rider.ratingCount,
         deliveredCount: delivered.get(rider.id) ?? 0,
+        agencyId: rider.agencyId,
       };
       return { ...snapshot, userId: rider.userId, score: score(snapshot) };
     });
@@ -809,6 +837,8 @@ export class DispatchService implements OnModuleInit {
       // Le dispatcheur voit aussi les renforts (voiture sur une course moto).
       backup: true,
       declaredValue: order.declaredValue,
+      agencyId: order.agencyId,
+      agencyCash: agencyFeeCash(order),
     };
     return snapshots
       .sort((a, b) => a.score - b.score)

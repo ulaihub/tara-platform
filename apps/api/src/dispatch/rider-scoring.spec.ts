@@ -1,4 +1,5 @@
 import {
+  agencyFeeCash,
   cashCarried,
   ineligibilities,
   offersForRound,
@@ -21,6 +22,7 @@ const base: RiderSnapshot = {
   ratingSum: 0,
   ratingCount: 0,
   deliveredCount: 0,
+  agencyId: null,
 };
 
 const need = (cash: number, packageSize: 'M' | 'BULKY' = 'M') => ({ cash, packageSize });
@@ -113,5 +115,25 @@ describe('choix du livreur (D1, D4)', () => {
 
   it('propose à un seul livreur, puis diffuse après trois refus (D2)', () => {
     expect([1, 2, 3, 4, 5].map((round) => offersForRound(round, 3, 5))).toEqual([1, 1, 1, 5, 5]);
+  });
+
+  it('livreur d’agence sur une course de son agence : les frais en espèces ne passent pas par son solde (H11-3)', () => {
+    // Course d'agence : 1 500 F de frais en espèces et 10 000 F de contre-remboursement.
+    const order = {
+      agencyId: 'a1',
+      totalPrice: 1_500,
+      feePaymentMethod: 'CASH',
+      codAmount: 10_000,
+    };
+    const needs = { ...need(cashCarried(order)), agencyId: 'a1', agencyCash: agencyFeeCash(order) };
+    const poor = { ...base, availableBalance: 10_000 };
+    // Livreur de l'agence : seul le contre-remboursement est pris sur son solde.
+    expect(ineligibilities({ ...poor, agencyId: 'a1' }, needs)).toEqual([]);
+    // Livreur Tara ou d'une autre agence : tout passe par son solde, comme avant.
+    expect(ineligibilities(poor, needs)).toEqual(['BALANCE_TOO_LOW']);
+    expect(ineligibilities({ ...poor, agencyId: 'a2' }, needs)).toEqual(['BALANCE_TOO_LOW']);
+    // Course de Tara : rien n'est à l'agence.
+    expect(agencyFeeCash({ ...order, agencyId: null })).toBe(0);
+    expect(agencyFeeCash({ ...order, feePaymentMethod: 'WALLET' })).toBe(0);
   });
 });
