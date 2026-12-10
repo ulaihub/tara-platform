@@ -198,5 +198,10 @@ Les listes d'écarts ci-dessous datent du premier passage (25 nov.).
   sur « Vérifier un reçu » (fond à taches, cartes, boutons). En français seulement.
 - **App livreur, `03_profil`** (H11-1, PR 132) : bloc « Agence partenaire » ajouté (absent de
   la maquette Livreur-Inscription), mêmes cartes et boutons ; capture `agence_*`.
+- **Indicateurs › « Évolution de Tara »** (H11b) : pas de maquette ; mêmes tuiles, cartes et
+  tableaux que les indicateurs, graphique mensuel construit sur « Livraisons réussies par
+  jour » (barres empilées par origine, trait rouge des coûts, détail au survol).
+- **« Mon activité » de la page agence** (H11b) : pas de maquette ; mêmes cartes et lignes
+  que « Mon compte », barres en SVG sans style écrit (politique de sécurité de la page).
 - **« Mon compte » de la page agence et « Compte de l'agence » du back-office** (H11-2) : pas de
   maquette ; mêmes cartes, champs et boutons que le reste de la page et de la fiche.

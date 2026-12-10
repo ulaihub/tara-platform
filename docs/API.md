@@ -322,6 +322,15 @@ Boutiques (`ADMIN`, `FINANCE`) : `GET /admin/merchants?q&page` (les plus actives
 
 `GET /admin/metrics?days=7|30|90` (toute l'équipe ; 30 par défaut), heure du Cameroun, comparés à la période précédente de même durée : livraisons réussies par jour (avec échecs, retours, annulations), taux de réussite (livrées / livrées + retournées) et réussite au premier passage, délais médians et « 9 sur 10 » (trouver un livreur, trajet, total ; hors courses programmées, horodatages incohérents écartés), reversements aux boutiques faits le jour même, livreurs actifs et courses par livreur et par jour, cinq livreurs les plus actifs, fidélité des boutiques (actives la période d'avant et encore actives), journées du contrôle des comptes avec écarts, note moyenne reçue par les livreurs et livreurs sous 4/5.
 
+`GET /admin/metrics/growth?months=6|12&month=AAAA-MM` → `Growth` (H11b, **ADMIN et FINANCE**
+seulement ; 6 mois par défaut, mois du classement par défaut : le mois en cours). Par mois du
+Cameroun : gains lus dans le grand livre et classés par origine (`taraOrders`, `agencies` :
+commission des écritures `AGENCY_SETTLED`, `agencySms`, `codFees`, `mobileMoneyFees`), coûts
+(`providerFees`, `promotions`, `goodwill`, `riderBonuses`, `unpaidReturns`), `net`, courses
+livrées, nouveaux expéditeurs (première course du mois), nouveaux livreurs (validés dans le
+mois) ; classement des agences du mois (`byOwnRiders`, `byTaraRiders`, `turnover`, `taraShare`,
+`riders`) ; 8 derniers virements « Recettes Tara » avec l'issue de l'envoi.
+
 ## Équipe et audit (H8)
 
 Routes `ADMIN` (double authentification) :
@@ -412,6 +421,11 @@ Page publique (en-tête `x-agency-session`, agence du numéro de la session) :
 
 **Mes livreurs et alerte de solde (H11-4)**, même session `x-agency-session` :
 
+- `GET /public/agency-portal/activity?months=6|12` → `AgencyActivity` (H11b) : par mois,
+  courses de l'agence faites par ses livreurs (`byOwnRiders`, réglées à l'agence) et par des
+  livreurs Tara (`byTaraRiders`), chiffre d'affaires (`turnover`), part de Tara prise
+  (`taraShare` : taux, SMS, frais Mobile Money), `net` ; ses 5 meilleurs livreurs (courses,
+  délai médian enlèvement → remise, note). Jamais les chiffres d'une autre agence.
 - `GET /public/agency-portal/riders` → `AgencyRiderList` : livreurs inscrits avec le code de
   l'agence (nom, téléphone, véhicule, `state` `TO_CONFIRM` | `WAITING_TARA` | `ACTIVE` |
   `SUSPENDED` | `REJECTED`, `vouchedAt`) ; jamais leurs pièces.

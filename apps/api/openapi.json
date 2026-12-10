@@ -2198,6 +2198,45 @@
         ]
       }
     },
+    "/v1/public/agency-portal/activity": {
+      "get": {
+        "operationId": "AgencyPortal_activity",
+        "parameters": [
+          {
+            "name": "x-agency-session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "months",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 6,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgencyActivity"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Public · agences partenaires"
+        ]
+      }
+    },
     "/v1/public/agency-portal/riders": {
       "get": {
         "operationId": "AgencyPortal_riderList",
@@ -7415,6 +7454,113 @@
         ]
       }
     },
+    "/v1/admin/metrics": {
+      "get": {
+        "operationId": "Metrics_get",
+        "parameters": [
+          {
+            "name": "days",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 30,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Metrics"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · indicateurs"
+        ]
+      }
+    },
+    "/v1/admin/metrics/today": {
+      "get": {
+        "operationId": "Metrics_today",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetricsToday"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · indicateurs"
+        ]
+      }
+    },
+    "/v1/admin/metrics/growth": {
+      "get": {
+        "operationId": "Metrics_growth",
+        "parameters": [
+          {
+            "name": "months",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 6,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "month",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Growth"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Back-office · indicateurs"
+        ]
+      }
+    },
     "/v1/riders/agency": {
       "get": {
         "operationId": "Riders_agency",
@@ -12549,68 +12695,6 @@
         ]
       }
     },
-    "/v1/admin/metrics": {
-      "get": {
-        "operationId": "Metrics_get",
-        "parameters": [
-          {
-            "name": "days",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "default": 30,
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Succès",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Metrics"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "Back-office · indicateurs"
-        ]
-      }
-    },
-    "/v1/admin/metrics/today": {
-      "get": {
-        "operationId": "Metrics_today",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Succès",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MetricsToday"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "tags": [
-          "Back-office · indicateurs"
-        ]
-      }
-    },
     "/v1/admin/team": {
       "get": {
         "operationId": "Team_members",
@@ -15221,6 +15305,86 @@
         ],
         "additionalProperties": false
       },
+      "AgencyActivity": {
+        "type": "object",
+        "properties": {
+          "months": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "byOwnRiders": {
+                  "type": "integer"
+                },
+                "byTaraRiders": {
+                  "type": "integer"
+                },
+                "turnover": {
+                  "type": "integer"
+                },
+                "taraShare": {
+                  "type": "integer"
+                },
+                "month": {
+                  "type": "string"
+                },
+                "net": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "byOwnRiders",
+                "byTaraRiders",
+                "turnover",
+                "taraShare",
+                "month",
+                "net"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "topRiders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "riderId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "fullName": {
+                  "nullable": true,
+                  "type": "string"
+                },
+                "delivered": {
+                  "type": "integer"
+                },
+                "deliveryMinutes": {
+                  "nullable": true,
+                  "type": "number"
+                },
+                "rating": {
+                  "nullable": true,
+                  "type": "number"
+                }
+              },
+              "required": [
+                "riderId",
+                "fullName",
+                "delivered",
+                "deliveryMinutes",
+                "rating"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "months",
+          "topRiders"
+        ],
+        "additionalProperties": false
+      },
       "AgencyAttest": {
         "type": "object",
         "properties": {
@@ -17358,6 +17522,225 @@
           "averageMonthlyPayouts",
           "feeBps",
           "feeSharePercent"
+        ],
+        "additionalProperties": false
+      },
+      "Growth": {
+        "type": "object",
+        "properties": {
+          "months": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "month": {
+                  "type": "string"
+                },
+                "revenue": {
+                  "type": "object",
+                  "properties": {
+                    "taraOrders": {
+                      "type": "integer"
+                    },
+                    "agencies": {
+                      "type": "integer"
+                    },
+                    "agencySms": {
+                      "type": "integer"
+                    },
+                    "codFees": {
+                      "type": "integer"
+                    },
+                    "mobileMoneyFees": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "taraOrders",
+                    "agencies",
+                    "agencySms",
+                    "codFees",
+                    "mobileMoneyFees",
+                    "total"
+                  ],
+                  "additionalProperties": false
+                },
+                "costs": {
+                  "type": "object",
+                  "properties": {
+                    "providerFees": {
+                      "type": "integer"
+                    },
+                    "promotions": {
+                      "type": "integer"
+                    },
+                    "goodwill": {
+                      "type": "integer"
+                    },
+                    "riderBonuses": {
+                      "type": "integer"
+                    },
+                    "unpaidReturns": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "providerFees",
+                    "promotions",
+                    "goodwill",
+                    "riderBonuses",
+                    "unpaidReturns",
+                    "total"
+                  ],
+                  "additionalProperties": false
+                },
+                "net": {
+                  "type": "integer"
+                },
+                "delivered": {
+                  "type": "integer"
+                },
+                "newSenders": {
+                  "type": "integer"
+                },
+                "newRiders": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "month",
+                "revenue",
+                "costs",
+                "net",
+                "delivered",
+                "newSenders",
+                "newRiders"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "agencies": {
+            "type": "object",
+            "properties": {
+              "month": {
+                "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "byOwnRiders": {
+                      "type": "integer"
+                    },
+                    "byTaraRiders": {
+                      "type": "integer"
+                    },
+                    "turnover": {
+                      "type": "integer"
+                    },
+                    "taraShare": {
+                      "type": "integer"
+                    },
+                    "agencyId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "PENDING",
+                        "STARTER",
+                        "VERIFIED",
+                        "SUSPENDED"
+                      ]
+                    },
+                    "riders": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "byOwnRiders",
+                    "byTaraRiders",
+                    "turnover",
+                    "taraShare",
+                    "agencyId",
+                    "name",
+                    "status",
+                    "riders"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "month",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          "sweeps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "week": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "SENT",
+                    "NOTHING_DUE",
+                    "TOO_SMALL",
+                    "NOT_COVERED",
+                    "PAUSED",
+                    "NOT_CONFIGURED"
+                  ]
+                },
+                "due": {
+                  "type": "integer"
+                },
+                "amount": {
+                  "type": "integer"
+                },
+                "payoutStatus": {
+                  "nullable": true,
+                  "type": "string",
+                  "enum": [
+                    "PENDING",
+                    "AWAITING_APPROVAL",
+                    "PROCESSING",
+                    "SUCCEEDED",
+                    "FAILED",
+                    "CANCELLED"
+                  ]
+                }
+              },
+              "required": [
+                "week",
+                "status",
+                "due",
+                "amount",
+                "payoutStatus"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "months",
+          "agencies",
+          "sweeps"
         ],
         "additionalProperties": false
       },

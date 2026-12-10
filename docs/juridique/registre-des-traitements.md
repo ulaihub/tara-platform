@@ -124,6 +124,11 @@ et véhicule vus ») et son numéro, au journal. Finalité : vérifier que le li
 bien pour l'agence avant sa validation par Tara. Durée : celle du compte livreur. **À faire
 relire par l'avocat** (information des livreurs d'agence).
 
+Ajout H11b : **« Mon activité » de l'agence** : pour **ses** livreurs seulement (jamais les
+livreurs Tara qui ont fait ses courses), nombre de courses, délai médian de l'enlèvement à
+la remise et note moyenne reçue. Finalité : suivre son activité avec Tara. Calculé à la
+demande, rien de plus n'est gardé. **À faire relire par l'avocat** avec l'attestation H11-4.
+
 ## Transferts hors du Cameroun
 
 | Prestataire                        | Pays                                           | Données                                                | Pourquoi                                                                        |

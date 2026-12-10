@@ -2,6 +2,7 @@ import type { Child, FC } from 'hono/jsx';
 import type {
   AccountLine,
   AgencyAccount,
+  AgencyActivity,
   AgencyDocumentType,
   AgencyRider,
   AgencyRiderState,
@@ -635,6 +636,135 @@ export const AgencyRidersSection: FC<{
   );
 };
 
+const monthName = (month: string, style: 'long' | 'short'): string =>
+  new Intl.DateTimeFormat('fr-FR', { month: style, timeZone: 'UTC' }).format(
+    new Date(`${month}-15T12:00:00Z`),
+  );
+
+/** Hauteur du graphique « Mon activité » (barres en SVG : la page refuse les styles écrits). */
+const CHART_HEIGHT = 120;
+
+/**
+ * Mon activité (H11b) : courses par mois, faites par ses livreurs ou par des livreurs Tara,
+ * chiffre d'affaires et part versée à Tara, ses meilleurs livreurs. Ses chiffres seulement.
+ */
+export const AgencyActivitySection: FC<{ activity: AgencyActivity }> = ({ activity }) => {
+  const { months, topRiders } = activity;
+  const current = months.at(-1);
+  const max = Math.max(1, ...months.map((m) => m.byOwnRiders + m.byTaraRiders));
+  const slot = 100 / Math.max(1, months.length);
+  const y = (value: number) => (value / max) * (CHART_HEIGHT - 4);
+  return (
+    <section class="card activity" id="activite">
+      <h2>Mon activité</h2>
+      {current ? (
+        <ul class="figures">
+          <li>
+            <span>Courses ce mois-ci par vos livreurs</span>
+            <b>{current.byOwnRiders}</b>
+          </li>
+          <li>
+            <span>Chiffre d’affaires du mois</span>
+            <b>{fcfa(current.turnover)}</b>
+          </li>
+          <li>
+            <span>Part versée à Tara (avec les SMS)</span>
+            <b>{fcfa(current.taraShare)}</b>
+          </li>
+          <li>
+            <span>Ce qui vous revient</span>
+            <b>{fcfa(current.net)}</b>
+          </li>
+        </ul>
+      ) : null}
+      <h3>Courses des 6 derniers mois</h3>
+      <svg
+        class="bars"
+        viewBox={`0 0 100 ${CHART_HEIGHT}`}
+        preserveAspectRatio="none"
+        role="img"
+        aria-label="Courses par mois : vos livreurs et les livreurs Tara"
+      >
+        {months.map((m, index) => {
+          const own = y(m.byOwnRiders);
+          const tara = y(m.byTaraRiders);
+          const x = index * slot + slot * 0.2;
+          const width = slot * 0.6;
+          return (
+            <g>
+              <rect class="own" x={x} y={CHART_HEIGHT - own} width={width} height={own} />
+              <rect class="tara" x={x} y={CHART_HEIGHT - own - tara} width={width} height={tara} />
+            </g>
+          );
+        })}
+      </svg>
+      <ol class="months">
+        {months.map((m) => (
+          <li>{monthName(m.month, 'short')}</li>
+        ))}
+      </ol>
+      <ul class="legend small">
+        <li>
+          <span class="dot own" /> Vos livreurs
+        </li>
+        <li>
+          <span class="dot tara" /> Livreurs Tara : vos livreurs n’ont pas pris la course à temps,
+          rien pour l’agence
+        </li>
+      </ul>
+      <details>
+        <summary>Voir le détail par mois</summary>
+        <table class="months-table">
+          <thead>
+            <tr>
+              <th>Mois</th>
+              <th>Vos livreurs</th>
+              <th>Livreurs Tara</th>
+              <th>Chiffre d’affaires</th>
+              <th>Part de Tara</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[...months].reverse().map((m) => (
+              <tr>
+                <td>{monthName(m.month, 'long')}</td>
+                <td>{m.byOwnRiders}</td>
+                <td>{m.byTaraRiders}</td>
+                <td>{fcfa(m.turnover)}</td>
+                <td>{fcfa(m.taraShare)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+      <h3>Mes meilleurs livreurs</h3>
+      {topRiders.length === 0 ? (
+        <p class="small">Aucune course de vos livreurs sur ces 6 mois.</p>
+      ) : (
+        <ol class="top">
+          {topRiders.map((rider) => (
+            <li>
+              <b>{rider.fullName ?? 'Sans nom'}</b>
+              <span class="small">
+                {rider.delivered} course{rider.delivered > 1 ? 's' : ''}
+                {rider.deliveryMinutes !== null
+                  ? ` · ${rider.deliveryMinutes} min de l’enlèvement à la remise`
+                  : ''}
+                {rider.rating !== null
+                  ? ` · ${String(rider.rating).replace('.', ',')}/5`
+                  : ' · pas encore noté'}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+      <p class="small">
+        Le solde et l’historique de votre compte sont dans « Mon compte » ci-dessous.
+      </p>
+    </section>
+  );
+};
+
 /** Suivi de l'agence : niveau, code, délai des papiers, pièces par niveau. */
 export const AgencyDashboard: FC<{
   view: PortalAgency & { agency: NonNullable<PortalAgency['agency']> };
@@ -644,7 +774,9 @@ export const AgencyDashboard: FC<{
   account?: Child;
   /** Mes livreurs (H11-4), montré dès le niveau 1. */
   riders?: Child;
-}> = ({ view, error, ok, account, riders }) => {
+  /** Mon activité (H11b), montrée dès le niveau 1. */
+  activity?: Child;
+}> = ({ view, error, ok, account, riders, activity }) => {
   const { agency } = view;
   const levels = [1, 2] as const;
   return (
@@ -677,6 +809,8 @@ export const AgencyDashboard: FC<{
       {agency.status === 'SUSPENDED' ? (
         <p class="note error">Votre agence est suspendue. Contactez Tara.</p>
       ) : null}
+
+      {activity ?? null}
 
       {riders ?? null}
 

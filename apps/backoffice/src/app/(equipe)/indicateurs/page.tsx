@@ -16,7 +16,9 @@ import {
   rate,
 } from '@/lib/metrics';
 import type { Metrics } from '@/lib/schemas';
+import { GROWTH_ROLES, type GrowthMonths, monthsOf } from '@/lib/growth';
 import { DailyChart } from './daily-chart';
+import { GrowthSection } from './growth-section';
 
 export const metadata: Metadata = { title: 'Indicateurs' };
 
@@ -29,11 +31,25 @@ const day = (value: string) => longDate.format(new Date(`${value}T12:00:00Z`));
 export default async function MetricsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ jours?: string }>;
+  searchParams: Promise<{ jours?: string; mois?: string; classement?: string }>;
 }) {
-  await requireStaff(METRICS_ROLES);
-  const { jours } = await searchParams;
+  const session = await requireStaff(METRICS_ROLES);
+  const { jours, mois, classement } = await searchParams;
   const days = periodOf(jours);
+  const months = monthsOf(mois);
+  const seesMoney = GROWTH_ROLES.some((role) => session.roles.includes(role));
+  /** Adresse de la page : période, durée et mois du classement, valeurs par défaut omises. */
+  const href = (next: { jours?: number; mois?: GrowthMonths; classement?: string | null }) => {
+    const params = new URLSearchParams();
+    const d = next.jours ?? days;
+    const m = next.mois ?? months;
+    const c = next.classement === undefined ? classement : next.classement;
+    if (d !== 30) params.set('jours', String(d));
+    if (m !== 6) params.set('mois', String(m));
+    if (c && next.mois === undefined) params.set('classement', c);
+    const query = params.toString();
+    return `/indicateurs${query ? `?${query}` : ''}${next.jours === undefined ? '#evolution' : ''}`;
+  };
   const m = await staffApi<Metrics>('/admin/metrics', { query: { days } });
   const delivered = change(m.deliveries.delivered, m.deliveries.previousDelivered);
   const success = pointsChange(m.deliveries.successRate, m.deliveries.previousSuccessRate);
@@ -47,7 +63,7 @@ export default async function MetricsPage({
       <Pills
         label="Période"
         items={PERIODS.map((value) => ({
-          href: value === 30 ? '/indicateurs' : `/indicateurs?jours=${value}`,
+          href: href({ jours: value }),
           label: `${value} jours`,
           active: value === days,
         }))}
@@ -216,6 +232,14 @@ export default async function MetricsPage({
           />
         </Panel>
       </div>
+
+      {seesMoney ? (
+        <GrowthSection
+          months={months}
+          rankMonth={classement && /^\d{4}-\d{2}$/.test(classement) ? classement : undefined}
+          href={href}
+        />
+      ) : null}
     </div>
   );
 }

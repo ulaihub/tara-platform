@@ -154,3 +154,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [134](historique/PR-134.md) | 2026-12-10 | Compte des agences partenaires : code PIN, recharge, retraits, part de Tara mise de côté (H11-2)                               |
 | [135](historique/PR-135.md) | 2026-12-10 | Répartition des courses d'agence : 2 minutes à ses livreurs, plafond du niveau 1 (H11-3)                                       |
 | [136](historique/PR-136.md) | 2026-12-10 | Espace agence : livreurs reconnus par l'agence avant Tara, alerte de solde bas (H11-4)                                         |
+| [137](historique/PR-137.md) | 2026-12-10 | Tableaux de bord : évolution de Tara et « Mon activité » des agences (H11b)                                                    |

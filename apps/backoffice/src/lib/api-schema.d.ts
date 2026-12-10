@@ -692,6 +692,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/public/agency-portal/activity': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AgencyPortal_activity'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/public/agency-portal/riders': {
     parameters: {
       query?: never;
@@ -2066,6 +2082,54 @@ export interface paths {
     options?: never;
     head?: never;
     patch: operations['AdminPricing_patchPromo'];
+    trace?: never;
+  };
+  '/v1/admin/metrics': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Metrics_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/metrics/today': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Metrics_today'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/admin/metrics/growth': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Metrics_growth'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
     trace?: never;
   };
   '/v1/riders/agency': {
@@ -3572,38 +3636,6 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/v1/admin/metrics': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Metrics_get'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/v1/admin/metrics/today': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: operations['Metrics_today'];
-    put?: never;
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   '/v1/admin/team': {
     parameters: {
       query?: never;
@@ -4243,6 +4275,24 @@ export interface components {
         threshold: number;
         below: boolean;
       };
+    };
+    AgencyActivity: {
+      months: {
+        byOwnRiders: number;
+        byTaraRiders: number;
+        turnover: number;
+        taraShare: number;
+        month: string;
+        net: number;
+      }[];
+      topRiders: {
+        /** Format: uuid */
+        riderId: string;
+        fullName: string | null;
+        delivered: number;
+        deliveryMinutes: number | null;
+        rating: number | null;
+      }[];
     };
     AgencyAttest: {
       /** @enum {boolean} */
@@ -4954,6 +5004,62 @@ export interface components {
       averageMonthlyPayouts: number;
       feeBps: number;
       feeSharePercent: number;
+    };
+    Growth: {
+      months: {
+        month: string;
+        revenue: {
+          taraOrders: number;
+          agencies: number;
+          agencySms: number;
+          codFees: number;
+          mobileMoneyFees: number;
+          total: number;
+        };
+        costs: {
+          providerFees: number;
+          promotions: number;
+          goodwill: number;
+          riderBonuses: number;
+          unpaidReturns: number;
+          total: number;
+        };
+        net: number;
+        delivered: number;
+        newSenders: number;
+        newRiders: number;
+      }[];
+      agencies: {
+        month: string;
+        items: {
+          byOwnRiders: number;
+          byTaraRiders: number;
+          turnover: number;
+          taraShare: number;
+          /** Format: uuid */
+          agencyId: string;
+          name: string;
+          /** @enum {string} */
+          status: 'PENDING' | 'STARTER' | 'VERIFIED' | 'SUSPENDED';
+          riders: number;
+        }[];
+      };
+      sweeps: {
+        week: string;
+        /** @enum {string} */
+        status: 'SENT' | 'NOTHING_DUE' | 'TOO_SMALL' | 'NOT_COVERED' | 'PAUSED' | 'NOT_CONFIGURED';
+        due: number;
+        amount: number;
+        /** @enum {string|null} */
+        payoutStatus:
+          | 'PENDING'
+          | 'AWAITING_APPROVAL'
+          | 'PROCESSING'
+          | 'SUCCEEDED'
+          | 'FAILED'
+          | 'CANCELLED'
+          | null;
+      }[];
     };
     Inbox: {
       items: components['schemas']['InboxItem'][];
@@ -7775,6 +7881,30 @@ export interface operations {
       };
     };
   };
+  AgencyPortal_activity: {
+    parameters: {
+      query?: {
+        months?: number;
+      };
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AgencyActivity'];
+        };
+      };
+    };
+  };
   AgencyPortal_riderList: {
     parameters: {
       query?: never;
@@ -10447,6 +10577,71 @@ export interface operations {
       };
     };
   };
+  Metrics_get: {
+    parameters: {
+      query?: {
+        days?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Metrics'];
+        };
+      };
+    };
+  };
+  Metrics_today: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MetricsToday'];
+        };
+      };
+    };
+  };
+  Metrics_growth: {
+    parameters: {
+      query?: {
+        months?: number;
+        month?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Growth'];
+        };
+      };
+    };
+  };
   Riders_agency: {
     parameters: {
       query: {
@@ -13096,48 +13291,6 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['AdminMerchant'];
-        };
-      };
-    };
-  };
-  Metrics_get: {
-    parameters: {
-      query?: {
-        days?: number;
-      };
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['Metrics'];
-        };
-      };
-    };
-  };
-  Metrics_today: {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    requestBody?: never;
-    responses: {
-      /** @description Succès */
-      200: {
-        headers: {
-          [name: string]: unknown;
-        };
-        content: {
-          'application/json': components['schemas']['MetricsToday'];
         };
       };
     };

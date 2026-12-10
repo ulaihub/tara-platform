@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   AGENCY_ACCOUNT_FIELDS,
+  AGENCY_ACTIVITY_MONTH_FIELDS,
+  type AgencyActivity,
   AGENCY_RIDER_FIELDS,
   type AccountLine,
   type AgencyAccount,
@@ -63,6 +65,17 @@ class FakePortal implements AgencyPortalApi {
     lowBalance: { threshold: 3_500, below: false },
   };
   riderList: AgencyRider[] = [];
+  figures: AgencyActivity = {
+    months: ['2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'].map((month) => ({
+      month,
+      byOwnRiders: 0,
+      byTaraRiders: 0,
+      turnover: 0,
+      taraShare: 0,
+      net: 0,
+    })),
+    topRiders: [],
+  };
   attested = 0;
   vouched: string[] = [];
   disowned: string[] = [];
@@ -154,6 +167,9 @@ class FakePortal implements AgencyPortalApi {
   }
   riders(token: string) {
     return Promise.resolve(token === SESSION ? this.riderList : ('expired' as const));
+  }
+  activity(token: string) {
+    return Promise.resolve(token === SESSION ? this.figures : ('expired' as const));
   }
   riderPhoto(_token: string, riderId: string) {
     return Promise.resolve(
@@ -478,6 +494,7 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
     const { app } = setup(portal);
     const page = text(await (await app.request('/agence', { headers: withSession })).text());
     expect(page).not.toContain('Mon compte');
+    expect(page).not.toContain('Mon activité');
   });
 
   it('le compte lit des champs que le contrat de l’API publie', () => {
@@ -584,6 +601,74 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
     ) as { components: { schemas: Record<string, { properties?: Record<string, unknown> }> } };
     expect(Object.keys(contract.components.schemas['AgencyRider']?.properties ?? {})).toEqual(
       expect.arrayContaining([...AGENCY_RIDER_FIELDS]),
+    );
+  });
+
+  it('mon activité (H11b) : courses par mois, part de Tara, meilleurs livreurs', async () => {
+    const portal = new FakePortal();
+    portal.agency = {
+      name: 'Rapide Ndokoti',
+      status: 'VERIFIED',
+      code: 'KMR-4825',
+      papersDueAt: null,
+      restricted: false,
+      documents: [],
+      requirements: REQUIREMENTS,
+      ridersAttestedAt: '2026-12-01T09:00:00.000Z',
+    };
+    portal.figures.months[5] = {
+      month: '2026-12',
+      byOwnRiders: 42,
+      byTaraRiders: 3,
+      turnover: 63_000,
+      taraShare: 14_700,
+      net: 48_300,
+    };
+    portal.figures.topRiders = [
+      {
+        riderId: '0193a5b2-2222-7aaa-8bbb-123456789abc',
+        fullName: 'Paul Fictif',
+        delivered: 30,
+        deliveryMinutes: 24,
+        rating: 4.8,
+      },
+      {
+        riderId: '0193a5b2-3333-7aaa-8bbb-123456789abc',
+        fullName: 'Awa Fictive',
+        delivered: 12,
+        deliveryMinutes: null,
+        rating: null,
+      },
+    ];
+    const { app } = setup(portal);
+    const html = await (await app.request('/agence', { headers: withSession })).text();
+    const page = text(html);
+    expect(page).toContain('Mon activité');
+    expect(page).toContain('Courses ce mois-ci par vos livreurs 42');
+    expect(page).toContain('63 000 F');
+    expect(page).toContain('14 700 F');
+    expect(page).toContain('48 300 F');
+    expect(page).toContain('Paul Fictif');
+    expect(page).toContain('30 courses · 24 min de l’enlèvement à la remise · 4,8/5');
+    expect(page).toContain('12 courses · pas encore noté');
+    // Barres en SVG par attributs : aucun style écrit dans la page (politique de sécurité).
+    expect(html).not.toMatch(/style="/);
+  });
+
+  it('les chiffres de mon activité sont publiés par le contrat de l’API', () => {
+    const contract = JSON.parse(
+      readFileSync(new URL('../../api/openapi.json', import.meta.url), 'utf8'),
+    ) as {
+      components: {
+        schemas: Record<
+          string,
+          { properties?: Record<string, { items?: { properties?: Record<string, unknown> } }> }
+        >;
+      };
+    };
+    const months = contract.components.schemas['AgencyActivity']?.properties?.['months'];
+    expect(Object.keys(months?.items?.properties ?? {})).toEqual(
+      expect.arrayContaining([...AGENCY_ACTIVITY_MONTH_FIELDS]),
     );
   });
 });
