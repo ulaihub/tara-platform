@@ -7,7 +7,13 @@ import type { Payment, Payout, Prisma } from '../generated/prisma/client.js';
 import type { MobileMoneyOperator } from '../generated/prisma/enums.js';
 import { PaymentsService } from '../payments/payments.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { agencyCash, agencyReserved, agencyWallet, PLATFORM_ACCOUNTS } from './ledger.accounts.js';
+import {
+  agencyCash,
+  agencyReserved,
+  agencyTaraShare,
+  agencyWallet,
+  PLATFORM_ACCOUNTS,
+} from './ledger.accounts.js';
 import { LedgerService } from './ledger.service.js';
 import { PayoutsService } from './payouts.service.js';
 import { type WalletLine, WalletsService } from './wallets.service.js';
@@ -15,6 +21,13 @@ import { type WalletLine, WalletsService } from './wallets.service.js';
 /** Retraits comptés pour la limite hebdomadaire : tous sauf ceux échoués ou refusés. */
 const COUNTED_PAYOUTS = ['PENDING', 'AWAITING_APPROVAL', 'PROCESSING', 'SUCCEEDED'] as const;
 const WEEK_MS = 7 * 86_400_000;
+
+/** Alerte de solde (H11-4) : le solde couvre moins d'environ 10 courses en espèces. */
+export const LOW_BALANCE_ORDERS = 10;
+/** Période de la moyenne des parts mises de côté. */
+const LOW_BALANCE_WINDOW_MS = 30 * 86_400_000;
+/** Prix d'une course pris pour une agence sans course en espèces récente (accord du 10/12). */
+export const LOW_BALANCE_DEFAULT_PRICE = 1500;
 
 export interface AgencyBalances {
   /** Ce que l'agence peut retirer ou engager sur de nouvelles courses en espèces. */
@@ -50,6 +63,30 @@ export class AgencyWalletService implements OnModuleInit {
     const found = await this.ledger.balances(specs);
     const [wallet, reserved, cash] = specs.map((spec) => found.get(spec.code) ?? 0);
     return { balance: wallet ?? 0, reserved: reserved ?? 0, cashWithRiders: cash ?? 0 };
+  }
+
+  /**
+   * Seuil de l'alerte de solde (accord du 10/12) : 10 fois la part de Tara moyenne mise de
+   * côté sur les courses en espèces de l'agence des 30 derniers jours ; sans course, 10 fois
+   * la part d'une course de 1 500 F (taux de l'agence + frais de SMS), soit 3 500 F à 20 %.
+   */
+  async lowBalanceThreshold(
+    agency: { id: string; taraShareBps: number },
+    smsFee: number,
+    now = new Date(),
+  ): Promise<number> {
+    const recent = await this.prisma.order.aggregate({
+      where: {
+        agencyId: agency.id,
+        agencyHold: { gt: 0 },
+        createdAt: { gte: new Date(now.getTime() - LOW_BALANCE_WINDOW_MS) },
+      },
+      _avg: { agencyHold: true },
+    });
+    const perOrder =
+      recent._avg.agencyHold ??
+      agencyTaraShare(LOW_BALANCE_DEFAULT_PRICE, agency.taraShareBps) + smsFee;
+    return Math.round(perOrder * LOW_BALANCE_ORDERS);
   }
 
   history(

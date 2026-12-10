@@ -163,6 +163,10 @@ export function approvalBlockers(rider: AdminRider): string[] {
   if (approved < lines.length) {
     blockers.push(`Pièces validées : ${approved} sur ${lines.length}`);
   }
+  // Livreur d'agence : l'agence le reconnaît d'abord sur sa page (H11-4).
+  if (rider.agency && !rider.agencyVouchedAt) {
+    blockers.push(`Pas encore reconnu par l’agence ${rider.agency.name}`);
+  }
   return blockers;
 }
 

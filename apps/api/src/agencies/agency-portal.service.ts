@@ -112,6 +112,7 @@ export class AgencyPortalService {
           };
         }),
         requirements: requirementsOf(documents),
+        ridersAttestedAt: agency.ridersAttestedAt?.toISOString() ?? null,
       },
     };
   }
@@ -176,6 +177,13 @@ export class AgencyPortalService {
       after: { agencyId: agency.id, type: doc.type, byTeam: false },
     });
     return doc;
+  }
+
+  /** Agence du responsable connecté ; aucune : 404. */
+  async requireAgency(phone: string) {
+    const agency = await this.agencyOf(phone);
+    if (!agency) throw AppError.notFound('AGENCY_NOT_FOUND');
+    return agency;
   }
 
   private agencyOf(phone: string) {

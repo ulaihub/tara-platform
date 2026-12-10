@@ -322,6 +322,17 @@ export class RidersService {
       );
       return created;
     });
+    // L'agence est prévenue : elle doit reconnaître (ou non) ce livreur (H11-4).
+    if (agency) {
+      const user = await this.prisma.user.findUnique({
+        where: { id: actor.id },
+        select: { fullName: true },
+      });
+      await this.agencies.toManager(agency, 'AGENCY_RIDER_WAITING', {
+        rider: user?.fullName ?? 'sans nom',
+        url: this.agencies.portalUrl(),
+      });
+    }
     return this.toProfileDto(rider);
   }
 
@@ -431,6 +442,7 @@ export class RidersService {
     return {
       ...this.toProfileDto(rider),
       agency: toAgencyRef(rider.agency),
+      agencyVouchedAt: rider.agencyVouchedAt?.toISOString() ?? null,
       user: {
         id: rider.user.id,
         phone: rider.user.phone,
@@ -554,7 +566,14 @@ export class RidersService {
     const before = await this.load({ id: riderId });
     await this.agencies.activeForAssignment(agencyId, 'rider', before.agencyId);
     await this.prisma.$transaction(async (tx) => {
-      await tx.riderProfile.update({ where: { id: riderId }, data: { agencyId } });
+      // Nouvelle agence : elle doit reconnaître le livreur à son tour (H11-4).
+      const changed = agencyId !== before.agencyId;
+      await tx.riderProfile.update({
+        where: { id: riderId },
+        data: changed
+          ? { agencyId, agencyVouchedAt: null, agencyVouchedByPhone: null }
+          : { agencyId },
+      });
       await this.audit.record(
         {
           actor,
@@ -587,6 +606,10 @@ export class RidersService {
     };
     if (!allowed[body.decision].includes(rider.status)) {
       throw AppError.conflict('RIDER_DECISION_INVALID', { status: rider.status });
+    }
+    // Livreur d'agence : l'agence le reconnaît d'abord, Tara confirme ensuite (H11-4).
+    if (body.decision === 'APPROVE' && rider.agencyId && !rider.agencyVouchedAt) {
+      throw AppError.unprocessable('RIDER_AGENCY_NOT_VOUCHED');
     }
     if (body.decision === 'APPROVE' || body.decision === 'REACTIVATE') {
       const missing = uncoveredDocuments(

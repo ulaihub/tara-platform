@@ -192,6 +192,17 @@ export const AGENCY_CSS = `
 .tag{padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;background:var(--line);color:var(--muted)}
 .t-approved{background:var(--ok-bg);color:var(--ok)}.t-pending{background:var(--accent-bg);color:var(--accent)}
 .t-rejected,.t-expired{background:var(--danger-bg);color:var(--danger)}
+.t-waiting{background:var(--accent-bg);color:var(--accent)}
+.rider-list{list-style:none;margin:8px 0 0;padding:0}
+.rider-list>li{padding:12px 0;border-top:1px solid var(--line)}.rider-list>li:first-child{border-top:0}
+.rider-list .who{display:flex;align-items:flex-start;gap:12px}
+.rider-list .state{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.rider-list .face{flex-shrink:0;width:48px;height:48px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:var(--accent-bg);color:var(--accent);font-weight:800}
+.rider-list .id{display:flex;flex-direction:column;flex:1;min-width:0;font-size:14px}
+.rider-list .decide{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.rider-list .decide .btn{margin-top:8px;min-height:44px}
+.rider-list details{margin-top:8px}.rider-list summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--muted)}
+.rider-list details .btn{margin-top:8px;min-height:44px}
 .why{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--danger)}
 .upload .btn{margin-top:10px;min-height:44px}
 .account h3{font-size:15px;font-weight:800;margin:18px 0 4px}

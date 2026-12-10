@@ -3,8 +3,11 @@ import type {
   AccountLine,
   AgencyAccount,
   AgencyDocumentType,
+  AgencyRider,
+  AgencyRiderState,
   PortalAgency,
 } from '../agency-api.js';
+import { vehicleLine } from '../format.js';
 
 /**
  * Page « Devenir agence partenaire » (H11-1b), en français : le responsable confirme son
@@ -43,6 +46,30 @@ const DOC_STATUS = {
   REJECTED: 'Refusée',
   EXPIRED: 'Expirée',
 } as const;
+
+/** Où en est le livreur, et la couleur de son étiquette. */
+const RIDER_STATE: Record<AgencyRiderState, { label: string; tag: string }> = {
+  TO_CONFIRM: { label: 'À reconnaître', tag: 'pending' },
+  WAITING_TARA: { label: 'Reconnu · Tara vérifie', tag: 'waiting' },
+  ACTIVE: { label: 'Validé', tag: 'approved' },
+  SUSPENDED: { label: 'Suspendu', tag: 'rejected' },
+  REJECTED: { label: 'Refusé par Tara', tag: 'rejected' },
+};
+
+const VEHICLE: Record<AgencyRider['vehicleType'], string> = {
+  MOTORBIKE: 'Moto',
+  TRICYCLE: 'Tricycle',
+  CAR: 'Voiture',
+  VAN: 'Camionnette',
+};
+
+const initials = (name: string | null): string =>
+  (name ?? '?')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0]!.toUpperCase())
+    .join('') || '?';
 
 const Alert: FC<{ error?: string | null; ok?: string | null }> = ({ error, ok }) =>
   error ? (
@@ -313,6 +340,13 @@ export const AgencyAccountSection: FC<{
       <span class="small">Solde disponible</span>
       <b>{fcfa(account.balance)}</b>
     </div>
+    {account.lowBalance.below ? (
+      <p class="note error" role="alert">
+        Solde bas : il couvre moins d’environ 10 courses en espèces (seuil{' '}
+        {fcfa(account.lowBalance.threshold)}). Sans recharge, vos prochaines courses en espèces
+        iront aux livreurs Tara.
+      </p>
+    ) : null}
     <ul class="figures">
       <li>
         <span>Part de Tara mise de côté (courses en espèces en cours)</span>
@@ -486,6 +520,121 @@ export const AgencyAccountSection: FC<{
   </section>
 );
 
+/**
+ * Mes livreurs (H11-4) : l'agence reconnaît d'abord chaque livreur qui a tapé son code
+ * (« pièces et véhicule vus »), Tara le valide ensuite. Sinon, il redevient livreur de Tara.
+ */
+export const AgencyRidersSection: FC<{
+  riders: AgencyRider[];
+  attestedAt: string | null;
+  suspended: boolean;
+}> = ({ riders, attestedAt, suspended }) => {
+  const waiting = riders.filter((rider) => rider.state === 'TO_CONFIRM').length;
+  return (
+    <section class="card riders" id="livreurs">
+      <h2>
+        Mes livreurs{' '}
+        {waiting > 0 ? <span class="tag t-pending">{waiting} à reconnaître</span> : null}
+      </h2>
+      {attestedAt ? (
+        <p class="small">
+          Attestation du {shortDate(attestedAt)} : vous vérifiez les pièces de vos livreurs.
+        </p>
+      ) : (
+        <form method="post" action="/agence/attestation" class="sub">
+          <label class="check">
+            <input type="checkbox" name="checksRiders" value="1" required />
+            <span>
+              Je vérifie moi-même les pièces (CNI, permis, carte grise) et le véhicule de chaque
+              livreur avant de le reconnaître.
+            </span>
+          </label>
+          <button type="submit" class="btn primary block">
+            J’atteste
+          </button>
+        </form>
+      )}
+      {riders.length === 0 ? (
+        <p class="small">
+          Aucun livreur pour l’instant. Donnez-leur le code de l’agence : ils le tapent en
+          s’inscrivant dans l’app Tara Livreur.
+        </p>
+      ) : (
+        <ul class="rider-list">
+          {riders.map((rider) => {
+            const state = RIDER_STATE[rider.state];
+            return (
+              <li>
+                <div class="who">
+                  {rider.hasPhoto ? (
+                    <img
+                      class="face"
+                      src={`/agence/livreurs/${rider.id}/photo`}
+                      alt=""
+                      width={48}
+                      height={48}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span class="face">{initials(rider.fullName)}</span>
+                  )}
+                  <span class="id">
+                    <b>{rider.fullName ?? 'Sans nom'}</b>
+                    <span class="small">{shownPhone(rider.phone)}</span>
+                    <span class="small">
+                      {vehicleLine(rider, VEHICLE[rider.vehicleType], 'fr')}
+                    </span>
+                    <span class="state">
+                      <span class={`tag t-${state.tag}`}>{state.label}</span>
+                      {rider.vouchedAt ? (
+                        <span class="small soft">Reconnu le {shortDate(rider.vouchedAt)}</span>
+                      ) : null}
+                    </span>
+                  </span>
+                </div>
+                {rider.state === 'TO_CONFIRM' && attestedAt && !suspended ? (
+                  <div class="decide">
+                    <form method="post" action={`/agence/livreurs/${rider.id}/reconnaitre`}>
+                      <label class="check">
+                        <input type="checkbox" name="seen" value="1" required />
+                        <span>J’ai vu ses pièces et son véhicule</span>
+                      </label>
+                      <button type="submit" class="btn primary block">
+                        C’est mon livreur
+                      </button>
+                    </form>
+                    <form method="post" action={`/agence/livreurs/${rider.id}/refuser`}>
+                      <button type="submit" class="btn ghost block">
+                        Je ne le connais pas
+                      </button>
+                    </form>
+                  </div>
+                ) : null}
+                {rider.state !== 'TO_CONFIRM' ? (
+                  <details>
+                    <summary>Il ne travaille plus pour l’agence</summary>
+                    <form method="post" action={`/agence/livreurs/${rider.id}/refuser`}>
+                      <p class="small">
+                        Il redevient livreur de Tara et ne prend plus les courses de l’agence.
+                      </p>
+                      <button type="submit" class="btn ghost block">
+                        Le retirer de l’agence
+                      </button>
+                    </form>
+                  </details>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      <p class="small">
+        Un livreur que vous ne connaissez pas redevient livreur de Tara : il est prévenu par SMS.
+      </p>
+    </section>
+  );
+};
+
 /** Suivi de l'agence : niveau, code, délai des papiers, pièces par niveau. */
 export const AgencyDashboard: FC<{
   view: PortalAgency & { agency: NonNullable<PortalAgency['agency']> };
@@ -493,7 +642,9 @@ export const AgencyDashboard: FC<{
   ok?: string | null;
   /** Compte de l'agence (H11-2), montré dès le niveau 1. */
   account?: Child;
-}> = ({ view, error, ok, account }) => {
+  /** Mes livreurs (H11-4), montré dès le niveau 1. */
+  riders?: Child;
+}> = ({ view, error, ok, account, riders }) => {
   const { agency } = view;
   const levels = [1, 2] as const;
   return (
@@ -526,6 +677,8 @@ export const AgencyDashboard: FC<{
       {agency.status === 'SUSPENDED' ? (
         <p class="note error">Votre agence est suspendue. Contactez Tara.</p>
       ) : null}
+
+      {riders ?? null}
 
       {account ?? null}
 

@@ -230,10 +230,51 @@ export const PortalAgencyDto = z
           }),
         ),
         requirements: z.array(AgencyRequirementDto),
+        /** Attestation « je vérifie les pièces de mes livreurs » (H11-4), datée. */
+        ridersAttestedAt: z.iso.datetime().nullable(),
       })
       .nullable(),
   })
   .meta({ id: 'AgencyPortal' });
+
+/**
+ * Où en est un livreur de l'agence (H11-4) : TO_CONFIRM, l'agence doit le reconnaître ;
+ * WAITING_TARA, reconnu, Tara vérifie ; ACTIVE, validé ; SUSPENDED ; REJECTED, refusé par Tara.
+ */
+export const AgencyRiderStateEnum = z
+  .enum(['TO_CONFIRM', 'WAITING_TARA', 'ACTIVE', 'SUSPENDED', 'REJECTED'])
+  .meta({ id: 'AgencyRiderState' });
+
+/** Livreur vu par son agence : le minimum (accord du 10/12), jamais ses pièces. */
+export const AgencyRiderDto = z
+  .object({
+    id: z.uuid(),
+    fullName: z.string().nullable(),
+    phone: z.string(),
+    hasPhoto: z.boolean(),
+    vehicleType: z.enum(['MOTORBIKE', 'TRICYCLE', 'CAR', 'VAN']),
+    /** Codes des listes fixes (`VehicleBrand`, `VehicleColor`) ; OTHER : marque tapée. */
+    vehicleBrand: z.string().nullable(),
+    vehicleBrandOther: z.string().nullable(),
+    vehicleColor: z.string().nullable(),
+    plateNumber: z.string().nullable(),
+    state: AgencyRiderStateEnum,
+    vouchedAt: z.iso.datetime().nullable(),
+    createdAt: z.iso.datetime(),
+  })
+  .meta({ id: 'AgencyRider' });
+
+export const AgencyRiderListDto = z
+  .object({ items: z.array(AgencyRiderDto) })
+  .meta({ id: 'AgencyRiderList' });
+
+/** « C'est mon livreur » : case « pièces et véhicule vus » cochée. */
+export const AgencyVouchBody = z.object({ seen: z.literal(true) }).meta({ id: 'AgencyVouch' });
+
+/** Attestation générale, cochée une fois. */
+export const AgencyAttestBody = z
+  .object({ checksRiders: z.literal(true) })
+  .meta({ id: 'AgencyAttest' });
 
 export const AgencyListDto = z.object({ items: z.array(AgencyDto) }).meta({ id: 'AgencyList' });
 
@@ -279,6 +320,11 @@ export const AgencyAccountDto = z
     frozen: z.enum(['RESTRICTED']).nullable(),
     openPayout: PayoutDto.nullable(),
     pin: z.object({ set: z.boolean(), lockedUntil: z.iso.datetime().nullable() }),
+    /**
+     * Alerte de solde (H11-4) : seuil d'environ 10 courses en espèces (10 fois la part de Tara
+     * moyenne des 30 derniers jours) et solde en dessous ou non.
+     */
+    lowBalance: z.object({ threshold: z.int(), below: z.boolean() }),
   })
   .meta({ id: 'AgencyAccount' });
 

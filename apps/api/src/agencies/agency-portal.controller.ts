@@ -7,13 +7,25 @@ import {
   HttpCode,
   HttpStatus,
   Ip,
+  Param,
+  ParseUUIDPipe,
   Post,
+  Res,
+  StreamableFile,
   Put,
   UploadedFile,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { ApiBody, ApiConsumes, ApiHeader, ApiTags } from '@nestjs/swagger';
+import {
+  ApiBody,
+  ApiConsumes,
+  ApiHeader,
+  ApiOkResponse,
+  ApiProduces,
+  ApiTags,
+} from '@nestjs/swagger';
+import type { Response } from 'express';
 import { Throttle } from '@nestjs/throttler';
 import type { z } from 'zod';
 import { OtpChallengeDto } from '../auth/auth.schemas.js';
@@ -32,6 +44,9 @@ import { toPaymentDto } from '../finance/finance.controller.js';
 import { PaymentDto, PayoutDto, WalletLineDto } from '../finance/finance.schemas.js';
 import {
   AgencyAccountDto,
+  AgencyAttestBody,
+  AgencyRiderListDto,
+  AgencyVouchBody,
   AgencyHistoryQuery,
   AgencyPayoutPhoneBody,
   AgencyPinBody,
@@ -47,6 +62,7 @@ import {
 } from './agencies.schemas.js';
 import { AgencyAccountService } from './agency-account.service.js';
 import { AgencyPortalService } from './agency-portal.service.js';
+import { AgencyRidersService } from './agency-riders.service.js';
 
 /** En-tête de la session de la page agence (jamais un jeton de l'app). */
 const SESSION_HEADER = 'x-agency-session';
@@ -64,6 +80,7 @@ export class AgencyPortalController {
   constructor(
     private readonly portal: AgencyPortalService,
     private readonly account: AgencyAccountService,
+    private readonly riders: AgencyRidersService,
   ) {}
 
   /** Code à 6 chiffres envoyé par SMS au numéro du responsable. */
@@ -214,5 +231,68 @@ export class AgencyPortalController {
     @ValidBody(AgencyWithdrawBody) body: z.output<typeof AgencyWithdrawBody>,
   ): Promise<z.output<typeof PayoutDto>> {
     return this.account.withdraw(await this.portal.phoneOf(token), body);
+  }
+
+  // --- Mes livreurs (H11-4) -------------------------------------------------------------------
+
+  /** Livreurs inscrits avec le code de l'agence : d'abord ceux à reconnaître. */
+  @Get('riders')
+  @ApiZodResponse(AgencyRiderListDto)
+  async riderList(
+    @Headers(SESSION_HEADER) token: string | undefined,
+  ): Promise<z.output<typeof AgencyRiderListDto>> {
+    return this.riders.list(await this.portal.requireAgency(await this.portal.phoneOf(token)));
+  }
+
+  /** Photo du visage d'un livreur de l'agence (jamais ses pièces). */
+  @Get('riders/:id/photo')
+  @ApiProduces('image/jpeg', 'image/png', 'image/webp')
+  @ApiOkResponse({ description: 'Photo du livreur', schema: { type: 'string', format: 'binary' } })
+  async riderPhoto(
+    @Headers(SESSION_HEADER) token: string | undefined,
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<StreamableFile> {
+    const agency = await this.portal.requireAgency(await this.portal.phoneOf(token));
+    const photo = await this.riders.photo(agency, id);
+    res.setHeader('Content-Type', photo.mimeType);
+    res.setHeader('Cache-Control', 'private, no-store');
+    return new StreamableFile(photo.buffer);
+  }
+
+  /** Attestation « je vérifie les pièces de mes livreurs », datée. */
+  @Post('riders/attestation')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiZodBody(AgencyAttestBody)
+  async attest(
+    @Headers(SESSION_HEADER) token: string | undefined,
+    @ValidBody(AgencyAttestBody) _body: z.output<typeof AgencyAttestBody>,
+  ): Promise<void> {
+    const phone = await this.portal.phoneOf(token);
+    await this.riders.attest(await this.portal.requireAgency(phone), phone);
+  }
+
+  /** « C'est mon livreur » : pièces et véhicule vus ; Tara peut ensuite le valider. */
+  @Post('riders/:id/vouch')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiZodBody(AgencyVouchBody)
+  async vouch(
+    @Headers(SESSION_HEADER) token: string | undefined,
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @ValidBody(AgencyVouchBody) _body: z.output<typeof AgencyVouchBody>,
+  ): Promise<void> {
+    const phone = await this.portal.phoneOf(token);
+    await this.riders.vouch(await this.portal.requireAgency(phone), phone, id);
+  }
+
+  /** « Je ne le connais pas » : le livreur redevient livreur de Tara. */
+  @Post('riders/:id/disown')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async disown(
+    @Headers(SESSION_HEADER) token: string | undefined,
+    @Param('id', new ParseUUIDPipe()) id: string,
+  ): Promise<void> {
+    const phone = await this.portal.phoneOf(token);
+    await this.riders.disown(await this.portal.requireAgency(phone), phone, id);
   }
 }

@@ -747,6 +747,11 @@ model RiderProfile {
   /// Agence partenaire du livreur (H11), donnée par son code à l'inscription ou corrigée par
   /// l'équipe Tara ; null : livreur de Tara.
   agencyId              String?     @map("agency_id") @db.Uuid
+  /// L'agence a reconnu ce livreur (H11-4, « pièces et véhicule vus ») : Tara ne le valide
+  /// qu'ensuite. Remis à null quand l'agence change.
+  agencyVouchedAt       DateTime?   @map("agency_vouched_at") @db.Timestamptz(3)
+  /// Numéro du responsable qui l'a reconnu (attestation).
+  agencyVouchedByPhone  String?     @map("agency_vouched_by_phone")
   createdAt             DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt             DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
 
@@ -1759,6 +1764,10 @@ model Agency {
   payoutPhone          String?              @map("payout_phone")
   payoutOperator       MobileMoneyOperator? @map("payout_operator")
   payoutPhoneChangedAt DateTime?            @map("payout_phone_changed_at") @db.Timestamptz(3)
+  /// Attestation datée du responsable (H11-4) : « je vérifie les pièces de mes livreurs ».
+  ridersAttestedAt     DateTime?            @map("riders_attested_at") @db.Timestamptz(3)
+  /// Dernier SMS « solde bas » (H11-4) : au plus un par jour.
+  lowBalanceAlertedAt  DateTime?            @map("low_balance_alerted_at") @db.Timestamptz(3)
   createdAt            DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt            DateTime             @updatedAt @map("updated_at") @db.Timestamptz(3)
 

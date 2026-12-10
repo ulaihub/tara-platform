@@ -51,9 +51,26 @@ const TEMPLATES = {
     fr: 'Tara : RCCM et NIU de {agency} non valides. Ajout de livreurs et de boutiques bloque, retraits geles. Vos livreurs continuent. Deposez-les : {url}',
     en: 'Tara: {agency} RCCM and NIU not approved. Adding riders and shops is blocked, withdrawals frozen. Your riders keep working. Upload them: {url}',
   },
+  // Espace agence (H11-4).
+  AGENCY_LOW_BALANCE: {
+    fr: 'Tara : le compte de {agency} est bas ({balance} F, moins de 10 courses en especes). Sans recharge, vos courses en especes iront aux livreurs Tara. Rechargez : {url}',
+    en: 'Tara: the {agency} account is low ({balance} F, under 10 cash orders). Without a top-up, your cash orders will go to Tara riders. Top up: {url}',
+  },
+  AGENCY_RIDER_WAITING: {
+    fr: 'Tara : un livreur ({rider}) s est inscrit avec le code de {agency}. Reconnaissez-le (ou non) sur votre page : {url}',
+    en: 'Tara: a rider ({rider}) signed up with the {agency} code. Confirm them (or not) on your page: {url}',
+  },
+  RIDER_AGENCY_DISOWNED: {
+    fr: 'Tara : l agence {agency} ne vous a pas reconnu. Votre inscription continue comme livreur Tara.',
+    en: 'Tara: the agency {agency} did not confirm you. Your application continues as a Tara rider.',
+  },
   AGENCY_DOCUMENT_EXPIRING: {
     fr: 'Tara : la piece {document} de {agency} expire le {date}. Deposez la nouvelle : {url}',
     en: 'Tara: the {document} document of {agency} expires on {date}. Upload the new one: {url}',
+  },
+  OPS_AGENCY_RIDER_VOUCHED: {
+    fr: 'Tara equipe : {agency} a reconnu un livreur. Pieces a verifier dans Livreurs.',
+    en: 'Tara team: {agency} confirmed a rider. Documents to review in Riders.',
   },
   OPS_AGENCY_REGISTERED: {
     fr: 'Tara equipe : nouvelle agence inscrite, {agency}. Pieces a verifier dans Boutiques > Agences.',
