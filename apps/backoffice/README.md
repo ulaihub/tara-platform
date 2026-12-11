@@ -105,10 +105,11 @@ Un numéro sans rôle d'équipe est refusé et sa session aussitôt fermée.
 
 ## Réglages (`.env.example`)
 
-| Variable         | Rôle                                             |
-| ---------------- | ------------------------------------------------ |
-| `TARA_API_URL`   | Adresse de l'API, vue du serveur du back-office  |
-| `SESSION_SECRET` | Clé des cookies, 32 caractères au moins, secrète |
+| Variable         | Rôle                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------- |
+| `TARA_API_URL`   | Adresse de l'API, vue du serveur du back-office                                               |
+| `SESSION_SECRET` | Clé des cookies, 32 caractères au moins, secrète                                              |
+| `SENTRY_DSN`     | Remontée des plantages côté serveur (L7, `src/instrumentation.ts`) ; vide : rien n'est envoyé |
 
 ## Types de l'API
 

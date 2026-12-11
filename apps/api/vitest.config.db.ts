@@ -30,6 +30,9 @@ export default defineConfig({
       // Plafonds anti-pompage relevés : les tests envoient beaucoup de codes depuis 127.0.0.1.
       OTP_MAX_PER_IP_PER_HOUR: '1000000',
       OTP_DAILY_GLOBAL_LIMIT: '1000000',
+      // Alertes en série (L7) : seuil haut pour que les paiements refusés des autres tests
+      // n'envoient pas de SMS à l'équipe ; `failure-streaks.db-spec.ts` remet 5.
+      FAILURE_STREAK_ALERT: '100',
     },
   },
 });

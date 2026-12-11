@@ -4,10 +4,14 @@ import {
   type ExceptionFilter,
   HttpException,
   HttpStatus,
+  Inject,
   Logger,
+  Optional,
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { interpolate, resolveLocale } from '../i18n/locale.js';
+import type { ErrorReporter } from '../monitoring/error-report.js';
+import { ERROR_REPORTER } from '../monitoring/monitoring.module.js';
 import { AppError } from './app-error.js';
 import { ERROR_MESSAGES, type ErrorCode } from './error-codes.js';
 import type { AuthenticatedRequest } from '../../auth/auth.types.js';
@@ -32,6 +36,8 @@ const HTTP_STATUS_CODES: Partial<Record<number, ErrorCode>> = {
 @Catch()
 export class AppExceptionFilter implements ExceptionFilter {
   private readonly logger = new Logger('Errors');
+
+  constructor(@Optional() @Inject(ERROR_REPORTER) private readonly reporter?: ErrorReporter) {}
 
   catch(exception: unknown, host: ArgumentsHost): void {
     const http = host.switchToHttp();
@@ -60,6 +66,9 @@ export class AppExceptionFilter implements ExceptionFilter {
         `${request.method} ${request.url} [${requestId ?? '-'}]`,
         exception instanceof Error ? exception.stack : String(exception),
       );
+      // Route type (« /v1/orders/:id »), jamais l'adresse réelle ni la requête (L7).
+      const route = (request as { route?: { path?: string } }).route?.path ?? '?';
+      void this.reporter?.capture(exception, { tags: { route: `${request.method} ${route}` } });
     }
 
     const body: ErrorBody = {

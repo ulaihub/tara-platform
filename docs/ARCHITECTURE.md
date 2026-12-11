@@ -278,6 +278,16 @@ tara-platform/
     et prend un numéro neuf (`randomPhone`) quand l'appli limite les envois par numéro. Le
     simulateur de 50 livreurs accélère le temps 20 fois (1 min = 3 s), pas davantage : la
     lenteur de la machine y est multipliée d'autant. Pas d'attente fixe, seuil de 95 % gardé.
+39. **Remontée des plantages sans bibliothèque** (L7). Sentry reçoit les plantages par un
+    seul envoi HTTP au format « envelope » écrit chez nous (`common/monitoring/error-report.ts`,
+    recopié tel quel dans la page de suivi et le back-office, équivalent Dart dans `tara_core`)
+    plutôt que par les bibliothèques de Sentry : apps et page de suivi restent légères
+    (L8 : 25 Mo, 200 Ko) et le nettoyage des données se fait avant l'envoi, testé. Limite
+    acceptée : les plantages natifs Android (hors Dart) ne sont pas vus. Alertes en série :
+    `FailureStreaks` (Redis, partagé par les instances) compte les échecs qui se suivent ;
+    `StreakSmsProvider` observe les SMS, `PaymentsService.applyStatus` les paiements ;
+    `StreakAlertsListener` envoie le SMS à l'équipe (évite la boucle de dépendances SMS ↔
+    notifications).
 
 ## Cycle de vie d'une commande
 

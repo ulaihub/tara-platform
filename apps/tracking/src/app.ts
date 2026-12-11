@@ -17,6 +17,7 @@ import { mountAgencyPortal } from './agency-routes.js';
 import { cameroonMobile } from './cameroon-mobile.js';
 import { loadPrivacyPolicy } from './privacy.js';
 import { renderPage } from './render.js';
+import type { ErrorReporter } from './error-report.js';
 import { EMPTY_PLACE, type PlaceValues } from './views/place.js';
 import type { CodeFlash } from './views/tracking.js';
 
@@ -28,6 +29,8 @@ export interface AppOptions {
   now?: () => Date;
   /** Adresse du visiteur, transmise à l'API pour sa limite de débit. */
   clientIp?: (c: Context) => string | undefined;
+  /** Remontée des plantages (L7) ; absente : rien n'est envoyé. */
+  reporter?: Pick<ErrorReporter, 'capture'>;
 }
 
 /**
@@ -461,6 +464,15 @@ export function createApp(options: AppOptions): Hono {
   }
 
   app.notFound((c) => notFound(c));
+
+  // Plantage inattendu (L7) : remonté sans donnée personnelle (chemin type, jamais le jeton),
+  // le visiteur voit « réessayer ».
+  app.onError((error, c) => {
+    void options.reporter?.capture(error, {
+      tags: { route: `${c.req.method} ${c.req.routePath}` },
+    });
+    return unavailable(c);
+  });
 
   function notFound(c: Context) {
     const t = strings(locale(c));

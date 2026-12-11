@@ -3,6 +3,7 @@ import { Cron } from '@nestjs/schedule';
 import { ENV } from '../config/config.module.js';
 import type { Env } from '../config/env.js';
 import { AppError } from '../common/errors/app-error.js';
+import { FailureStreaks } from '../common/monitoring/failure-streaks.js';
 import { maskPhone } from '../common/phone.js';
 import { type OrderChange, OrderEventsBus } from '../events/order-events.bus.js';
 import { PLATFORM_ACCOUNTS } from '../finance/ledger.accounts.js';
@@ -97,6 +98,7 @@ export class PaymentsService {
     private readonly bus: OrderEventsBus,
     @Inject(PAYMENT_PROVIDER) private readonly provider: PaymentProvider,
     @Inject(ENV) private readonly env: Env,
+    private readonly streaks: FailureStreaks,
   ) {}
 
   get providerName(): string {
@@ -234,6 +236,7 @@ export class PaymentsService {
         },
       });
       if (count !== 1) return false;
+      await this.streaks.record('payment', false);
       const updated = await this.prisma.payment.findUniqueOrThrow({ where: { id: paymentId } });
       this.announce(updated);
       await this.failed
@@ -304,6 +307,7 @@ export class PaymentsService {
       return { payment: updated, changes };
     });
     if (!confirmed) return false;
+    await this.streaks.record('payment', true);
     this.announce(confirmed.payment);
     await this.bus.publishAll(confirmed.changes);
     return true;

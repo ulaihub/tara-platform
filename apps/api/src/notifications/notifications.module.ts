@@ -5,6 +5,7 @@ import { DevicesController } from './devices.controller.js';
 import { InboxController } from './inbox.controller.js';
 import { NotificationService } from './notification.service.js';
 import { OrderNotificationsListener } from './order-notifications.listener.js';
+import { StreakAlertsListener } from './streak-alerts.listener.js';
 import {
   FakePushProvider,
   FcmPushProvider,
@@ -51,6 +52,7 @@ import {
     },
     NotificationService,
     OrderNotificationsListener,
+    StreakAlertsListener,
   ],
   exports: [NotificationService, PUSH_PROVIDER, WHATSAPP_PROVIDER],
 })

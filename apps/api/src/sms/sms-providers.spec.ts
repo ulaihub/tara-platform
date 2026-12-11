@@ -1,6 +1,10 @@
 import { Redis } from 'ioredis';
 import { OrangeSmsProvider } from './orange-sms.provider.js';
-import { FailoverSmsProvider, MeteredSmsProvider } from './resilient-sms.provider.js';
+import {
+  FailoverSmsProvider,
+  MeteredSmsProvider,
+  StreakSmsProvider,
+} from './resilient-sms.provider.js';
 import type { SmsProvider } from './sms.provider.js';
 import { TEST_OUTBOX_KEY, TestNumbersSmsProvider } from './test-numbers-sms.provider.js';
 import { TwilioSmsProvider } from './twilio-sms.provider.js';
@@ -133,6 +137,24 @@ describe('fournisseurs SMS', () => {
     await expect(new FailoverSmsProvider([failing]).send('+237677123456', 'x')).rejects.toThrow(
       'panne',
     );
+  });
+
+  it('compte les envois réussis et ratés pour les alertes en série (L7)', async () => {
+    const seen: boolean[] = [];
+    let fail = false;
+    const inner: SmsProvider = {
+      name: 'orange',
+      send: () =>
+        fail ? Promise.reject(new Error('panne')) : Promise.resolve({ providerReference: 'x' }),
+    };
+    const watched = new StreakSmsProvider(inner, (ok) => {
+      seen.push(ok);
+      return Promise.resolve();
+    });
+    await watched.send('+237677123456', 'x');
+    fail = true;
+    await expect(watched.send('+237677123456', 'x')).rejects.toThrow('panne');
+    expect(seen).toEqual([true, false]);
   });
 
   describe('volume quotidien', () => {

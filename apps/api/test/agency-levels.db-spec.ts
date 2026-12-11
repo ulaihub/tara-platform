@@ -2,7 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import request from 'supertest';
 import { AgencyPapersService } from '../src/agencies/agency-papers.service.js';
-import { addDays } from '../src/common/time.js';
+import { addDays, cameroonDate } from '../src/common/time.js';
 import {
   createTestApp,
   otpFrom,
@@ -513,7 +513,8 @@ describe('Agences partenaires : pièces et niveaux (H11-1b)', () => {
 
     // Rappel avant expiration d'une pièce datée.
     const papers = ctx.app.get(AgencyPapersService);
-    const today = new Date(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`);
+    // Même jour que le service : celui du Cameroun (UTC+1), pas celui de Londres.
+    const today = new Date(`${cameroonDate(new Date())}T00:00:00Z`);
     const doc = await ctx.prisma.agencyDocument.findFirstOrThrow({
       where: { agencyId: agency.id, type: 'MANAGER_ID' },
     });

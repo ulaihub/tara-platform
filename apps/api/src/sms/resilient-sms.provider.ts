@@ -72,3 +72,30 @@ export class MeteredSmsProvider implements SmsProvider {
     return result;
   }
 }
+
+/**
+ * Observe chaque envoi pour les alertes en série (L7) : un SMS que ni le fournisseur
+ * principal ni le secours n'ont pu envoyer compte comme un échec ; un envoi réussi remet le
+ * compte à zéro. L'erreur est relancée telle quelle.
+ */
+export class StreakSmsProvider implements SmsProvider {
+  readonly name: string;
+
+  constructor(
+    private readonly inner: SmsProvider,
+    private readonly record: (succeeded: boolean) => Promise<void>,
+  ) {
+    this.name = inner.name;
+  }
+
+  async send(to: string, text: string): Promise<SmsSendResult> {
+    try {
+      const result = await this.inner.send(to, text);
+      await this.record(true);
+      return result;
+    } catch (error) {
+      await this.record(false);
+      throw error;
+    }
+  }
+}

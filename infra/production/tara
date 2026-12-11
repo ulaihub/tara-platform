@@ -325,9 +325,24 @@ cmd_config() {
   sweep_name=$(ask "Nom du titulaire chez l'opérateur" "$(get_var "$API_ENV" REVENUE_SWEEP_NAME)")
   [[ -z $sweep_name ]] || set_var "$API_ENV" REVENUE_SWEEP_NAME "$sweep_name"
 
+  echo
+  echo "7. Remontée des plantages (Sentry, compte de la société) : adresse « DSN » du projet,"
+  echo "   dans Sentry : Settings > Projects > tara > Client Keys (DSN). Vide : inchangé."
+  echo "   Aucune donnée personnelle n'est envoyée. Relancer ensuite tara apk pour les apps."
+  local dsn
+  dsn=$(ask "DSN Sentry (https://…@….ingest.de.sentry.io/…)")
+  if [[ -n $dsn ]]; then
+    if [[ $dsn =~ ^https://[^@/]+@[^/]+/[0-9]+$ ]]; then
+      set_var "$API_ENV" SENTRY_DSN "$dsn"
+      set_var "$COMPOSE_ENV" SENTRY_DSN "$dsn"
+    else
+      echo "Adresse non reconnue, ignorée (elle ressemble à https://clé@o123.ingest.de.sentry.io/456)."
+    fi
+  fi
+
   ok "Clés enregistrées"
   if dc ps --status running --services 2>/dev/null | grep -qx api; then
-    dc up -d --force-recreate api && ok "API redémarrée avec les nouvelles clés"
+    dc up -d --force-recreate api backoffice tracking && ok "Services redémarrés avec les nouvelles clés"
   fi
 }
 
@@ -341,6 +356,8 @@ cmd_update() {
     TARA_UPDATE_FETCHED=1 exec "$SRC/infra/production/tara" update
   fi
   echo "Version : $(git_src log -1 --format='%h %s')"
+  # Version déployée, jointe aux plantages remontés (L7).
+  set_var "$COMPOSE_ENV" TARA_RELEASE "$(git_src rev-parse --short HEAD)"
   write_s3_config
   dc build
   migrate
@@ -467,7 +484,9 @@ cmd_apk() {
   for app in rider client; do
     # Le journal s'affiche ; l'empreinte de l'app (dernière ligne) est gardée pour l'API.
     output=$(docker run --rm -v "$SRC:/src:ro" -v tara_flutter_cache:/cache -v "$TARA_HOME/apk:/out" \
-      -e APP="$app" -e API_URL="https://api.$domain" tara-flutter | tee /dev/stderr)
+      -e APP="$app" -e API_URL="https://api.$domain" \
+      -e SENTRY_DSN="$(get_var "$API_ENV" SENTRY_DSN)" -e RELEASE="$(git_src rev-parse --short HEAD)" \
+      tara-flutter | tee /dev/stderr)
     hashes+=$'\n'$(printf '%s\n' "$output" | sed -n 's/^SMS_APP_HASH=//p' | tail -1)
   done
   ok "Apps prêtes : https://apps.$domain (identifiant : testeur, mot de passe : $password)"
@@ -520,6 +539,7 @@ cmd_aab() {
       "TARA_${up}_KEY_ALIAS=upload" \
       docker run --rm -v "$SRC:/src:ro" -v tara_flutter_cache:/cache -v "$out:/out" \
       -e APP="$app" -e API_URL="https://api.$domain" -e FORMAT=aab -e BUILD_NUMBER="$number" \
+      -e SENTRY_DSN="$(get_var "$API_ENV" SENTRY_DSN)" -e RELEASE="$number" \
       -e "TARA_${up}_KEYSTORE_BASE64" -e "TARA_${up}_KEYSTORE_PASSWORD" \
       -e "TARA_${up}_KEY_PASSWORD" -e "TARA_${up}_KEY_ALIAS" tara-flutter
   done

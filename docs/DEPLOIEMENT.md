@@ -222,6 +222,50 @@ société, si l'argent chez Sebpay couvre tout ce qui est dû aux autres. Régla
 Suivi, suspension, relance et relevé CSV : back-office, Finance, onglet « Recettes Tara ».
 Une alerte SMS part vers `OPS_ALERT_PHONES` quand un virement est bloqué.
 
+## Surveillance : plantages, alertes, disponibilité (L7)
+
+Trois témoins, tous gratuits, chacun ouvert **au nom de la société** :
+
+**1. Plantages (Sentry).** Les deux apps, l'API, le back-office et la page de suivi envoient
+leurs plantages à Sentry, sans aucune donnée personnelle (ni numéro, ni nom, ni position, ni
+code : `docs/SECURITE.md`).
+
+1. Créer un compte sur sentry.io (offre gratuite « Developer »), **région des données : Union
+   européenne** (Allemagne), au nom et avec l'adresse électronique de la société.
+2. Créer un projet « tara » (plateforme : Node.js, peu importe, un seul projet sert à tout).
+3. Dans le projet : Settings › Client Keys (DSN), copier l'adresse « DSN »
+   (`https://…@o….ingest.de.sentry.io/…`).
+4. Sur le serveur : `tara config`, partie 7, coller l'adresse. L'API, le back-office et la page
+   de suivi redémarrent. Puis `tara apk` (et `tara aab`) pour que les apps la reçoivent.
+5. Dans Sentry, Alerts : garder l'alerte par courriel « nouveau problème » (créée par défaut).
+6. Dans Sentry, Settings › Security & Privacy : cocher « Data Scrubber » et
+   « Prevent Storing of IP Addresses » (seconde barrière, l'envoi ne contient déjà rien).
+
+Chaque plantage porte le service (`api`, `tracking`, `backoffice`, `tara-livreur`,
+`tara-expediteur`) et la version (`TARA_RELEASE`, posée par `tara update` ; numéro de version
+pour `tara aab`). Une même erreur part au plus une fois par minute par service.
+Sans adresse, rien n'est envoyé.
+
+**2. Échecs en série (SMS à l'équipe).** Quand **5 SMS** ou **5 paiements Mobile Money**
+échouent à la suite, un SMS part vers les numéros de `OPS_ALERT_PHONES`, au plus une fois par
+heure et par type (décision du 11/12). Un succès remet le compte à zéro. Si ce sont les SMS qui
+sont en panne, le SMS d'alerte peut ne pas arriver : l'alerte est aussi envoyée à Sentry
+(courriel) et écrite dans le journal (`tara logs api`). Seuil : `FAILURE_STREAK_ALERT` dans
+`/opt/tara/api.env` (5 par défaut).
+
+**3. Disponibilité (UptimeRobot).** Un service externe appelle `https://api.<domaine>/health`
+toutes les 5 minutes, 24 h/24 ; l'objectif mesuré reste 99,5 % de 6 h à 23 h (recette N9).
+
+1. Créer un compte sur uptimerobot.com (offre gratuite), au nom de la société.
+2. « New monitor » : type HTTP(s), adresse `https://api.<domaine>/health`, intervalle 5 min.
+3. Deux autres, même réglage : `https://suivi.<domaine>/` et `https://admin.<domaine>/`.
+4. Contacts d'alerte : l'adresse électronique de la société ; installer l'app UptimeRobot sur
+   le téléphone pour recevoir les alertes en notification.
+5. Chaque mois, noter dans `docs/RECETTE.md` (N9) la disponibilité affichée (onglet « Reports »).
+   Les alertes de nuit (23 h à 6 h) peuvent être ignorées si le serveur revient seul.
+
+`/health` répond 200 quand l'API et la base répondent, 503 sinon.
+
 ## Ce qui tourne sur le serveur
 
 | Service                    | Rôle                                                                              |

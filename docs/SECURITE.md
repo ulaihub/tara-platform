@@ -68,6 +68,26 @@ Principes : défense en profondeur (chaque risque est couvert par au moins deux 
 - « Évolution de Tara » (`GET /admin/metrics/growth`) : de l'argent, donc **direction et
   finance** seulement (refusé aux autres rôles, testé ; la partie n'est pas montrée).
 
+### Remontée des plantages et alertes (L7)
+
+- Plantages envoyés à Sentry (région Union européenne) par un petit envoi maison, sans la
+  bibliothèque de Sentry : le même fichier pour l'API, la page de suivi et le back-office
+  (`apps/api/src/common/monitoring/error-report.ts`, copies vérifiées identiques par les
+  tests), son équivalent Dart pour les deux apps (`packages/tara_core/lib/monitoring/`).
+- **Rien de personnel ne part** : type de l'erreur, message nettoyé (numéros, adresses
+  électroniques, positions, jetons, liens secrets, paramètres d'adresse et nombres de
+  4 chiffres ou plus remplacés), pile d'appels (fichier, fonction, ligne), service, version.
+  Jamais l'utilisateur, la requête, les en-têtes, le corps, l'adresse IP, ni l'adresse réelle
+  (seulement la route type, `/v1/orders/:id`). Les erreurs de base de données gardent leur code
+  et la première ligne seulement (la suite peut citer des valeurs). Testé avec des exemples
+  communs à l'API et aux apps.
+- Nouveau secret : `SENTRY_DSN` (`tara config`, partie 7). Ce n'est pas un vrai secret (il
+  figure dans les apps publiées, il permet seulement d'envoyer des plantages) ; le changer dans
+  Sentry s'il est abusé, puis `tara config` et `tara apk`.
+- Échecs en série : 5 SMS ou 5 paiements de suite préviennent l'équipe par SMS (une fois par
+  heure), Sentry et le journal.
+- Disponibilité surveillée de l'extérieur (UptimeRobot, `/health`).
+
 ## Contrôles automatiques à chaque pull request
 
 - Audit des dépendances de production : la CI échoue sur une vulnérabilité élevée ou critique.
@@ -97,6 +117,7 @@ Les clés d'API Firebase de `apps/rider/lib/firebase_options.dart` et `apps/clie
 | `CODE_HASH_SECRET`         | Hachage des codes SMS et des codes colis                                                                                                                                                                                                            | Possible à tout moment : les codes en cours deviennent invalides (régénérer les codes d'enlèvement des commandes ouvertes).                                                                                                                                                                                                               |
 | `STORAGE_ENCRYPTION_KEY`   | Chiffrement des pièces KYC et des secrets TOTP                                                                                                                                                                                                      | Mettre l'ancienne dans `STORAGE_ENCRYPTION_KEY_PREVIOUS`, la nouvelle dans `STORAGE_ENCRYPTION_KEY`, déployer, lancer `pnpm --filter @tara/api storage:rotate-key` (rechiffre tout, peut être relancé), retirer l'ancienne une fois le script terminé sans élément illisible. Garder l'ancienne clé avec les sauvegardes qu'elle chiffre. |
 | Clés d'envoi des deux apps | Signature des fichiers `.aab` pour Google Play : `/opt/tara/play/cles` (root seulement, créées par `tara aab`, copie hors du serveur), passées au conteneur de construction par l'environnement (`TARA_RIDER_KEYSTORE_*`, `TARA_CLIENT_KEYSTORE_*`) | Google Play signe l'app avec sa propre clé ; la clé d'envoi perdue ou volée se remplace sur demande dans la Play Console.                                                                                                                                                                                                                 |
+| `SENTRY_DSN`               | Adresse d'envoi des plantages vers Sentry (API, back-office, page de suivi, apps)                                                                                                                                                                   | Nouvelle clé dans Sentry (Client Keys), puis `tara config` partie 7 et `tara apk` ; désactiver l'ancienne.                                                                                                                                                                                                                                |
 | Mots de passe PostgreSQL   | Comptes `tara_migrator` et `tara_app`                                                                                                                                                                                                               | Rejouer `infra/postgres/roles.sql` avec les nouveaux mots de passe, puis redéployer.                                                                                                                                                                                                                                                      |
 
 ## Base de données en production

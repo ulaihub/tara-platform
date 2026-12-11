@@ -9,6 +9,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { UserAwareThrottlerGuard } from './auth/user-aware-throttler.guard.js';
 import { AppExceptionFilter } from './common/errors/app-exception.filter.js';
 import { ConfigModule, ENV } from './config/config.module.js';
+import { MonitoringModule } from './common/monitoring/monitoring.module.js';
 import type { Env } from './config/env.js';
 import { EventsModule } from './events/events.module.js';
 import { FinanceModule } from './finance/finance.module.js';
@@ -45,6 +46,7 @@ import { UsersModule } from './users/users.module.js';
     ConfigModule,
     PrismaModule,
     RedisModule,
+    MonitoringModule,
     ThrottlerModule.forRootAsync({
       inject: [ENV, RedisThrottlerStorage],
       useFactory: (env: Env, storage: RedisThrottlerStorage) => ({
