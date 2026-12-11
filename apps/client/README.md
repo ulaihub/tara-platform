@@ -43,3 +43,7 @@ ou MTN MoMo, puis réessayez (ou rechargez au bureau Tara). » quand le serveur 
 `failureCode: INSUFFICIENT_FUNDS`, et « Paiement refusé par l'opérateur : solde insuffisant, code
 secret incorrect ou demande refusée… » pour `OPERATOR_REFUSED` (refus de Sebpay sans cause
 précise).
+
+**Plantages remontés** (L7) : `tara_core/monitoring` envoie à Sentry les erreurs Dart
+(sans numéro, nom, position ni code) quand l'app est construite avec `TARA_SENTRY_DSN`
+(`tara apk`, `tara aab`) ; sans adresse, rien ne part.

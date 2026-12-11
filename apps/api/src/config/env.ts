@@ -332,6 +332,23 @@ const envSchema = z
     /** Heure du virement du lundi, heure du Cameroun (décision du 09/12 : 8 h). */
     REVENUE_SWEEP_HOUR: z.coerce.number().int().min(0).max(23).default(8),
 
+    /**
+     * Remontée des plantages (L7) : adresse « DSN » du projet Sentry de la société, réglée par
+     * `tara config`. Vide : rien n'est envoyé. Aucune donnée personnelle ne part (voir
+     * `common/monitoring/error-report.ts`).
+     */
+    SENTRY_DSN: z.preprocess(
+      (value) => (value === '' ? undefined : value),
+      z.string().url().optional(),
+    ),
+    /** Version déployée (empreinte git), posée par `tara update` ; aide à dater un plantage. */
+    APP_RELEASE: z.string().max(64).optional(),
+    /**
+     * Alertes en série (L7) : SMS à l'équipe (`OPS_ALERT_PHONES`) quand ce nombre de SMS ou de
+     * paiements échouent à la suite (décision du 11/12 : 5), au plus une fois par heure.
+     */
+    FAILURE_STREAK_ALERT: z.coerce.number().int().min(2).max(100).default(5),
+
     /** Tâches planifiées (expiration des pièces KYC…). Désactivées dans les tests. */
     JOBS_ENABLED: booleanFlag.default(true),
   })

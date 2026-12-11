@@ -441,6 +441,15 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   des boutiques n'en fait pas partie). Un livreur d'agence qui **rend** une course : l'agence
   a de nouveau 2 minutes avant les livreurs Tara.
 
+## Surveillance (décision du 11/12, lot L7)
+
+- Remontée des plantages par **Sentry** (offre gratuite, données en Union européenne),
+  compte au nom de la société ; aucune donnée personnelle envoyée.
+- **SMS à l'équipe quand 5 SMS ou 5 paiements échouent à la suite**, au plus une fois par
+  heure et par type.
+- Surveillance de disponibilité **24 h/24** (UptimeRobot, gratuit) ; l'objectif reste 99,5 %
+  de 6 h à 23 h, les alertes de nuit peuvent être ignorées.
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures

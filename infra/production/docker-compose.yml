@@ -143,6 +143,8 @@ services:
       S3_REGION: us-east-1
       S3_BUCKET: tara-fichiers
       S3_FORCE_PATH_STYLE: 'true'
+      # Version déployée, posée par `tara update` (remontée des plantages, L7).
+      APP_RELEASE: ${TARA_RELEASE:-}
 
   backoffice:
     build:
@@ -155,6 +157,9 @@ services:
       TARA_API_URL: http://api:3000
       SESSION_SECRET: ${SESSION_SECRET:?}
       TRUST_PROXY: 'true'
+      # Remontée des plantages (L7) : `tara config`, partie 7 ; vide = rien n'est envoyé.
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      APP_RELEASE: ${TARA_RELEASE:-}
 
   tracking:
     build:
@@ -166,6 +171,8 @@ services:
     environment:
       API_URL: http://api:3000
       TRUST_PROXY: 'true'
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      APP_RELEASE: ${TARA_RELEASE:-}
 
   caddy:
     image: caddy:2.11.7-alpine

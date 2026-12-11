@@ -20,6 +20,7 @@ export type RealtimeEvent =
   | 'ops.delivery-validation'
   | 'ops.rider-position'
   | 'ops.sms-volume'
+  | 'ops.failure-streak'
   | 'ops.finance-alert'
   | 'ops.course-alert'
   | 'payment.status'

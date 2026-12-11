@@ -133,6 +133,14 @@ const TEMPLATES = {
     fr: 'Tara ADMIN : {author} a cree une prime de renfort de {amount} FCFA par course ({city}), jusqu au {until}. Motif : {reason}. Arret possible dans le back-office, Tarifs.',
     en: 'Tara ADMIN: {author} created a rider boost of {amount} XAF per delivery ({city}) until {until}. Reason: {reason}. It can be stopped in the back-office, Pricing.',
   },
+  OPS_SMS_FAILURE_STREAK: {
+    fr: 'Tara ALERTE : {count} SMS de suite n ont pas pu partir (fournisseur SMS en panne ou sans credit ?). Les codes de connexion et de livraison n arrivent plus. Voir tara logs api.',
+    en: 'Tara ALERT: {count} SMS in a row could not be sent (SMS provider down or out of credit?). Login and delivery codes no longer arrive. See tara logs api.',
+  },
+  OPS_PAYMENT_FAILURE_STREAK: {
+    fr: 'Tara ALERTE : {count} paiements Mobile Money de suite ont echoue. Verifier le compte Sebpay et le back-office, Finance.',
+    en: 'Tara ALERT: {count} Mobile Money payments in a row failed. Check the Sebpay account and the back-office, Finance.',
+  },
   OPS_SAFETY_ALERT_CANCELLED: {
     fr: 'Tara OPS : le livreur {rider} ({phone}) a annule son alerte. Rappelez-le pour confirmer qu il va bien.',
     en: 'Tara OPS: rider {rider} ({phone}) cancelled the alert. Call back to confirm they are safe.',

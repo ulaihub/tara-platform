@@ -95,6 +95,20 @@ Les informations sur la société, à renseigner, sont marquées **[À COMPLÉTE
 | Base légale | obligation de sécurité ; intérêt légitime                                                                                              |
 | Durée       | journal d'audit non modifiable, conservé 5 ans (prescription commerciale) ; purge à programmer avant la fin 2031                       |
 
+### 8 bis. Remontée des plantages (L7)
+
+| Rubrique      | Contenu                                                                                                                                                                                        |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Données       | aucune donnée personnelle voulue : type et message nettoyé de l'erreur, fichier et ligne du code, service, version ; numéros, adresses électroniques, positions et codes retirés avant l'envoi |
+| Finalité      | savoir qu'une app ou le serveur plante, pour corriger                                                                                                                                          |
+| Base légale   | intérêt légitime (fiabilité du service)                                                                                                                                                        |
+| Durée         | 30 jours chez Sentry (offre gratuite)                                                                                                                                                          |
+| Destinataires | Sentry (Functional Software, région Union européenne, Allemagne) ; équipe technique de Tara                                                                                                    |
+
+Un nom glissé dans un message d'erreur ne peut pas être reconnu automatiquement : le risque est
+réduit (message coupé, une ligne, aucune donnée de requête) mais pas nul. **À faire voir par
+l'avocat** avec les autres transferts.
+
 ### 9. Agences partenaires (H11-1)
 
 | Rubrique      | Contenu                                                                                                                                 |
@@ -137,9 +151,10 @@ demande, rien de plus n'est gardé. **À faire relire par l'avocat** avec l'atte
 | Google Firebase                    | États-Unis                                     | jeton de l'appareil, titre et texte de la notification | notifications des téléphones                                                    |
 | Meta (WhatsApp)                    | Union européenne, États-Unis                   | numéro, message                                        | messages aux destinataires (si activé)                                          |
 | Anthropic                          | États-Unis                                     | photo du colis                                         | analyse automatique                                                             |
+| Sentry                             | Union européenne (Allemagne)                   | plantages, sans donnée personnelle voulue              | remontée des plantages (L7)                                                     |
 | Hébergeur et stockage des fichiers | Hostinger, centre de données de Paris (France) | toutes les données                                     | serveurs de la plateforme ; le stockage compatible S3 permet de choisir le pays |
 
-Tout transfert hors du Cameroun demande l'autorisation préalable de l'APDP (loi n° 2024/017) : demande à déposer pour chaque prestataire ci-dessus, avec les conditions de confidentialité et de sécurité de chacun (contrats ou conditions de traitement des données publiés par Twilio, Google, Meta, Anthropic et Hostinger). Alternative à étudier : héberger la plateforme au Cameroun, ce qui supprimerait le transfert le plus large (toutes les données).
+Tout transfert hors du Cameroun demande l'autorisation préalable de l'APDP (loi n° 2024/017) : demande à déposer pour chaque prestataire ci-dessus, avec les conditions de confidentialité et de sécurité de chacun (contrats ou conditions de traitement des données publiés par Twilio, Google, Meta, Anthropic, Sentry et Hostinger). Alternative à étudier : héberger la plateforme au Cameroun, ce qui supprimerait le transfert le plus large (toutes les données).
 
 ## Mesures de sécurité
 

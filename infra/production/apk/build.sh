@@ -25,6 +25,8 @@ org.gradle.workers.max=2
 kotlin.daemon.jvmargs=-Xmx1g
 PROPS
 cd "$work/apps/$APP"
+# Remontée des plantages (L7) : adresse Sentry (vide : rien n'envoyé) et version déployée.
+defines=(--dart-define=TARA_API_URL="$API_URL" --dart-define=TARA_SENTRY_DSN="${SENTRY_DSN:-}" --dart-define=TARA_RELEASE="${RELEASE:-}")
 flutter pub get --enforce-lockfile
 
 if [[ $FORMAT == aab ]]; then
@@ -32,7 +34,7 @@ if [[ $FORMAT == aab ]]; then
   key_var="TARA_${APP^^}_KEYSTORE_BASE64"
   # Sans clé d'envoi, Gradle signerait avec la clé de test : Google Play refuserait le fichier.
   [[ -n ${!key_var:-} ]] || { echo "Clé d'envoi absente ($key_var)" >&2; exit 1; }
-  flutter build appbundle --release --build-number="$BUILD_NUMBER" --dart-define=TARA_API_URL="$API_URL"
+  flutter build appbundle --release --build-number="$BUILD_NUMBER" "${defines[@]}"
   out="/out/$name-$BUILD_NUMBER.aab"
   cp build/app/outputs/bundle/release/app-release.aab "$out.tmp"
   unzip -tq "$out.tmp" >/dev/null || { rm -f "$out.tmp"; echo "Fichier .aab abîmé" >&2; exit 1; }
@@ -41,7 +43,7 @@ if [[ $FORMAT == aab ]]; then
   exit 0
 fi
 
-flutter build apk --release --dart-define=TARA_API_URL="$API_URL"
+flutter build apk --release "${defines[@]}"
 # Publication sans fichier à moitié écrit : copie à côté, vérification de l'archive, puis
 # remplacement d'un coup (un téléchargement en cours finit avec l'ancienne version, intacte).
 tmp="/out/.$name.apk.tmp"

@@ -8,7 +8,10 @@ Cœur partagé par l'app livreur (`apps/rider`) et l'app expéditeur (`apps/clie
 - `realtime/` : Socket.IO avec renouvellement du jeton ;
 - `push/` : notifications Firebase reçues app ouverte ;
 - `network/` : réseau coupé ou rétabli ;
-- `phone/` : numéros mobiles camerounais (saisie, affichage).
+- `phone/` : numéros mobiles camerounais (saisie, affichage) ;
+- `monitoring/` : remontée des plantages vers Sentry sans donnée personnelle (L7), branchée
+  dans le `main.dart` de chaque app ; adresse donnée à la construction
+  (`--dart-define=TARA_SENTRY_DSN`, posée par `tara apk` et `tara aab`).
 
 Ce qui ne concerne qu'une app (courses du livreur, commandes de l'expéditeur) reste dans
 l'app.

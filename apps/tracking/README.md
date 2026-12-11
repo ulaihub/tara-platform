@@ -87,11 +87,12 @@ pnpm --filter @tara/tracking test
 pnpm --filter @tara/tracking build && pnpm --filter @tara/tracking start
 ```
 
-| Variable      | Défaut                  | Rôle                                                                                |
-| ------------- | ----------------------- | ----------------------------------------------------------------------------------- |
-| `PORT`        | `3001`                  | Port d'écoute                                                                       |
-| `API_URL`     | `http://localhost:3000` | API Tara (routes `/v1/public/tracking/…`)                                           |
-| `TRUST_PROXY` | (non)                   | `true` derrière un hébergeur : l'adresse du visiteur est lue dans `X-Forwarded-For` |
+| Variable      | Défaut                  | Rôle                                                                                                   |
+| ------------- | ----------------------- | ------------------------------------------------------------------------------------------------------ |
+| `PORT`        | `3001`                  | Port d'écoute                                                                                          |
+| `API_URL`     | `http://localhost:3000` | API Tara (routes `/v1/public/tracking/…`)                                                              |
+| `TRUST_PROXY` | (non)                   | `true` derrière un hébergeur : l'adresse du visiteur est lue dans `X-Forwarded-For`                    |
+| `SENTRY_DSN`  | (vide)                  | Remontée des plantages (L7) : un plantage affiche « réessayer » et part à Sentry sans le jeton du lien |
 
 Côté API, `PUBLIC_WEB_URL` doit pointer vers cette page (liens des SMS).
 

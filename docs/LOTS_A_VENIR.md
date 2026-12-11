@@ -180,9 +180,9 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 5   | ~~H11-4~~ ✓  | Mes livreurs (l'agence reconnaît avant Tara), attestation, alerte de solde : fait (PR 136) ; autorisations d'exercer en attente de l'avocat | H11-3     |
 | 6   | ~~H11b~~ ✓   | Tableaux de bord : « Évolution de Tara » dans Indicateurs, « Mon activité » sur `/agence` : fait (PR 137)                                   | H11-4     |
 | 7   | ~~L12~~ ✓    | Page `/confidentialite` sur la page de suivi : fait ; blancs à remplir et relecture de l'avocat avant Google Play                           | rien      |
-| 8   | ~~L11~~ ✓    | Position du livreur toutes les 60 s à l'arrêt : fait (PR 140)                                                                                     | rien      |
-| 9   | ~~L6~~ ✓     | Sauvegardes 30 jours et restauration testée : fait (PR 141) ; essai trimestr. sur le serveur par le porteur                                        | rien      |
-| 10  | L7           | Plantages, alertes, surveillance du serveur                                                                                                 | rien      |
+| 8   | ~~L11~~ ✓    | Position du livreur toutes les 60 s à l'arrêt : fait (PR 140)                                                                               | rien      |
+| 9   | ~~L6~~ ✓     | Sauvegardes 30 jours et restauration testée : fait (PR 141) ; essai trimestr. sur le serveur par le porteur                                 | rien      |
+| 10  | ~~L7~~ ✓     | Plantages (Sentry), alertes en série, surveillance : fait (branche `ulaihub/elegant-curie-xnqw6y`) ; comptes Sentry et UptimeRobot par le porteur    | rien      |
 | 11  | L8           | Mesures : poids, photos, ouverture, data, batterie                                                                                          | rien      |
 | 12  | L9           | Couverture des règles importantes par les tests                                                                                             | rien      |
 | 13  | L10          | Protections du téléphone                                                                                                                    | rien      |
@@ -198,21 +198,18 @@ Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L1 f
 lots ci-dessous **dans cet ordre, une conversation par lot**. Chacun suit le déroulé commun
 (explication et plan, accord, tests d'abord, tous les tests, mémoire, « ouvre et fusionne »).
 
-### L7 · Remontée des plantages, alertes en série et surveillance du serveur
+### ~~L7~~ fait (branche `ulaihub/elegant-curie-xnqw6y`)
 
-**But** (recette N18 et N9) : savoir quand une app ou le serveur plante, quand des SMS ou des
-paiements échouent à la suite, et quand le serveur ne répond plus.
+Plantages des 5 parties envoyés à Sentry sans donnée personnelle, SMS à l'équipe après 5 SMS
+ou 5 paiements échoués de suite, mode d'emploi UptimeRobot (`DEPLOIEMENT.md`, « Surveillance »).
+Bon à savoir pour la suite :
 
-1. Proposer au porteur un outil de remontée des plantages (recommandation : Sentry, offre
-   gratuite ; sinon Firebase Crashlytics, déjà dans les apps par Firebase). Compte ouvert
-   **par le porteur, au nom de sa société** ; clé sur le serveur (`tara config`), jamais dans
-   le dépôt. Brancher les deux apps, l'API, le back-office et la page de suivi ; **aucune
-   donnée personnelle** envoyée (ni numéro, ni nom, ni position) : `docs/SECURITE.md`,
-   `docs/juridique/registre-des-traitements.md` (nouveau destinataire hors du Cameroun).
-2. Alertes : SMS aux administrateurs quand 5 SMS ou 5 paiements échouent à la suite
-   (seuils à faire valider), avec test `.db-spec.ts`.
-3. Surveillance de disponibilité de 6 h à 23 h (service externe gratuit qui appelle
-   `/health`), alerte au porteur. `docs/DEPLOIEMENT.md`.
+- L8 (poids) : aucun paquet ajouté pour Sentry, l'envoi est écrit chez nous ; ne pas ajouter
+  `sentry_flutter` ni `@sentry/*` sans revoir le poids.
+- Les plantages natifs Android (hors Dart) ne sont pas remontés ; le navigateur (back-office,
+  page de suivi) non plus, seulement leur côté serveur. À reprendre si le pilote en montre.
+- Le seuil des alertes en série est `FAILURE_STREAK_ALERT` ; les tests en base le mettent à
+  100 (`vitest.config.db.ts`) pour que les paiements refusés des autres tests n'alertent pas.
 
 ### L8 · Mesures : poids, photos, ouverture, data, batterie
 
@@ -232,7 +229,6 @@ paiements échouent à la suite, et quand le serveur ne répond plus.
 **But** (recette N19) : mesurer la couverture des modules tarification, attribution et
 portefeuilles (`pricing`, `dispatch`, `finance`), objectif 80 %. Ajouter les tests qui
 manquent (tests seulement, aucune règle changée), puis imposer le seuil en CI pour ces modules.
-
 
 À ajouter au lot L9 : 4 tests de rapprochement financier (`finance-reports`,
 `finance-simulator`, `mobile-money-fees`) échouent quand on les lance après 20 h UTC, aussi
