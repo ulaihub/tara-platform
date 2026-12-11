@@ -205,3 +205,6 @@ Les listes d'écarts ci-dessous datent du premier passage (25 nov.).
   que « Mon compte », barres en SVG sans style écrit (politique de sécurité de la page).
 - **« Mon compte » de la page agence et « Compte de l'agence » du back-office** (H11-2) : pas de
   maquette ; mêmes cartes, champs et boutons que le reste de la page et de la fiche.
+- **Politique de confidentialité** (`/confidentialite`, L12, PR 138) : pas de maquette ; en-tête
+  au logo et carte des pages de suivi, texte du fichier juridique, tableaux défilants, blancs
+  « [À COMPLÉTER] » surlignés en jaune. En français seulement.
