@@ -15,6 +15,7 @@ import { landmarksGeoJson, LANDMARKS_TTL_MS, loadMapAssets, TILES_ORIGIN } from 
 import type { AgencyPortalApi } from './agency-api.js';
 import { mountAgencyPortal } from './agency-routes.js';
 import { cameroonMobile } from './cameroon-mobile.js';
+import { loadPrivacyPolicy } from './privacy.js';
 import { renderPage } from './render.js';
 import { EMPTY_PLACE, type PlaceValues } from './views/place.js';
 import type { CodeFlash } from './views/tracking.js';
@@ -182,6 +183,14 @@ export function createApp(options: AppOptions): Hono {
       'Content-Type': asset.type,
       'Cache-Control': 'public, max-age=2592000',
     });
+  });
+
+  /** Politique de confidentialité (L12) : adresse publique demandée par Google Play. */
+  const privacy = loadPrivacyPolicy();
+  app.get('/confidentialite', (c) => {
+    const t = strings(locale(c));
+    c.header('Cache-Control', 'public, max-age=3600');
+    return c.html(renderPage.privacy(c, t, nonce(c), privacy));
   });
 
   app.get('/', (c) => {

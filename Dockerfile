@@ -28,6 +28,7 @@ COPY apps/backoffice apps/backoffice
 COPY apps/tracking apps/tracking
 COPY packages/tara_map/assets packages/tara_map/assets
 COPY infra/postgres/roles.sql infra/postgres/roles.sql
+COPY docs/juridique/politique-confidentialite.md docs/juridique/politique-confidentialite.md
 RUN pnpm --filter @tara/api generate \
  && pnpm --filter @tara/api build \
  && pnpm --filter @tara/tracking build \

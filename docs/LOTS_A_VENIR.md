@@ -179,7 +179,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 4   | ~~H11-3~~ ✓  | Répartition : 2 min aux livreurs de l'agence, puis à tous ; plafond 150 000 F ; solde du livreur d'agence : fait (PR 135)                   | H11-2     |
 | 5   | ~~H11-4~~ ✓  | Mes livreurs (l'agence reconnaît avant Tara), attestation, alerte de solde : fait (PR 136) ; autorisations d'exercer en attente de l'avocat | H11-3     |
 | 6   | ~~H11b~~ ✓   | Tableaux de bord : « Évolution de Tara » dans Indicateurs, « Mon activité » sur `/agence` : fait (PR 137)                                   | H11-4     |
-| 7   | L12          | Page web de la politique de confidentialité (bloque Google Play)                                                                            | rien      |
+| 7   | ~~L12~~ ✓    | Page `/confidentialite` sur la page de suivi : fait ; blancs à remplir et relecture de l'avocat avant Google Play                           | rien      |
 | 8   | L11          | Position du livreur toutes les 60 s à l'arrêt                                                                                               | rien      |
 | 9   | L6           | Sauvegardes 30 jours et restauration testée                                                                                                 | rien      |
 | 10  | L7           | Plantages, alertes, surveillance du serveur                                                                                                 | rien      |
@@ -254,14 +254,6 @@ manquent (tests seulement, aucune règle changée), puis imposer le seuil en CI 
 sessions dans le stockage chiffré du téléphone (les deux apps), contrôle Google Play Integrity
 côté serveur, refus des téléphones modifiés (« rootés ») pour l'app livreur avec un message
 clair. Dépend du compte Google Play (L5). Tests des deux apps et de l'API.
-
-### L12 · Page web de la politique de confidentialité (pour Google Play)
-
-**But** : Google Play exige une adresse web publique pour la politique de confidentialité
-(`docs/PLAY_STORE.md`, point 6). Afficher `docs/juridique/politique-confidentialite.md` sur la
-page de suivi (`apps/tracking`, par ex. `/confidentialite`, français et anglais si l'avocat
-fournit la traduction), sans donnée personnelle, avec test. À faire relire par l'avocat avant
-l'envoi au Play Store.
 
 ### L11 · Position du livreur toutes les 60 s à l'arrêt
 

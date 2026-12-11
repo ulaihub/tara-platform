@@ -71,6 +71,14 @@ Mes livreurs (H11-4) : liste des livreurs inscrits avec le code de l'agence, att
 véhicule vus ») ou « Je ne le connais pas » ; photo servie par `/agence/livreurs/:id/photo`
 sans cache. Bandeau « Solde bas » sur le compte sous le seuil de 10 courses.
 
+## Politique de confidentialité (L12)
+
+`/confidentialite` : page publique (sans compte, sans cookie, sans script, lisible par les
+moteurs) demandée par Google Play. Une seule source : `docs/juridique/politique-confidentialite.md`,
+copiée dans `dist/juridique/` par `pnpm build` (et par le `Dockerfile`), lue dans `docs/` en
+développement. Les blancs « [À COMPLÉTER…] » sont surlignés en jaune. Texte en français
+seulement tant que l'avocat n'a pas fourni la traduction. Test : `test/privacy.test.ts`.
+
 ## Lancer
 
 ```sh

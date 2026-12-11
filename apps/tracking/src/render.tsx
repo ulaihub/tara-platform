@@ -9,6 +9,8 @@ import { Layout } from './views/layout.js';
 import { Message } from './views/message.js';
 import { ReceiptPage } from './views/receipt.js';
 import { AGENCY_CSS } from './styles.js';
+import { raw } from 'hono/html';
+import { PRIVACY_CSS } from './privacy.js';
 import { PLACE_SCRIPT, PlaceMap, PlacePage, type PlaceValues } from './views/place.js';
 import type { IconName } from './views/icons.js';
 import { type CodeFlash, type Flash, riderStep, TrackingPage } from './views/tracking.js';
@@ -71,6 +73,22 @@ export const renderPage = {
           codeHref={`${page}/code${p.langQuery}`}
           codeFlash={p.codeFlash}
         />
+      </Layout>
+    );
+  },
+
+  /** Politique de confidentialité (L12) : HTML déjà échappé par `markdownToHtml`. */
+  privacy(c: Context, t: Strings, nonce: string, body: string) {
+    return (
+      <Layout
+        t={t}
+        nonce={nonce}
+        langHref={langHref(c, t)}
+        title={t.privacyTitle}
+        extraCss={PRIVACY_CSS}
+        indexable
+      >
+        <article class="card legal">{raw(body)}</article>
       </Layout>
     );
   },

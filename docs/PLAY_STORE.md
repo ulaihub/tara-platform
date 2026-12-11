@@ -24,9 +24,10 @@ But (phase 7, lot L5) : un test fermé sur Google Play avec 30 marchands et 40 l
    app). Chaque testeur accepte l'invitation par le lien que donne la Play Console.
 5. **Avant d'installer la version du Play Store**, chaque testeur **désinstalle l'app de
    test** (`tara apk`) : la signature est différente, Android refuse la mise à jour.
-6. **Page de la politique de confidentialité** : Google exige une adresse web publique. Elle
-   n'existe pas encore en page web (le texte est dans `docs/juridique/politique-confidentialite.md`,
-   à faire relire par l'avocat) : petit lot à prévoir, sur la page de suivi.
+6. **Page de la politique de confidentialité** : adresse à donner à Google,
+   `https://suivi.<votre domaine>/confidentialite` (lot L12). Elle affiche
+   `docs/juridique/politique-confidentialite.md` tel quel : **avant l'envoi**, remplir les blancs
+   « [À COMPLÉTER] » (surlignés en jaune sur la page) et faire relire le texte par l'avocat.
 7. **Questionnaires de la Play Console** à remplir par le porteur : classification du
    contenu, public visé (adultes), « sécurité des données ». Réponses à reprendre du
    [registre des traitements](juridique/registre-des-traitements.md) : numéro de téléphone,
