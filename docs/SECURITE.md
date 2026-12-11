@@ -105,7 +105,7 @@ Les clés d'API Firebase de `apps/rider/lib/firebase_options.dart` et `apps/clie
 2. Lancer `pnpm db:deploy` avec `MIGRATION_DATABASE_URL` (compte `tara_migrator`).
 3. Rejouer `infra/postgres/roles.sql` pour appliquer les droits aux nouvelles tables.
 4. L'API utilise uniquement `DATABASE_URL` avec le compte `tara_app`, en connexion chiffrée (`sslmode=require`).
-5. Sauvegardes chiffrées, restauration testée chaque trimestre.
+5. Sauvegardes chiffrées, restauration testée chaque trimestre (30 jours gardés et `tara restore` : fait, L6 ; sauvegardes pas encore chiffrées, hormis les pièces d'identité).
 
 ## Procédures humaines
 

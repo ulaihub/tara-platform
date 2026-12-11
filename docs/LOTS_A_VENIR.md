@@ -181,7 +181,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 6   | ~~H11b~~ ✓   | Tableaux de bord : « Évolution de Tara » dans Indicateurs, « Mon activité » sur `/agence` : fait (PR 137)                                   | H11-4     |
 | 7   | ~~L12~~ ✓    | Page `/confidentialite` sur la page de suivi : fait ; blancs à remplir et relecture de l'avocat avant Google Play                           | rien      |
 | 8   | ~~L11~~ ✓    | Position du livreur toutes les 60 s à l'arrêt : fait (PR 140)                                                                                     | rien      |
-| 9   | L6           | Sauvegardes 30 jours et restauration testée                                                                                                 | rien      |
+| 9   | ~~L6~~ ✓     | Sauvegardes 30 jours et restauration testée : fait ; essai trimestriel sur le serveur par le porteur                                        | rien      |
 | 10  | L7           | Plantages, alertes, surveillance du serveur                                                                                                 | rien      |
 | 11  | L8           | Mesures : poids, photos, ouverture, data, batterie                                                                                          | rien      |
 | 12  | L9           | Couverture des règles importantes par les tests                                                                                             | rien      |
@@ -197,21 +197,6 @@ service de H11-2), compte Mobile Money de la société (à régler par `tara con
 Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L1 fait (PR 124), L2 fait (PR 125), L3 fait (PR 127, `docs/RECETTE.md`), L4 fait (PR 126), L5 fait (PR 128, `tara aab`, `docs/PLAY_STORE.md`). Le porteur traite les
 lots ci-dessous **dans cet ordre, une conversation par lot**. Chacun suit le déroulé commun
 (explication et plan, accord, tests d'abord, tous les tests, mémoire, « ouvre et fusionne »).
-
-### L6 · Sauvegardes gardées 30 jours et restauration testée
-
-**But** (recette C8 et N15, `docs/RECETTE.md`) : le cahier demande une sauvegarde gardée
-30 jours et une restauration testée chaque trimestre. Aujourd'hui `tara backup` garde deux
-semaines et rien ne permet de restaurer.
-
-1. `infra/production/tara` : garder 30 jours de sauvegardes (base et fichiers).
-2. Nouvelle commande `tara restore <date>` : remet une sauvegarde dans une base **à part**
-   (jamais sur la base en service sans confirmation écrite), puis vérifie que le grand livre est
-   équilibré et compte les commandes. Mode « essai » par défaut.
-3. Essai réel en local (Docker) : sauvegarder, restaurer, comparer ; noter le résultat et la
-   date dans `docs/DEPLOIEMENT.md` (procédure pas à pas) et rappeler un essai chaque trimestre.
-4. Rappeler au porteur : clé `STORAGE_ENCRYPTION_KEY` gardée hors du serveur, copie hors
-   serveur. `docs/SECURITE.md` si les sauvegardes sont chiffrées. Aucune règle d'argent.
 
 ### L7 · Remontée des plantages, alertes en série et surveillance du serveur
 

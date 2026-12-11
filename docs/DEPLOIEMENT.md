@@ -130,7 +130,8 @@ Ne jamais y mettre le numéro d'un vrai client : il ne recevrait plus aucun SMS.
 | `tara logs api`            | journal de l'API en direct (Ctrl+C pour sortir)                                       |
 | `tara update`              | installe la dernière version validée (migrations comprises, données conservées)       |
 | `tara config`              | change les clés des prestataires                                                      |
-| `tara backup`              | sauvegarde immédiate (automatique chaque nuit)                                        |
+| `tara backup`              | sauvegarde immédiate (automatique chaque nuit, 30 jours gardés)                       |
+| `tara restore [date]`      | essai de restauration dans une base à part (voir « Restaurer une sauvegarde »)        |
 | `tara apk`                 | reconstruit les apps après une mise à jour                                            |
 | `tara aab`                 | fabrique les apps pour Google Play (voir plus haut)                                   |
 | `tara testeur`             | téléphones de test (voir plus haut)                                                   |
@@ -152,7 +153,37 @@ qu'elle a retirés ne sont jamais touchés. Le journal affiche « Repères OpenS
 ajouté(s) ». Commande sur le serveur : **`tara update`** (on peut la relancer sans risque). En local :
 `pnpm --filter @tara/api db:landmarks`.
 
-**Sauvegardes** : base et fichiers dans `/opt/tara/backups`, deux semaines gardées. Activer aussi les instantanés automatiques du VPS dans Hostinger, et copier de temps en temps une sauvegarde hors du serveur. Sans la clé `STORAGE_ENCRYPTION_KEY` (dans `/opt/tara/api.env`), les pièces d'identité sauvegardées sont illisibles : la garder en lieu sûr, hors du serveur.
+**Sauvegardes** : base et fichiers dans `/opt/tara/backups`, **30 jours** gardés. Activer aussi les instantanés automatiques du VPS dans Hostinger, et copier de temps en temps une sauvegarde hors du serveur. Sans la clé `STORAGE_ENCRYPTION_KEY` (dans `/opt/tara/api.env`), les pièces d'identité sauvegardées sont illisibles : la garder en lieu sûr, hors du serveur.
+
+### Restaurer une sauvegarde
+
+**Essai, chaque trimestre** (janvier, avril, juillet, octobre) : la base en service n'est pas touchée.
+
+1. Se connecter au serveur, puis `tara restore` (la plus récente) ou `tara restore 2026-12-11`
+   (celle de ce jour-là).
+2. La commande relit l'archive des fichiers (nombre de fichiers), remet la base dans une base à
+   part (`tara_essai`), vérifie que **le grand livre est équilibré** (chaque écriture et
+   l'ensemble), affiche le nombre de commandes, d'écritures et de comptes, fait la même chose
+   sur la base en service pour comparer, puis efface la base d'essai.
+3. « Essai réussi » : noter la date et les nombres dans le tableau ci-dessous.
+   « Grand livre déséquilibré » : ne rien changer, garder `tara_essai` pour examen et transmettre
+   le message.
+
+**Remise en service** (perte de la base, erreur grave), seulement si l'essai a réussi :
+`tara restore 2026-12-11 --remplacer`. La commande demande d'écrire `REMPLACER`, fait d'abord
+une sauvegarde de l'état actuel, arrête l'API, les pages web et le stockage, remet la base et
+les fichiers, vérifie le grand livre et redémarre tout. Tout ce qui s'est passé depuis la
+sauvegarde est perdu (courses, paiements, comptes) : vérifier ensuite les paiements Sebpay du
+jour avec `tara paiements` et le rapprochement dans le back-office.
+
+Sans la clé `STORAGE_ENCRYPTION_KEY`, les pièces d'identité remises restent illisibles. Les
+sauvegardes elles-mêmes ne sont pas chiffrées : la copie hors du serveur doit aller dans un
+endroit privé (disque ou espace personnel du porteur).
+
+| Date        | Où                                     | Résultat                                                                                                                                                            |
+| ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-11  | Essai local (Docker), données fictives | Essai réussi (12 comptes, 40 écritures, 3 fichiers) ; grand livre faussé exprès de 700 F : repéré ; remise en service : base et fichiers revenus, `REMPLACER` exigé |
+| (trimestre) | Serveur de production                  | à faire par le porteur après `tara update`                                                                                                                          |
 
 ## Bureau Tara (retour non payé)
 
