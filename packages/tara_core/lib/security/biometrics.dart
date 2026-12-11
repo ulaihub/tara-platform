@@ -47,7 +47,8 @@ class DeviceBiometrics implements Biometrics {
         persistAcrossBackgrounding: true,
         authMessages: [
           AndroidAuthMessages(signInTitle: prompt.title, cancelButton: prompt.cancel),
-          IOSAuthMessages(cancelButton: prompt.cancel),
+          // Sur iOS, le bouton d’annulation est celui du système (paramètre retiré par local_auth).
+          const IOSAuthMessages(),
         ],
       );
     } catch (_) {
