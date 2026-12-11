@@ -180,7 +180,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 5   | ~~H11-4~~ ✓  | Mes livreurs (l'agence reconnaît avant Tara), attestation, alerte de solde : fait (PR 136) ; autorisations d'exercer en attente de l'avocat | H11-3     |
 | 6   | ~~H11b~~ ✓   | Tableaux de bord : « Évolution de Tara » dans Indicateurs, « Mon activité » sur `/agence` : fait (PR 137)                                   | H11-4     |
 | 7   | ~~L12~~ ✓    | Page `/confidentialite` sur la page de suivi : fait ; blancs à remplir et relecture de l'avocat avant Google Play                           | rien      |
-| 8   | L11          | Position du livreur toutes les 60 s à l'arrêt                                                                                               | rien      |
+| 8   | ~~L11~~ ✓    | Position du livreur toutes les 60 s à l'arrêt : fait                                                                                        | rien      |
 | 9   | L6           | Sauvegardes 30 jours et restauration testée                                                                                                 | rien      |
 | 10  | L7           | Plantages, alertes, surveillance du serveur                                                                                                 | rien      |
 | 11  | L8           | Mesures : poids, photos, ouverture, data, batterie                                                                                          | rien      |
@@ -248,23 +248,17 @@ paiements échouent à la suite, et quand le serveur ne répond plus.
 portefeuilles (`pricing`, `dispatch`, `finance`), objectif 80 %. Ajouter les tests qui
 manquent (tests seulement, aucune règle changée), puis imposer le seuil en CI pour ces modules.
 
+
+À ajouter au lot L9 : 4 tests de rapprochement financier (`finance-reports`,
+`finance-simulator`, `mobile-money-fees`) échouent quand on les lance après 20 h UTC, aussi
+sur `main` (vu le 09/12) : calcul de la journée à revoir dans les tests.
+
 ### L10 · Protections du téléphone (après L5)
 
 **But** (recette N11, OWASP MASVS ; `docs/SECURITE.md`, « Reste à faire » phases 4 et 5) :
 sessions dans le stockage chiffré du téléphone (les deux apps), contrôle Google Play Integrity
 côté serveur, refus des téléphones modifiés (« rootés ») pour l'app livreur avec un message
 clair. Dépend du compte Google Play (L5). Tests des deux apps et de l'API.
-
-### L11 · Position du livreur toutes les 60 s à l'arrêt
-
-**But** (recette N8, décision du 09/12) : à l'arrêt, renvoyer la position toutes les **60 s**
-au lieu de 30 s (`apps/rider/lib/app/providers.dart`), pour la batterie et la data. Vérifier
-d'abord que rien côté serveur ne considère un livreur hors ligne avant 60 s (position valable
-90 s) ; tests de l'app livreur et `dispatch.db-spec.ts`. Petit lot, peut passer avant L6.
-
-À ajouter au lot L9 : 4 tests de rapprochement financier (`finance-reports`,
-`finance-simulator`, `mobile-money-fees`) échouent quand on les lance après 20 h UTC, aussi
-sur `main` (vu le 09/12) : calcul de la journée à revoir dans les tests.
 
 ### H11 · Agences de livraison partenaires
 
