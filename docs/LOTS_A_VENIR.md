@@ -182,7 +182,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 7   | ~~L12~~ ✓    | Page `/confidentialite` sur la page de suivi : fait ; blancs à remplir et relecture de l'avocat avant Google Play                           | rien      |
 | 8   | ~~L11~~ ✓    | Position du livreur toutes les 60 s à l'arrêt : fait (PR 140)                                                                               | rien      |
 | 9   | ~~L6~~ ✓     | Sauvegardes 30 jours et restauration testée : fait (PR 141) ; essai trimestr. sur le serveur par le porteur                                 | rien      |
-| 10  | ~~L7~~ ✓     | Plantages (Sentry), alertes en série, surveillance : fait (branche `ulaihub/elegant-curie-xnqw6y`) ; comptes Sentry et UptimeRobot par le porteur    | rien      |
+| 10  | ~~L7~~ ✓     | Plantages (Sentry), alertes en série, surveillance : fait (PR 142) ; comptes Sentry et UptimeRobot par le porteur                           | rien      |
 | 11  | L8           | Mesures : poids, photos, ouverture, data, batterie                                                                                          | rien      |
 | 12  | L9           | Couverture des règles importantes par les tests                                                                                             | rien      |
 | 13  | L10          | Protections du téléphone                                                                                                                    | rien      |
@@ -198,7 +198,7 @@ Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L1 f
 lots ci-dessous **dans cet ordre, une conversation par lot**. Chacun suit le déroulé commun
 (explication et plan, accord, tests d'abord, tous les tests, mémoire, « ouvre et fusionne »).
 
-### ~~L7~~ fait (branche `ulaihub/elegant-curie-xnqw6y`)
+### ~~L7~~ fait (PR 142)
 
 Plantages des 5 parties envoyés à Sentry sans donnée personnelle, SMS à l'équipe après 5 SMS
 ou 5 paiements échoués de suite, mode d'emploi UptimeRobot (`DEPLOIEMENT.md`, « Surveillance »).
