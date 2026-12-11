@@ -181,7 +181,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 6   | ~~H11b~~ ✓   | Tableaux de bord : « Évolution de Tara » dans Indicateurs, « Mon activité » sur `/agence` : fait (PR 137)                                   | H11-4     |
 | 7   | ~~L12~~ ✓    | Page `/confidentialite` sur la page de suivi : fait ; blancs à remplir et relecture de l'avocat avant Google Play                           | rien      |
 | 8   | ~~L11~~ ✓    | Position du livreur toutes les 60 s à l'arrêt : fait (PR 140)                                                                                     | rien      |
-| 9   | ~~L6~~ ✓     | Sauvegardes 30 jours et restauration testée : fait ; essai trimestriel sur le serveur par le porteur                                        | rien      |
+| 9   | ~~L6~~ ✓     | Sauvegardes 30 jours et restauration testée : fait (PR 141) ; essai trimestr. sur le serveur par le porteur                                        | rien      |
 | 10  | L7           | Plantages, alertes, surveillance du serveur                                                                                                 | rien      |
 | 11  | L8           | Mesures : poids, photos, ouverture, data, batterie                                                                                          | rien      |
 | 12  | L9           | Couverture des règles importantes par les tests                                                                                             | rien      |
