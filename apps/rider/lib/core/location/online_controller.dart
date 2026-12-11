@@ -95,11 +95,13 @@ class OnlineController extends ChangeNotifier {
     final every = heartbeat;
     _heartbeat = every == null
         ? null
-        : Timer.periodic(every, (_) {
+        // Vérifié 4 fois par période : sans mouvement, une position part au plus tard
+        // une période et un quart après la précédente (75 s pour 60 s, sous les 90 s du serveur).
+        : Timer.periodic(every ~/ 4, (_) {
             final last = _last;
             final sent = _lastSent;
             if (!_online || last == null) return;
-            if (sent != null && DateTime.now().difference(sent) < every * 0.8) return;
+            if (sent != null && DateTime.now().difference(sent) < every) return;
             unawaited(_onPosition(last));
           });
     unawaited(_subscription?.cancel());

@@ -157,3 +157,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [137](historique/PR-137.md) | 2026-12-10 | Tableaux de bord : évolution de Tara et « Mon activité » des agences (H11b)                                                    |
 | [138](historique/PR-138.md) | 2026-12-11 | Page publique de la politique de confidentialité (L12)                                                                         |
 | [139](historique/PR-139.md) | 2026-12-11 | Inventaire des écrans : page de la politique de confidentialité (L12)                                                          |
+| [140](historique/PR-140.md) | 2026-12-11 | Position du livreur toutes les 60 s à l'arrêt (L11)                                                                            |

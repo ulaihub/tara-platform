@@ -313,7 +313,7 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - État des lieux dans `docs/RECETTE.md` : 9 faits, 4 pas faits, 5 en attente du porteur,
   11 à vérifier (sur 29). Lots validés, dans l'ordre : L5, L11, L6, L7, L8, L9, L10.
 - **Boutons** : le cahier des charges passe à **40 px** au moins (décision R9), au lieu de 48.
-- **Position à l'arrêt** : toutes les **60 s** (cahier), au lieu de 30 s aujourd'hui (lot L11).
+- **Position à l'arrêt** : toutes les **60 s** (cahier), au lieu de 30 s (fait, lot L11).
 - **Langues** : back-office en **français seulement** (outil de l'équipe) ; traduction des
   conditions juridiques à voir avec l'avocat.
 - **Garantie de 3 mois d'un prestataire** (critère C9) : **sans objet** tant qu'aucun

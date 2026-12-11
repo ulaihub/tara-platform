@@ -301,8 +301,9 @@ final onlineControllerProvider = Provider<OnlineController>((ref) {
     // Trajet de la course : positions sans réseau gardées, envoyées au retour du réseau.
     onUnsent: (position) => unawaited(track.add(position)),
     onSent: () => unawaited(track.flush()),
-    // Signe de vie au moins toutes les 30 s, même immobile chez le vendeur.
-    heartbeat: const Duration(seconds: 30),
+    // Signe de vie toutes les 60 s à l'arrêt, même immobile chez le vendeur (batterie, data) ;
+    // le serveur garde une position 90 s (RIDER_POSITION_TTL_SECONDS).
+    heartbeat: const Duration(seconds: 60),
   );
   ref.onDispose(controller.dispose);
   return controller;

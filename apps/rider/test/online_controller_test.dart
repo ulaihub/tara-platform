@@ -61,6 +61,32 @@ void main() {
     expect(presence, [true, false]);
   });
 
+  test('à l’arrêt : la dernière position est renvoyée à chaque période, sans trou', () async {
+    final positions = FakePositions();
+    addTearDown(positions.stream.close);
+    final sentAt = <DateTime>[];
+    final controller = OnlineController(
+      positions: positions,
+      interval: Duration.zero,
+      heartbeat: const Duration(milliseconds: 400),
+      setPresence: ({required online, required position}) async => Presence(online: online, blockers: const []),
+      sendPosition: (p) async => sentAt.add(DateTime.now()),
+    );
+    addTearDown(controller.dispose);
+    await controller.goOnline();
+    positions.stream.add(point(10));
+    await Future<void>.delayed(const Duration(milliseconds: 1300));
+    await controller.goOffline();
+    // Une position au départ, puis environ une par période (400 ms) : ni plus, ni moins.
+    expect(sentAt.length, inInclusiveRange(3, 4));
+    for (var i = 1; i < sentAt.length; i++) {
+      final gap = sentAt[i].difference(sentAt[i - 1]);
+      expect(gap, greaterThanOrEqualTo(const Duration(milliseconds: 400)));
+      // Au plus une période et un quart (75 s pour 60 s), avec une marge pour la machine.
+      expect(gap, lessThan(const Duration(milliseconds: 650)));
+    }
+  });
+
   test('position non envoyée (sans réseau) : remise au trajet ; envoyée : signal du réseau', () async {
     final positions = FakePositions();
     addTearDown(positions.stream.close);
