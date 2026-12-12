@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
+import 'package:tara_core/media/photo_size.dart';
 
 /// Durée maximale d'une note vocale d'adresse (B2).
 const maxVoiceNote = Duration(seconds: 30);
@@ -36,7 +37,8 @@ Future<String?> takeFacadePhoto() async {
   } catch (_) {
     // Fichier temporaire déjà retiré : rien à faire.
   }
-  return kept.path;
+  // Le téléphone ne respecte pas toujours la qualité demandée : poids vérifié (moins de 150 Ko).
+  return fitPhotoFile(kept.path, PhotoBudget.proof);
 }
 
 final takeFacadePhotoProvider = Provider<TakeFacadePhoto>((ref) => takeFacadePhoto);

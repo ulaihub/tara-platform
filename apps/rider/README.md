@@ -60,3 +60,6 @@ versions dans l'app expéditeur et `packages/tara_core` ; `pubspec.lock` refait 
 **Plantages remontés** (L7) : `tara_core/monitoring` envoie à Sentry les erreurs Dart
 (sans numéro, nom, position ni code) quand l'app est construite avec `TARA_SENTRY_DSN`
 (`tara apk`, `tara aab`) ; sans adresse, rien ne part.
+
+**Photos sous 150 Ko** (L8) : chaque photo est réduite par `tara_core/media/photo_size.dart`
+avant l'envoi (qualité, puis taille) ; testé sans téléphone.

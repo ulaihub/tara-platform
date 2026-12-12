@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:tara_core/media/photo_size.dart';
 
 /// Photo de preuve (colis, remise, lieu d'échec) : appareil photo arrière, image réduite
 /// (cahier des charges : moins de 150 Ko avant envoi), rangée dans le dossier privé de
@@ -29,7 +30,8 @@ Future<String?> takeProofPhoto() async {
   } catch (_) {
     // Fichier temporaire déjà retiré : rien à faire.
   }
-  return kept.path;
+  // Le téléphone ne respecte pas toujours la qualité demandée : poids vérifié (moins de 150 Ko).
+  return fitPhotoFile(kept.path, PhotoBudget.proof);
 }
 
 /// Prise de photo (remplacée dans les tests).

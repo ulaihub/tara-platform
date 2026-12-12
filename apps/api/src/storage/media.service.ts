@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { ENV } from '../config/config.module.js';
 import { type Env, storageKeys } from '../config/env.js';
 import { AppError } from '../common/errors/app-error.js';
@@ -9,6 +9,9 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { OBJECT_STORAGE, type ObjectStorage } from './object-storage.js';
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+/** Poids visé d'une photo envoyée par les apps (cahier des charges N5, L8). */
+export const PHOTO_TARGET_BYTES = 150 * 1024;
 
 interface MediaRule {
   maxBytes: number;
@@ -83,6 +86,7 @@ export interface StoredMedia {
 export class MediaService {
   /** Clé actuelle d'abord (chiffrement), puis l'ancienne pendant une rotation (lecture). */
   private readonly keys: Buffer[];
+  private readonly logger = new Logger('Media');
 
   constructor(
     private readonly prisma: PrismaService,
@@ -103,6 +107,11 @@ export class MediaService {
     const mimeType = declared.startsWith('audio/') ? declared : sniffed;
     if (!mimeType || !rule.mimeTypes.includes(mimeType)) {
       throw AppError.badRequest('MEDIA_TYPE_NOT_ALLOWED');
+    }
+    // Photo plus lourde que visé (ancienne version d'app, téléphone récalcitrant) : acceptée
+    // sous la limite, mais notée au journal pour la voir (L8).
+    if (mimeType.startsWith('image/') && file.size > PHOTO_TARGET_BYTES) {
+      this.logger.warn(`Photo ${kind} de ${Math.round(file.size / 1024)} Ko (visé : 150 Ko)`);
     }
 
     const now = new Date();

@@ -160,3 +160,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [140](historique/PR-140.md) | 2026-12-11 | Position du livreur toutes les 60 s à l'arrêt (L11)                                                                            |
 | [141](historique/PR-141.md) | 2026-12-11 | Sauvegardes gardées 30 jours et restauration testée (L6)                                                                       |
 | [142](historique/PR-142.md) | 2026-12-11 | Remontée des plantages, alertes en série et surveillance du serveur (L7)                                                       |
+| [143](historique/PR-143.md) | 2026-12-12 | Mesures : poids des apps, photos sous 150 Ko, fiche de mesures (L8)                                                            |

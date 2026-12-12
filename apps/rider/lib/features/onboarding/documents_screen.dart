@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:tara_core/media/photo_size.dart';
 
 import 'package:tara_ui/components/buttons.dart';
 import 'package:tara_ui/components/layout.dart';
@@ -18,7 +19,7 @@ import 'documents_controller.dart';
 import 'onboarding_header.dart';
 
 /// Prise de la photo d'une pièce (remplacée dans les tests). Photo réduite à 1600 px et
-/// compressée : lisible pour la vérification, légère sur un réseau lent.
+/// compressée sous 150 Ko : lisible pour la vérification, légère sur un réseau lent.
 typedef PickPhoto = Future<String?> Function({required bool selfie});
 
 Future<String?> pickWithCamera({required bool selfie}) async {
@@ -29,7 +30,9 @@ Future<String?> pickWithCamera({required bool selfie}) async {
     imageQuality: 78,
     preferredCameraDevice: selfie ? CameraDevice.front : CameraDevice.rear,
   );
-  return file?.path;
+  if (file == null) return null;
+  // Moins de 150 Ko, en restant lisible (L8).
+  return fitPhotoFile(file.path, PhotoBudget.document);
 }
 
 /// 04 · Pièces justificatives : liste fournie par l'API, envoi avec progression, pièce
