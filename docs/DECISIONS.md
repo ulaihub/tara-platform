@@ -450,6 +450,12 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - Surveillance de disponibilité **24 h/24** (UptimeRobot, gratuit) ; l'objectif reste 99,5 %
   de 6 h à 23 h, les alertes de nuit peuvent être ignorées.
 
+## Mesures (décision du 12/12, lot L8)
+
+- `tara apk` **refuse de publier** une app de plus de 25 Mo.
+- Toutes les photos envoyées font **moins de 150 Ko**, pièces d'identité comprises (lisibles
+  sur une fausse carte à 150 Ko, comparaison montrée au porteur ; à confirmer par lui).
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures

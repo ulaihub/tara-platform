@@ -288,6 +288,13 @@ tara-platform/
     `StreakSmsProvider` observe les SMS, `PaymentsService.applyStatus` les paiements ;
     `StreakAlertsListener` envoie le SMS à l'équipe (évite la boucle de dépendances SMS ↔
     notifications).
+40. **Photos sous 150 Ko** (L8). Le téléphone ne respecte pas toujours la qualité demandée à
+    l'appareil photo : après la prise, `tara_core/media/photo_size.dart` réduit la photo
+    (qualité JPEG de 75 à 38, puis taille × 0,8, jamais sous 480 px) jusqu'à passer sous
+    150 Ko, dans un isolat pour ne pas figer l'écran. Bibliothèque `image` (pur Dart, déjà
+    présente dans les apps). Preuves, façades et colis partent de 960 px, pièces
+    justificatives de 1600 px. Le serveur garde ses limites (1 Mo, 5 Mo pour les pièces) pour
+    les anciennes versions et note au journal toute photo de plus de 150 Ko.
 
 ## Cycle de vie d'une commande
 

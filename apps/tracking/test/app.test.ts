@@ -78,6 +78,24 @@ describe('page de suivi du destinataire (F2)', () => {
     expect(script.length).toBeLessThan(1_000);
   });
 
+  it('carte (chargée après la page, gardée 30 jours) : poids mesuré et plafonné (L8)', async () => {
+    const { app } = setup();
+    let total = 0;
+    for (const name of [
+      'maplibre-gl.mjs',
+      'maplibre-gl-worker.mjs',
+      'maplibre-gl.css',
+      'style-clair.json',
+    ]) {
+      const res = await app.request(`/carte/${name}`);
+      expect(res.headers.get('cache-control')).toContain('max-age=2592000');
+      total += gzipSync(Buffer.from(await res.arrayBuffer())).byteLength;
+    }
+    // Hors des 200 Ko de la page : environ 480 Ko compressés au premier passage, puis en cache
+    // (tuiles de la carte en plus, chez le fournisseur). Plafond pour voir toute hausse.
+    expect(total).toBeLessThan(520_000);
+  });
+
   it('chaque étape a son titre ; une course finie ne se recharge plus', async () => {
     const titles: [Parameters<typeof tracking>, string][] = [
       [['SEARCHING_RIDER'], 'Recherche d’un livreur'],

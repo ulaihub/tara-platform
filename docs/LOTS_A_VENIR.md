@@ -170,22 +170,22 @@ Utile pour les lots suivants (appris à la PR 103) :
 
 Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fusion.
 
-| N°  | Lot          | Contenu en bref                                                                                                                             | Dépend de |
-| --- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| 1   | ~~H11a~~ ✓   | Compte « Recettes Tara » : fait (PR 131) ; le porteur règle le numéro par `tara config`                                                     | —         |
-| 2   | ~~H11-1~~ ✓  | Agences en base, code d'agence à l'inscription, validation par Tara : fait (PR 132)                                                         | —         |
-| 2b  | ~~H11-1b~~ ✓ | Pièces, page « Devenir agence partenaire », deux niveaux : fait (branche `claude/h11-1b-launch-xvbr3k`)                                     | —         |
-| 3   | ~~H11-2~~ ✓  | Compte de l'agence, code PIN, recharge, retraits, part de Tara mise de côté : fait (branche `ulaihub/relaxed-heisenberg-cnl5jj`)            | H11-1     |
-| 4   | ~~H11-3~~ ✓  | Répartition : 2 min aux livreurs de l'agence, puis à tous ; plafond 150 000 F ; solde du livreur d'agence : fait (PR 135)                   | H11-2     |
-| 5   | ~~H11-4~~ ✓  | Mes livreurs (l'agence reconnaît avant Tara), attestation, alerte de solde : fait (PR 136) ; autorisations d'exercer en attente de l'avocat | H11-3     |
-| 6   | ~~H11b~~ ✓   | Tableaux de bord : « Évolution de Tara » dans Indicateurs, « Mon activité » sur `/agence` : fait (PR 137)                                   | H11-4     |
-| 7   | ~~L12~~ ✓    | Page `/confidentialite` sur la page de suivi : fait ; blancs à remplir et relecture de l'avocat avant Google Play                           | rien      |
-| 8   | ~~L11~~ ✓    | Position du livreur toutes les 60 s à l'arrêt : fait (PR 140)                                                                               | rien      |
-| 9   | ~~L6~~ ✓     | Sauvegardes 30 jours et restauration testée : fait (PR 141) ; essai trimestr. sur le serveur par le porteur                                 | rien      |
-| 10  | ~~L7~~ ✓     | Plantages (Sentry), alertes en série, surveillance : fait (PR 142) ; comptes Sentry et UptimeRobot par le porteur                           | rien      |
-| 11  | L8           | Mesures : poids, photos, ouverture, data, batterie                                                                                          | rien      |
-| 12  | L9           | Couverture des règles importantes par les tests                                                                                             | rien      |
-| 13  | L10          | Protections du téléphone                                                                                                                    | rien      |
+| N°  | Lot          | Contenu en bref                                                                                                                                  | Dépend de |
+| --- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------- |
+| 1   | ~~H11a~~ ✓   | Compte « Recettes Tara » : fait (PR 131) ; le porteur règle le numéro par `tara config`                                                          | —         |
+| 2   | ~~H11-1~~ ✓  | Agences en base, code d'agence à l'inscription, validation par Tara : fait (PR 132)                                                              | —         |
+| 2b  | ~~H11-1b~~ ✓ | Pièces, page « Devenir agence partenaire », deux niveaux : fait (branche `claude/h11-1b-launch-xvbr3k`)                                          | —         |
+| 3   | ~~H11-2~~ ✓  | Compte de l'agence, code PIN, recharge, retraits, part de Tara mise de côté : fait (branche `ulaihub/relaxed-heisenberg-cnl5jj`)                 | H11-1     |
+| 4   | ~~H11-3~~ ✓  | Répartition : 2 min aux livreurs de l'agence, puis à tous ; plafond 150 000 F ; solde du livreur d'agence : fait (PR 135)                        | H11-2     |
+| 5   | ~~H11-4~~ ✓  | Mes livreurs (l'agence reconnaît avant Tara), attestation, alerte de solde : fait (PR 136) ; autorisations d'exercer en attente de l'avocat      | H11-3     |
+| 6   | ~~H11b~~ ✓   | Tableaux de bord : « Évolution de Tara » dans Indicateurs, « Mon activité » sur `/agence` : fait (PR 137)                                        | H11-4     |
+| 7   | ~~L12~~ ✓    | Page `/confidentialite` sur la page de suivi : fait ; blancs à remplir et relecture de l'avocat avant Google Play                                | rien      |
+| 8   | ~~L11~~ ✓    | Position du livreur toutes les 60 s à l'arrêt : fait (PR 140)                                                                                    | rien      |
+| 9   | ~~L6~~ ✓     | Sauvegardes 30 jours et restauration testée : fait (PR 141) ; essai trimestr. sur le serveur par le porteur                                      | rien      |
+| 10  | ~~L7~~ ✓     | Plantages (Sentry), alertes en série, surveillance : fait (PR 142) ; comptes Sentry et UptimeRobot par le porteur                                | rien      |
+| 11  | ~~L8~~ ✓     | Mesures : poids contrôlé par `tara apk`, photos sous 150 Ko, fiche de mesures du téléphone : fait ; mesures sur un vrai téléphone par le porteur | rien      |
+| 12  | L9           | Couverture des règles importantes par les tests                                                                                                  | rien      |
+| 13  | L10          | Protections du téléphone                                                                                                                         | rien      |
 
 En parallèle, côté porteur : contrat « agence partenaire » chez l'avocat (avant la mise en
 service de H11-2), compte Mobile Money de la société (à régler par `tara config`, partie 6), tâches de `CLAUDE.md`.
@@ -211,18 +211,15 @@ Bon à savoir pour la suite :
 - Le seuil des alertes en série est `FAILURE_STREAK_ALERT` ; les tests en base le mettent à
   100 (`vitest.config.db.ts`) pour que les paiements refusés des autres tests n'alertent pas.
 
-### L8 · Mesures : poids, photos, ouverture, data, batterie
+### ~~L8~~ fait
 
-**But** (recette N1, N2, N3, N5, N7, N8) : mesurer ce qui ne l'a jamais été.
+`tara apk` refuse une app de plus de 25 Mo, photos réduites sous 150 Ko (`tara_core/media`),
+fiche de mesures du téléphone (`RECETTE.md`, section 4). Bon à savoir pour la suite :
 
-1. Contrôle automatique du poids des APK (moins de 25 Mo par app) dans `tara apk` et de la page
-   de suivi (moins de 200 Ko) dans ses tests.
-2. Photos : test qui vérifie que chaque photo envoyée (preuve, façade, pièces) fait moins de
-   150 Ko ; réduire les pièces d'identité si besoin **sans les rendre illisibles** (à montrer
-   au porteur avec des images fictives).
-3. Fiche de mesures dans `docs/RECETTE.md` à remplir sur un vrai téléphone de 2 Go : ouverture
-   (moins de 3 s), data par heure (moins de 5 Mo), batterie par heure (moins de 8 %), essai en
-   2G ; mode d'emploi simple pour le porteur.
+- La carte de la page de suivi (MapLibre, environ 480 Ko compressés) n'entre pas dans les
+  200 Ko de la page : chargée après, gardée 30 jours, plafonnée par un test. À revoir si le
+  porteur veut une page de suivi encore plus légère au premier passage.
+- Mesures sur un vrai téléphone (ouverture, data, batterie, 2G) : au porteur.
 
 ### L9 · Pourcentage des règles importantes couvertes par les tests
 
