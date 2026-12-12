@@ -6,8 +6,8 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:tara_core/media/photo_size.dart';
 import 'package:record/record.dart';
+import 'package:tara_core/media/photo_size.dart';
 
 /// Durée maximale d'une note vocale d'adresse (B2).
 const maxVoiceNote = Duration(seconds: 30);
