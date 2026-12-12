@@ -454,7 +454,7 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 
 - `tara apk` **refuse de publier** une app de plus de 25 Mo.
 - Toutes les photos envoyées font **moins de 150 Ko**, pièces d'identité comprises (lisibles
-  sur une fausse carte à 150 Ko, comparaison montrée au porteur ; à confirmer par lui).
+  sur une fausse carte à 150 Ko, comparaison montrée au porteur ; confirmé par lui le 12/12).
 
 ## Façon de travailler
 
