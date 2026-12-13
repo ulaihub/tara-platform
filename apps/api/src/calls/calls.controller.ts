@@ -36,6 +36,16 @@ export class CallsController {
     return this.calls.list(user, id);
   }
 
+  /** Un appel (ouvert depuis la notification d'appel). */
+  @Get('calls/:id')
+  @ApiZodResponse(CallSessionDto)
+  get(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ): Promise<z.output<typeof CallSessionDto>> {
+    return this.calls.get(user, id);
+  }
+
   /** Décrocher (personne appelée, dans les 30 s). */
   @Post('calls/:id/answer')
   @HttpCode(200)

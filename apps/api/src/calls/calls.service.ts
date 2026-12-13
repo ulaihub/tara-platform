@@ -78,6 +78,17 @@ export class CallsService {
     };
   }
 
+  /** Appel ouvert depuis la notification (app fermée au moment de l'appel). */
+  async get(user: AuthUser, callId: string): Promise<z.output<typeof CallSessionDto>> {
+    const call = await this.find(user, callId);
+    const peerId = call.callerId === user.id ? call.calleeId : call.callerId;
+    return {
+      call: this.toDto(call, user.id),
+      peerName: await this.name(peerId),
+      iceServers: this.iceServers(user.id),
+    };
+  }
+
   async answer(user: AuthUser, callId: string): Promise<z.output<typeof CallSessionDto>> {
     const call = await this.find(user, callId);
     if (call.calleeId !== user.id) throw AppError.forbidden();

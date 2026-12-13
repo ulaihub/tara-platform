@@ -8546,6 +8546,41 @@
         ]
       }
     },
+    "/v1/calls/{id}": {
+      "get": {
+        "operationId": "Calls_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallSession"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Appels"
+        ]
+      }
+    },
     "/v1/calls/{id}/answer": {
       "post": {
         "operationId": "Calls_answer",

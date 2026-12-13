@@ -131,6 +131,9 @@ describe('Appels gratuits par internet (A1)', () => {
       .set(shop.auth)
       .expect(409);
     expect(busy.body.error.code).toBe('CALL_BUSY');
+    // App fermée : l'appel est relu depuis la notification.
+    const fetched = await request(ctx.http).get(`/v1/calls/${callId}`).set(shop.auth).expect(200);
+    expect(fetched.body).toMatchObject({ call: { id: callId, status: 'RINGING' } });
     // Seule la personne appelée décroche.
     await request(ctx.http).post(`/v1/calls/${callId}/answer`).set(rider.auth).expect(403);
 
@@ -171,6 +174,7 @@ describe('Appels gratuits par internet (A1)', () => {
     await request(ctx.http).get(`/v1/orders/${orderId}/calls`).set(stranger.auth).expect(404);
     await request(ctx.http).post(`/v1/orders/${orderId}/calls`).set(stranger.auth).expect(404);
     await request(ctx.http).post(`/v1/calls/${callId}/end`).set(stranger.auth).send({}).expect(404);
+    await request(ctx.http).get(`/v1/calls/${callId}`).set(stranger.auth).expect(404);
   });
 
   it('sans réponse en 30 s : appel manqué, l’autre est prévenu', async () => {
