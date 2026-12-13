@@ -62,6 +62,11 @@ kotlin {
     }
 }
 
+dependencies {
+    // Protections du téléphone (L10) : Google Play Integrity.
+    implementation("com.google.android.play:integrity:1.4.0")
+}
+
 flutter {
     source = "../.."
 }

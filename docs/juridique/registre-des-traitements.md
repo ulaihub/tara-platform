@@ -17,14 +17,14 @@ Les informations sur la société, à renseigner, sont marquées **[À COMPLÉTE
 
 ### 1. Comptes et connexion
 
-| Rubrique      | Contenu                                                                                                                                                                       |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Personnes     | expéditeurs (particuliers et boutiques), livreurs, équipe Tara                                                                                                                |
-| Données       | numéro de téléphone, nom, langue, appareil (identifiant d'installation, système), adresse IP, sessions ; pour l'équipe : rôles et secret de double authentification (chiffré) |
-| Finalité      | créer le compte, se connecter par code SMS, sécuriser les accès                                                                                                               |
-| Base légale   | consentement (conditions et politique acceptées par case à cocher et code SMS) et exécution du contrat                                                                        |
-| Durée         | tant que le compte existe ; codes SMS et sessions expirées supprimés après 30 jours ; compte supprimé à la demande (données effacées ou anonymisées)                          |
-| Destinataires | équipe Tara selon son rôle ; opérateur SMS (Orange Cameroun, Twilio en secours) pour l'envoi du code                                                                          |
+| Rubrique      | Contenu                                                                                                                                                                                                                                                                                         |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Personnes     | expéditeurs (particuliers et boutiques), livreurs, équipe Tara                                                                                                                                                                                                                                  |
+| Données       | numéro de téléphone, nom, langue, appareil (identifiant d'installation, système), adresse IP, sessions ; pour l'équipe : rôles et secret de double authentification (chiffré) ; résultat du contrôle du téléphone (L10 : téléphone d'origine ou modifié, app venue de Google Play ou non, date) |
+| Finalité      | créer le compte, se connecter par code SMS, sécuriser les accès                                                                                                                                                                                                                                 |
+| Base légale   | consentement (conditions et politique acceptées par case à cocher et code SMS) et exécution du contrat                                                                                                                                                                                          |
+| Durée         | tant que le compte existe ; codes SMS et sessions expirées supprimés après 30 jours ; compte supprimé à la demande (données effacées ou anonymisées)                                                                                                                                            |
+| Destinataires | équipe Tara selon son rôle ; opérateur SMS (Orange Cameroun, Twilio en secours) pour l'envoi du code ; Google (contrôle Play Integrity, L10 : jeton du téléphone, sans nom ni numéro ; Google peut traiter hors du Cameroun, à faire valider par l'avocat)                                      |
 
 ### 2. Commandes et livraisons
 

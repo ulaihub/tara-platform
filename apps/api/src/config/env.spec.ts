@@ -25,6 +25,23 @@ describe('parseEnv', () => {
     expect(env.JOBS_ENABLED).toBe(false);
   });
 
+  it('contrôle des téléphones (L10) : coupé par défaut, factice interdit en production', () => {
+    expect(parseEnv(valid)).toMatchObject({
+      DEVICE_INTEGRITY_MODE: 'off',
+      PLAY_INTEGRITY_PROVIDER: 'fake',
+    });
+    expect(() => parseEnv({ ...valid, PLAY_INTEGRITY_PROVIDER: 'google' })).toThrow(
+      /PLAY_INTEGRITY_SERVICE_ACCOUNT_BASE64/,
+    );
+    expect(
+      parseEnv({ ...valid, PLAY_INTEGRITY_PROVIDER: 'google', FCM_SERVICE_ACCOUNT_BASE64: 'e30=' })
+        .PLAY_INTEGRITY_PROVIDER,
+    ).toBe('google');
+    expect(() =>
+      parseEnv({ ...valid, NODE_ENV: 'production', DEVICE_INTEGRITY_MODE: 'enforce' }),
+    ).toThrow(/PLAY_INTEGRITY_PROVIDER/);
+  });
+
   it('refuse une configuration sans base de données', () => {
     expect(() => parseEnv({})).toThrow(InvalidEnvironmentError);
   });

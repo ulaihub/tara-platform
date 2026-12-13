@@ -176,3 +176,13 @@ retraits gelés en mode restreint (l'argent reste sur le compte).
     l'avocat** : responsabilité de Tara pour un objet lourd ou fragile cassé au chargement
     (manutention), plafond de remboursement d'un gros objet, et s'il faut rendre l'assurance des
     marchandises obligatoire pour l'utilitaire.
+17. Contrôle des téléphones (lot L10, coupé tant que le porteur ne l'allume pas) : Google Play
+    Integrity dit à Tara si l'app vient de Google Play et si le téléphone est d'origine ; un
+    livreur au téléphone modifié ne peut pas passer en ligne (mode « enforce »), un expéditeur
+    n'est jamais bloqué. Le résultat est gardé sur le compte et visible de l'équipe ; un jeton
+    du téléphone (sans nom ni numéro) part chez Google, qui peut le traiter hors du Cameroun.
+    **À faire valider par l'avocat** : refus d'un livreur pour ce motif (à écrire dans les
+    conditions livreurs ?), et la ligne à ajouter à la politique de confidentialité, dans le
+    tableau des prestataires : « Google Play Integrity (contrôle du téléphone) · États-Unis ·
+    jeton de l'appareil, résultat du contrôle ». Pas encore ajoutée : une nouvelle version de la
+    politique doit être acceptée de nouveau par tous ; à faire avec la prochaine version.

@@ -48,6 +48,20 @@ enum UserStatus {
   @@map("user_status")
 }
 
+/// Résultat du contrôle du téléphone (L10).
+enum DeviceVerdict {
+  /// Téléphone d'origine, app venue de Google Play.
+  OK
+  /// Téléphone modifié (« rooté ») ou émulateur.
+  DEVICE_MODIFIED
+  /// App qui ne vient pas de Google Play (copie, version modifiée).
+  APP_NOT_FROM_PLAY
+  /// Preuve absente, périmée ou pour un autre appareil.
+  INVALID
+  /// Google injoignable : laissé passer.
+  UNVERIFIED
+}
+
 enum Locale {
   FR
   EN
@@ -522,6 +536,12 @@ model User {
   totpLastUsedStep   Int?      @map("totp_last_used_step")
   totpFailedAttempts Int       @default(0) @map("totp_failed_attempts")
   totpLockedUntil    DateTime? @map("totp_locked_until") @db.Timestamptz(3)
+
+  /// Dernier contrôle du téléphone par Google Play Integrity (L10) : résultat et app.
+  /// Noté pour l'équipe ; seul le livreur peut être bloqué (mode « enforce »).
+  deviceVerdict   DeviceVerdict? @map("device_verdict")
+  deviceCheckedAt DateTime?      @map("device_checked_at") @db.Timestamptz(3)
+  deviceCheckApp  String?        @map("device_check_app")
 
   /// Code secret à 4 chiffres (comme Orange Money et MTN MoMo), demandé pour voir le solde,
   /// retirer de l'argent et supprimer le compte. Haché (scrypt), jamais gardé en clair.

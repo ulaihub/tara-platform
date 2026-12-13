@@ -95,6 +95,32 @@ par Google Play activée), ce qui prend quelques jours. Ne jamais l'envoyer par 
 par-dessus l'autre : désinstaller l'app de test avant d'installer celle du Play Store. Fiche et
 étapes du porteur : [`PLAY_STORE.md`](PLAY_STORE.md).
 
+## Contrôle des téléphones (Google Play Integrity, L10)
+
+Coupé tant que les apps ne sont pas sur Google Play : une app installée par `tara apk` serait
+vue comme « hors Google Play ». À allumer **après** la mise en ligne (test fermé compris) :
+
+1. Play Console › l'app **Tara Livreur** › Test et publication › Intégrité de l'app (« App
+   integrity ») › API Play Integrity : **lier le projet Google Cloud** de Firebase (le même que
+   celui des notifications). Recommencer pour **Tara Expéditeur**.
+2. Console Google Cloud, même projet › API et services › Bibliothèque : activer **« Google Play
+   Integrity API »**. Gratuit jusqu'à 10 000 contrôles par jour.
+3. Sur le serveur : `tara config`, partie 8, répondre **`observe`** (noté, personne n'est
+   bloqué). Le compte de service des notifications (partie 2) sert aussi à ce contrôle.
+4. Pendant une semaine, regarder les fiches livreurs du back-office : une pastille rouge
+   « Téléphone modifié » ou « App hors Google Play » signale un problème. `tara logs api`
+   montre aussi les lignes « Contrôle du téléphone ».
+5. Si tout va bien : `tara config`, partie 8, **`enforce`**. Un livreur au téléphone modifié
+   (ou avec une app qui ne vient pas de Google Play) ne passe plus en ligne et voit pourquoi.
+   Les expéditeurs ne sont jamais bloqués.
+
+En cas de souci (livreurs refusés à tort) : `tara config`, partie 8, `off` ; rien d'autre ne
+change. Si Google ne répond pas, les livreurs passent quand même (c'est noté).
+
+Variables dans `/opt/tara/api.env` : `DEVICE_INTEGRITY_MODE` (`off`, `observe`, `enforce`),
+`PLAY_INTEGRITY_PROVIDER` (`google`), et au besoin `PLAY_INTEGRITY_SERVICE_ACCOUNT_BASE64`
+(autre compte de service ; vide : celui des notifications).
+
 ## Codes de connexion par WhatsApp (facultatif)
 
 Moins chers que le SMS. Le SMS reste en secours : numéro sans WhatsApp, échec signalé par Meta, ou « Recevoir par SMS » dans l'app.

@@ -5191,6 +5191,30 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Vérifiez et confirmez le code de votre agence, ou effacez-le.'**
   String get agencyNotConfirmed;
+
+  /// No description provided for @blockerDeviceModified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce téléphone a été modifié. Pour la sécurité des colis et de l’argent, Tara ne fonctionne pas dessus. Utilisez un téléphone d’origine.'**
+  String get blockerDeviceModified;
+
+  /// No description provided for @blockerAppNotFromPlay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette app ne vient pas de Google Play. Installez Tara Livreur depuis Google Play.'**
+  String get blockerAppNotFromPlay;
+
+  /// No description provided for @blockerDeviceUnchecked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le contrôle du téléphone n’a pas abouti. Vérifiez votre connexion, mettez l’app à jour, puis réessayez.'**
+  String get blockerDeviceUnchecked;
+
+  /// No description provided for @blockersDeviceTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce téléphone ne peut pas passer en ligne'**
+  String get blockersDeviceTitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

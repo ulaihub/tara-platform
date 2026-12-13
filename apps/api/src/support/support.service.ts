@@ -1,3 +1,4 @@
+import { deviceCheckSummary } from '../device-integrity/device-check.dto.js';
 import { Injectable, Logger } from '@nestjs/common';
 import type { Request } from 'express';
 import type { z } from 'zod';
@@ -45,6 +46,8 @@ const TICKET_INCLUDE = {
       fullName: true,
       phone: true,
       roles: true,
+      deviceVerdict: true,
+      deviceCheckedAt: true,
       merchant: { select: { id: true } },
     },
   },
@@ -292,6 +295,7 @@ export class SupportService {
       ...this.toRow(ticket, latest.get(id)),
       resolvedAt: ticket.resolvedAt?.toISOString() ?? null,
       requesterHasApp: devices > 0,
+      requesterDevice: ticket.requester ? deviceCheckSummary(ticket.requester) : null,
       messages: ticket.messages.map((message) => {
         const fromTara = isStaff(message.author.roles);
         return {

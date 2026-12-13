@@ -2356,6 +2356,38 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/me/device-integrity/nonce': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['DeviceIntegrity_nonce'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/me/device-integrity/check': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['DeviceIntegrity_check'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/orders/{id}/messages': {
     parameters: {
       query?: never;
@@ -4070,6 +4102,7 @@ export interface components {
         phone: string;
         fullName: string | null;
         closed: boolean;
+        device: components['schemas']['DeviceCheckSummary'];
       };
       /** Format: date-time */
       createdAt: string;
@@ -4138,6 +4171,7 @@ export interface components {
       /** Format: date-time */
       resolvedAt: string | null;
       requesterHasApp: boolean;
+      requesterDevice: components['schemas']['DeviceCheckSummary'];
       messages: {
         /** Format: uuid */
         id: string;
@@ -4659,12 +4693,31 @@ export interface components {
      * @enum {string}
      */
     DelayKind: 'NO_RIDER' | 'PICKUP' | 'DELIVERY';
+    DeviceCheck: {
+      /** @enum {string|null} */
+      verdict: 'OK' | 'DEVICE_MODIFIED' | 'APP_NOT_FROM_PLAY' | 'INVALID' | 'UNVERIFIED' | null;
+    };
+    DeviceCheckBody: {
+      /** @enum {string} */
+      app: 'client' | 'rider';
+      integrityToken?: string;
+      deviceModified?: boolean;
+    };
+    DeviceCheckSummary: {
+      /** @enum {string} */
+      verdict: 'OK' | 'DEVICE_MODIFIED' | 'APP_NOT_FROM_PLAY' | 'INVALID' | 'UNVERIFIED';
+      /** Format: date-time */
+      checkedAt: string;
+    } | null;
     DeviceInput: {
       installationId: string;
       /** @enum {string} */
       platform: 'ANDROID' | 'IOS' | 'WEB';
       appVersion?: string;
       model?: string;
+    };
+    DeviceNonce: {
+      nonce: string | null;
     };
     DispatchCandidate: {
       /** Format: uuid */
@@ -11043,6 +11096,50 @@ export interface operations {
       };
     };
   };
+  DeviceIntegrity_nonce: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeviceNonce'];
+        };
+      };
+    };
+  };
+  DeviceIntegrity_check: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DeviceCheckBody'];
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeviceCheck'];
+        };
+      };
+    };
+  };
   Messages_list: {
     parameters: {
       query?: never;
@@ -11378,6 +11475,8 @@ export interface operations {
           recordedAt?: string;
           mocked?: boolean;
           online: boolean;
+          integrityToken?: string;
+          deviceModified?: boolean;
         };
       };
     };

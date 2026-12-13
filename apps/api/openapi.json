@@ -8328,6 +8328,68 @@
         ]
       }
     },
+    "/v1/me/device-integrity/nonce": {
+      "get": {
+        "operationId": "DeviceIntegrity_nonce",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceNonce"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Mon compte"
+        ]
+      }
+    },
+    "/v1/me/device-integrity/check": {
+      "post": {
+        "operationId": "DeviceIntegrity_check",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeviceCheckBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeviceCheck"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Mon compte"
+        ]
+      }
+    },
     "/v1/orders/{id}/messages": {
       "get": {
         "operationId": "Messages_list",
@@ -8888,6 +8950,14 @@
                     "type": "boolean"
                   },
                   "online": {
+                    "type": "boolean"
+                  },
+                  "integrityToken": {
+                    "type": "string",
+                    "minLength": 16,
+                    "maxLength": 8192
+                  },
+                  "deviceModified": {
                     "type": "boolean"
                   }
                 },
@@ -14465,13 +14535,17 @@
               },
               "closed": {
                 "type": "boolean"
+              },
+              "device": {
+                "$ref": "#/components/schemas/DeviceCheckSummary"
               }
             },
             "required": [
               "id",
               "phone",
               "fullName",
-              "closed"
+              "closed",
+              "device"
             ],
             "additionalProperties": false
           },
@@ -14742,6 +14816,9 @@
           "requesterHasApp": {
             "type": "boolean"
           },
+          "requesterDevice": {
+            "$ref": "#/components/schemas/DeviceCheckSummary"
+          },
           "messages": {
             "type": "array",
             "items": {
@@ -14830,6 +14907,7 @@
           "awaitingReply",
           "resolvedAt",
           "requesterHasApp",
+          "requesterDevice",
           "messages",
           "otherTickets"
         ],
@@ -16755,6 +16833,74 @@
         ],
         "description": "Sans livreur, enlèvement en retard, livraison en retard"
       },
+      "DeviceCheck": {
+        "type": "object",
+        "properties": {
+          "verdict": {
+            "nullable": true,
+            "type": "string",
+            "enum": [
+              "OK",
+              "DEVICE_MODIFIED",
+              "APP_NOT_FROM_PLAY",
+              "INVALID",
+              "UNVERIFIED"
+            ]
+          }
+        },
+        "required": [
+          "verdict"
+        ],
+        "additionalProperties": false
+      },
+      "DeviceCheckBody": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "type": "string",
+            "enum": [
+              "client",
+              "rider"
+            ]
+          },
+          "integrityToken": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 8192
+          },
+          "deviceModified": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "app"
+        ]
+      },
+      "DeviceCheckSummary": {
+        "nullable": true,
+        "type": "object",
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "DEVICE_MODIFIED",
+              "APP_NOT_FROM_PLAY",
+              "INVALID",
+              "UNVERIFIED"
+            ]
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "verdict",
+          "checkedAt"
+        ],
+        "additionalProperties": false
+      },
       "DeviceInput": {
         "type": "object",
         "properties": {
@@ -16784,6 +16930,19 @@
           "installationId",
           "platform"
         ]
+      },
+      "DeviceNonce": {
+        "type": "object",
+        "properties": {
+          "nonce": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "nonce"
+        ],
+        "additionalProperties": false
       },
       "DispatchCandidate": {
         "type": "object",

@@ -1,3 +1,4 @@
+import { DeviceProofFields } from '../device-integrity/device-integrity.schemas.js';
 import { z } from 'zod';
 import { PageQuery } from '../common/pagination.js';
 import { AddressDto, Latitude, Longitude } from '../geo/geo.schemas.js';
@@ -42,7 +43,8 @@ export const PositionBody = z.object({
   mocked: z.boolean().optional(),
 });
 
-export const PresenceBody = PositionBody.extend({ online: z.boolean() });
+/** En ligne : preuve du téléphone jointe quand le contrôle est en service (L10). */
+export const PresenceBody = PositionBody.extend({ online: z.boolean(), ...DeviceProofFields });
 
 export const PresenceDto = z
   .object({

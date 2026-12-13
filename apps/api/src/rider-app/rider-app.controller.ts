@@ -161,7 +161,10 @@ export class RiderAppController {
     @CurrentUser() user: AuthUser,
     @ValidBody(PresenceBody) body: z.output<typeof PresenceBody>,
   ): Out<typeof PresenceDto> {
-    return this.location.setPresence(user.id, body.online, position(body));
+    return this.location.setPresence(user.id, body.online, position(body), {
+      integrityToken: body.integrityToken,
+      deviceModified: body.deviceModified,
+    });
   }
 
   @Get('presence')

@@ -906,5 +906,9 @@
   "agencyConfirmed": "Your agency: {name}",
   "agencyConfirmedNote": "Tara will check your agency at the interview.",
   "agencyChange": "Change",
-  "agencyNotConfirmed": "Check and confirm your agency code, or clear it."
+  "agencyNotConfirmed": "Check and confirm your agency code, or clear it.",
+  "blockerDeviceModified": "This phone has been modified. To keep parcels and money safe, Tara does not work on it. Use an unmodified phone.",
+  "blockerAppNotFromPlay": "This app does not come from Google Play. Install Tara Rider from Google Play.",
+  "blockerDeviceUnchecked": "The phone check did not go through. Check your connection, update the app, then try again.",
+  "blockersDeviceTitle": "This phone cannot go online"
 }

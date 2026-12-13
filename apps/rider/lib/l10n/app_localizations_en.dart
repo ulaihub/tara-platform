@@ -2976,4 +2976,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agencyNotConfirmed => 'Check and confirm your agency code, or clear it.';
+
+  @override
+  String get blockerDeviceModified =>
+      'This phone has been modified. To keep parcels and money safe, Tara does not work on it. Use an unmodified phone.';
+
+  @override
+  String get blockerAppNotFromPlay => 'This app does not come from Google Play. Install Tara Rider from Google Play.';
+
+  @override
+  String get blockerDeviceUnchecked =>
+      'The phone check did not go through. Check your connection, update the app, then try again.';
+
+  @override
+  String get blockersDeviceTitle => 'This phone cannot go online';
 }

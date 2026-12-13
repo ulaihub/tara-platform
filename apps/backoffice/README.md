@@ -102,6 +102,9 @@ Un numéro sans rôle d'équipe est refusé et sa session aussitôt fermée.
 - Chaque section vérifie aussi le rôle côté serveur (`requireStaff` dans
   `src/lib/dal.ts`) : le menu masqué ne suffit pas, l'API refuse de toute façon.
 - Pages non indexées par les moteurs de recherche.
+- Contrôle du téléphone (L10) : pastille rouge « Téléphone modifié » ou « App hors Google
+  Play » sur la fiche d'un livreur et sur la personne d'une demande au support
+  (`src/lib/device.ts`).
 
 ## Réglages (`.env.example`)
 

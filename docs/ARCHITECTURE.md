@@ -304,6 +304,20 @@ test:rules-coverage` lance ensemble tests unitaires et tests en base
     vitesse, faussé par la mesure) : il reste dans `test:db`. Les tests du rapprochement ne
     jugent que leurs propres opérations (`test/helpers/finance.ts`), car le rapprochement porte
     sur toute la journée d'une base de test partagée.
+42. **Protections du téléphone** (L10). Google Play Integrity, API « classique » avec une
+    preuve à usage unique tirée par le serveur (`GET /v1/me/device-integrity/nonce`, gardée
+    5 minutes dans Redis, effacée à la lecture : pas de rejeu). L'app demande le jeton par un
+    canal Android (`cm.tara/device_integrity`, `DeviceIntegrityChannel.kt` dans chaque app,
+    bibliothèque `com.google.android.play:integrity`) et ajoute son propre constat (fichiers
+    `su`, Magisk, système signé « test-keys »). Le serveur seul juge (`device-integrity/`) :
+    `decodeIntegrityToken` de Google avec le compte de service (outil partagé
+    `common/google/service-account.ts`, aussi utilisé par les notifications), lecture pure dans
+    `verdictOf` (paquet, preuve, âge de 10 min au plus, `MEETS_DEVICE_INTEGRITY`,
+    `PLAY_RECOGNIZED`). Trois modes (`DEVICE_INTEGRITY_MODE`) : `off` par défaut, `observe`,
+    `enforce`. En `enforce`, le livreur refusé reçoit `RIDER_NOT_ELIGIBLE` avec la raison,
+    comme une pièce manquante ; Google injoignable : on laisse passer (`UNVERIFIED`). Dernier
+    résultat noté sur le compte (`users.device_verdict`). Les sessions étaient déjà dans le
+    stockage chiffré des deux apps (`flutter_secure_storage`, `tara_core/session`).
 
 ## Cycle de vie d'une commande
 

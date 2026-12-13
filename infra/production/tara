@@ -340,6 +340,25 @@ cmd_config() {
     fi
   fi
 
+  echo
+  echo "8. Contrôle des téléphones (Google Play Integrity) : seulement après la mise en ligne"
+  echo "   sur Google Play et la liaison du projet Google Cloud (docs/DEPLOIEMENT.md)."
+  echo "   off : coupé ; observe : noté sans bloquer ; enforce : livreur au téléphone modifié"
+  echo "   refusé au passage en ligne. Les expéditeurs ne sont jamais bloqués."
+  local integrity
+  integrity=$(ask "Mode (off, observe ou enforce)" "$(get_var "$API_ENV" DEVICE_INTEGRITY_MODE)")
+  case $integrity in
+    off) set_var "$API_ENV" DEVICE_INTEGRITY_MODE off ;;
+    observe | enforce)
+      [[ -n $(get_var "$API_ENV" FCM_SERVICE_ACCOUNT_BASE64) ]] ||
+        die "Compte de service Google absent : remplir d'abord la partie 2."
+      set_var "$API_ENV" PLAY_INTEGRITY_PROVIDER google
+      set_var "$API_ENV" DEVICE_INTEGRITY_MODE "$integrity"
+      ;;
+    "") ;;
+    *) echo "Mode non reconnu, ignoré." ;;
+  esac
+
   ok "Clés enregistrées"
   if dc ps --status running --services 2>/dev/null | grep -qx api; then
     dc up -d --force-recreate api backoffice tracking && ok "Services redémarrés avec les nouvelles clés"
