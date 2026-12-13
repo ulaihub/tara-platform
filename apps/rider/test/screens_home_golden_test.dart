@@ -167,6 +167,30 @@ void main() {
     });
   }
 
+  for (final brightness in Brightness.values) {
+    goldenTest('05 accueil hors ligne : téléphone modifié refusé (L10) ${brightness.name}', (tester) async {
+      await pumpVariant(
+        tester,
+        Variant(brightness, ScreenSize.regular, 1),
+        home(online: blocked('DEVICE_MODIFIED'), api: FakeRiderApi()),
+      );
+      await settle(tester);
+      await tester.tap(find.text('Passer en ligne'));
+      await settle(tester);
+      expect(
+        find.text(
+          '• Ce téléphone a été modifié. Pour la sécurité des colis et de l’argent, Tara ne fonctionne pas '
+          'dessus. Utilisez un téléphone d’origine.',
+        ),
+        findsOneWidget,
+      );
+      await expectLater(
+        capture,
+        matchesGoldenFile('goldens/05_accueil_hors_ligne/telephone_modifie_${brightness.name}.png'),
+      );
+    });
+  }
+
   goldenTest('05 accueil hors ligne : conditions et moto à la fois', (tester) async {
     const variant = Variant(Brightness.light, ScreenSize.compact, 1.3);
     await pumpVariant(tester, variant, home(online: blocked('TERMS, VEHICLE'), api: FakeRiderApi()));

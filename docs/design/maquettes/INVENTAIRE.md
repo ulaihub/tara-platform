@@ -31,6 +31,9 @@ Décisions à garder (prises par l'utilisateur, différentes des maquettes) :
   **même design** que la maquette Profil (anneau dégradé qui tourne) : `16_profil/photo_*`,
   `05_accueil_hors_ligne/photo_*`. Pastilles sans mot coupé dans les deux apps (grille à moins
   de colonnes) : `13_recharger` (livreur), `05_adresse_carte` (expéditeur) à 130 %.
+- Livreur L10, **sans maquette** : téléphone refusé au passage en ligne,
+  `05_accueil_hors_ligne/telephone_modifie_*`, même encadré rouge que les pièces à renouveler,
+  titre « Ce téléphone ne peut pas passer en ligne ».
 - R7 et R8 (PR 122) : **bouton retour rond** partout (**écart voulu** : maquettes carrées) ;
   **champ téléphone** avec la case « Pays » à drapeau partout (`PhoneField`), y compris où la
   maquette dessine « +237 ⌄ » (**écart voulu**) ; « Demander l'adresse » : nom et numéro l'un

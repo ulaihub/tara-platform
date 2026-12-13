@@ -2999,4 +2999,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get agencyNotConfirmed => 'Vérifiez et confirmez le code de votre agence, ou effacez-le.';
+
+  @override
+  String get blockerDeviceModified =>
+      'Ce téléphone a été modifié. Pour la sécurité des colis et de l’argent, Tara ne fonctionne pas dessus. Utilisez un téléphone d’origine.';
+
+  @override
+  String get blockerAppNotFromPlay =>
+      'Cette app ne vient pas de Google Play. Installez Tara Livreur depuis Google Play.';
+
+  @override
+  String get blockerDeviceUnchecked =>
+      'Le contrôle du téléphone n’a pas abouti. Vérifiez votre connexion, mettez l’app à jour, puis réessayez.';
+
+  @override
+  String get blockersDeviceTitle => 'Ce téléphone ne peut pas passer en ligne';
 }

@@ -11,6 +11,10 @@ import { vehicleComplete } from '../riders/riders.schemas.js';
 import { ACTIVE_RIDER_STATUSES, DispatchService } from './dispatch.service.js';
 import { OnlineTimeService } from './online-time.service.js';
 import { PresenceService, type RiderPosition } from './presence.service.js';
+import {
+  DeviceIntegrityService,
+  type DeviceProof,
+} from '../device-integrity/device-integrity.service.js';
 
 /** Position transmise au back-office au plus une fois par livreur sur cet intervalle. */
 const OPS_POSITION_INTERVAL_MS = 10_000;
@@ -32,6 +36,7 @@ export class RiderLocationService {
     private readonly realtime: RealtimeService,
     private readonly onlineTime: OnlineTimeService,
     private readonly tracks: CourseTrackService,
+    private readonly integrity: DeviceIntegrityService,
   ) {}
 
   async riderOf(userId: string): Promise<RiderProfile & { documents: { id: string }[] }> {
@@ -83,6 +88,7 @@ export class RiderLocationService {
     userId: string,
     online: boolean,
     position: RiderPosition,
+    proof: DeviceProof = {},
   ): Promise<{ online: boolean; blockers: string[] }> {
     const rider = await this.riderOf(userId);
     if (!online) {
@@ -93,8 +99,13 @@ export class RiderLocationService {
       return { online: false, blockers: [] };
     }
     const blockers = await this.blockers(userId);
+    // Téléphone modifié ou app hors Google Play (L10) : affiché comme une pièce manquante.
+    if (blockers.length === 0)
+      blockers.push(...(await this.integrity.riderBlockers(userId, proof)));
     if (blockers.length > 0) {
-      throw AppError.unprocessable('RIDER_NOT_ELIGIBLE', { reasons: blockers.join(', ') });
+      // Raisons aussi dans `details` : l'app les affiche une par une (L10).
+      const reasons = { reasons: blockers.join(', ') };
+      throw AppError.unprocessable('RIDER_NOT_ELIGIBLE', reasons, reasons);
     }
     checkClock(position.at);
     await this.presence.goOnline(rider.id, position);

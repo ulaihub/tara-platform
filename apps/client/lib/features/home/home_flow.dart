@@ -70,6 +70,8 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
     final realtime = ref.read(realtimeProvider)..connect();
     _events = realtime.stream.listen(_onEvent);
     _connected = realtime.connected..addListener(_onConnection);
+    // Protections du téléphone (L10) : contrôle seulement noté, jamais bloquant.
+    unawaited(ref.read(deviceIntegrityProvider).report('client'));
     // Notifications : jeton enregistré, et une notification touchée ouvre sa commande.
     final push = ref.read(pushServiceProvider);
     _pushOpened = push.opened.listen(_openFromPush);

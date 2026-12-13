@@ -1,3 +1,4 @@
+import { DeviceCheckSummaryDto } from '../device-integrity/device-check.dto.js';
 import { z } from 'zod';
 import { CameroonMobile } from '../common/phone.js';
 
@@ -128,6 +129,8 @@ export const AdminTicketDto = AdminTicketRowDto.extend({
    * part par SMS, et l'équipe l'appelle pour la lui donner.
    */
   requesterHasApp: z.boolean(),
+  /** Dernier contrôle du téléphone de la personne (L10), noté sans la bloquer. */
+  requesterDevice: DeviceCheckSummaryDto,
   /** Tous les échanges, notes internes comprises, du plus ancien au plus récent. */
   messages: z.array(
     z.object({

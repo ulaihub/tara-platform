@@ -349,6 +349,24 @@ const envSchema = z
      */
     FAILURE_STREAK_ALERT: z.coerce.number().int().min(2).max(100).default(5),
 
+    /**
+     * Contrôle des téléphones par Google Play Integrity (L10). « off » : aucun contrôle ;
+     * « observe » : résultat seulement noté ; « enforce » : un livreur dont le téléphone est
+     * modifié, ou dont l'app ne vient pas de Google Play, ne passe pas en ligne. Les
+     * expéditeurs ne sont jamais bloqués. Google injoignable : on laisse passer (noté).
+     */
+    DEVICE_INTEGRITY_MODE: z.enum(['off', 'observe', 'enforce']).default('off'),
+    /** « google » en production ; « fake » pour les tests (jetons `fake:ok`, `fake:rooted`…). */
+    PLAY_INTEGRITY_PROVIDER: z.enum(['fake', 'google']).default('fake'),
+    /**
+     * Compte de service Google (JSON en base64) autorisé sur l'API Play Integrity. Vide : celui
+     * des notifications (`FCM_SERVICE_ACCOUNT_BASE64`), s'il est dans le même projet Google Cloud.
+     */
+    PLAY_INTEGRITY_SERVICE_ACCOUNT_BASE64: z.preprocess(
+      (value) => (value === '' ? undefined : value),
+      z.string().optional(),
+    ),
+
     /** Tâches planifiées (expiration des pièces KYC…). Désactivées dans les tests. */
     JOBS_ENABLED: booleanFlag.default(true),
   })
@@ -499,6 +517,17 @@ const envSchema = z
         message: `${MAX_SMS_TEST_NUMBERS} numéros de test au plus`,
       });
     }
+    if (
+      env.PLAY_INTEGRITY_PROVIDER === 'google' &&
+      !env.PLAY_INTEGRITY_SERVICE_ACCOUNT_BASE64 &&
+      !env.FCM_SERVICE_ACCOUNT_BASE64
+    ) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['PLAY_INTEGRITY_SERVICE_ACCOUNT_BASE64'],
+        message: 'requis avec PLAY_INTEGRITY_PROVIDER=google (ou FCM_SERVICE_ACCOUNT_BASE64)',
+      });
+    }
     if (env.NODE_ENV !== 'production') return;
     if (env.SMS_PROVIDER === 'fake') {
       ctx.addIssue({
@@ -519,6 +548,13 @@ const envSchema = z
         code: 'custom',
         path: ['PUSH_PROVIDER'],
         message: 'le fournisseur de notifications push factice est interdit en production',
+      });
+    }
+    if (env.DEVICE_INTEGRITY_MODE !== 'off' && env.PLAY_INTEGRITY_PROVIDER === 'fake') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['PLAY_INTEGRITY_PROVIDER'],
+        message: 'le contrôle factice des téléphones est interdit en production',
       });
     }
     if (env.PAYMENT_PROVIDER === 'fake') {

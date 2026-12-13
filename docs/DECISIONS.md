@@ -456,6 +456,16 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - Toutes les photos envoyées font **moins de 150 Ko**, pièces d'identité comprises (lisibles
   sur une fausse carte à 150 Ko, comparaison montrée au porteur ; confirmé par lui le 12/12).
 
+## Protections du téléphone (accord du 13/12, lot L10)
+
+- **Livreur** : téléphone modifié (« rooté ») ou app qui ne vient pas de Google Play → il ne
+  passe pas en ligne, avec un message clair (« Ce téléphone a été modifié… »).
+- **Expéditeur** : jamais bloqué ; le résultat est seulement noté et visible de l'équipe.
+- **Google injoignable** : on laisse passer, et c'est noté (une panne chez Google n'arrête pas
+  les livraisons).
+- Contrôle **coupé** jusqu'à la mise en ligne sur Google Play ; ensuite une semaine en
+  « observe » (noté seulement), puis « enforce ». Réglage par `tara config`, partie 8.
+
 ## Appels dans l'application (décision du 13/12, lots A1 et A2)
 
 - Appels **gratuits par internet** (seulement la connexion), comme Yango : livreur ↔

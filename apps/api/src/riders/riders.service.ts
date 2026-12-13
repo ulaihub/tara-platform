@@ -1,3 +1,5 @@
+import { deviceCheckSummary } from '../device-integrity/device-check.dto.js';
+import type { DeviceVerdict } from '../generated/prisma/client.js';
 import { Injectable, Logger } from '@nestjs/common';
 import type { Request } from 'express';
 import type { z } from 'zod';
@@ -41,11 +43,27 @@ const AGENCY_SELECT = { select: { id: true, name: true, code: true } } as const;
 const ADMIN_INCLUDE = {
   documents: true,
   agency: AGENCY_SELECT,
-  user: { select: { id: true, phone: true, fullName: true, status: true } },
+  user: {
+    select: {
+      id: true,
+      phone: true,
+      fullName: true,
+      status: true,
+      deviceVerdict: true,
+      deviceCheckedAt: true,
+    },
+  },
 } as const;
 
 type AdminRider = RiderWithDocuments & {
-  user: { id: string; phone: string; fullName: string | null; status: string };
+  user: {
+    id: string;
+    phone: string;
+    fullName: string | null;
+    status: string;
+    deviceVerdict: DeviceVerdict | null;
+    deviceCheckedAt: Date | null;
+  };
 };
 
 const DAY = 86_400_000;
@@ -448,6 +466,7 @@ export class RidersService {
         phone: rider.user.phone,
         fullName: rider.user.fullName,
         closed: rider.user.status === 'DELETED',
+        device: deviceCheckSummary(rider.user),
       },
       createdAt: rider.createdAt.toISOString(),
       documentHistory: [...rider.documents]

@@ -2091,5 +2091,9 @@
   },
   "agencyConfirmedNote": "Tara vérifiera votre agence à l’entretien.",
   "agencyChange": "Changer",
-  "agencyNotConfirmed": "Vérifiez et confirmez le code de votre agence, ou effacez-le."
+  "agencyNotConfirmed": "Vérifiez et confirmez le code de votre agence, ou effacez-le.",
+  "blockerDeviceModified": "Ce téléphone a été modifié. Pour la sécurité des colis et de l’argent, Tara ne fonctionne pas dessus. Utilisez un téléphone d’origine.",
+  "blockerAppNotFromPlay": "Cette app ne vient pas de Google Play. Installez Tara Livreur depuis Google Play.",
+  "blockerDeviceUnchecked": "Le contrôle du téléphone n’a pas abouti. Vérifiez votre connexion, mettez l’app à jour, puis réessayez.",
+  "blockersDeviceTitle": "Ce téléphone ne peut pas passer en ligne"
 }

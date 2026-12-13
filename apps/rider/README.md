@@ -61,5 +61,11 @@ versions dans l'app expéditeur et `packages/tara_core` ; `pubspec.lock` refait 
 (sans numéro, nom, position ni code) quand l'app est construite avec `TARA_SENTRY_DSN`
 (`tara apk`, `tara aab`) ; sans adresse, rien ne part.
 
+**Protections du téléphone** (L10) : au passage en ligne, l'app demande au serveur une preuve
+à usage unique, la fait signer par Google Play Integrity et cherche elle-même les signes d'un
+téléphone modifié (`android/…/DeviceIntegrityChannel.kt`) ; le serveur juge. Refusé :
+« Ce téléphone ne peut pas passer en ligne » sur l'accueil, avec la raison. Coupé tant que le
+serveur ne le demande pas (`DEVICE_INTEGRITY_MODE`).
+
 **Photos sous 150 Ko** (L8) : chaque photo est réduite par `tara_core/media/photo_size.dart`
 avant l'envoi (qualité, puis taille) ; testé sans téléphone.

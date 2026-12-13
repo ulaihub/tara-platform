@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 
 import 'package:tara_core/api/api_client.dart';
+import 'package:tara_core/security/device_integrity.dart';
 
 import 'models.dart';
 
@@ -112,8 +113,11 @@ class RiderApi {
   Future<RiderProfile> removeEmergencyContact() async =>
       RiderProfile.fromJson(await _api.delete('/riders/me/emergency-contact') as Json);
 
-  Future<Presence> setPresence({required bool online, required GeoPoint position}) async =>
-      Presence.fromJson(await _api.put('/rider/presence', body: {'online': online, ...position.toJson()}) as Json);
+  /// En ligne : [proof] du téléphone jointe quand le serveur la demande (L10).
+  Future<Presence> setPresence({required bool online, required GeoPoint position, DeviceProof? proof}) async =>
+      Presence.fromJson(
+        await _api.put('/rider/presence', body: {'online': online, ...position.toJson(), ...?proof?.toJson()}) as Json,
+      );
 
   Future<Presence> presence() async => Presence.fromJson(await _api.get('/rider/presence') as Json);
 

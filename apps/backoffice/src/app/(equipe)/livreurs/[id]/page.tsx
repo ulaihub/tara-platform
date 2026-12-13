@@ -6,6 +6,7 @@ import { Icon } from '@/components/icon';
 import { cx } from '@/components/ui';
 import { ApiError } from '@/lib/api';
 import { requireStaff, staffApi } from '@/lib/dal';
+import { deviceWarning } from '@/lib/device';
 import { dateTime, duration, money } from '@/lib/format';
 import { displayPhone } from '@/lib/phone';
 import {
@@ -75,6 +76,7 @@ export default async function RiderPage({ params }: { params: Promise<{ id: stri
     ? 'Ancien livreur'
     : (rider.user.fullName ?? displayPhone(rider.user.phone));
   const lines = documentLines(rider.documents, rider.vehicleType);
+  const device = deviceWarning(rider.user.device);
   // Pièces validées qui expirent dans les 30 jours (le livreur a été prévenu, A5).
   const expiring = new Set(
     rider.documents
@@ -108,6 +110,14 @@ export default async function RiderPage({ params }: { params: Promise<{ id: stri
         {rider.user.closed ? (
           <span className="rounded-full bg-danger-bg px-3 py-1 text-[13px] font-bold text-danger">
             Compte fermé
+          </span>
+        ) : null}
+        {device ? (
+          <span
+            title={device.title}
+            className="rounded-full bg-danger-bg px-3 py-1 text-[13px] font-bold text-danger"
+          >
+            {device.label}
           </span>
         ) : null}
         <span className="text-[14px] text-muted">

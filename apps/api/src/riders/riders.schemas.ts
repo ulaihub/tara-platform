@@ -1,3 +1,4 @@
+import { DeviceCheckSummaryDto } from '../device-integrity/device-check.dto.js';
 import { z } from 'zod';
 import { CameroonMobile } from '../common/phone.js';
 import { AgencyRefDto } from '../agencies/agencies.schemas.js';
@@ -344,6 +345,8 @@ export const AdminRiderDto = RiderProfileDto.extend({
     fullName: z.string().nullable(),
     /** Compte fermé à la demande du livreur (données personnelles effacées). */
     closed: z.boolean(),
+    /** Dernier contrôle du téléphone (L10). */
+    device: DeviceCheckSummaryDto,
   }),
   createdAt: z.iso.datetime(),
   /** Historique complet des pièces, de la plus récente à la plus ancienne. */

@@ -7,6 +7,7 @@ import { LiveRefresh } from '@/components/live-refresh';
 import { cx } from '@/components/ui';
 import { ApiError } from '@/lib/api';
 import { requireStaff, staffApi } from '@/lib/dal';
+import { deviceWarning } from '@/lib/device';
 import { dateTime, money, time } from '@/lib/format';
 import { STATUS_TONE as ORDER_TONE, statusLabel } from '@/lib/orders';
 import { displayPhone } from '@/lib/phone';
@@ -62,6 +63,7 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
       ])
     : [null, null];
   const person = ticket.requester.name ?? displayPhone(ticket.requester.phone);
+  const device = deviceWarning(ticket.requesterDevice);
   const active = ticket.status === 'OPEN' || ticket.status === 'IN_PROGRESS';
   const mine = ticket.assignee?.id === session.userId;
 
@@ -212,6 +214,14 @@ export default async function TicketPage({ params }: { params: Promise<{ id: str
           <Section title="Personne">
             <p className="text-[15px] font-bold">{person}</p>
             <p className="text-[13px] text-muted">{PERSON_LABELS[ticket.requester.kind]}</p>
+            {device ? (
+              <p
+                title={device.title}
+                className="mt-2 inline-block rounded-full bg-danger-bg px-3 py-1 text-[12px] font-bold text-danger"
+              >
+                {device.label}
+              </p>
+            ) : null}
             <a
               href={`tel:${ticket.requester.phone}`}
               className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-xl bg-accent-bg px-3 text-[13px] font-bold text-accent"

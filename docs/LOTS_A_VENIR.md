@@ -185,8 +185,8 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 10  | ~~L7~~ ✓     | Plantages (Sentry), alertes en série, surveillance : fait (PR 142) ; comptes Sentry et UptimeRobot par le porteur                                         | rien      |
 | 11  | ~~L8~~ ✓     | Mesures : poids contrôlé par `tara apk`, photos sous 150 Ko, fiche de mesures du téléphone : fait (PR 143) ; mesures sur un vrai téléphone par le porteur | rien      |
 | 12  | ~~L9~~ ✓     | Couverture des règles importantes mesurée et imposée en CI, tests de rapprochement du soir corrigés : fait                                                | rien      |
-| 13  | L10          | Protections du téléphone                                                                                                                                  | rien      |
-| 14  | A1           | Appels gratuits par internet entre le livreur et l'expéditeur, dans les deux apps (voir « A1 » plus bas)                                                 | L10       |
+| 13  | ~~L10~~ ✓    | Protections du téléphone : fait (PR 147) ; à allumer après Google Play (`tara config`, partie 8)                                                          | rien      |
+| 14  | A1           | Appels gratuits par internet entre le livreur et l'expéditeur, dans les deux apps (voir « A1 » plus bas)                                                  | L10       |
 | 15  | A2           | Appels gratuits avec le destinataire depuis la page de suivi (voir « A2 » plus bas)                                                                       | A1        |
 
 En parallèle, côté porteur : contrat « agence partenaire » chez l'avocat (avant la mise en
@@ -196,7 +196,7 @@ service de H11-2), compte Mobile Money de la société (à régler par `tara con
 
 ## 1. Lots qui ne dépendent pas du porteur (ordre fixé le 09/12)
 
-Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L1 fait (PR 124), L2 fait (PR 125), L3 fait (PR 127, `docs/RECETTE.md`), L4 fait (PR 126), L5 fait (PR 128, `tara aab`, `docs/PLAY_STORE.md`). Le porteur traite les
+Les remarques des essais (R1 à R12) sont toutes traitées (PR 110 à 122). L10 fait (protections du téléphone). L1 fait (PR 124), L2 fait (PR 125), L3 fait (PR 127, `docs/RECETTE.md`), L4 fait (PR 126), L5 fait (PR 128, `tara aab`, `docs/PLAY_STORE.md`). Le porteur traite les
 lots ci-dessous **dans cet ordre, une conversation par lot**. Chacun suit le déroulé commun
 (explication et plan, accord, tests d'abord, tous les tests, mémoire, « ouvre et fusionne »).
 
@@ -237,13 +237,6 @@ fonctions de `pricing`, `dispatch`, `finance`, 75 % des cas « si… sinon ». B
   et ces tests ne jugent plus que leurs propres opérations.
 - Un nouveau module de règles d'argent ou de prix s'ajoute à `MODULES` dans
   `apps/api/vitest.config.coverage.ts`.
-
-### L10 · Protections du téléphone (après L5)
-
-**But** (recette N11, OWASP MASVS ; `docs/SECURITE.md`, « Reste à faire » phases 4 et 5) :
-sessions dans le stockage chiffré du téléphone (les deux apps), contrôle Google Play Integrity
-côté serveur, refus des téléphones modifiés (« rootés ») pour l'app livreur avec un message
-clair. Dépend du compte Google Play (L5). Tests des deux apps et de l'API.
 
 ### H11 · Agences de livraison partenaires
 

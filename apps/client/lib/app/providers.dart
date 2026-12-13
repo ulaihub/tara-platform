@@ -14,6 +14,7 @@ import 'package:tara_core/api/support_api.dart';
 import 'package:tara_core/push/push_service.dart';
 import 'package:tara_core/realtime/realtime_client.dart';
 import 'package:tara_core/security/biometrics.dart';
+import 'package:tara_core/security/device_integrity.dart';
 import 'package:tara_core/session/session_store.dart';
 import 'package:tara_map/landmarks.dart';
 import 'package:tara_sms/tara_sms.dart';
@@ -168,6 +169,9 @@ final realtimeProvider = Provider<RealtimeClient>((ref) {
 
 /// Notifications du téléphone (Firebase), démarrées sur l'accueil une fois connecté. La
 /// déconnexion efface le jeton côté serveur.
+/// Protections du téléphone (L10), remplaçable dans les tests.
+final deviceIntegrityProvider = Provider<DeviceIntegrity>((ref) => DeviceIntegrity(ref.watch(apiClientProvider)));
+
 final pushServiceProvider = Provider<PushService>((ref) {
   final api = ref.watch(clientApiProvider);
   final store = ref.watch(sessionStoreProvider);

@@ -17,6 +17,7 @@ import 'package:tara_core/network/network_status.dart';
 import 'package:tara_core/push/push_service.dart';
 import 'package:tara_core/realtime/realtime_client.dart';
 import 'package:tara_core/security/biometrics.dart';
+import 'package:tara_core/security/device_integrity.dart';
 import 'package:tara_core/session/session_store.dart';
 import 'package:tara_sms/tara_sms.dart';
 import 'package:tara_ui/app_settings.dart';
@@ -61,6 +62,9 @@ final appVersionProvider = FutureProvider<String>((ref) async {
   final info = await PackageInfo.fromPlatform();
   return '${info.version} (${info.buildNumber})';
 });
+
+/// Protections du téléphone (L10) : Play Integrity et contrôle local, remplaçable dans les tests.
+final deviceIntegrityProvider = Provider<DeviceIntegrity>((ref) => DeviceIntegrity(ref.watch(apiClientProvider)));
 
 final sessionStoreProvider = Provider<SessionStore>((ref) => SessionStore(ref.watch(keyValueStoreProvider)));
 
@@ -294,7 +298,12 @@ final onlineControllerProvider = Provider<OnlineController>((ref) {
   final track = ref.watch(trackBufferProvider);
   final controller = OnlineController(
     positions: ref.watch(positionSourceProvider),
-    setPresence: rider.setPresence,
+    // Passage en ligne : preuve du téléphone jointe (L10) ; le serveur juge.
+    setPresence: ({required online, required position}) async => rider.setPresence(
+      online: online,
+      position: position,
+      proof: online ? await ref.read(deviceIntegrityProvider).proof() : null,
+    ),
     sendPosition: (position) async {
       if (!realtime.sendLocation(position)) await rider.sendLocation(position);
     },

@@ -1,5 +1,5 @@
 import { Logger } from '@nestjs/common';
-import { importPKCS8, SignJWT } from 'jose';
+import { GoogleServiceAccount } from '../common/google/service-account.js';
 
 export const PUSH_PROVIDER = Symbol('PUSH_PROVIDER');
 
@@ -54,71 +54,28 @@ export class FakePushProvider implements PushProvider {
   }
 }
 
-interface ServiceAccount {
-  project_id: string;
-  client_email: string;
-  private_key: string;
-  token_uri?: string;
-}
-
 const FCM_SCOPE = 'https://www.googleapis.com/auth/firebase.messaging';
-const DEFAULT_TOKEN_URI = 'https://oauth2.googleapis.com/token';
 
 /**
- * Firebase Cloud Messaging, API HTTP v1. Le jeton OAuth est obtenu avec le compte de
- * service (assertion JWT signée RS256) et réutilisé jusqu'à quelques minutes de son
- * expiration. Aucun SDK : moins de dépendances, et l'API v1 est stable.
+ * Firebase Cloud Messaging, API HTTP v1. Le jeton OAuth vient du compte de service
+ * (`GoogleServiceAccount`). Aucun SDK : moins de dépendances, et l'API v1 est stable.
  */
 export class FcmPushProvider implements PushProvider {
   readonly name = 'fcm';
-  private readonly account: ServiceAccount;
-  private accessToken: { value: string; expiresAt: number } | null = null;
+  private readonly account: GoogleServiceAccount;
 
   constructor(serviceAccountBase64: string) {
-    const parsed = JSON.parse(
-      Buffer.from(serviceAccountBase64, 'base64').toString('utf8'),
-    ) as Partial<ServiceAccount>;
-    if (!parsed.project_id || !parsed.client_email || !parsed.private_key) {
-      throw new Error('Compte de service Firebase incomplet');
-    }
-    this.account = parsed as ServiceAccount;
+    this.account = new GoogleServiceAccount(serviceAccountBase64, 'Compte de service Firebase');
   }
 
-  private async token(): Promise<string> {
-    if (this.accessToken && this.accessToken.expiresAt > Date.now() + 300_000) {
-      return this.accessToken.value;
-    }
-    const tokenUri = this.account.token_uri ?? DEFAULT_TOKEN_URI;
-    const key = await importPKCS8(this.account.private_key, 'RS256');
-    const assertion = await new SignJWT({ scope: FCM_SCOPE })
-      .setProtectedHeader({ alg: 'RS256', typ: 'JWT' })
-      .setIssuer(this.account.client_email)
-      .setAudience(tokenUri)
-      .setIssuedAt()
-      .setExpirationTime('1h')
-      .sign(key);
-    const response = await fetch(tokenUri, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
-        grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
-        assertion,
-      }),
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!response.ok) throw new Error(`Jeton FCM refusé (${response.status})`);
-    const body = (await response.json()) as { access_token: string; expires_in: number };
-    this.accessToken = {
-      value: body.access_token,
-      expiresAt: Date.now() + body.expires_in * 1000,
-    };
-    return body.access_token;
+  private token(): Promise<string> {
+    return this.account.token(FCM_SCOPE);
   }
 
   async send(token: string, message: PushMessage): Promise<{ providerReference: string }> {
     const ttl = `${message.ttlSeconds ?? 3600}s`;
     const response = await fetch(
-      `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(this.account.project_id)}/messages:send`,
+      `https://fcm.googleapis.com/v1/projects/${encodeURIComponent(this.account.projectId)}/messages:send`,
       {
         method: 'POST',
         headers: {

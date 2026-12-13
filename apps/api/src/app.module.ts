@@ -36,6 +36,7 @@ import { OfficeReturnsModule } from './returns/office-returns.module.js';
 import { RiderAppModule } from './rider-app/rider-app.module.js';
 import { SupportModule } from './support/support.module.js';
 import { RidersModule } from './riders/riders.module.js';
+import { DeviceIntegrityModule } from './device-integrity/device-integrity.module.js';
 import { SmsModule } from './sms/sms.module.js';
 import { ParcelAnalysisModule } from './parcel-analysis/parcel-analysis.module.js';
 import { StorageModule } from './storage/storage.module.js';
@@ -70,6 +71,7 @@ import { UsersModule } from './users/users.module.js';
     UsersModule,
     AgenciesModule,
     RidersModule,
+    DeviceIntegrityModule,
     GeoModule,
     PricingModule,
     OrdersModule,

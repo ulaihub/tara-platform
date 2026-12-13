@@ -68,6 +68,9 @@ class _HomeOfflineScreenState extends ConsumerState<HomeOfflineScreen> {
   /// Blocages avec leur propre carte et un bouton pour les lever ; les autres sont listés.
   static const _actionable = {'TERMS', 'VEHICLE'};
 
+  /// Raisons liées au téléphone lui-même (L10), sous leur propre titre.
+  static const _deviceBlockers = {'DEVICE_MODIFIED', 'APP_NOT_FROM_PLAY', 'DEVICE_UNCHECKED'};
+
   // Formes liquides de la maquette : orange en haut à gauche, crème à droite, orange en bas.
   static const _blobs = [
     BlobSpec(alignment: Alignment(-.69, -.55), size: 300, colors: BlobSpec.warm, blur: 46, opacity: .76),
@@ -309,12 +312,21 @@ class _HomeOfflineScreenState extends ConsumerState<HomeOfflineScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(l.blockersTitle, style: TaraText.text.copyWith(color: c.dangerTextStrong)),
+                        Text(
+                          // Téléphone refusé (L10) : ce ne sont pas des pièces à renouveler.
+                          _blockers.where((blocker) => !_actionable.contains(blocker)).every(_deviceBlockers.contains)
+                              ? l.blockersDeviceTitle
+                              : l.blockersTitle,
+                          style: TaraText.text.copyWith(color: c.dangerTextStrong),
+                        ),
                         const SizedBox(height: 6),
                         for (final blocker in _blockers.where((blocker) => !_actionable.contains(blocker)))
                           Text(
                             '• ${switch (blocker) {
                               'CASH_OVERDUE' => l.blockerCashOverdue,
+                              'DEVICE_MODIFIED' => l.blockerDeviceModified,
+                              'APP_NOT_FROM_PLAY' => l.blockerAppNotFromPlay,
+                              'DEVICE_UNCHECKED' => l.blockerDeviceUnchecked,
                               'STATUS_SUSPENDED' => l.blockerSuspended,
                               'STATUS_PENDING' => l.blockerPending,
                               _ => requirements[blocker]?.call(language) ?? blocker,
