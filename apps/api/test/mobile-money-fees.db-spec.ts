@@ -19,6 +19,7 @@ import {
 } from './helpers/app.js';
 import { merchant, placeOrder, setupDouala } from './helpers/orders.js';
 import { activeRider, RIDER_START_BALANCE } from './helpers/riders.js';
+import { ownDiscrepancies } from './helpers/finance.js';
 
 /**
  * Frais Mobile Money répercutés (choix du fondateur) : le client paie une ligne « Frais
@@ -26,6 +27,7 @@ import { activeRider, RIDER_START_BALANCE } from './helpers/riders.js';
  * retrait sous leur seuil de retrait gratuit. Tara reçoit et verse toujours le montant entier.
  */
 describe('Frais Mobile Money payés par le client', () => {
+  const since = new Date();
   let ctx: TestContext;
   let finance: SignedIn;
   let ops: SignedIn;
@@ -299,14 +301,12 @@ describe('Frais Mobile Money payés par le client', () => {
       .post(`/v1/admin/finance/reconciliations/${cameroonDate(new Date())}/run`)
       .set(finance.auth)
       .expect(200);
-    const ours = new Set(
-      [
-        ...(await ctx.prisma.payment.findMany({ where: { surcharge: { gt: 0 } } })),
-        ...(await ctx.prisma.payout.findMany({ where: { charge: { gt: 0 } } })),
-      ].map((item) => item.id),
-    );
-    const mine = (report.body.discrepancies as { reference: string }[]).filter((d) =>
-      ours.has(d.reference),
+    // Seules les opérations de ce fichier comptent : la base de test garde celles des
+    // lancements précédents du même jour.
+    const mine = await ownDiscrepancies(
+      ctx.prisma,
+      report.body.discrepancies as { reference: string }[],
+      since,
     );
     expect(mine).toEqual([]);
   });

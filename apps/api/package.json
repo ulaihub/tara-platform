@@ -15,6 +15,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
+    "test:rules-coverage": "vitest run --config ./vitest.config.coverage.ts --coverage",
     "test:db": "vitest run --config ./vitest.config.db.ts",
     "simulate": "node test/simulator/launch.mjs test/simulator/run.ts",
     "db:migrate": "prisma migrate dev",

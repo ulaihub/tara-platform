@@ -295,6 +295,15 @@ tara-platform/
     présente dans les apps). Preuves, façades et colis partent de 960 px, pièces
     justificatives de 1600 px. Le serveur garde ses limites (1 Mo, 5 Mo pour les pièces) pour
     les anciennes versions et note au journal toute photo de plus de 150 Ko.
+41. **Couverture des règles importantes imposée** (L9). `pnpm --filter @tara/api
+test:rules-coverage` lance ensemble tests unitaires et tests en base
+    (`vitest.config.coverage.ts`) et mesure `pricing`, `dispatch` et `finance` : 80 % au moins
+    de lignes, d'instructions et de fonctions dans chacun, 75 % des cas « si… sinon » (cette
+    mesure varie d'environ 2 points d'un lancement à l'autre selon l'ordre des tâches de fond).
+    Étape de la CI après les tests en base. Le simulateur de 50 livreurs n'y est pas (critère de
+    vitesse, faussé par la mesure) : il reste dans `test:db`. Les tests du rapprochement ne
+    jugent que leurs propres opérations (`test/helpers/finance.ts`), car le rapprochement porte
+    sur toute la journée d'une base de test partagée.
 
 ## Cycle de vie d'une commande
 

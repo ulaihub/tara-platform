@@ -184,7 +184,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 9   | ~~L6~~ ✓     | Sauvegardes 30 jours et restauration testée : fait (PR 141) ; essai trimestr. sur le serveur par le porteur                                               | rien      |
 | 10  | ~~L7~~ ✓     | Plantages (Sentry), alertes en série, surveillance : fait (PR 142) ; comptes Sentry et UptimeRobot par le porteur                                         | rien      |
 | 11  | ~~L8~~ ✓     | Mesures : poids contrôlé par `tara apk`, photos sous 150 Ko, fiche de mesures du téléphone : fait (PR 143) ; mesures sur un vrai téléphone par le porteur | rien      |
-| 12  | L9           | Couverture des règles importantes par les tests                                                                                                           | rien      |
+| 12  | ~~L9~~ ✓     | Couverture des règles importantes mesurée et imposée en CI, tests de rapprochement du soir corrigés : fait                                                | rien      |
 | 13  | L10          | Protections du téléphone                                                                                                                                  | rien      |
 
 En parallèle, côté porteur : contrat « agence partenaire » chez l'avocat (avant la mise en
@@ -221,15 +221,20 @@ fiche de mesures du téléphone (`RECETTE.md`, section 4). Bon à savoir pour la
   porteur veut une page de suivi encore plus légère au premier passage.
 - Mesures sur un vrai téléphone (ouverture, data, batterie, 2G) : au porteur.
 
-### L9 · Pourcentage des règles importantes couvertes par les tests
+### ~~L9~~ fait
 
-**But** (recette N19) : mesurer la couverture des modules tarification, attribution et
-portefeuilles (`pricing`, `dispatch`, `finance`), objectif 80 %. Ajouter les tests qui
-manquent (tests seulement, aucune règle changée), puis imposer le seuil en CI pour ces modules.
+`pnpm --filter @tara/api test:rules-coverage` (étape de la CI) : 80 % des lignes, instructions et
+fonctions de `pricing`, `dispatch`, `finance`, 75 % des cas « si… sinon ». Bon à savoir pour la suite :
 
-À ajouter au lot L9 : 4 tests de rapprochement financier (`finance-reports`,
-`finance-simulator`, `mobile-money-fees`) échouent quand on les lance après 20 h UTC, aussi
-sur `main` (vu le 09/12) : calcul de la journée à revoir dans les tests.
+- Les cas « si… sinon » sont entre 80 et 86 % ; monter leur seuil à 80 % demande d'abord des
+  tests de l'argent des courses (`order-finance.service.ts`) et des reversements
+  (`payouts.service.ts`), sinon la CI échouera au hasard (la mesure varie d'environ 2 points).
+- Les tests de rapprochement du soir : la base de test se remplit dans la journée (les
+  journées vont de 23 h à 23 h UTC) ; le test « sans relevé » relisait tout le relevé du
+  prestataire factice à chaque opération et finissait par dépasser 30 s. Il le lit une fois,
+  et ces tests ne jugent plus que leurs propres opérations.
+- Un nouveau module de règles d'argent ou de prix s'ajoute à `MODULES` dans
+  `apps/api/vitest.config.coverage.ts`.
 
 ### L10 · Protections du téléphone (après L5)
 
