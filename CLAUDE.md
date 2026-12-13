@@ -75,7 +75,7 @@ expéditeur** (PR 116, R5), **argent et courses bloquées** (PR 114 : R1 à R3).
 captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
 
 À faire : **suivre le tableau « Ordre de travail » en tête de `docs/LOTS_A_VENIR.md`**, une
-conversation par ligne : L10. Phase 7 finie quand `docs/RECETTE.md` est tout coché.
+conversation par ligne : L10, puis A1 et A2 (appels gratuits dans l'app, demandés le 13/12). Phase 7 finie quand `docs/RECETTE.md` est tout coché.
 
 Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
 soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
