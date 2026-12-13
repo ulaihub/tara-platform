@@ -9,6 +9,7 @@ import {
 import { LedgerService } from '../../src/finance/ledger.service.js';
 import { PayoutsService } from '../../src/finance/payouts.service.js';
 import { ReconciliationService } from '../../src/finance/reconciliation.service.js';
+import { ownDiscrepancies } from '../helpers/finance.js';
 import { type FakePaymentProvider, PAYMENT_PROVIDER } from '../../src/payments/payment.provider.js';
 import { PaymentsService } from '../../src/payments/payments.service.js';
 import { createTestApp, staffUser, type TestContext } from '../helpers/app.js';
@@ -58,6 +59,8 @@ export async function runFinanceSimulation(
   options: FinanceSimulationOptions,
 ): Promise<FinanceSimulationReport> {
   const log = options.log ?? (() => undefined);
+  // Le rapprochement voit toute la journée : seules les opérations de la simulation comptent.
+  const since = new Date();
   const rng = random(options.seed);
   const pick = <T>(items: T[]): T => items[Math.floor(rng() * items.length)] as T;
   const started = Date.now();
@@ -370,6 +373,11 @@ export async function runFinanceSimulation(
       where: { id: { in: simulated.map((p) => p.id) } },
     });
     const report = await ctx.app.get(ReconciliationService).run(cameroonDate(new Date()));
+    const discrepancies = await ownDiscrepancies(
+      ctx.prisma,
+      report.discrepancies as { reference: string }[],
+      since,
+    );
     const [total] = await ctx.prisma.$queryRaw<
       { total: bigint }[]
     >`SELECT COALESCE(SUM(amount), 0)::bigint AS total FROM ledger_postings`;
@@ -403,7 +411,10 @@ export async function runFinanceSimulation(
         awaitingApproval: awaiting.length,
       },
       duplicateDisbursements,
-      reconciliation: { status: report.status, discrepancies: report.discrepancies as unknown[] },
+      reconciliation: {
+        status: discrepancies.length === 0 ? 'BALANCED' : 'DISCREPANCIES',
+        discrepancies: discrepancies as unknown[],
+      },
       ledgerTotal: Number(total?.total ?? 0),
       realDurationSeconds: Math.round((Date.now() - started) / 100) / 10,
     };

@@ -118,6 +118,11 @@ jobs:
       - name: Tests d'intégration (compte restreint de l'API)
         run: pnpm test:db
 
+      # L9 (recette N19) : tarification, attribution et argent couverts à 80 % au moins
+      # (lignes, instructions, fonctions ; 75 % des cas « si… sinon »), sinon la CI échoue.
+      - name: Couverture des règles importantes
+        run: pnpm --filter @tara/api test:rules-coverage
+
       - name: Build
         run: pnpm build
 
