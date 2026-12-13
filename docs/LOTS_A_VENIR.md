@@ -185,7 +185,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 10  | ~~L7~~ ✓     | Plantages (Sentry), alertes en série, surveillance : fait (PR 142) ; comptes Sentry et UptimeRobot par le porteur                                         | rien      |
 | 11  | ~~L8~~ ✓     | Mesures : poids contrôlé par `tara apk`, photos sous 150 Ko, fiche de mesures du téléphone : fait (PR 143) ; mesures sur un vrai téléphone par le porteur | rien      |
 | 12  | ~~L9~~ ✓     | Couverture des règles importantes mesurée et imposée en CI, tests de rapprochement du soir corrigés : fait                                                | rien      |
-| 13  | ~~L10~~ ✓    | Protections du téléphone : fait ; à allumer après Google Play (`tara config`, partie 8)                                                                   | rien      |
+| 13  | ~~L10~~ ✓    | Protections du téléphone : fait (PR 147) ; à allumer après Google Play (`tara config`, partie 8)                                                          | rien      |
 | 14  | A1           | Appels gratuits par internet entre le livreur et l'expéditeur, dans les deux apps (voir « A1 » plus bas)                                                  | L10       |
 | 15  | A2           | Appels gratuits avec le destinataire depuis la page de suivi (voir « A2 » plus bas)                                                                       | A1        |
 

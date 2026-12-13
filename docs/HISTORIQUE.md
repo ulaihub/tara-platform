@@ -162,3 +162,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [142](historique/PR-142.md) | 2026-12-11 | Remontée des plantages, alertes en série et surveillance du serveur (L7)                                                       |
 | [143](historique/PR-143.md) | 2026-12-12 | Mesures : poids des apps, photos sous 150 Ko, fiche de mesures (L8)                                                            |
 | [144](historique/PR-144.md) | 2026-12-13 | Couverture des règles importantes mesurée et imposée (L9)                                                                      |
+| [147](historique/PR-147.md) | 2026-12-13 | Protections du téléphone : Play Integrity et téléphones modifiés (L10)                                                         |
