@@ -3661,4 +3661,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get priceBaseVan => 'Delivery by van';
+
+  @override
+  String callSheetTitle(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get callFree => 'Free call (internet)';
+
+  @override
+  String get callFreeHint => 'Recommended · no airtime';
+
+  @override
+  String get callNormal => 'Normal call';
+
+  @override
+  String get callNormalHint => 'Uses your airtime · if internet fails';
+
+  @override
+  String get callPrivacy => 'Their number stays hidden. Voice is never recorded.';
+
+  @override
+  String get callBadge => 'Free Tara call';
+
+  @override
+  String get callCalling => 'Calling…';
+
+  @override
+  String get callIncoming => 'is calling you…';
+
+  @override
+  String get callConnecting => 'Connecting…';
+
+  @override
+  String get callNoAnswer => 'No answer';
+
+  @override
+  String get callNoAnswerHint => 'Their connection may be down.\nTry a normal call (uses your airtime).';
+
+  @override
+  String callNormally(String name) {
+    return 'Normal call · $name';
+  }
+
+  @override
+  String get callRetry => 'Try again for free';
+
+  @override
+  String get callClose => 'Close';
+
+  @override
+  String get callMute => 'Mute';
+
+  @override
+  String get callSpeaker => 'Speaker';
+
+  @override
+  String get callHangUp => 'Hang up';
+
+  @override
+  String get callDecline => 'Decline';
+
+  @override
+  String get callAnswer => 'Answer';
+
+  @override
+  String get callSoundCuts => 'Sound cutting out?';
+
+  @override
+  String get callSwitchToNormal => 'Make a normal call';
+
+  @override
+  String callRiderRole(String reference) {
+    return 'Your rider · $reference';
+  }
 }

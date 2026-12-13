@@ -36,16 +36,20 @@ class CallInfo {
 /// Appel avec ce qu'il faut pour se connecter : prénom de l'autre et serveurs STUN/TURN.
 @immutable
 class CallSession {
-  const CallSession({required this.call, required this.peerName, required this.iceServers});
+  const CallSession({required this.call, required this.peerName, required this.iceServers, this.reference = ''});
 
   factory CallSession.fromJson(Json json) => CallSession(
     call: CallInfo.fromJson(json['call']! as Json),
     peerName: json['peerName'] as String? ?? '',
+    reference: json['reference'] as String? ?? '',
     iceServers: [for (final item in json['iceServers']! as List<Object?>) Map<String, Object?>.from(item! as Map)],
   );
 
   final CallInfo call;
   final String peerName;
+
+  /// Référence de la course (« TR-48301 »).
+  final String reference;
   final List<Json> iceServers;
 }
 

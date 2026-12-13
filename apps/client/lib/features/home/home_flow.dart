@@ -16,6 +16,7 @@ import '../../app/providers.dart';
 import '../../core/api/client_models.dart';
 import '../../l10n/app_localizations.dart';
 import '../bulk/bulk_screen.dart';
+import '../call/free_call.dart';
 import '../common/scoped_page.dart';
 import '../legal/terms_screen.dart';
 import '../order/new_order_flow.dart';
@@ -55,6 +56,7 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
   ValueNotifier<bool>? _connected;
   bool _cut = false;
   StreamSubscription<Json>? _pushOpened;
+  StreamSubscription<String>? _incomingCalls;
 
   /// Reversement arrivé sur le Mobile Money (montant), affiché quelques secondes.
   int? _payout;
@@ -75,6 +77,8 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
     // Notifications : jeton enregistré, et une notification touchée ouvre sa commande.
     final push = ref.read(pushServiceProvider);
     _pushOpened = push.opened.listen(_openFromPush);
+    // Appel gratuit du livreur (A1) : écran d'appel par-dessus tout, sonnerie.
+    _incomingCalls = ref.read(callControllerProvider).incoming.listen((_) => unawaited(_showIncomingCall()));
     unawaited(
       push
           .start()
@@ -102,7 +106,20 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
       ..invalidate(walletProvider);
   }
 
+  Future<void> _showIncomingCall() async {
+    if (!mounted) return;
+    final l = AppLocalizations.of(context);
+    final calls = ref.read(callControllerProvider);
+    if (calls.subtitle.isNotEmpty) calls.subtitle = l.callRiderRole(calls.subtitle);
+    await openCallScreen(context, calls, callStrings(l));
+  }
+
   void _openFromPush(Json data) {
+    final callId = data['callId'];
+    if (data['type'] == 'call.incoming' && callId is String) {
+      unawaited(ref.read(callControllerProvider).openFromPush(callId));
+      return;
+    }
     final orderId = data['orderId'];
     if (orderId is String && orderId.isNotEmpty && mounted) {
       _openOrder(orderId);
@@ -118,6 +135,7 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
     unawaited(_events?.cancel());
     _connected?.removeListener(_onConnection);
     unawaited(_pushOpened?.cancel());
+    unawaited(_incomingCalls?.cancel());
     _payoutTimer?.cancel();
     _failedTimer?.cancel();
     super.dispose();

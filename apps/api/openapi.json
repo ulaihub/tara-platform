@@ -16754,6 +16754,9 @@
           "peerName": {
             "type": "string"
           },
+          "reference": {
+            "type": "string"
+          },
           "iceServers": {
             "type": "array",
             "items": {
@@ -16764,6 +16767,7 @@
         "required": [
           "call",
           "peerName",
+          "reference",
           "iceServers"
         ],
         "additionalProperties": false

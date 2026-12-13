@@ -17,9 +17,12 @@ class FakeCallApi extends CallApi {
   FakeCallApi() : super(ApiClient(baseUrl: 'http://x', store: SessionStore(MemoryKeyValueStore())));
   final log = <String>[];
 
+  /// Prénom renvoyé par le serveur.
+  String peerName = 'Marie N.';
+
   CallSession _session(String status, {bool mine = true}) => CallSession.fromJson({
     'call': fakeCallJson(status, mine: mine),
-    'peerName': 'Marie N.',
+    'peerName': peerName,
     'iceServers': [
       {
         'urls': ['stun:x'],

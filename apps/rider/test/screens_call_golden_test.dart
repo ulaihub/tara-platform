@@ -15,8 +15,8 @@ import 'screens_auth_golden_test.dart' show settle;
 final strings = callStrings(AppLocalizationsFr());
 
 /// Appel de démonstration : Marie N., expéditrice de TR-48301 (données fictives).
-class _Call {
-  _Call() {
+class DemoCall {
+  DemoCall() {
     controller = CallController(api: api, realtime: realtime, createMedia: () => media, now: () => now);
   }
 
@@ -55,7 +55,7 @@ class _Call {
   }
 }
 
-Widget screen(_Call call) => CallScreen(controller: call.controller, strings: strings, onNormalCall: () {});
+Widget screen(DemoCall call) => CallScreen(controller: call.controller, strings: strings, onNormalCall: () {});
 
 void main() {
   setUpAll(loadAppFonts);
@@ -78,12 +78,12 @@ void main() {
     });
 
     for (final (name, folder, setUpCall, text) in [
-      ('en cours', 'A1_appel_en_cours', (_Call c) => c.ongoing(), '01:24'),
-      ('entrant', 'A1_appel_entrant', (_Call c) => c.incoming(), 'vous appelle…'),
-      ('sans réponse', 'A1_appel_sans_reponse', (_Call c) => c.noAnswer(), 'Ne répond pas'),
+      ('en cours', 'A1_appel_en_cours', (DemoCall c) => c.ongoing(), '01:24'),
+      ('entrant', 'A1_appel_entrant', (DemoCall c) => c.incoming(), 'vous appelle…'),
+      ('sans réponse', 'A1_appel_sans_reponse', (DemoCall c) => c.noAnswer(), 'Ne répond pas'),
     ]) {
       goldenTest('A1 appel $name ${variant.name}', (tester) async {
-        final call = _Call();
+        final call = DemoCall();
         await tester.runAsync(() => setUpCall(call));
         await pumpVariant(tester, variant, screen(call));
         await settle(tester);
@@ -98,7 +98,7 @@ void main() {
   }
 
   testWidgets('décrocher puis raccrocher depuis l’écran', (tester) async {
-    final call = _Call();
+    final call = DemoCall();
     await tester.runAsync(call.incoming);
     await pumpVariant(tester, Variant.matrix.first, screen(call));
     await settle(tester);

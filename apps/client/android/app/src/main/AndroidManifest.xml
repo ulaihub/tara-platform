@@ -1,10 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
     <!-- Position seulement pendant la saisie d'une adresse (point GPS, B1) : pas de suivi en
          arrière-plan, pas de service au premier plan. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-    <!-- Note vocale facultative d'une adresse (30 s au plus, B2), enregistrée à la demande. -->
+    <!-- Note vocale facultative d’une adresse (30 s au plus, B2), enregistrée à la demande, et
+         appels gratuits avec le livreur (A1), pendant l’appel seulement. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <!-- Envoi en masse : l’expéditeur coche ses clients parmi ses contacts (lecture seule). -->
     <uses-permission android:name="android.permission.READ_CONTACTS"/>

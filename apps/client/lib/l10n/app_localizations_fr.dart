@@ -3669,4 +3669,79 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get priceBaseVan => 'Course en camionnette';
+
+  @override
+  String callSheetTitle(String name) {
+    return 'Appeler $name';
+  }
+
+  @override
+  String get callFree => 'Appel gratuit (internet)';
+
+  @override
+  String get callFreeHint => 'Recommandé · sans crédit';
+
+  @override
+  String get callNormal => 'Appel normal';
+
+  @override
+  String get callNormalHint => 'Avec votre crédit · si internet ne passe pas';
+
+  @override
+  String get callPrivacy => 'Son numéro reste caché. La voix n’est jamais enregistrée.';
+
+  @override
+  String get callBadge => 'Appel gratuit Tara';
+
+  @override
+  String get callCalling => 'Appel en cours…';
+
+  @override
+  String get callIncoming => 'vous appelle…';
+
+  @override
+  String get callConnecting => 'Connexion…';
+
+  @override
+  String get callNoAnswer => 'Ne répond pas';
+
+  @override
+  String get callNoAnswerHint => 'Sa connexion est peut-être coupée.\nEssayez un appel normal (avec votre crédit).';
+
+  @override
+  String callNormally(String name) {
+    return 'Appel normal · $name';
+  }
+
+  @override
+  String get callRetry => 'Réessayer gratuitement';
+
+  @override
+  String get callClose => 'Fermer';
+
+  @override
+  String get callMute => 'Micro';
+
+  @override
+  String get callSpeaker => 'Haut-parleur';
+
+  @override
+  String get callHangUp => 'Raccrocher';
+
+  @override
+  String get callDecline => 'Refuser';
+
+  @override
+  String get callAnswer => 'Décrocher';
+
+  @override
+  String get callSoundCuts => 'Le son coupe ?';
+
+  @override
+  String get callSwitchToNormal => 'Passer un appel normal';
+
+  @override
+  String callRiderRole(String reference) {
+    return 'Votre livreur · $reference';
+  }
 }

@@ -2,4 +2,5 @@
 <resources>
     <string name="channel_orders">Delivery tracking</string>
     <string name="channel_money">Money received</string>
+    <string name="channel_calls">Tara calls</string>
 </resources>

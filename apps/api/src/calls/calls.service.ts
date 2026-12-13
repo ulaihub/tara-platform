@@ -74,6 +74,7 @@ export class CallsService {
     return {
       call: this.toDto(call, user.id),
       peerName: peer,
+      reference: order.reference,
       iceServers: this.iceServers(user.id),
     };
   }
@@ -85,6 +86,7 @@ export class CallsService {
     return {
       call: this.toDto(call, user.id),
       peerName: await this.name(peerId),
+      reference: await this.reference(call.orderId),
       iceServers: this.iceServers(user.id),
     };
   }
@@ -106,6 +108,7 @@ export class CallsService {
     return {
       call: this.toDto(updated, user.id),
       peerName: await this.name(call.callerId),
+      reference: await this.reference(call.orderId),
       iceServers: this.iceServers(user.id),
     };
   }
@@ -269,6 +272,14 @@ export class CallsService {
     if (!call || (call.callerId !== user.id && call.calleeId !== user.id))
       throw AppError.notFound('CALL_NOT_FOUND');
     return call;
+  }
+
+  private async reference(orderId: string): Promise<string> {
+    const order = await this.prisma.order.findUniqueOrThrow({
+      where: { id: orderId },
+      select: { reference: true },
+    });
+    return order.reference;
   }
 
   private async name(userId: string): Promise<string> {

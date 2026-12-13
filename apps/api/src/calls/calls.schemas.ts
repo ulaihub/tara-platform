@@ -30,6 +30,8 @@ export const CallSessionDto = z
     call: CallDto,
     /** Prénom et initiale de l'autre personne. */
     peerName: z.string(),
+    /** Référence de la course (« TR-48301 »). */
+    reference: z.string(),
     iceServers: z.array(IceServerDto),
   })
   .meta({ id: 'CallSession' });

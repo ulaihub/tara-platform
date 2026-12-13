@@ -123,11 +123,14 @@ class CallController extends ChangeNotifier {
   List<Json> _pendingIce = const [];
 
   /// Notification d'appel touchée alors que l'app était fermée.
-  Future<void> openFromPush(String callId, {required String subtitle}) async {
+  /// [subtitle] vide : la référence de la course.
+  Future<void> openFromPush(String callId, {String subtitle = ''}) async {
     if (_callId == callId && busy) return;
     try {
       final session = await api.fetch(callId);
-      if (session.call.status == CallStatus.ringing) ring(session, subtitle: subtitle);
+      if (session.call.status == CallStatus.ringing) {
+        ring(session, subtitle: subtitle.isEmpty ? session.reference : subtitle);
+      }
     } catch (_) {
       // Appel déjà fini : rien à montrer.
     }
@@ -211,8 +214,7 @@ class CallController extends ChangeNotifier {
     switch (event.name) {
       case 'call.incoming':
         final session = CallSession.fromJson(payload);
-        final reference = payload['reference'] as String? ?? '';
-        ring(session, subtitle: reference);
+        ring(session, subtitle: session.reference);
       case 'call.answered':
         final call = CallInfo.fromJson(payload['call']! as Json);
         if (call.id != _callId || !_mine) return;

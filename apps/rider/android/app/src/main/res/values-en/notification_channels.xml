@@ -3,4 +3,5 @@
     <string name="channel_offers">New jobs</string>
     <string name="channel_orders">Ongoing jobs</string>
     <string name="channel_money">Money received</string>
+    <string name="channel_calls">Tara calls</string>
 </resources>

@@ -40,6 +40,8 @@ class MainActivity : FlutterFragmentActivity() {
 
         manager.createNotificationChannels(
             listOf(
+                // Appels gratuits (A1) : sonnerie, même téléphone verrouillé.
+                channel("calls", R.string.channel_calls, NotificationManager.IMPORTANCE_HIGH, "tara_offer"),
                 channel("orders", R.string.channel_orders, NotificationManager.IMPORTANCE_DEFAULT, "tara_received"),
                 channel("money", R.string.channel_money, NotificationManager.IMPORTANCE_DEFAULT, "tara_cash"),
             ),

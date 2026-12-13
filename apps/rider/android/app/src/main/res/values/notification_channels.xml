@@ -3,4 +3,5 @@
     <string name="channel_offers">Nouvelles courses</string>
     <string name="channel_orders">Courses en cours</string>
     <string name="channel_money">Argent reçu</string>
+    <string name="channel_calls">Appels Tara</string>
 </resources>
