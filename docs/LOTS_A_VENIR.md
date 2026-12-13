@@ -186,6 +186,8 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 11  | ~~L8~~ ✓     | Mesures : poids contrôlé par `tara apk`, photos sous 150 Ko, fiche de mesures du téléphone : fait (PR 143) ; mesures sur un vrai téléphone par le porteur | rien      |
 | 12  | ~~L9~~ ✓     | Couverture des règles importantes mesurée et imposée en CI, tests de rapprochement du soir corrigés : fait                                                | rien      |
 | 13  | ~~L10~~ ✓    | Protections du téléphone : fait ; à allumer après Google Play (`tara config`, partie 8)                                                                   | rien      |
+| 14  | A1           | Appels gratuits par internet entre le livreur et l'expéditeur, dans les deux apps (voir « A1 » plus bas)                                                  | L10       |
+| 15  | A2           | Appels gratuits avec le destinataire depuis la page de suivi (voir « A2 » plus bas)                                                                       | A1        |
 
 En parallèle, côté porteur : contrat « agence partenaire » chez l'avocat (avant la mise en
 service de H11-2), compte Mobile Money de la société (à régler par `tara config`, partie 6), tâches de `CLAUDE.md`.
@@ -254,6 +256,48 @@ fonctions de `pricing`, `dispatch`, `finance`, 75 % des cas « si… sinon ». B
    ajouter au niveau 2 ou 1 selon son avis) et le texte d'information des livreurs d'agence.
    Mettre à jour `docs/API.md`, `docs/ARCHITECTURE.md`, `docs/SECURITE.md`, conditions et
    contrat agence (avocat). Seule la marque Tara est visible.
+
+### A1 · Appels gratuits dans les apps (demande du 13/12, accord du porteur)
+
+But : comme Yango, appeler par internet dans l'app, sans crédit téléphonique (environ
+0,5 Mo par minute). Règles fixées dans `docs/DECISIONS.md` « Appels dans l'application ».
+
+- **Qui appelle qui** : le livreur appelle l'expéditeur ; l'expéditeur appelle le livreur.
+  Seulement pendant une course en cours (acceptée et pas encore finie ou annulée) ; le serveur
+  refuse sinon. Numéros jamais montrés.
+- **Écrans** : sur la course (app livreur `apps/rider`, suivi de l'app expéditeur
+  `apps/client/lib/features/tracking`), gros bouton **« Appel gratuit (internet) »**, puis
+  plus petit **« Appel normal »** (le lien `tel:` actuel, `apps/rider/lib/app/providers.dart`).
+  Écran d'appel : sonnerie, décrocher, raccrocher, haut-parleur, micro coupé, durée.
+  Demander la permission du micro au premier appel. Faire une maquette avant de coder.
+- **Technique** : appel WebRTC (`flutter_webrtc`), audio seulement (Opus, débit bas pour la
+  3G). Signalisation par l'API (WebSocket authentifiée, liée à la course). Serveur **coturn**
+  (STUN/TURN) installé sur notre VPS par `tara update` ; identifiants TURN temporaires
+  (secret partagé, durée 10 min) ; nouvelle variable dans `docs/DEPLOIEMENT.md` et `tara config`.
+  Sonnerie par notification Firebase prioritaire (données), écran d'appel entrant même app
+  fermée (Android : notification plein écran). Aucun service payant à la minute.
+- **Sans réponse en 30 s ou réseau trop faible** : proposer « Appel normal ».
+- **Trace** : table `calls` (course, qui appelle, qui reçoit, début, fin, durée, issue :
+  répondu, manqué, refusé, échoué). **Aucun enregistrement de la voix.** Visible dans la fiche
+  de la course du back-office. Durée de conservation à fixer avec l'avocat (proposer celle des
+  courses).
+- **Docs** : `docs/API.md` + openapi, `docs/ARCHITECTURE.md` (coturn, signalisation),
+  `docs/SECURITE.md` et registre des traitements (trace des appels), politique de
+  confidentialité (nouvelle version, avocat), `docs/RECETTE.md` (essai sur 2 téléphones de
+  2 Go en 3G : son clair, sonnerie app fermée, poids de l'app sous 25 Mo).
+- **Tests** : serveur (refus hors course, refus d'un tiers, identifiants TURN), apps
+  (boutons, écran d'appel), captures.
+
+### A2 · Appels gratuits avec le destinataire (après A1)
+
+- Le destinataire n'a pas l'app : il appelle et répond **depuis la page de suivi**
+  (`apps/tracking`, WebRTC du navigateur), bouton « Appel gratuit » et « Appel normal ».
+- Le livreur peut l'appeler ; si la page n'est pas ouverte, **SMS avec le lien de suivi**
+  (« Votre livreur Tara vous appelle ») ; après 30 s sans réponse, l'app propose au livreur
+  l'appel normal. Un SMS d'appel au plus toutes les 2 minutes par course.
+- Accès lié au lien de suivi, seulement pendant la course. Le **code de livraison** reste
+  jamais affiché.
+- Même trace dans `calls`, mêmes docs à mettre à jour.
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 

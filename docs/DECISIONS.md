@@ -466,6 +466,17 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - Contrôle **coupé** jusqu'à la mise en ligne sur Google Play ; ensuite une semaine en
   « observe » (noté seulement), puis « enforce ». Réglage par `tara config`, partie 8.
 
+## Appels dans l'application (décision du 13/12, lots A1 et A2)
+
+- Appels **gratuits par internet** (seulement la connexion), comme Yango : livreur ↔
+  expéditeur dans les apps, livreur ↔ destinataire par la page de suivi.
+- **Seulement pendant une course**, numéros jamais montrés.
+- Bouton « Appel gratuit (internet) » mis en avant, « Appel normal » toujours possible
+  en dessous ; proposé d'office après 30 s sans réponse.
+- **Notre propre serveur d'appels** sur le VPS (pas de service payant à la minute).
+- **Aucun enregistrement de la voix** ; seule la trace (qui, quand, durée) est gardée.
+  Politique de confidentialité à mettre à jour et à faire relire par l'avocat.
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures

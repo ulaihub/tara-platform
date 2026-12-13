@@ -74,8 +74,8 @@ expéditeurs 2026-12.1), **app livreur R11 et R10** (PR 118), **portefeuille de 
 expéditeur** (PR 116, R5), **argent et courses bloquées** (PR 114 : R1 à R3). Sous Windows,
 captures de référence dans Docker (`tools/design/captures-linux.sh`), Flutter depuis PowerShell.
 
-À faire : le tableau « Ordre de travail » de `docs/LOTS_A_VENIR.md` est terminé ; reste la recette
-(`docs/RECETTE.md`, surtout les points du porteur). Phase 7 finie quand elle est toute cochée.
+À faire : **suivre le tableau « Ordre de travail » en tête de `docs/LOTS_A_VENIR.md`**, une
+conversation par ligne : A1, puis A2 (appels gratuits dans l'app, demandés le 13/12). Phase 7 finie quand `docs/RECETTE.md` est tout coché.
 
 Plus tard, au signal du porteur : autre agrégateur de paiement (minimum de retrait, petits
 soldes) ; code de livraison aussi par WhatsApp ; changer sa photo depuis le profil (avec
