@@ -124,6 +124,18 @@ abstract final class TaraIcons {
     _P('M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3z'),
     _P('M5 11a7 7 0 0014 0M12 18v3M9 21h6'),
   ]);
+  /// Micro coupé (appel gratuit, A1).
+  static const micOff = TaraIconData([
+    _P('M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3z'),
+    _P('M5 11a7 7 0 0014 0M12 18v3M9 21h6'),
+    _P('M3 3l18 18'),
+  ]);
+
+  /// Haut-parleur (appel gratuit, A1).
+  static const speaker = TaraIconData([_P('M11 5L6 9H2v6h4l5 4z'), _P('M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14')]);
+
+  /// Connexion internet (étiquette « Appel gratuit Tara »).
+  static const wifi = TaraIconData([_P('M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M2 9a15 15 0 0120 0'), _C(12, 19.5, 1)]);
   static const play = TaraIconData([_P('M8 5v14l11-7z')]);
   static const stop = TaraIconData([_P('M7 7h10v10H7z')]);
   static const download = TaraIconData([_P('M12 4v12M7 11l5 5 5-5M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2')]);
