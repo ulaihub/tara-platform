@@ -8478,6 +8478,199 @@
         ]
       }
     },
+    "/v1/orders/{id}/calls": {
+      "post": {
+        "operationId": "Calls_start",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallSession"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Appels"
+        ]
+      },
+      "get": {
+        "operationId": "Calls_list",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderCalls"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Appels"
+        ]
+      }
+    },
+    "/v1/calls/{id}/answer": {
+      "post": {
+        "operationId": "Calls_answer",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallSession"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Appels"
+        ]
+      }
+    },
+    "/v1/calls/{id}/decline": {
+      "post": {
+        "operationId": "Calls_decline",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Call"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Appels"
+        ]
+      }
+    },
+    "/v1/calls/{id}/end": {
+      "post": {
+        "operationId": "Calls_end",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "default": "hangup",
+                    "type": "string",
+                    "enum": [
+                      "hangup",
+                      "failed"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Call"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Appels"
+        ]
+      }
+    },
     "/v1/orders/parcel-analysis": {
       "post": {
         "operationId": "ParcelAnalysis_analyze",
@@ -16454,6 +16647,92 @@
         ],
         "additionalProperties": false
       },
+      "Call": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mine": {
+            "type": "boolean"
+          },
+          "callerRole": {
+            "type": "string",
+            "enum": [
+              "SENDER",
+              "RIDER"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "RINGING",
+              "ONGOING",
+              "ENDED",
+              "MISSED",
+              "DECLINED",
+              "FAILED"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "answeredAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "endedAt": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "durationSeconds": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "orderId",
+          "mine",
+          "callerRole",
+          "status",
+          "createdAt",
+          "answeredAt",
+          "endedAt",
+          "durationSeconds"
+        ],
+        "additionalProperties": false
+      },
+      "CallSession": {
+        "type": "object",
+        "properties": {
+          "call": {
+            "$ref": "#/components/schemas/Call"
+          },
+          "peerName": {
+            "type": "string"
+          },
+          "iceServers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IceServer"
+            }
+          }
+        },
+        "required": [
+          "call",
+          "peerName",
+          "iceServers"
+        ],
+        "additionalProperties": false
+      },
       "Collection": {
         "type": "object",
         "properties": {
@@ -17551,7 +17830,10 @@
                   "DROPOFF_ARRIVAL_NOT_EXPECTED",
                   "ARRIVAL_AT_DROPOFF_REQUIRED",
                   "DELIVERY_WAIT_REQUIRED",
-                  "CONVERSATION_CLOSED"
+                  "CONVERSATION_CLOSED",
+                  "CALL_CLOSED",
+                  "CALL_NOT_FOUND",
+                  "CALL_BUSY"
                 ]
               },
               "message": {
@@ -17900,6 +18182,27 @@
           "months",
           "agencies",
           "sweeps"
+        ],
+        "additionalProperties": false
+      },
+      "IceServer": {
+        "type": "object",
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "username": {
+            "type": "string"
+          },
+          "credential": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "urls"
         ],
         "additionalProperties": false
       },
@@ -19868,6 +20171,21 @@
           "rating",
           "timeline",
           "createdAt"
+        ],
+        "additionalProperties": false
+      },
+      "OrderCalls": {
+        "type": "object",
+        "properties": {
+          "calls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Call"
+            }
+          }
+        },
+        "required": [
+          "calls"
         ],
         "additionalProperties": false
       },

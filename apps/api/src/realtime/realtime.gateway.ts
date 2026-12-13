@@ -11,6 +11,8 @@ import type { Namespace, Socket } from 'socket.io';
 import { z } from 'zod';
 import type { AuthUser } from '../auth/auth.types.js';
 import { SessionUserService } from '../auth/session-user.service.js';
+import { CallSignalBody } from '../calls/calls.schemas.js';
+import { CallsService } from '../calls/calls.service.js';
 import { AppError } from '../common/errors/app-error.js';
 import { ACTIVE_RIDER_STATUSES } from '../dispatch/dispatch.service.js';
 import { PresenceService } from '../dispatch/presence.service.js';
@@ -28,6 +30,8 @@ interface SocketData {
   subscriptions: number;
   /** Fenêtre de limitation des abonnements (début, nombre). */
   window: { start: number; count: number };
+  /** Fenêtre de limitation des messages d'appel. */
+  signals: { start: number; count: number };
 }
 
 type Ack = { ok: true; [key: string]: unknown } | { ok: false; error: string };
@@ -39,6 +43,8 @@ const MIN_LOCATION_INTERVAL_MS = 2_000;
 const MAX_SUBSCRIPTIONS = 50;
 /** Demandes d'abonnement ou de désabonnement par minute et par connexion. */
 const MAX_SUBSCRIBE_PER_MINUTE = 30;
+/** Messages WebRTC par minute et par connexion (une offre, une réponse, des candidats). */
+const MAX_SIGNALS_PER_MINUTE = 120;
 
 /** Limite simple par connexion : chaque demande coûte une lecture en base. */
 function allow(data: SocketData): boolean {
@@ -75,6 +81,7 @@ export class RealtimeGateway implements OnGatewayInit, OnGatewayConnection {
     private readonly realtime: RealtimeService,
     private readonly location: RiderLocationService,
     private readonly presence: PresenceService,
+    private readonly calls: CallsService,
   ) {}
 
   afterInit(server: Namespace): void {
@@ -112,6 +119,7 @@ export class RealtimeGateway implements OnGatewayInit, OnGatewayConnection {
       lastLocationAt: 0,
       subscriptions: 0,
       window: { start: Date.now(), count: 0 },
+      signals: { start: Date.now(), count: 0 },
     };
     socket.data = data;
   }
@@ -210,6 +218,25 @@ export class RealtimeGateway implements OnGatewayInit, OnGatewayConnection {
       return { ok: true };
     } catch (error) {
       if (!(error instanceof AppError)) this.logger.error('Position non enregistrée', error);
+      return { ok: false, error: errorCode(error) };
+    }
+  }
+
+  /** Appel gratuit (A1) : message WebRTC relayé à l'autre personne de l'appel. */
+  @SubscribeMessage('call.signal')
+  async callSignal(@ConnectedSocket() socket: Socket, @MessageBody() body: unknown): Promise<Ack> {
+    const data = socket.data as SocketData;
+    const now = Date.now();
+    if (now - data.signals.start >= 60_000) data.signals = { start: now, count: 0 };
+    data.signals.count += 1;
+    if (data.signals.count > MAX_SIGNALS_PER_MINUTE) return { ok: false, error: 'RATE_LIMITED' };
+    const parsed = CallSignalBody.safeParse(body);
+    if (!parsed.success) return { ok: false, error: 'VALIDATION_FAILED' };
+    try {
+      await this.calls.signal(data.user, parsed.data);
+      return { ok: true };
+    } catch (error) {
+      if (!(error instanceof AppError)) this.logger.error('Message d’appel non relayé', error);
       return { ok: false, error: errorCode(error) };
     }
   }

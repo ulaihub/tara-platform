@@ -367,6 +367,20 @@ const envSchema = z
       z.string().optional(),
     ),
 
+    /**
+     * Appels gratuits par internet (A1). Adresses du serveur coturn installé sur le VPS,
+     * séparées par des virgules (« turn:tara.example:3478,turns:tara.example:5349 »). Vide : les
+     * appels n'utilisent que le STUN public, ce qui échoue derrière certains réseaux mobiles.
+     */
+    TURN_URLS: z.string().default(''),
+    /** Secret partagé avec coturn (`static-auth-secret`) pour les identifiants temporaires. */
+    TURN_SECRET: z.preprocess(
+      (value) => (value === '' ? undefined : value),
+      z.string().min(32, 'doit contenir au moins 32 caractères').optional(),
+    ),
+    /** Durée de validité des identifiants TURN donnés aux apps. */
+    TURN_TTL_SECONDS: z.coerce.number().int().min(60).max(86_400).default(600),
+
     /** Tâches planifiées (expiration des pièces KYC…). Désactivées dans les tests. */
     JOBS_ENABLED: booleanFlag.default(true),
   })

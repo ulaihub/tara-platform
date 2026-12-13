@@ -18,6 +18,7 @@ import { HealthModule } from './health/health.module.js';
 import { LegalModule } from './legal/legal.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 import { OpsModule } from './ops/ops.module.js';
+import { CallsModule } from './calls/calls.module.js';
 import { MessagesModule } from './messages/messages.module.js';
 import { OrdersModule } from './orders/orders.module.js';
 import { MerchantsModule } from './merchants/merchants.module.js';
@@ -76,6 +77,7 @@ import { UsersModule } from './users/users.module.js';
     PricingModule,
     OrdersModule,
     MessagesModule,
+    CallsModule,
     ParcelAnalysisModule,
     PublicTrackingModule,
     RiderAppModule,

@@ -27,6 +27,10 @@ export type RealtimeEvent =
   | 'payout.status'
   | 'safety-alert.status'
   | 'location-link.submitted'
+  | 'call.incoming'
+  | 'call.answered'
+  | 'call.ended'
+  | 'call.signal'
   | 'session.expired';
 
 /**
