@@ -85,6 +85,18 @@ class CallJournal extends ChangeNotifier {
     await dial(phone);
   }
 
+  /// Appel gratuit par internet (A1) : noté comme preuve d'appel, sans ouvrir le Téléphone
+  /// (la trace complète est gardée par le serveur).
+  Future<void> note(String orderId, {required String to}) async {
+    await load();
+    _calls = {
+      ..._calls,
+      orderId: [...?_calls[orderId], CallEntry(to: to, at: _now())],
+    };
+    notifyListeners();
+    await _save();
+  }
+
   /// Retour dans l'app après un appel : sa durée approchée est notée.
   Future<void> resumed() async {
     final ongoing = _ongoing;

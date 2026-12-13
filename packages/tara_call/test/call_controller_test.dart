@@ -1,99 +1,8 @@
-import 'dart:async';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tara_call/tara_call.dart';
-import 'package:tara_core/api/api_client.dart';
+import 'package:tara_call/testing.dart';
 import 'package:tara_core/api/models.dart';
 import 'package:tara_core/realtime/realtime_client.dart';
-import 'package:tara_core/session/session_store.dart';
-
-Json _call(String status, {bool mine = true}) => {'id': 'c1', 'orderId': 'o1', 'mine': mine, 'status': status};
-
-class FakeCallApi extends CallApi {
-  FakeCallApi() : super(ApiClient(baseUrl: 'http://x', store: SessionStore(MemoryKeyValueStore())));
-  final log = <String>[];
-
-  CallSession _session(String status, {bool mine = true}) => CallSession.fromJson({
-    'call': _call(status, mine: mine),
-    'peerName': 'Marie N.',
-    'iceServers': [
-      {
-        'urls': ['stun:x'],
-      },
-    ],
-  });
-
-  @override
-  Future<CallSession> start(String orderId) async {
-    log.add('start $orderId');
-    return _session('RINGING');
-  }
-
-  @override
-  Future<CallSession> fetch(String callId) async => _session('RINGING', mine: false);
-
-  @override
-  Future<CallSession> answer(String callId) async {
-    log.add('answer');
-    return _session('ONGOING', mine: false);
-  }
-
-  @override
-  Future<void> decline(String callId) async => log.add('decline');
-
-  @override
-  Future<void> end(String callId, {bool failed = false}) async => log.add(failed ? 'end failed' : 'end');
-}
-
-class FakeRealtime extends RealtimeClient {
-  FakeRealtime() : super(baseUrl: 'http://x', store: SessionStore(MemoryKeyValueStore()));
-  final events = StreamController<RealtimeEvent>.broadcast();
-  final sent = <Json>[];
-
-  @override
-  Stream<RealtimeEvent> get stream => events.stream;
-
-  @override
-  bool sendCallSignal(Json signal) {
-    sent.add(signal);
-    return true;
-  }
-}
-
-class FakeMedia implements CallMedia {
-  final _candidates = StreamController<Json>.broadcast();
-  final _link = StreamController<MediaLink>.broadcast();
-  final log = <String>[];
-  bool closed = false;
-
-  void connect() => _link.add(MediaLink.connected);
-  void fail() => _link.add(MediaLink.failed);
-
-  @override
-  Stream<Json> get candidates => _candidates.stream;
-  @override
-  Stream<MediaLink> get link => _link.stream;
-  @override
-  Future<void> open(List<Json> iceServers) async => log.add('open ${iceServers.length}');
-  @override
-  Future<String> createOffer() async => 'offre';
-  @override
-  Future<String> acceptOffer(String sdp) async {
-    log.add('offer $sdp');
-    return 'réponse';
-  }
-
-  @override
-  Future<void> acceptAnswer(String sdp) async => log.add('answer $sdp');
-  @override
-  Future<void> addCandidate(Json candidate) async => log.add('candidate');
-  @override
-  Future<void> setMuted(bool muted) async => log.add('muted $muted');
-  @override
-  Future<void> setSpeaker(bool on) async => log.add('speaker $on');
-  @override
-  Future<void> close() async => closed = true;
-}
 
 void main() {
   late FakeCallApi api;
@@ -119,7 +28,7 @@ void main() {
     expect(controller.peerName, 'Marie N.');
     expect(media.log, ['open 1']);
 
-    await emit('call.answered', {'call': _call('ONGOING')});
+    await emit('call.answered', {'call': fakeCallJson('ONGOING')});
     expect(controller.phase, CallPhase.connecting);
     expect(realtime.sent.single, {'callId': 'c1', 'type': 'offer', 'sdp': 'offre'});
 
@@ -139,7 +48,7 @@ void main() {
 
   test('pas de réponse : « ne répond pas » pour proposer l’appel normal', () async {
     await controller.start(orderId: 'o1', subtitle: '');
-    await emit('call.ended', {'call': _call('MISSED')});
+    await emit('call.ended', {'call': fakeCallJson('MISSED')});
     expect(controller.phase, CallPhase.noAnswer);
     expect(media.closed, isTrue);
     controller.dismiss();
@@ -150,7 +59,7 @@ void main() {
     final rings = <String>[];
     controller.incoming.listen(rings.add);
     await emit('call.incoming', {
-      'call': _call('RINGING', mine: false),
+      'call': fakeCallJson('RINGING', mine: false),
       'peerName': 'Kevin T.',
       'reference': 'TR-1',
       'iceServers': <Object?>[],
@@ -170,7 +79,7 @@ void main() {
 
   test('coupure réseau : appel noté « coupé », proposition d’appel normal', () async {
     await controller.start(orderId: 'o1', subtitle: '');
-    await emit('call.answered', {'call': _call('ONGOING')});
+    await emit('call.answered', {'call': fakeCallJson('ONGOING')});
     media.fail();
     await pumpEventQueue();
     expect(controller.phase, CallPhase.noAnswer);
@@ -186,5 +95,17 @@ void main() {
     });
     expect(controller.phase, CallPhase.calling);
     expect(api.log.last, 'decline');
+  });
+
+  test('on m’appelle, je décroche puis je raccroche', () async {
+    await emit('call.incoming', {
+      'call': fakeCallJson('RINGING', mine: false),
+      'peerName': 'Kevin T.',
+      'iceServers': <Object?>[],
+    });
+    await controller.answer();
+    await controller.hangUp();
+    expect(api.log, ['answer', 'end']);
+    expect(controller.phase, CallPhase.idle);
   });
 }

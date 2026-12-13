@@ -107,89 +107,60 @@ class CallChoiceSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = TaraColors.of(context);
-    return Container(
-      padding: EdgeInsets.fromLTRB(20, 14, 20, 20 + MediaQuery.paddingOf(context).bottom),
-      decoration: BoxDecoration(
-        color: c.bg,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-        border: Border(top: BorderSide(color: c.glassBorder)),
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(color: c.textTertiary, borderRadius: BorderRadius.circular(2)),
-            ),
-          ),
-          const SizedBox(height: 18),
-          Text(strings.sheetTitle(name), style: TaraText.titleCourse.copyWith(color: c.textPrimary)),
-          const SizedBox(height: 4),
-          Text(
-            subtitle,
-            style: TaraText.text.copyWith(color: c.textSecondary, fontWeight: FontWeight.w500),
-          ),
-          const SizedBox(height: 20),
-          Squish(
-            child: GestureDetector(
-              key: callFreeKey,
-              onTap: () => Navigator.of(context).pop(CallChoice.free),
+    return Material(
+      type: MaterialType.transparency,
+      child: Container(
+        padding: EdgeInsets.fromLTRB(20, 14, 20, 20 + MediaQuery.paddingOf(context).bottom),
+        decoration: BoxDecoration(
+          color: c.bg,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          border: Border(top: BorderSide(color: c.glassBorder)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
               child: Container(
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  gradient: TaraBrand.gradient,
-                  borderRadius: BorderRadius.circular(22),
-                  boxShadow: const [BoxShadow(color: Color(0x66FF5A00), blurRadius: 40, offset: Offset(0, 16))],
-                ),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: const BoxDecoration(color: Color(0x59FFFFFF), shape: BoxShape.circle),
-                      child: const Center(child: TaraIcon(TaraIcons.phone, size: 22, color: TaraBrand.onBrand)),
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(strings.freeCall, style: TaraText.cardTitle.copyWith(color: TaraBrand.onBrand)),
-                          Text(strings.freeCallHint, style: TaraText.label.copyWith(color: TaraBrand.onBrand)),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(color: c.textTertiary, borderRadius: BorderRadius.circular(2)),
               ),
             ),
-          ),
-          if (normalAvailable) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 18),
+            Text(strings.sheetTitle(name), style: TaraText.titleCourse.copyWith(color: c.textPrimary)),
+            const SizedBox(height: 4),
+            Text(
+              subtitle,
+              style: TaraText.text.copyWith(color: c.textSecondary, fontWeight: FontWeight.w500),
+            ),
+            const SizedBox(height: 20),
             Squish(
               child: GestureDetector(
-                key: callNormalKey,
-                onTap: () => Navigator.of(context).pop(CallChoice.normal),
+                key: callFreeKey,
+                onTap: () => Navigator.of(context).pop(CallChoice.free),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: c.glass,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: c.glassBorder),
+                    gradient: TaraBrand.gradient,
+                    borderRadius: BorderRadius.circular(22),
+                    boxShadow: const [BoxShadow(color: Color(0x66FF5A00), blurRadius: 40, offset: Offset(0, 16))],
                   ),
                   child: Row(
                     children: [
-                      TaraIcon(TaraIcons.phone, size: 18, color: c.textPrimary),
-                      const SizedBox(width: 12),
+                      Container(
+                        width: 44,
+                        height: 44,
+                        decoration: const BoxDecoration(color: Color(0x59FFFFFF), shape: BoxShape.circle),
+                        child: const Center(child: TaraIcon(TaraIcons.phone, size: 22, color: TaraBrand.onBrand)),
+                      ),
+                      const SizedBox(width: 14),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(strings.normalCall, style: TaraText.bodyStrong.copyWith(color: c.textPrimary)),
-                            Text(strings.normalCallHint, style: TaraText.small.copyWith(color: c.textSecondary)),
+                            Text(strings.freeCall, style: TaraText.cardTitle.copyWith(color: TaraBrand.onBrand)),
+                            Text(strings.freeCallHint, style: TaraText.label.copyWith(color: TaraBrand.onBrand)),
                           ],
                         ),
                       ),
@@ -198,14 +169,46 @@ class CallChoiceSheet extends StatelessWidget {
                 ),
               ),
             ),
+            if (normalAvailable) ...[
+              const SizedBox(height: 12),
+              Squish(
+                child: GestureDetector(
+                  key: callNormalKey,
+                  onTap: () => Navigator.of(context).pop(CallChoice.normal),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: c.glass,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: c.glassBorder),
+                    ),
+                    child: Row(
+                      children: [
+                        TaraIcon(TaraIcons.phone, size: 18, color: c.textPrimary),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(strings.normalCall, style: TaraText.bodyStrong.copyWith(color: c.textPrimary)),
+                              Text(strings.normalCallHint, style: TaraText.small.copyWith(color: c.textSecondary)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+            const SizedBox(height: 14),
+            Text(
+              strings.privacy,
+              textAlign: TextAlign.center,
+              style: TaraText.small.copyWith(color: c.textTertiary),
+            ),
           ],
-          const SizedBox(height: 14),
-          Text(
-            strings.privacy,
-            textAlign: TextAlign.center,
-            style: TaraText.small.copyWith(color: c.textTertiary),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -306,149 +309,174 @@ class _CallScreenState extends State<CallScreen> {
               ),
             ),
             SafeArea(
-              child: Column(
-                children: [
-                  const SizedBox(height: 90),
-                  _Avatar(name: _call.peerName, pulsing: phase == CallPhase.calling || phase == CallPhase.incoming),
-                  const SizedBox(height: 64),
-                  Text(
-                    _call.peerName,
-                    style: TaraText.titleAccess.copyWith(color: c.textPrimary, fontWeight: FontWeight.w800),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(_call.subtitle, style: TaraText.body.copyWith(color: c.textSecondary)),
-                  const SizedBox(height: 18),
-                  _Badge(label: s.badge),
-                  const SizedBox(height: 22),
-                  Text(
-                    _status,
-                    style: ongoing
-                        ? TaraText.amountL.copyWith(color: c.textPrimary, fontWeight: FontWeight.w700)
-                        : TaraText.cardTitle.copyWith(color: c.textSecondary, fontWeight: FontWeight.w600),
-                  ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(24, 0, 24, 36),
-                    child: switch (phase) {
-                      CallPhase.incoming => Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          _RoundAction(
-                            key: callDeclineKey,
-                            label: s.decline,
-                            size: 72,
-                            gradient: _red,
-                            icon: const _HangUpIcon(size: 30),
-                            onTap: _call.decline,
-                          ),
-                          _RoundAction(
-                            key: callAnswerKey,
-                            label: s.answer,
-                            size: 72,
-                            gradient: _green,
-                            icon: const TaraIcon(TaraIcons.phone, size: 30, color: Colors.white),
-                            onTap: _call.answer,
-                          ),
-                        ],
-                      ),
-                      CallPhase.noAnswer => Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            s.noAnswerHint,
-                            textAlign: TextAlign.center,
-                            style: TaraText.text.copyWith(color: c.textSecondary, fontWeight: FontWeight.w500),
-                          ),
-                          const SizedBox(height: 16),
-                          if (widget.onNormalCall != null) ...[
-                            PrimaryButton(
-                              label: s.callNormally(_call.peerName.split(' ').first),
-                              icon: TaraIcons.phone,
-                              onPressed: () {
-                                _call.dismiss();
-                                widget.onNormalCall!();
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final compact = box.maxHeight < 720;
+                  return SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: box.maxHeight),
+                      child: IntrinsicHeight(
+                        child: Column(
+                          children: [
+                            SizedBox(height: compact ? 44 : 90),
+                            _Avatar(
+                              name: _call.peerName,
+                              pulsing: phase == CallPhase.calling || phase == CallPhase.incoming,
+                            ),
+                            SizedBox(height: compact ? 52 : 64),
+                            Text(
+                              _call.peerName,
+                              style: TaraText.titleAccess.copyWith(color: c.textPrimary, fontWeight: FontWeight.w800),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(_call.subtitle, style: TaraText.body.copyWith(color: c.textSecondary)),
+                            SizedBox(height: compact ? 12 : 18),
+                            _Badge(label: s.badge),
+                            SizedBox(height: compact ? 12 : 22),
+                            Text(
+                              _status,
+                              style: ongoing
+                                  ? TaraText.amountL.copyWith(color: c.textPrimary, fontWeight: FontWeight.w700)
+                                  : TaraText.cardTitle.copyWith(color: c.textSecondary, fontWeight: FontWeight.w600),
+                            ),
+                            const Spacer(),
+                            const SizedBox(height: 24),
+                            Padding(
+                              padding: EdgeInsets.fromLTRB(24, 0, 24, compact ? 16 : 36),
+                              child: switch (phase) {
+                                CallPhase.incoming => Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    _RoundAction(
+                                      key: callDeclineKey,
+                                      label: s.decline,
+                                      size: 72,
+                                      gradient: _red,
+                                      icon: const _HangUpIcon(size: 30),
+                                      onTap: _call.decline,
+                                    ),
+                                    _RoundAction(
+                                      key: callAnswerKey,
+                                      label: s.answer,
+                                      size: 72,
+                                      gradient: _green,
+                                      icon: const TaraIcon(TaraIcons.phone, size: 30, color: Colors.white),
+                                      onTap: _call.answer,
+                                    ),
+                                  ],
+                                ),
+                                CallPhase.noAnswer => Column(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: [
+                                    Text(
+                                      s.noAnswerHint,
+                                      textAlign: TextAlign.center,
+                                      style: TaraText.text.copyWith(
+                                        color: c.textSecondary,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 16),
+                                    if (widget.onNormalCall != null) ...[
+                                      PrimaryButton(
+                                        label: s.callNormally(_call.peerName.split(' ').first),
+                                        icon: TaraIcons.phone,
+                                        onPressed: () {
+                                          _call.dismiss();
+                                          widget.onNormalCall!();
+                                        },
+                                      ),
+                                      const SizedBox(height: 12),
+                                    ],
+                                    GlassButton(
+                                      label: s.retry,
+                                      icon: TaraIcons.wifi,
+                                      height: 40,
+                                      onPressed: () {
+                                        final orderId = _call.orderId;
+                                        if (orderId == null) return;
+                                        unawaited(
+                                          _call.start(
+                                            orderId: orderId,
+                                            subtitle: _call.subtitle,
+                                            peerName: _call.peerName,
+                                            fallbackPhone: _call.fallbackPhone,
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Center(
+                                      child: TaraLink(label: s.close, onPressed: _call.dismiss),
+                                    ),
+                                  ],
+                                ),
+                                _ => Column(
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                                      children: [
+                                        _RoundAction(
+                                          label: s.mute,
+                                          glass: true,
+                                          selected: _call.muted,
+                                          icon: TaraIcon(
+                                            _call.muted ? TaraIcons.micOff : TaraIcons.mic,
+                                            size: 24,
+                                            color: _call.muted ? c.bg : c.textPrimary,
+                                          ),
+                                          onTap: _call.toggleMute,
+                                        ),
+                                        _RoundAction(
+                                          label: s.speaker,
+                                          glass: true,
+                                          selected: _call.speaker,
+                                          icon: TaraIcon(
+                                            TaraIcons.speaker,
+                                            size: 24,
+                                            color: _call.speaker ? c.bg : c.textPrimary,
+                                          ),
+                                          onTap: _call.toggleSpeaker,
+                                        ),
+                                        _RoundAction(
+                                          key: callHangUpKey,
+                                          label: s.hangUp,
+                                          gradient: _red,
+                                          icon: const _HangUpIcon(size: 28),
+                                          onTap: _call.hangUp,
+                                        ),
+                                      ],
+                                    ),
+                                    if (widget.onNormalCall != null) ...[
+                                      const SizedBox(height: 28),
+                                      Wrap(
+                                        alignment: WrapAlignment.center,
+                                        crossAxisAlignment: WrapCrossAlignment.center,
+                                        children: [
+                                          Text(
+                                            '${s.soundCuts} ',
+                                            style: TaraText.label.copyWith(color: c.textSecondary),
+                                          ),
+                                          TaraLink(
+                                            label: s.switchToNormal,
+                                            onPressed: () async {
+                                              await _call.hangUp();
+                                              widget.onNormalCall!();
+                                            },
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ],
+                                ),
                               },
                             ),
-                            const SizedBox(height: 12),
                           ],
-                          GlassButton(
-                            label: s.retry,
-                            icon: TaraIcons.wifi,
-                            height: 40,
-                            onPressed: () {
-                              final orderId = _call.orderId;
-                              if (orderId == null) return;
-                              unawaited(
-                                _call.start(
-                                  orderId: orderId,
-                                  subtitle: _call.subtitle,
-                                  peerName: _call.peerName,
-                                  fallbackPhone: _call.fallbackPhone,
-                                ),
-                              );
-                            },
-                          ),
-                          const SizedBox(height: 8),
-                          TaraLink(label: s.close, onPressed: _call.dismiss),
-                        ],
+                        ),
                       ),
-                      _ => Column(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              _RoundAction(
-                                label: s.mute,
-                                glass: true,
-                                selected: _call.muted,
-                                icon: TaraIcon(
-                                  _call.muted ? TaraIcons.micOff : TaraIcons.mic,
-                                  size: 24,
-                                  color: _call.muted ? c.bg : c.textPrimary,
-                                ),
-                                onTap: _call.toggleMute,
-                              ),
-                              _RoundAction(
-                                label: s.speaker,
-                                glass: true,
-                                selected: _call.speaker,
-                                icon: TaraIcon(
-                                  TaraIcons.speaker,
-                                  size: 24,
-                                  color: _call.speaker ? c.bg : c.textPrimary,
-                                ),
-                                onTap: _call.toggleSpeaker,
-                              ),
-                              _RoundAction(
-                                key: callHangUpKey,
-                                label: s.hangUp,
-                                gradient: _red,
-                                icon: const _HangUpIcon(size: 28),
-                                onTap: _call.hangUp,
-                              ),
-                            ],
-                          ),
-                          if (widget.onNormalCall != null) ...[
-                            const SizedBox(height: 28),
-                            Wrap(
-                              alignment: WrapAlignment.center,
-                              children: [
-                                Text('${s.soundCuts} ', style: TaraText.label.copyWith(color: c.textSecondary)),
-                                TaraLink(
-                                  label: s.switchToNormal,
-                                  onPressed: () async {
-                                    await _call.hangUp();
-                                    widget.onNormalCall!();
-                                  },
-                                ),
-                              ],
-                            ),
-                          ],
-                        ],
-                      ),
-                    },
-                  ),
-                ],
+                    ),
+                  );
+                },
               ),
             ),
           ],
