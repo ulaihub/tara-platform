@@ -203,7 +203,7 @@ tara-platform/
 31. **Carte gardée malgré son poids.** Le moteur MapLibre ajoute 10,8 Mo à l'app installée
     (APK arm64 : 18,6 → 30,2 Mo) mais seulement 3,7 Mo au téléchargement (≈ 13 Mo au total,
     le Play Store compressant ce qu'il envoie). Choix validé : garder notre carte, et mesurer
-    le poids au téléchargement (25 Mo au plus) et une fois installée (32 Mo au plus). La CI
+    le poids au téléchargement (25 Mo au plus) et une fois installée (32 Mo au plus, porté à 45 Mo le 13/12 pour les appels A1). La CI
     contrôle les deux sur les APK ARM (`tool/apk_report.py`), à chaque fusion sur `main`. Google Maps aurait allégé l'app
     de 11 Mo, mais au prix d'une clé tierce, sans carte hors connexion ni maîtrise des styles.
 32. **Trajet des courses enregistré.** Sécurité du livreur et des colis, preuves en cas de
@@ -318,6 +318,16 @@ test:rules-coverage` lance ensemble tests unitaires et tests en base
     comme une pièce manquante ; Google injoignable : on laisse passer (`UNVERIFIED`). Dernier
     résultat noté sur le compte (`users.device_verdict`). Les sessions étaient déjà dans le
     stockage chiffré des deux apps (`flutter_secure_storage`, `tara_core/session`).
+
+43. **Appels gratuits** (A1). Audio seul en WebRTC (`flutter_webrtc`), dans le paquet commun
+    `packages/tara_call` (déroulé `CallController`, écrans, faux pour les tests). L'API
+    (`calls/`) garde la trace (`order_calls`), refuse hors course et relaie la négociation par
+    le temps réel (`call.signal`) ; la voix va de téléphone à téléphone, ou par notre serveur
+    **coturn** (conteneur `coturn/coturn`, réseau de l'hôte, port 3478 et 49160–49460/udp)
+    quand le réseau l'empêche. Identifiants TURN temporaires (secret partagé `TURN_SECRET`,
+    10 minutes). Sonnerie par notification prioritaire (canal `calls`). L'appelé ouvre son
+    micro avant d'accepter, pour ne pas perdre la première offre. Poids : plafond de l'app
+    installée porté à 45 Mo (téléchargement toujours 25 Mo).
 
 ## Cycle de vie d'une commande
 

@@ -109,6 +109,17 @@ Un nom glissé dans un message d'erreur ne peut pas être reconnu automatiquemen
 réduit (message coupé, une ligne, aucune donnée de requête) mais pas nul. **À faire voir par
 l'avocat** avec les autres transferts.
 
+### 8 ter. Appels gratuits dans les apps (A1)
+
+| Rubrique      | Contenu                                                                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Personnes     | livreurs, expéditeurs                                                                                                                                              |
+| Données       | trace de l'appel : course, qui appelle, qui reçoit, heures, issue, durée ; **la voix n'est jamais enregistrée** ni gardée ; les numéros ne sont pas montrés        |
+| Finalité      | se joindre pendant la course sans crédit ; régler un litige (« il ne m'a pas appelé »)                                                                             |
+| Base légale   | exécution du contrat                                                                                                                                               |
+| Durée         | proposée : celle de la course (**à fixer avec l'avocat**)                                                                                                          |
+| Destinataires | équipe Tara (fiche de la course) ; la voix passe par notre serveur (coturn, sur notre VPS) quand les téléphones ne se joignent pas directement, sans y être gardée |
+
 ### 9. Agences partenaires (H11-1)
 
 | Rubrique      | Contenu                                                                                                                                 |

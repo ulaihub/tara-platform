@@ -50,7 +50,7 @@ tmp="/out/.$name.apk.tmp"
 cp build/app/outputs/flutter-apk/app-release.apk "$tmp"
 unzip -tq "$tmp" >/dev/null || { rm -f "$tmp"; echo "APK abîmée, non publiée" >&2; exit 1; }
 # Poids (cahier des charges N2, L8) : moins de 25 Mo à télécharger, sinon pas de publication.
-# Place prise une fois installée : estimée par le contenu décompressé (objectif 32 Mo au plus).
+# Place prise une fois installée : estimée par le contenu décompressé (objectif 45 Mo au plus).
 max_mb=${MAX_APK_MB:-25}
 size=$(stat -c %s "$tmp")
 installed=$(unzip -l "$tmp" | tail -1 | awk '{print $1}')
@@ -60,7 +60,7 @@ if ((size > max_mb * 1048576)); then
   echo "APK trop lourde (plus de $max_mb Mo) : non publiée. Voir docs/RECETTE.md (N2)." >&2
   exit 1
 fi
-((installed <= 32 * 1048576)) || echo "Attention : plus de 32 Mo une fois installée (objectif N2)." >&2
+((installed <= 45 * 1048576)) || echo "Attention : plus de 45 Mo une fois installée (objectif N2)." >&2
 mv -f "$tmp" "/out/$name.apk"
 echo "OK : /out/$name.apk ($(du -h "/out/$name.apk" | cut -f1))"
 

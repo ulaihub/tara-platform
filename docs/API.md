@@ -507,6 +507,17 @@ Routes `/v1/me/device-integrity`, pour tout compte connecté. Coupé par défaut
 - `POST /check` : `{ app: "client" | "rider", integrityToken?, deviceModified? }` ; répond `{ verdict }` (`OK`, `DEVICE_MODIFIED`, `APP_NOT_FROM_PLAY`, `INVALID`, `UNVERIFIED` si Google ne répond pas ; `null` si coupé). Seulement noté, jamais bloquant : l'app expéditeur l'appelle à l'ouverture. Le livreur joint sa preuve à `PUT /v1/rider/presence`.
 - Back-office : dernier résultat dans `user.device` de `GET /v1/admin/riders/{id}` et `requesterDevice` de `GET /v1/admin/support/tickets/{id}`.
 
+## Appels gratuits (A1)
+
+Appel par internet entre le livreur et l'expéditeur d'une course, sans montrer les numéros. Seulement pendant une course ouverte (`ASSIGNED`, `PICKED_UP`, `IN_DELIVERY`, `DELIVERY_FAILED`), sinon `CALL_CLOSED`. La voix passe d'un téléphone à l'autre (WebRTC), jamais par l'API ; rien n'est enregistré.
+
+- `POST /v1/orders/{id}/calls` : lance l'appel vers l'autre participant (10 par minute). Répond `CallSession` : `call`, `peerName`, `reference`, `iceServers` (STUN public et TURN de Tara, identifiants valables 10 minutes). `CALL_BUSY` si un appel de la course sonne ou est en cours. L'appelé reçoit `call.incoming` et une notification prioritaire (canal Android `calls`, `data.type = call.incoming`).
+- `GET /v1/orders/{id}/calls` : trace des appels de la course (participants et équipe).
+- `GET /v1/calls/{id}` : un appel, avec `peerName`, `reference` et des `iceServers` neufs (ouverture depuis la notification).
+- `POST /v1/calls/{id}/answer` (dans les 30 s), `/decline`, `/end` (`{ reason: "hangup" | "failed" }`).
+- Issues : `RINGING`, `ONGOING`, `ENDED`, `MISSED` (sans réponse en 30 s : notification `CALL_MISSED` à l'appelé), `DECLINED`, `FAILED` (coupé par le réseau). Un appel en cours depuis plus de 2 heures est terminé d'office.
+- Codes : `CALL_CLOSED`, `CALL_NOT_FOUND`, `CALL_BUSY`.
+
 ## Temps réel (F1)
 
 Connexion Socket.IO sur l'espace `/realtime` (même hôte que l'API), avec le jeton d'accès :
@@ -520,19 +531,23 @@ const socket = io('https://api.tara.cm/realtime', {
 
 Jeton absent ou invalide : erreur de connexion `UNAUTHENTICATED`. À l'expiration du jeton, le serveur envoie `session.expired` puis coupe : se reconnecter avec un jeton renouvelé.
 
-| Sens          | Événement             | Contenu                                                                                     | Destinataires                               |
-| ------------- | --------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| app → serveur | `order.subscribe`     | `{ orderId }` ; accusé `{ ok, status, position }` (dernière position connue)                | Expéditeur, livreur de la course, équipe    |
-| app → serveur | `order.unsubscribe`   | `{ orderId }`                                                                               |                                             |
-| app → serveur | `rider.location`      | Comme `POST /v1/rider/location` ; une toutes les 2 s au plus                                | Livreurs                                    |
-| serveur → app | `order.status`        | `{ orderId, reference, status, riderId, failureDecision, at }`                              | Abonnés de la commande, expéditeur, livreur |
-| serveur → app | `rider.position`      | `{ orderId, latitude, longitude, heading, speed, at }`                                      | Abonnés de la commande                      |
-| serveur → app | `offer.new`           | Schéma `DispatchOffer`                                                                      | Livreur sollicité                           |
-| serveur → app | `offer.closed`        | `{ offerId, orderId, outcome }`                                                             | Livreur sollicité                           |
-| serveur → app | `payment.status`      | `{ paymentId, purpose, status, amount, orderId, failureCode }`                              | Payeur connecté, abonnés de la commande     |
-| serveur → app | `payout.status`       | `{ payoutId, status, amount }`                                                              | Bénéficiaire                                |
-| serveur → app | `safety-alert.status` | Schéma `SafetyAlert` (prise en charge, police appelée, close)                               | Livreur qui a lancé l'alerte                |
-| serveur → app | `ops.*`               | `dispatch-alert`, `safety-alert`, `delivery-validation`, `rider-position` (toutes les 10 s) | Équipe (`ADMIN`, `DISPATCHER`, `SUPPORT`)   |
+| Sens          | Événement                     | Contenu                                                                                     | Destinataires                               |
+| ------------- | ----------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| app → serveur | `order.subscribe`             | `{ orderId }` ; accusé `{ ok, status, position }` (dernière position connue)                | Expéditeur, livreur de la course, équipe    |
+| app → serveur | `order.unsubscribe`           | `{ orderId }`                                                                               |                                             |
+| app → serveur | `rider.location`              | Comme `POST /v1/rider/location` ; une toutes les 2 s au plus                                | Livreurs                                    |
+| serveur → app | `order.status`                | `{ orderId, reference, status, riderId, failureDecision, at }`                              | Abonnés de la commande, expéditeur, livreur |
+| serveur → app | `rider.position`              | `{ orderId, latitude, longitude, heading, speed, at }`                                      | Abonnés de la commande                      |
+| serveur → app | `offer.new`                   | Schéma `DispatchOffer`                                                                      | Livreur sollicité                           |
+| serveur → app | `offer.closed`                | `{ offerId, orderId, outcome }`                                                             | Livreur sollicité                           |
+| serveur → app | `payment.status`              | `{ paymentId, purpose, status, amount, orderId, failureCode }`                              | Payeur connecté, abonnés de la commande     |
+| serveur → app | `payout.status`               | `{ payoutId, status, amount }`                                                              | Bénéficiaire                                |
+| serveur → app | `safety-alert.status`         | Schéma `SafetyAlert` (prise en charge, police appelée, close)                               | Livreur qui a lancé l'alerte                |
+| app → serveur | `call.signal`                 | `{ callId, type: offer \| answer \| candidate, sdp?, candidate? }` ; 120 par minute         | Participants d'un appel ouvert              |
+| serveur → app | `call.incoming`               | Schéma `Call` + `peerName`, `reference`                                                     | Appelé                                      |
+| serveur → app | `call.answered`, `call.ended` | Schéma `Call`                                                                               | Les deux participants                       |
+| serveur → app | `call.signal`                 | Message de l'autre téléphone, relayé tel quel                                               | L'autre participant                         |
+| serveur → app | `ops.*`                       | `dispatch-alert`, `safety-alert`, `delivery-validation`, `rider-position` (toutes les 10 s) | Équipe (`ADMIN`, `DISPATCHER`, `SUPPORT`)   |
 
 Les événements servent à rafraîchir l'écran ; l'état qui fait foi reste celui de l'API REST (à relire après une reconnexion).
 

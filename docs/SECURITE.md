@@ -89,6 +89,16 @@ Principes : défense en profondeur (chaque risque est couvert par au moins deux 
   heure), Sentry et le journal.
 - Disponibilité surveillée de l'extérieur (UptimeRobot, `/health`).
 
+### Appels gratuits (A1)
+
+- Appel possible seulement entre les deux participants d'une course ouverte ; un tiers reçoit 404.
+  Numéros jamais envoyés à l'autre. Lancements limités à 10 par minute, messages de
+  négociation à 120 par minute par connexion.
+- Voix chiffrée de bout en bout par WebRTC (DTLS-SRTP), **jamais enregistrée** ; seule la trace
+  est gardée (`order_calls` : course, qui, quand, issue, durée).
+- coturn : identifiants valables 10 minutes signés avec `TURN_SECRET`, relais interdit vers les
+  adresses privées et locales (pas d'accès au réseau interne du serveur), quotas par compte.
+
 ## Contrôles automatiques à chaque pull request
 
 - Audit des dépendances de production : la CI échoue sur une vulnérabilité élevée ou critique.
@@ -119,6 +129,7 @@ Les clés d'API Firebase de `apps/rider/lib/firebase_options.dart` et `apps/clie
 | `STORAGE_ENCRYPTION_KEY`   | Chiffrement des pièces KYC et des secrets TOTP                                                                                                                                                                                                      | Mettre l'ancienne dans `STORAGE_ENCRYPTION_KEY_PREVIOUS`, la nouvelle dans `STORAGE_ENCRYPTION_KEY`, déployer, lancer `pnpm --filter @tara/api storage:rotate-key` (rechiffre tout, peut être relancé), retirer l'ancienne une fois le script terminé sans élément illisible. Garder l'ancienne clé avec les sauvegardes qu'elle chiffre. |
 | Clés d'envoi des deux apps | Signature des fichiers `.aab` pour Google Play : `/opt/tara/play/cles` (root seulement, créées par `tara aab`, copie hors du serveur), passées au conteneur de construction par l'environnement (`TARA_RIDER_KEYSTORE_*`, `TARA_CLIENT_KEYSTORE_*`) | Google Play signe l'app avec sa propre clé ; la clé d'envoi perdue ou volée se remplace sur demande dans la Play Console.                                                                                                                                                                                                                 |
 | `SENTRY_DSN`               | Adresse d'envoi des plantages vers Sentry (API, back-office, page de suivi, apps)                                                                                                                                                                   | Nouvelle clé dans Sentry (Client Keys), puis `tara config` partie 7 et `tara apk` ; désactiver l'ancienne.                                                                                                                                                                                                                                |
+| `TURN_SECRET`              | Signature des identifiants temporaires du serveur d'appels coturn (créé par `tara install` ou `tara update`)                                                                                                                                        |
 | Mots de passe PostgreSQL   | Comptes `tara_migrator` et `tara_app`                                                                                                                                                                                                               | Rejouer `infra/postgres/roles.sql` avec les nouveaux mots de passe, puis redéployer.                                                                                                                                                                                                                                                      |
 
 ## Base de données en production
