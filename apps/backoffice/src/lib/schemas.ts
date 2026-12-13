@@ -4,6 +4,8 @@ import type { components } from './api-schema';
 export type Schemas = components['schemas'];
 
 export type LiveMap = Schemas['LiveMap'];
+export type OrderCalls = Schemas['OrderCalls'];
+export type OrderCall = Schemas['Call'];
 export type LiveRider = Schemas['LiveRider'];
 export type LiveOrder = Schemas['LiveOrder'];
 export type SafetyAlert = Schemas['SafetyAlert'];
