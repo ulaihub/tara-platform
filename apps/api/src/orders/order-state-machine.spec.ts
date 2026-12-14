@@ -14,9 +14,12 @@ const EXPECTED: [OrderStatus, OrderStatus][] = [
   ['ASSIGNED', 'SEARCHING_RIDER'],
   ['ASSIGNED', 'CANCELLED'],
   ['PICKED_UP', 'IN_DELIVERY'],
+  ['PICKED_UP', 'CANCELLED'],
   ['IN_DELIVERY', 'DELIVERED'],
   ['IN_DELIVERY', 'DELIVERY_FAILED'],
+  ['IN_DELIVERY', 'CANCELLED'],
   ['DELIVERY_FAILED', 'IN_DELIVERY'],
+  ['DELIVERY_FAILED', 'CANCELLED'],
   ['DELIVERY_FAILED', 'RETURNED'],
   ['DELIVERY_FAILED', 'HELD_AT_OFFICE'],
   ['HELD_AT_OFFICE', 'RETURNED'],
@@ -69,6 +72,17 @@ describe('machine à états des commandes', () => {
       expect(checkTransition({ from, to: 'CANCELLED', actor: 'SENDER', note: 'erreur' }).ok).toBe(
         false,
       );
+    }
+  });
+
+  it('laisse seulement le dispatch annuler une course dont le colis est chez le livreur', () => {
+    for (const from of ['PICKED_UP', 'IN_DELIVERY', 'DELIVERY_FAILED'] as const) {
+      expect(
+        checkTransition({ from, to: 'CANCELLED', actor: 'DISPATCHER', note: 'bloquée' }),
+      ).toEqual({ ok: true });
+      for (const actor of ['RIDER', 'SUPPORT', 'SYSTEM', 'RECIPIENT'] as const) {
+        expect(checkTransition({ from, to: 'CANCELLED', actor, note: 'bloquée' }).ok).toBe(false);
+      }
     }
   });
 

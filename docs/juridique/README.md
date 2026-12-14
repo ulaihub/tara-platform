@@ -186,3 +186,7 @@ retraits gelés en mode restreint (l'argent reste sur le compte).
     tableau des prestataires : « Google Play Integrity (contrôle du téléphone) · États-Unis ·
     jeton de l'appareil, résultat du contrôle ». Pas encore ajoutée : une nouvelle version de la
     politique doit être acceptée de nouveau par tous ; à faire avec la prochaine version.
+18. Annulation par l'équipe après l'enlèvement (14/12) : l'expéditeur est remboursé de tout ce
+    qu'il a payé pour la course, le livreur n'est pas payé et rend les frais reçus en espèces
+    (repris sur son solde). **À faire valider par l'avocat** : faut-il l'écrire dans les
+    conditions livreurs (course annulée sans paiement alors qu'il a roulé) et expéditeurs ?

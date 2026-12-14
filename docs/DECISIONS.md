@@ -495,6 +495,18 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - SMS « Votre livreur Tara vous appelle » si la page est fermée, un au plus toutes les 2 minutes
   par course.
 
+## Annulation d'une course après l'enlèvement (décision du 14/12)
+
+- Le dispatch et les administrateurs peuvent annuler une course dont le colis est déjà chez
+  le livreur (récupéré, en route, ou après un échec), avec une raison obligatoire.
+- **Argent** : tout ce que l'expéditeur avait payé pour la course lui revient (frais, nouvelle
+  tentative, retour) ; le livreur n'est pas payé ; aucun contre-remboursement. Frais reçus en
+  espèces par le livreur à l'enlèvement : rendus sur le solde Tara de l'expéditeur et repris
+  sur le solde du livreur. Les frais d'attente à l'enlèvement restent dus.
+- Refusée si le destinataire a déjà payé ou paie en ce moment : il faut finir par la remise
+  ou le retour.
+- Le livreur est prévenu de garder le colis ; l'équipe l'appelle pour qu'il le rapporte.
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures

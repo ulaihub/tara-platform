@@ -2205,8 +2205,8 @@ model OrderCall {
   endedAt    DateTime?  @map("ended_at") @db.Timestamptz(3)
 
   order  Order @relation(fields: [orderId], references: [id])
-  caller User? @relation("CallCaller", fields: [callerId], references: [id])
-  callee User? @relation("CallCallee", fields: [calleeId], references: [id])
+  caller User? @relation("CallCaller", fields: [callerId], references: [id], onDelete: Restrict)
+  callee User? @relation("CallCallee", fields: [calleeId], references: [id], onDelete: Restrict)
 
   @@index([orderId, createdAt])
   @@index([status, createdAt])

@@ -58,8 +58,11 @@ export function NoteForm({ orderId }: { orderId: string }) {
   );
 }
 
-/** Annulation en deux temps : le bouton ouvre la raison à donner, puis confirme. */
-export function CancelForm({ orderId }: { orderId: string }) {
+/**
+ * Annulation en deux temps : le bouton ouvre la raison à donner, puis confirme. Colis déjà chez
+ * le livreur (`carried`) : on rappelle ce que deviennent l'argent et le colis.
+ */
+export function CancelForm({ orderId, carried = false }: { orderId: string; carried?: boolean }) {
   const [open, setOpen] = useState(false);
   const [state, action, pending] = useActionState(cancelOrder, IDLE);
   if (!open) {
@@ -70,13 +73,20 @@ export function CancelForm({ orderId }: { orderId: string }) {
         className="flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-danger/40 px-3 text-[13px] font-extrabold text-danger hover:bg-danger-bg"
       >
         <Icon name="close" size={16} />
-        Annuler la commande
+        {carried ? 'Annuler la course' : 'Annuler la commande'}
       </button>
     );
   }
   return (
     <form action={action} className="rounded-2xl border border-danger/30 bg-danger-bg p-3">
       <input type="hidden" name="orderId" value={orderId} />
+      {carried ? (
+        <p className="mb-2 text-[13px] text-text">
+          Le livreur a le colis. L’expéditeur récupère ses frais sur son solde Tara, le livreur
+          n’est pas payé (s’il a reçu les frais en espèces, ils sont repris sur son solde). Appelez
+          ensuite le livreur pour qu’il rapporte le colis.
+        </p>
+      ) : null}
       <label className="block">
         <span className="text-[13px] font-bold text-danger">Raison (envoyée à l’expéditeur)</span>
         <input
@@ -105,7 +115,14 @@ export function CancelForm({ orderId }: { orderId: string }) {
           Garder
         </button>
       </div>
-      <Feedback state={state} done="Commande annulée, l’expéditeur est prévenu." />
+      <Feedback
+        state={state}
+        done={
+          carried
+            ? 'Course annulée : l’expéditeur est remboursé, le livreur et le destinataire sont prévenus.'
+            : 'Commande annulée, l’expéditeur est prévenu.'
+        }
+      />
     </form>
   );
 }

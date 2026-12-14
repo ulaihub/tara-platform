@@ -113,6 +113,16 @@ const TEMPLATES = {
       body: '{reference} · The rider waited {minutes} min and called you. {fee} FCFA are charged to you (cancellation and waiting).',
     },
   },
+  RIDER_ORDER_CANCELLED_CARRIED: {
+    fr: {
+      title: 'Course annulée',
+      body: 'L’équipe Tara a annulé {reference}. Gardez le colis avec vous : nous vous appelons pour le rapporter.',
+    },
+    en: {
+      title: 'Job cancelled',
+      body: 'The Tara team cancelled {reference}. Keep the parcel with you: we will call you to bring it back.',
+    },
+  },
   RIDER_ORDER_CANCELLED_PAID: {
     fr: {
       title: 'Course annulée, déplacement payé',

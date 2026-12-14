@@ -35,7 +35,14 @@ function failure(error: unknown): ActionState {
     }
     if (error.code === 'ORDER_NOT_CANCELLABLE') {
       return {
-        error: 'Le colis est déjà récupéré : la commande ne peut plus être annulée.',
+        error: 'Cette commande est terminée : elle ne peut plus être annulée.',
+        done: false,
+      };
+    }
+    if (error.code === 'ORDER_CANCEL_PAYMENT_STARTED') {
+      return {
+        error:
+          'Le destinataire a déjà payé ou paie en ce moment : terminez par la remise ou le retour.',
         done: false,
       };
     }
@@ -60,7 +67,7 @@ export async function addNote(_: ActionState, form: FormData): Promise<ActionSta
   return { error: null, done: true };
 }
 
-/** Annulation avant l'enlèvement, avec la raison donnée à l'expéditeur. */
+/** Annulation, avant ou après l'enlèvement, avec la raison donnée à l'expéditeur. */
 export async function cancelOrder(_: ActionState, form: FormData): Promise<ActionState> {
   await requireStaff(DISPATCH);
   const orderId = field(form, 'orderId');

@@ -245,7 +245,12 @@ le trajet enregistré pendant la course est lu.
 - `POST /admin/orders/{id}/notes` : note interne (jamais montrée aux clients ni aux
   livreurs).
 - `POST /admin/orders/{id}/cancel` (dispatch, administrateurs) : annulation avant
-  l'enlèvement, raison obligatoire, tracée et envoyée à l'expéditeur. La réattribution
+  l'enlèvement, raison obligatoire, tracée et envoyée à l'expéditeur. Aussi après
+  l'enlèvement (`PICKED_UP`, `IN_DELIVERY`, `DELIVERY_FAILED`, décision du 14/12) : tout ce
+  que l'expéditeur avait payé lui revient (solde Tara, ou compte habituel), le livreur n'est
+  pas payé (frais reçus en espèces repris sur son solde), notification
+  `RIDER_ORDER_CANCELLED_CARRIED` au livreur ; refusé (409 `ORDER_CANCEL_PAYMENT_STARTED`)
+  si le destinataire a déjà payé ou a un paiement Mobile Money en cours. La réattribution
   passe par `GET /admin/orders/{id}/candidates` et `POST /admin/orders/{id}/assign`.
 
 ## Couverture des exigences de la phase 1

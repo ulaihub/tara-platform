@@ -379,6 +379,10 @@ export const ERROR_MESSAGES = {
     fr: 'Cette commande ne peut plus être annulée.',
     en: 'This order can no longer be cancelled.',
   },
+  ORDER_CANCEL_PAYMENT_STARTED: {
+    fr: 'Le destinataire a déjà payé ou un paiement est en cours : terminez la course par la remise ou le retour.',
+    en: 'The recipient has already paid or a payment is in progress: finish the job by delivery or return.',
+  },
   SAME_PICKUP_AND_DROPOFF: {
     fr: 'Les adresses d’enlèvement et de livraison sont identiques.',
     en: 'Pickup and drop-off addresses are the same.',

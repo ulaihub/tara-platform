@@ -119,7 +119,7 @@ describe('Commandes au back-office (H2)', () => {
       'ASSIGNED',
     ]);
 
-    // Colis récupéré : plus d'annulation ni de réattribution.
+    // Colis récupéré : plus de réattribution ; l'annulation reste au dispatch (14/12).
     const photoKey = await proofPhoto(ctx, rider);
     await request(ctx.http)
       .post(`/v1/rider/orders/${order.id}/pickup`)
@@ -130,7 +130,7 @@ describe('Commandes au back-office (H2)', () => {
       .get(`/v1/admin/orders/${order.id}`)
       .set(admin.auth)
       .expect(200);
-    expect(after.body.can).toEqual({ cancel: false, reassign: false });
+    expect(after.body.can).toEqual({ cancel: true, reassign: false });
     expect(after.body.proofs).toEqual([
       expect.objectContaining({ kind: 'PICKUP', hasPhoto: true }),
     ]);
@@ -138,7 +138,23 @@ describe('Commandes au back-office (H2)', () => {
       .post(`/v1/admin/orders/${order.id}/cancel`)
       .set(admin.auth)
       .send({ reason: 'Essai après enlèvement' })
-      .expect(409);
+      .expect(200);
+    const done = await request(ctx.http)
+      .get(`/v1/admin/orders/${order.id}`)
+      .set(admin.auth)
+      .expect(200);
+    expect(done.body).toMatchObject({
+      status: 'CANCELLED',
+      cancelReason: 'Essai après enlèvement',
+      can: { cancel: false, reassign: false },
+    });
+    // Le livreur, qui a le colis, est prévenu de le garder.
+    await vi.waitFor(async () => {
+      const push = await ctx.prisma.notification.findFirst({
+        where: { orderId: order.id, template: 'RIDER_ORDER_CANCELLED_CARRIED' },
+      });
+      expect(push).not.toBeNull();
+    });
   });
 
   it('réserve l’annulation au dispatch et exige une raison', async () => {

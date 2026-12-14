@@ -916,6 +916,57 @@ describe('Argent : paiements, encaissements, portefeuilles, reversements (G1 à 
     expect(elsewhere.body.error.code).toBe('PAYOUT_PHONE_NOT_ALLOWED');
   });
 
+  it('annulation après l’enlèvement : frais rendus à l’expéditeur, livreur non payé', async () => {
+    const shop = await merchant(ctx);
+    const rider = await activeRider(ctx);
+    const placed = await placeOrder(ctx, shop, { codAmount: 10_000 });
+    await toTheDoor(placed, rider);
+    const o = await order(placed.id);
+    await request(ctx.http)
+      .post(`/v1/admin/orders/${placed.id}/cancel`)
+      .set(ops.auth)
+      .send({ reason: 'Course bloquée, destinataire injoignable' })
+      .expect(200);
+    expect((await order(placed.id)).status).toBe('CANCELLED');
+    // Frais payés en espèces au livreur à l'enlèvement : rendus sur le solde de la boutique,
+    // pris sur le livreur (qui garde les espèces et rend l'argent).
+    expect(await ledger.balance(merchantPayable(o.merchantId ?? ''))).toBe(o.totalPrice);
+    expect(await ledger.balance(riderPayable(rider.riderId))).toBe(
+      RIDER_START_BALANCE - o.totalPrice,
+    );
+    expect(await ledger.balance(riderCashHeld(rider.riderId))).toBe(0);
+    const wallet = await request(ctx.http).get('/v1/rider/wallet').set(rider.auth).expect(200);
+    expect(wallet.body.reserved).toBe(0);
+    const paid = await ctx.prisma.journalEntry.findFirst({
+      where: { idempotencyKey: `order:${placed.id}:complete` },
+    });
+    expect(paid).toBeNull();
+  });
+
+  it('refuse l’annulation après l’enlèvement quand le destinataire paie', async () => {
+    const shop = await merchant(ctx);
+    const rider = await activeRider(ctx);
+    const placed = await placeOrder(ctx, shop, { codAmount: 10_000 });
+    await toTheDoor(placed, rider);
+    await ctx.prisma.payment.create({
+      data: {
+        purpose: 'COD',
+        method: 'MOMO_MTN',
+        amount: 10_000,
+        orderId: placed.id,
+        provider: 'fake',
+        idempotencyKey: `cancel-${randomUUID()}`,
+      },
+    });
+    const res = await request(ctx.http)
+      .post(`/v1/admin/orders/${placed.id}/cancel`)
+      .set(ops.auth)
+      .send({ reason: 'Course bloquée' })
+      .expect(409);
+    expect(res.body.error.code).toBe('ORDER_CANCEL_PAYMENT_STARTED');
+    expect((await order(placed.id)).status).toBe('IN_DELIVERY');
+  });
+
   it('interdit à l’équipe de se servir elle-même', async () => {
     const self = await request(ctx.http)
       .post(`/v1/admin/finance/users/${finance.userId}/credits`)

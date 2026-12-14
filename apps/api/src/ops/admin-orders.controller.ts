@@ -72,7 +72,10 @@ export class AdminOrderDeskController {
     return this.orders.addNote(user, id, body.body);
   }
 
-  /** Annule une commande avant l'enlèvement ; l'expéditeur est prévenu, l'action tracée. */
+  /**
+   * Annule une commande, avant ou après l'enlèvement (frais rendus à l'expéditeur, livreur non
+   * payé) ; l'expéditeur, le destinataire et le livreur sont prévenus, l'action tracée.
+   */
   @Post(':id/cancel')
   @Roles('ADMIN', 'DISPATCHER')
   @HttpCode(HttpStatus.OK)
