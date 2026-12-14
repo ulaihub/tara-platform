@@ -166,3 +166,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [148](historique/PR-148.md) | 2026-12-14 | Appels gratuits livreur ↔ expéditeur dans les apps (A1)                                                                        |
 | [149](historique/PR-149.md) | 2026-12-14 | Construction des images : politique de confidentialité gardée dans le contexte Docker                                          |
 | [150](historique/PR-150.md) | 2026-12-14 | Appels gratuits livreur ↔ destinataire par la page de suivi (A2)                                                               |
+| [151](historique/PR-151.md) | 2026-12-14 | Annulation d'une course après l'enlèvement (back-office)                                                                        |
