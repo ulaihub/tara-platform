@@ -187,7 +187,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 12  | ~~L9~~ ✓     | Couverture des règles importantes mesurée et imposée en CI, tests de rapprochement du soir corrigés : fait                                                | rien      |
 | 13  | ~~L10~~ ✓    | Protections du téléphone : fait (PR 147) ; à allumer après Google Play (`tara config`, partie 8)                                                          | rien      |
 | 14  | A1           | **Fait** (appels livreur ↔ expéditeur, coturn, trace au back-office)                                                                                      | L10       |
-| 15  | ~~A2~~ ✓     | Appels gratuits avec le destinataire depuis la page de suivi : fait (PR 149)                                                                              | A1        |
+| 15  | ~~A2~~ ✓     | Appels gratuits avec le destinataire depuis la page de suivi : fait (PR 150)                                                                              | A1        |
 
 En parallèle, côté porteur : contrat « agence partenaire » chez l'avocat (avant la mise en
 service de H11-2), compte Mobile Money de la société (à régler par `tara config`, partie 6), tâches de `CLAUDE.md`.
