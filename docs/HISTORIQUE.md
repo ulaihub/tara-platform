@@ -163,3 +163,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [143](historique/PR-143.md) | 2026-12-12 | Mesures : poids des apps, photos sous 150 Ko, fiche de mesures (L8)                                                            |
 | [144](historique/PR-144.md) | 2026-12-13 | Couverture des règles importantes mesurée et imposée (L9)                                                                      |
 | [147](historique/PR-147.md) | 2026-12-13 | Protections du téléphone : Play Integrity et téléphones modifiés (L10)                                                         |
+| [148](historique/PR-148.md) | 2026-12-14 | Appels gratuits livreur ↔ expéditeur dans les apps (A1)                                                                        |
