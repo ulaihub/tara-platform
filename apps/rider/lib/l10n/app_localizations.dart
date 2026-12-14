@@ -5353,6 +5353,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Expéditeur · {reference}'**
   String callSenderRole(String reference);
+
+  /// No description provided for @callRecipientRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Destinataire · {reference}'**
+  String callRecipientRole(String reference);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

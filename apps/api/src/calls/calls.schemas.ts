@@ -15,7 +15,9 @@ export const CallDto = z
     orderId: z.uuid(),
     /** L'appel a été lancé par la personne qui lit. */
     mine: z.boolean(),
-    callerRole: z.enum(['SENDER', 'RIDER']),
+    callerRole: z.enum(['SENDER', 'RIDER', 'RECIPIENT']),
+    /** Personne appelée (RECIPIENT : le destinataire, par la page de suivi, A2). */
+    calleeRole: z.enum(['SENDER', 'RIDER', 'RECIPIENT']),
     status: z.enum(['RINGING', 'ONGOING', 'ENDED', 'MISSED', 'DECLINED', 'FAILED']),
     createdAt: z.iso.datetime(),
     answeredAt: z.iso.datetime().nullable(),
@@ -58,3 +60,24 @@ export const CallSignalBody = z.object({
     })
     .optional(),
 });
+
+/** Qui appeler : le livreur choisit l'expéditeur (par défaut) ou le destinataire (A2). */
+export const StartCallBody = z
+  .object({ to: z.enum(['SENDER', 'RIDER', 'RECIPIENT']).optional() })
+  .optional()
+  .transform((body) => body ?? {});
+
+/** Message WebRTC envoyé par la page de suivi (l'appel est dans l'adresse). */
+export const RecipientSignalBody = CallSignalBody.omit({ callId: true });
+
+/** Ce que la page de suivi relit toutes les 3 s (A2). */
+export const RecipientCallPollDto = z
+  .object({
+    /** Appel en cours avec le destinataire, ou null. */
+    session: CallSessionDto.nullable(),
+    /** Événements arrivés depuis `after` : call.signal, call.answered, call.ended. */
+    signals: z.array(z.object({ event: z.string(), payload: z.record(z.string(), z.unknown()) })),
+    /** Valeur de `after` à donner à la prochaine demande. */
+    next: z.number().int(),
+  })
+  .meta({ id: 'RecipientCallPoll' });

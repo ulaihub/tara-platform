@@ -46,6 +46,12 @@ void main() {
     expect(api.log.last, 'end');
   });
 
+  test('le livreur appelle le destinataire (A2) : la cible part au serveur', () async {
+    await controller.start(orderId: 'o1', subtitle: 'Destinataire · TR-1', to: 'RECIPIENT');
+    expect(api.log.single, 'start o1 to RECIPIENT');
+    expect(controller.phase, CallPhase.calling);
+  });
+
   test('pas de réponse : « ne répond pas » pour proposer l’appel normal', () async {
     await controller.start(orderId: 'o1', subtitle: '');
     await emit('call.ended', {'call': fakeCallJson('MISSED')});

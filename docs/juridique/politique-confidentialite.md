@@ -45,7 +45,10 @@ confirmée. Les codes de connexion peuvent vous être envoyés par WhatsApp, le 
 secours.
 
 **Appels gratuits dans l'application** : pendant une course, le livreur et l'expéditeur peuvent
-s'appeler par internet sans voir le numéro de l'autre. **Votre voix n'est jamais enregistrée.**
+s'appeler par internet sans voir le numéro de l'autre. Le livreur et le destinataire peuvent
+aussi s'appeler gratuitement depuis la page de suivi : si elle n'est pas ouverte, le destinataire
+reçoit un SMS avec le lien (« votre livreur vous appelle »), au plus un toutes les 2 minutes.
+**Votre voix n'est jamais enregistrée.**
 Tara garde seulement la trace de l'appel (qui, quand, durée, réponse ou non), pour vous aider
 en cas de désaccord. Le micro n'est utilisé que pendant l'appel, après votre accord.
 

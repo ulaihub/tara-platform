@@ -517,6 +517,31 @@ Appel par internet entre le livreur et l'expéditeur d'une course, sans montrer 
 - `POST /v1/calls/{id}/answer` (dans les 30 s), `/decline`, `/end` (`{ reason: "hangup" | "failed" }`).
 - Issues : `RINGING`, `ONGOING`, `ENDED`, `MISSED` (sans réponse en 30 s : notification `CALL_MISSED` à l'appelé), `DECLINED`, `FAILED` (coupé par le réseau). Un appel en cours depuis plus de 2 heures est terminé d'office.
 - Codes : `CALL_CLOSED`, `CALL_NOT_FOUND`, `CALL_BUSY`.
+- `Call` porte `callerRole` et `calleeRole` (`SENDER`, `RIDER`, `RECIPIENT`). L'expéditeur ne voit
+  dans la trace que ses propres appels ; l'équipe voit tout.
+
+### Avec le destinataire, par la page de suivi (A2)
+
+Le destinataire n'a pas de compte : il appelle et répond depuis la page de suivi, avec le WebRTC
+du navigateur. L'accès tient au jeton du lien de suivi et ne vaut que pendant la course ouverte.
+Le code de livraison n'y figure jamais.
+
+- Le livreur l'appelle par `POST /v1/orders/{id}/calls` avec `{ "to": "RECIPIENT" }` (sans corps :
+  l'expéditeur, comme avant ; l'expéditeur ne peut appeler que le livreur, sinon 403). Si la
+  page n'a pas été relue depuis 10 s, SMS `CALL_RECIPIENT` avec le lien de suivi (« Votre livreur
+  Tara vous appelle »), **un au plus toutes les 2 minutes par course**.
+- Routes publiques (`/v1/public/tracking/{token}/calls`, 240 par minute) :
+  - `GET ?after=N` : relue toutes les 3 s par la page ouverte (chaque seconde pendant un appel).
+    Répond `RecipientCallPoll` : `session` (l'appel en cours avec le destinataire, ou `null`),
+    `signals` (événements arrivés depuis `N` : `call.signal`, `call.answered`, `call.ended`), `next`.
+  - `POST` : le destinataire appelle son livreur (10 par minute) ; le livreur reçoit
+    `call.incoming` et la notification prioritaire, comme pour l'expéditeur.
+  - `POST /{callId}/answer`, `/decline`, `/end` (`{ reason }`), `/signal`
+    (`{ type, sdp?, candidate? }`, 204, 120 par minute) : vers le livreur en temps réel.
+- Les messages du livreur vers le destinataire attendent dans une boîte Redis (15 minutes,
+  400 messages au plus) relue par la page.
+- La page de suivi relaie ces routes sous `/t/{token}/appel` (même origine, rien d'autre n'est
+  relayé).
 
 ## Temps réel (F1)
 

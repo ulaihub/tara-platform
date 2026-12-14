@@ -80,6 +80,7 @@ class CallController extends ChangeNotifier {
     required String subtitle,
     String? peerName,
     String? fallbackPhone,
+    String? to,
   }) async {
     if (busy) return;
     _reset();
@@ -90,7 +91,7 @@ class CallController extends ChangeNotifier {
     this.fallbackPhone = fallbackPhone;
     _set(CallPhase.calling);
     try {
-      final session = await api.start(orderId);
+      final session = await api.start(orderId, to: to);
       _callId = session.call.id;
       if (session.peerName.isNotEmpty) this.peerName = session.peerName;
       await _openMedia(session.iceServers);

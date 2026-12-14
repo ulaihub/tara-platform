@@ -196,6 +196,16 @@ Les listes d'écarts ci-dessous datent du premier passage (25 nov.).
 - Expéditeur : Appel-Choix, Appel-Entrant, Appel (et variantes sombres) : conformes.
 - Petits écrans (360×640) : mise en page resserrée, défilement si besoin (écart voulu).
 
+## Appels gratuits sur la page de suivi (A2) — sans maquette dédiée
+
+- Pas de maquette « Web-Appel » : écran repris des maquettes d'appel des apps validées
+  (Client-Appel, Client-Appel-Entrant : halo, initiales, badge « Appel gratuit Tara »,
+  « Le son coupe ? Passer un appel normal »), accord du porteur du 14/12. Captures dans
+  `docs/design/captures/appels-a2/`.
+- Écarts : pas de bouton « Haut-parleur » (le navigateur choisit la sortie) ; polices de la page
+  (Jakarta) au lieu de Sora. Sur Web-Suivi, « Appeler Jean » devient « Appel gratuit », avec
+  « Appel normal à Jean » en dessous.
+
 ## Back-office, pages web : à vérifier
 
 - **Finance › Recettes Tara** (H11a, PR 131) : pas de maquette ; écran construit sur le modèle

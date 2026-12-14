@@ -13,7 +13,8 @@ import { raw } from 'hono/html';
 import { PRIVACY_CSS } from './privacy.js';
 import { PLACE_SCRIPT, PlaceMap, PlacePage, type PlaceValues } from './views/place.js';
 import type { IconName } from './views/icons.js';
-import { type CodeFlash, type Flash, riderStep, TrackingPage } from './views/tracking.js';
+import { CALL_SCRIPT } from './call-script.js';
+import { canCall, type CodeFlash, type Flash, riderStep, TrackingPage } from './views/tracking.js';
 
 /** Lien vers l'autre langue, sur la même page. */
 function langHref(c: Context, t: Strings): string {
@@ -48,6 +49,7 @@ export const renderPage = {
         langHref={langHref(c, p.t)}
         refreshHref={p.fingerprint ? `${page}${p.langQuery}` : undefined}
         realMap={live}
+        script={canCall(p.data) ? CALL_SCRIPT : undefined}
         map={
           <>
             <City rider={riderStep(p.data)} youLabel={p.t.trackTo} />

@@ -109,11 +109,11 @@ Un nom glissé dans un message d'erreur ne peut pas être reconnu automatiquemen
 réduit (message coupé, une ligne, aucune donnée de requête) mais pas nul. **À faire voir par
 l'avocat** avec les autres transferts.
 
-### 8 ter. Appels gratuits dans les apps (A1)
+### 8 ter. Appels gratuits dans les apps (A1) et la page de suivi (A2)
 
 | Rubrique      | Contenu                                                                                                                                                            |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Personnes     | livreurs, expéditeurs                                                                                                                                              |
+| Personnes     | livreurs, expéditeurs, destinataires (sans compte, par la page de suivi ; SMS « votre livreur vous appelle » au numéro donné par l'expéditeur)                     |
 | Données       | trace de l'appel : course, qui appelle, qui reçoit, heures, issue, durée ; **la voix n'est jamais enregistrée** ni gardée ; les numéros ne sont pas montrés        |
 | Finalité      | se joindre pendant la course sans crédit ; régler un litige (« il ne m'a pas appelé »)                                                                             |
 | Base légale   | exécution du contrat                                                                                                                                               |

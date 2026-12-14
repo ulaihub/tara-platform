@@ -21,6 +21,7 @@ import '../../l10n/app_localizations.dart';
 import '../common/error_text.dart';
 import 'course_page.dart';
 import 'course_scaffold.dart';
+import 'free_call.dart';
 
 /// Motifs d'échec, dans l'ordre de la maquette (10).
 const failureReasons = [
@@ -266,7 +267,9 @@ class _FailureScreenState extends ConsumerState<FailureScreen> {
                 required: required,
                 missing: progress.missing,
                 waitUntil: waitUntil != null && waitUntil.isAfter(now) ? waitUntil : null,
-                onCall: phone == null ? null : () => unawaited(journal.call(order.id, to: 'RECIPIENT', phone: phone)),
+                onCall: () => unawaited(
+                  callRecipient(context, ref, orderId: order.id, reference: order.reference, name: name, phone: phone),
+                ),
                 onSupport: support == null ? null : () => unawaited(callPhone(support)),
               ),
               const SizedBox(height: 12),

@@ -484,6 +484,17 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - Poids des apps : au plus **45 Mo une fois installées** (au lieu de 32, décision 31 révisée
   pour le moteur d'appel) ; toujours moins de **25 Mo au téléchargement**.
 
+## Appels avec le destinataire (décision du 14/12, A2)
+
+- Écran d'appel de la page de suivi repris des maquettes d'appel validées des apps (pas de
+  maquette web dédiée).
+- La page ouverte vérifie toutes les 3 s s'il y a un appel (chaque seconde pendant un appel),
+  sans connexion temps réel permanente : page légère, sous 200 Ko.
+- Le destinataire figure comme « Destinataire » dans la même trace, accès par le lien de suivi ;
+  voix jamais enregistrée ; durée de conservation à fixer avec l'avocat.
+- SMS « Votre livreur Tara vous appelle » si la page est fermée, un au plus toutes les 2 minutes
+  par course.
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures

@@ -58,8 +58,10 @@ class CallApi {
   const CallApi(this._api);
   final ApiClient _api;
 
-  Future<CallSession> start(String orderId) async =>
-      CallSession.fromJson(await _api.post('/orders/$orderId/calls') as Json);
+  /// [to] : `RECIPIENT` pour que le livreur appelle le destinataire (A2, page de suivi) ;
+  /// sinon l'autre personne de la course dans les apps.
+  Future<CallSession> start(String orderId, {String? to}) async =>
+      CallSession.fromJson(await _api.post('/orders/$orderId/calls', body: to == null ? null : {'to': to}) as Json);
 
   /// Appel reçu quand l'app était fermée (ouverte depuis la notification).
   Future<CallSession> fetch(String callId) async => CallSession.fromJson(await _api.get('/calls/$callId') as Json);

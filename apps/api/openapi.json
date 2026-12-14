@@ -8491,6 +8491,26 @@
             }
           }
         ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "to": {
+                    "type": "string",
+                    "enum": [
+                      "SENDER",
+                      "RIDER",
+                      "RECIPIENT"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Succès",
@@ -8703,6 +8723,287 @@
         ],
         "tags": [
           "Appels"
+        ]
+      }
+    },
+    "/v1/public/tracking/{token}/calls": {
+      "get": {
+        "operationId": "RecipientCalls_poll",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "after",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecipientCallPoll"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Public"
+        ]
+      },
+      "post": {
+        "operationId": "RecipientCalls_start",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallSession"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Public"
+        ]
+      }
+    },
+    "/v1/public/tracking/{token}/calls/{id}/answer": {
+      "post": {
+        "operationId": "RecipientCalls_answer",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallSession"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Public"
+        ]
+      }
+    },
+    "/v1/public/tracking/{token}/calls/{id}/decline": {
+      "post": {
+        "operationId": "RecipientCalls_decline",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Call"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Public"
+        ]
+      }
+    },
+    "/v1/public/tracking/{token}/calls/{id}/end": {
+      "post": {
+        "operationId": "RecipientCalls_end",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "default": "hangup",
+                    "type": "string",
+                    "enum": [
+                      "hangup",
+                      "failed"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Succès",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Call"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Public"
+        ]
+      }
+    },
+    "/v1/public/tracking/{token}/calls/{id}/signal": {
+      "post": {
+        "operationId": "RecipientCalls_signal",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "offer",
+                      "answer",
+                      "candidate"
+                    ]
+                  },
+                  "sdp": {
+                    "type": "string",
+                    "maxLength": 12000
+                  },
+                  "candidate": {
+                    "type": "object",
+                    "properties": {
+                      "candidate": {
+                        "type": "string",
+                        "maxLength": 1000
+                      },
+                      "sdpMid": {
+                        "nullable": true,
+                        "type": "string",
+                        "maxLength": 64
+                      },
+                      "sdpMLineIndex": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 16
+                      }
+                    },
+                    "required": [
+                      "candidate"
+                    ]
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Public"
         ]
       }
     },
@@ -16700,7 +17001,16 @@
             "type": "string",
             "enum": [
               "SENDER",
-              "RIDER"
+              "RIDER",
+              "RECIPIENT"
+            ]
+          },
+          "calleeRole": {
+            "type": "string",
+            "enum": [
+              "SENDER",
+              "RIDER",
+              "RECIPIENT"
             ]
           },
           "status": {
@@ -16737,6 +17047,7 @@
           "orderId",
           "mine",
           "callerRole",
+          "calleeRole",
           "status",
           "createdAt",
           "answeredAt",
@@ -21971,6 +22282,48 @@
           "ordersCount",
           "lastOrderAt",
           "lastAddress"
+        ],
+        "additionalProperties": false
+      },
+      "RecipientCallPoll": {
+        "type": "object",
+        "properties": {
+          "session": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CallSession"
+              }
+            ]
+          },
+          "signals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "event": {
+                  "type": "string"
+                },
+                "payload": {
+                  "type": "object",
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "event",
+                "payload"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "next": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "session",
+          "signals",
+          "next"
         ],
         "additionalProperties": false
       },
