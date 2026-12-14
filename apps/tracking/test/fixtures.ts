@@ -181,4 +181,27 @@ export class FakeApi implements TrackingApi {
     if (this.submitResult === 'ok' && this.link) this.link = { ...this.link, status: 'SUBMITTED' };
     return this.submitResult;
   }
+
+  callReplies: { status: number; body: unknown }[] = [];
+  callRequests: { token: string; method: string; path: string; body?: unknown; ip?: string }[] = [];
+
+  async calls(
+    token: string,
+    method: 'GET' | 'POST',
+    path: string,
+    body?: unknown,
+    ip?: string,
+  ): Promise<{ status: number; body: unknown }> {
+    if (this.down) throw new (await import('../src/api.js')).ApiUnavailableError('panne');
+    this.callRequests.push({
+      token,
+      method,
+      path,
+      ...(body === undefined ? {} : { body }),
+      ...(ip ? { ip } : {}),
+    });
+    return (
+      this.callReplies.shift() ?? { status: 200, body: { session: null, signals: [], next: 0 } }
+    );
+  }
 }

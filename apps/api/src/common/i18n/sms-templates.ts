@@ -101,6 +101,11 @@ const TEMPLATES = {
     fr: 'Tara : votre colis {reference} est en route. Verifiez-le avant de donner le code au livreur : {code}. Suivi : {url}',
     en: 'Tara: your parcel {reference} is on its way. Check it before giving the rider the code: {code}. Tracking: {url}',
   },
+  // Appel gratuit du livreur (A2) quand la page de suivi n'est pas ouverte.
+  CALL_RECIPIENT: {
+    fr: 'Tara : votre livreur {name} vous appelle (colis {reference}). Repondez gratuitement ici : {url}',
+    en: 'Tara: your rider {name} is calling you (parcel {reference}). Answer for free here: {url}',
+  },
   RETURN_CODE: {
     fr: 'Tara : la livraison {reference} a echoue. En cas de retour, donnez ce code au livreur seulement quand il vous rend le colis : {code}.',
     en: 'Tara: delivery {reference} failed. If it is returned, give this code to the rider only when they hand the parcel back to you: {code}.',

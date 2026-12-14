@@ -2139,5 +2139,13 @@
         "type": "String"
       }
     }
+  },
+  "callRecipientRole": "Destinataire · {reference}",
+  "@callRecipientRole": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
   }
 }

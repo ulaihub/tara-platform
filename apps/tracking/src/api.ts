@@ -158,6 +158,17 @@ export interface TrackingApi {
   receipt(code: string, clientIp?: string): Promise<PublicReceipt | null>;
   /** Repères de la ville pour la carte (carrefours, marchés, écoles…). */
   landmarks(): Promise<PublicLandmark[]>;
+  /**
+   * Appels gratuits du destinataire (A2) : relais vers `/v1/public/tracking/{token}/calls`
+   * + `path` (déjà vérifié par l'appelant), réponse de l'API telle quelle.
+   */
+  calls(
+    token: string,
+    method: 'GET' | 'POST',
+    path: string,
+    body?: unknown,
+    clientIp?: string,
+  ): Promise<{ status: number; body: unknown }>;
 }
 
 /** Repère de la carte (schéma `Landmark` de apps/api/openapi.json). */
@@ -261,6 +272,24 @@ export function httpApi(baseUrl: string, fetcher: typeof fetch = fetch): Trackin
       if (response.status === 404) return null;
       if (!response.ok) throw new ApiUnavailableError(`API : ${response.status}`);
       return (await response.json()) as PublicReceipt;
+    },
+    async calls(token, method, path, body, clientIp) {
+      const response = await call(`${root}/${encodeURIComponent(token)}/calls${path}`, {
+        method,
+        headers: {
+          ...headers(clientIp),
+          ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+        },
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      });
+      const text = await response.text();
+      let parsed: unknown = null;
+      try {
+        parsed = text ? JSON.parse(text) : null;
+      } catch {
+        parsed = null;
+      }
+      return { status: response.status, body: parsed };
     },
     async landmarks() {
       const response = await call(`${base}/v1/public/landmarks`, { headers: headers() });

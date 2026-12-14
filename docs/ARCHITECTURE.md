@@ -328,6 +328,14 @@ test:rules-coverage` lance ensemble tests unitaires et tests en base
     10 minutes). Sonnerie par notification prioritaire (canal `calls`). L'appelé ouvre son
     micro avant d'accepter, pour ne pas perdre la première offre. Poids : plafond de l'app
     installée porté à 45 Mo (téléchargement toujours 25 Mo).
+44. **Appels gratuits avec le destinataire** (A2). Page de suivi, WebRTC du navigateur sans
+    bibliothèque (`apps/tracking/src/call-script.ts`, environ 3 Ko compressés). Pas de
+    connexion temps réel pour une page sans compte : elle relit toutes les 3 s (chaque seconde
+    pendant un appel) `/t/{jeton}/appel`, relayé à l'API. Les messages du livreur l'attendent
+    dans une boîte Redis par appel. `order_calls` accepte une personne sans compte
+    (`caller_id`/`callee_id` vides, `callee_role` ajouté, contrôle en base : sans compte =
+    destinataire). Même protocole que les apps (celui qui appelle envoie l'offre une fois
+    décroché). La page ne se recharge pas pendant un appel.
 
 ## Cycle de vie d'une commande
 

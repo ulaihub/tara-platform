@@ -61,6 +61,9 @@ async function load(id: string): Promise<AdminOrder> {
  * Fiche d'une commande (H2) : qui, quoi, où, combien, l'historique complet des statuts et
  * des preuves, les notes internes, et pour le dispatch : réattribuer ou annuler.
  */
+/** Personnes d'un appel gratuit (le destinataire appelle par la page de suivi, A2). */
+const CALL_PARTY = { SENDER: 'Expéditeur', RIDER: 'Livreur', RECIPIENT: 'Destinataire' } as const;
+
 export default async function OrderPage({
   params,
   searchParams,
@@ -438,9 +441,7 @@ export default async function OrderPage({
                 {calls.map((call) => (
                   <li key={call.id}>
                     <span className="font-bold">
-                      {call.callerRole === 'RIDER'
-                        ? 'Livreur → expéditeur'
-                        : 'Expéditeur → livreur'}
+                      {`${CALL_PARTY[call.callerRole]} → ${CALL_PARTY[call.calleeRole]}`}
                     </span>
                     <span className="text-faint"> · {dateTime(call.createdAt)} · </span>
                     <span className={CALL_TONE[call.status]}>{callOutcome(call)}</span>

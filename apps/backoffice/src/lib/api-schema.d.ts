@@ -2484,6 +2484,86 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/public/tracking/{token}/calls': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['RecipientCalls_poll'];
+    put?: never;
+    post: operations['RecipientCalls_start'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/tracking/{token}/calls/{id}/answer': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['RecipientCalls_answer'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/tracking/{token}/calls/{id}/decline': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['RecipientCalls_decline'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/tracking/{token}/calls/{id}/end': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['RecipientCalls_end'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/public/tracking/{token}/calls/{id}/signal': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['RecipientCalls_signal'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/orders/parcel-analysis': {
     parameters: {
       query?: never;
@@ -4669,7 +4749,9 @@ export interface components {
       orderId: string;
       mine: boolean;
       /** @enum {string} */
-      callerRole: 'SENDER' | 'RIDER';
+      callerRole: 'SENDER' | 'RIDER' | 'RECIPIENT';
+      /** @enum {string} */
+      calleeRole: 'SENDER' | 'RIDER' | 'RECIPIENT';
       /** @enum {string} */
       status: 'RINGING' | 'ONGOING' | 'ENDED' | 'MISSED' | 'DECLINED' | 'FAILED';
       /** Format: date-time */
@@ -6176,6 +6258,16 @@ export interface components {
       /** Format: date-time */
       lastOrderAt: string;
       lastAddress: components['schemas']['Address'];
+    };
+    RecipientCallPoll: {
+      session: components['schemas']['CallSession'] | null;
+      signals: {
+        event: string;
+        payload: {
+          [key: string]: unknown;
+        };
+      }[];
+      next: number;
     };
     Reconciliation: {
       /** Format: date */
@@ -11336,7 +11428,14 @@ export interface operations {
       };
       cookie?: never;
     };
-    requestBody?: never;
+    requestBody: {
+      content: {
+        'application/json': {
+          /** @enum {string} */
+          to?: 'SENDER' | 'RIDER' | 'RECIPIENT';
+        };
+      };
+    };
     responses: {
       /** @description Succès */
       200: {
@@ -11444,6 +11543,164 @@ export interface operations {
         content: {
           'application/json': components['schemas']['Call'];
         };
+      };
+    };
+  };
+  RecipientCalls_poll: {
+    parameters: {
+      query: {
+        after: string;
+      };
+      header?: never;
+      path: {
+        token: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RecipientCallPoll'];
+        };
+      };
+    };
+  };
+  RecipientCalls_start: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        token: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CallSession'];
+        };
+      };
+    };
+  };
+  RecipientCalls_answer: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        token: string;
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CallSession'];
+        };
+      };
+    };
+  };
+  RecipientCalls_decline: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        token: string;
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Call'];
+        };
+      };
+    };
+  };
+  RecipientCalls_end: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        token: string;
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /**
+           * @default hangup
+           * @enum {string}
+           */
+          reason?: 'hangup' | 'failed';
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Call'];
+        };
+      };
+    };
+  };
+  RecipientCalls_signal: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        token: string;
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /** @enum {string} */
+          type: 'offer' | 'answer' | 'candidate';
+          sdp?: string;
+          candidate?: {
+            candidate: string;
+            sdpMid?: string | null;
+            sdpMLineIndex?: number | null;
+          };
+        };
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

@@ -31,8 +31,8 @@ class FakeCallApi extends CallApi {
   });
 
   @override
-  Future<CallSession> start(String orderId) async {
-    log.add('start $orderId');
+  Future<CallSession> start(String orderId, {String? to}) async {
+    log.add(to == null ? 'start $orderId' : 'start $orderId to $to');
     return _session('RINGING');
   }
 

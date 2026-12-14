@@ -8,6 +8,11 @@ payer à la porte et demande Mobile Money en cours, confirmation de disponibilit
   côté navigateur. Le seul JavaScript (moins de 1 Ko) relit toutes les 20 s l'empreinte de
   l'état (`/t/{jeton}/etat`) et recharge la page quand elle change, sauf pendant une saisie.
   Sans JavaScript, tout fonctionne (lien « Actualiser », formulaires classiques).
+- **Appel gratuit avec le livreur** (A2) : bouton « Appel gratuit » (appel normal en dessous) et
+  écran d'appel (sonnerie, décrocher, micro, raccrocher), WebRTC du navigateur sans bibliothèque
+  (`src/call-script.ts`). Pendant la course seulement, la page relit `/t/{jeton}/appel` toutes
+  les 3 s (chaque seconde pendant un appel), relayé à l'API ; elle ne se recharge pas pendant
+  un appel. Micro demandé seulement au moment de l'appel.
 - **Légère** : environ 4 Ko compressés pour la page, 12 Ko par police (Plus Jakarta Sans 500
   et 800, sous-ensemble latin), 2,5 Ko pour le logo complet (tracés simplifiés depuis
   `docs/design/brand`, version claire ou sombre selon le téléphone). Un test garde le total

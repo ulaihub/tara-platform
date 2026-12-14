@@ -33,8 +33,11 @@ describe('page de suivi du destinataire (F2)', () => {
     expect(visible).toContain('Colis d’Awa Fashion');
     expect(visible).toContain('Jean M. arrive chez vous');
     expect(visible).toContain('8 min');
+    // Appel gratuit mis en avant (A2), appel normal toujours possible en dessous.
+    expect(html).toContain('id="appel-gratuit"');
+    expect(visible).toContain('Appel gratuit');
     expect(html).toContain('href="tel:+237677445566"');
-    expect(visible).toContain('Appeler Jean');
+    expect(visible).toContain('Appel normal à Jean');
     expect(html).toContain('href="#point"');
     expect(visible).toContain(`Moto rouge Haojue · LT 482 KQ`);
     expect(visible).toContain(`14${NBSP}000${NBSP}F`);
@@ -72,8 +75,9 @@ describe('page de suivi du destinataire (F2)', () => {
     );
     const total = gzipSync(html).byteLength + assets.reduce((a, b) => a + b, 0);
     expect(total).toBeLessThan(200_000);
-    // La page elle-même tient en quelques Ko compressés ; le seul script fait moins de 1 Ko.
-    expect(gzipSync(html).byteLength).toBeLessThan(12_000);
+    // La page elle-même tient en quelques Ko compressés (appel gratuit compris, A2) ; le
+    // script de relecture fait moins de 1 Ko.
+    expect(gzipSync(html).byteLength).toBeLessThan(15_000);
     const script = /<script[^>]*>([\s\S]*?)<\/script>/.exec(html)?.[1] ?? '';
     expect(script.length).toBeLessThan(1_000);
   });
@@ -419,5 +423,54 @@ describe('vraie carte et code de livraison', () => {
     const { html } = await page(app);
     expect(text(html)).not.toContain('Votre code de livraison');
     expect(html).not.toContain('data-rider=');
+  });
+
+  describe('appel gratuit avec le livreur (A2)', () => {
+    it('écran d’appel caché, micro autorisé sur la page, rien après la course', async () => {
+      const { app, api } = setup();
+      const { res, html } = await page(app);
+      expect(html).toContain('id="appel"');
+      expect(html).toMatch(/<section id="appel"[^>]*hidden/);
+      expect(text(html)).toContain('Appel gratuit Tara');
+      expect(res.headers.get('permissions-policy')).toContain('microphone=(self)');
+      api.data = tracking('DELIVERED');
+      const done = await page(app);
+      expect(done.html).not.toContain('id="appel"');
+      expect(done.html).not.toContain('appel-gratuit');
+    });
+
+    it('relaie à l’API les seules actions connues, jeton et appel vérifiés', async () => {
+      const { app, api } = setup();
+      const id = '0190a8f0-1111-7222-8333-944445555666';
+      api.callReplies.push({ status: 200, body: { session: null, signals: [], next: 3 } });
+      const polled = await app.request(`/t/${TOKEN}/appel?after=2`);
+      expect(polled.status).toBe(200);
+      expect(await polled.json()).toEqual({ session: null, signals: [], next: 3 });
+      api.callReplies.push({ status: 409, body: { error: { code: 'CALL_CLOSED' } } });
+      const started = await app.request(`/t/${TOKEN}/appel`, { method: 'POST' });
+      expect(started.status).toBe(409);
+      api.callReplies.push({ status: 204, body: null });
+      const signal = await app.request(`/t/${TOKEN}/appel/${id}/signal`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ type: 'answer', sdp: 'v=0' }),
+      });
+      expect(signal.status).toBe(204);
+      expect(api.callRequests.map((r) => [r.method, r.path])).toEqual([
+        ['GET', '?after=2'],
+        ['POST', ''],
+        ['POST', `/${id}/signal`],
+      ]);
+      expect(api.callRequests[2]?.body).toEqual({ type: 'answer', sdp: 'v=0' });
+      expect(
+        (await app.request(`/t/${TOKEN}/appel/${id}/supprimer`, { method: 'POST' })).status,
+      ).toBe(404);
+      expect(
+        (await app.request(`/t/${TOKEN}/appel/pas-un-id/end`, { method: 'POST' })).status,
+      ).toBe(404);
+      expect((await app.request('/t/court/appel')).status).toBe(404);
+      api.down = true;
+      expect((await app.request(`/t/${TOKEN}/appel`)).status).toBe(503);
+    });
   });
 });

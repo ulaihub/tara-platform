@@ -96,6 +96,12 @@ Principes : défense en profondeur (chaque risque est couvert par au moins deux 
   négociation à 120 par minute par connexion.
 - Voix chiffrée de bout en bout par WebRTC (DTLS-SRTP), **jamais enregistrée** ; seule la trace
   est gardée (`order_calls` : course, qui, quand, issue, durée).
+- Destinataire (A2) : accès par le seul jeton du lien de suivi, pendant la course ouverte ; un
+  appel d'une autre course renvoie 404. La page ne reçoit ni numéro ni code de livraison. Micro
+  autorisé seulement sur `/t/*` (`Permissions-Policy: microphone=(self)`), demandé au moment de
+  l'appel. Routes publiques limitées (240 relectures, 10 appels et 120 messages par minute),
+  boîte aux lettres bornée (400 messages, 15 minutes). SMS d'appel : un toutes les 2 minutes par
+  course au plus (coût et harcèlement), jamais quand la page est ouverte.
 - coturn : identifiants valables 10 minutes signés avec `TURN_SECRET`, relais interdit vers les
   adresses privées et locales (pas d'accès au réseau interne du serveur), quotas par compte.
 

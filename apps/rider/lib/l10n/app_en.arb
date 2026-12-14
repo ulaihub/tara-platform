@@ -933,5 +933,6 @@
   "callAnswer": "Answer",
   "callSoundCuts": "Sound cutting out?",
   "callSwitchToNormal": "Make a normal call",
-  "callSenderRole": "Sender · {reference}"
+  "callSenderRole": "Sender · {reference}",
+  "callRecipientRole": "Recipient · {reference}"
 }

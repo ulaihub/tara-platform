@@ -53,6 +53,8 @@ const ASSETS: Record<string, string> = {
   'mtn-momo.png': 'image/png',
 };
 
+const CALL_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 const FINAL = new Set(['DELIVERED', 'RETURNED', 'CANCELLED', 'HELD_AT_OFFICE', 'UNCLAIMED']);
 
 export { cameroonMobile } from './cameroon-mobile.js';
@@ -104,6 +106,12 @@ export function createApp(options: AppOptions): Hono {
   app.use('/l/*', async (c, next) => {
     await next();
     c.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self)');
+  });
+
+  /** Page de suivi : le micro, seulement pour l'appel gratuit avec le livreur (A2). */
+  app.use('/t/*', async (c, next) => {
+    await next();
+    c.header('Permissions-Policy', 'camera=(), microphone=(self), geolocation=()');
   });
 
   app.use(
@@ -250,6 +258,42 @@ export function createApp(options: AppOptions): Hono {
       if (error instanceof ApiUnavailableError) return c.json({ error: 'unavailable' }, 503);
       throw error;
     }
+  });
+
+  /**
+   * Appel gratuit avec le livreur (A2), relayé à l'API : relecture (`GET /t/{jeton}/appel`),
+   * appel du destinataire, puis décrocher, refuser, raccrocher et messages WebRTC.
+   */
+  const relayCall = async (c: Context, method: 'GET' | 'POST', path: string, body?: unknown) => {
+    try {
+      const result = await api.calls(c.req.param('token') ?? '', method, path, body, clientIp(c));
+      if (result.status === 204) return c.body(null, 204);
+      return c.json(result.body ?? {}, result.status as 200);
+    } catch (error) {
+      if (error instanceof ApiUnavailableError) return c.json({ error: 'unavailable' }, 503);
+      throw error;
+    }
+  };
+  app.get('/t/:token/appel', (c) => {
+    if (!TOKEN_PATTERN.test(c.req.param('token'))) return c.json({ error: 'not-found' }, 404);
+    const after = Number.parseInt(c.req.query('after') ?? '0', 10);
+    return relayCall(c, 'GET', `?after=${Number.isFinite(after) && after > 0 ? after : 0}`);
+  });
+  app.post('/t/:token/appel', (c) => {
+    if (!TOKEN_PATTERN.test(c.req.param('token'))) return c.json({ error: 'not-found' }, 404);
+    return relayCall(c, 'POST', '');
+  });
+  app.post('/t/:token/appel/:id/:action', async (c) => {
+    const { token, id, action } = c.req.param();
+    if (
+      !TOKEN_PATTERN.test(token) ||
+      !CALL_ID.test(id) ||
+      !['answer', 'decline', 'end', 'signal'].includes(action)
+    )
+      return c.json({ error: 'not-found' }, 404);
+    const body =
+      action === 'end' || action === 'signal' ? await c.req.json().catch(() => ({})) : undefined;
+    return relayCall(c, 'POST', `/${id}/${action}`, body);
   });
 
   /** « Je n'ai pas reçu le code » : nouveau code par SMS, puis retour à la carte du code. */

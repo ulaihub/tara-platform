@@ -3089,4 +3089,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String callSenderRole(String reference) {
     return 'Expéditeur · $reference';
   }
+
+  @override
+  String callRecipientRole(String reference) {
+    return 'Destinataire · $reference';
+  }
 }

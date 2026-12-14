@@ -43,13 +43,49 @@ Future<void> callSender(
   required String reference,
   required String name,
   required String? phone,
+}) => _call(
+  context,
+  ref,
+  to: 'SENDER',
+  orderId: orderId,
+  subtitle: AppLocalizations.of(context).callSenderRole(reference),
+  name: name,
+  phone: phone,
+);
+
+/// Bouton téléphone vers le destinataire (A2) : appel gratuit par la page de suivi (SMS avec
+/// le lien si elle n'est pas ouverte) ou appel normal. Les deux comptent comme appels avant
+/// un échec de livraison.
+Future<void> callRecipient(
+  BuildContext context,
+  WidgetRef ref, {
+  required String orderId,
+  required String reference,
+  required String name,
+  required String? phone,
+}) => _call(
+  context,
+  ref,
+  to: 'RECIPIENT',
+  orderId: orderId,
+  subtitle: AppLocalizations.of(context).callRecipientRole(reference),
+  name: name,
+  phone: phone,
+);
+
+Future<void> _call(
+  BuildContext context,
+  WidgetRef ref, {
+  required String to,
+  required String orderId,
+  required String subtitle,
+  required String name,
+  required String? phone,
 }) async {
-  final l = AppLocalizations.of(context);
-  final strings = callStrings(l);
-  final subtitle = l.callSenderRole(reference);
+  final strings = callStrings(AppLocalizations.of(context));
   final journal = ref.read(callJournalProvider);
   Future<void> normal() async {
-    if (phone != null) await journal.call(orderId, to: 'SENDER', phone: phone);
+    if (phone != null) await journal.call(orderId, to: to, phone: phone);
   }
 
   final choice = await showCallChoice(
@@ -62,8 +98,16 @@ Future<void> callSender(
   if (choice == null || !context.mounted) return;
   if (choice == CallChoice.normal) return normal();
   final controller = ref.read(callControllerProvider);
-  unawaited(journal.note(orderId, to: 'SENDER'));
-  unawaited(controller.start(orderId: orderId, subtitle: subtitle, peerName: name, fallbackPhone: phone));
+  unawaited(journal.note(orderId, to: to));
+  unawaited(
+    controller.start(
+      orderId: orderId,
+      subtitle: subtitle,
+      peerName: name,
+      fallbackPhone: phone,
+      to: to == 'RECIPIENT' ? 'RECIPIENT' : null,
+    ),
+  );
   await openCallScreen(context, controller, strings, onNormalCall: phone == null ? null : normal);
 }
 

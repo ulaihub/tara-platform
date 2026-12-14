@@ -158,6 +158,6 @@ const Footer: FC<{ t: Strings; fingerprint?: string; langHref: string; refreshHr
 /**
  * Seul JavaScript de la page (moins de 1 Ko) : toutes les 20 s, l'empreinte de l'état est
  * relue (la carte y lit la position du livreur) ; si elle a changé, la page se recharge, sauf
- * pendant une saisie.
+ * pendant une saisie ou un appel.
  */
-const LIVE_SCRIPT = `(function(){var v=document.body.getAttribute("data-v"),u=location.pathname.replace(/\\/$/,"")+"/etat";setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)))return;fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;document.dispatchEvent(new CustomEvent("tara:etat",{detail:j}));if(j.v!==v)location.reload()}).catch(function(){})},20000)})();`;
+const LIVE_SCRIPT = `(function(){var v=document.body.getAttribute("data-v"),u=location.pathname.replace(/\\/$/,"")+"/etat";setInterval(function(){var a=document.activeElement;if(document.hidden||document.body.hasAttribute("data-call")||(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)))return;fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;document.dispatchEvent(new CustomEvent("tara:etat",{detail:j}));if(j.v!==v)location.reload()}).catch(function(){})},20000)})();`;

@@ -187,7 +187,7 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 12  | ~~L9~~ ✓     | Couverture des règles importantes mesurée et imposée en CI, tests de rapprochement du soir corrigés : fait                                                | rien      |
 | 13  | ~~L10~~ ✓    | Protections du téléphone : fait (PR 147) ; à allumer après Google Play (`tara config`, partie 8)                                                          | rien      |
 | 14  | A1           | **Fait** (appels livreur ↔ expéditeur, coturn, trace au back-office)                                                                                      | L10       |
-| 15  | A2           | Appels gratuits avec le destinataire depuis la page de suivi (voir « A2 » plus bas)                                                                       | A1        |
+| 15  | ~~A2~~ ✓     | Appels gratuits avec le destinataire depuis la page de suivi : fait (PR 150)                                                                              | A1        |
 
 En parallèle, côté porteur : contrat « agence partenaire » chez l'avocat (avant la mise en
 service de H11-2), compte Mobile Money de la société (à régler par `tara config`, partie 6), tâches de `CLAUDE.md`.
@@ -256,23 +256,6 @@ fonctions de `pricing`, `dispatch`, `finance`, 75 % des cas « si… sinon ». B
    ajouter au niveau 2 ou 1 selon son avis) et le texte d'information des livreurs d'agence.
    Mettre à jour `docs/API.md`, `docs/ARCHITECTURE.md`, `docs/SECURITE.md`, conditions et
    contrat agence (avocat). Seule la marque Tara est visible.
-
-### A2 · Appels gratuits avec le destinataire (après A1)
-
-- Le destinataire n'a pas l'app : il appelle et répond **depuis la page de suivi**
-  (`apps/tracking`, WebRTC du navigateur), bouton « Appel gratuit » et « Appel normal ».
-- Le livreur peut l'appeler ; si la page n'est pas ouverte, **SMS avec le lien de suivi**
-  (« Votre livreur Tara vous appelle ») ; après 30 s sans réponse, l'app propose au livreur
-  l'appel normal. Un SMS d'appel au plus toutes les 2 minutes par course.
-- Accès lié au lien de suivi, seulement pendant la course. Le **code de livraison** reste
-  jamais affiché.
-- Réutiliser ce qu'A1 a posé : routes `/v1/orders/{id}/calls` et `/v1/calls/{id}`, table
-  `order_calls` (ajouter le destinataire comme participant, sans compte : jeton du lien de
-  suivi), signalisation `call.signal`, coturn et identifiants TURN, écran d'appel de
-  `packages/tara_call` côté livreur (aujourd'hui l'écran de remise appelle le destinataire
-  en appel normal). Côté page de suivi : WebRTC du navigateur, page légère (moins de 200 Ko).
-- Même trace, mêmes docs à mettre à jour. Durée de conservation de la trace à fixer avec
-  l'avocat (A1 l'a laissée ouverte).
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 

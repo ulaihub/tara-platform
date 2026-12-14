@@ -3065,4 +3065,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String callSenderRole(String reference) {
     return 'Sender · $reference';
   }
+
+  @override
+  String callRecipientRole(String reference) {
+    return 'Recipient · $reference';
+  }
 }

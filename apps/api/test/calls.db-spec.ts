@@ -249,4 +249,171 @@ describe('Appels gratuits par internet (A1)', () => {
       .expect(409);
     expect(none.body.error.code).toBe('CALL_CLOSED');
   });
+
+  describe('avec le destinataire, par la page de suivi (A2)', () => {
+    async function tokenOf(orderId: string): Promise<string> {
+      const order = await ctx.prisma.order.findUniqueOrThrow({ where: { id: orderId } });
+      return order.trackingToken;
+    }
+    const smsCount = (orderId: string) =>
+      ctx.prisma.notification.count({ where: { orderId, template: 'CALL_RECIPIENT' } });
+
+    it('le livreur appelle : SMS si la page est fermée, la page décroche et échange', async () => {
+      const { orderId, rider } = await assigned();
+      const token = await tokenOf(orderId);
+      const riderSocket = await connect(rider);
+      const started = await request(ctx.http)
+        .post(`/v1/orders/${orderId}/calls`)
+        .set(rider.auth)
+        .send({ to: 'RECIPIENT' })
+        .expect(201);
+      expect(started.body.call).toMatchObject({
+        callerRole: 'RIDER',
+        calleeRole: 'RECIPIENT',
+        status: 'RINGING',
+      });
+      const callId: string = started.body.call.id;
+      // Page fermée : SMS avec le lien de suivi, jamais le code de livraison.
+      expect(await smsCount(orderId)).toBe(1);
+      const sms = await ctx.prisma.notification.findFirstOrThrow({
+        where: { orderId, template: 'CALL_RECIPIENT' },
+      });
+      expect(JSON.stringify(sms.payload)).toContain(`https://tara.test/t/${token}`);
+      expect(sms.channel).toBe('SMS');
+
+      // La page relit : l'appel sonne chez elle, avec le prénom du livreur seulement.
+      const polled = await request(ctx.http).get(`/v1/public/tracking/${token}/calls`).expect(200);
+      expect(polled.body.session.call).toMatchObject({ id: callId, mine: false });
+      expect(polled.body.session.iceServers.length).toBeGreaterThan(0);
+      expect(JSON.stringify(polled.body)).not.toMatch(/\+?237\d{6,}/);
+      await request(ctx.http)
+        .get(`/v1/public/tracking/${'x'.repeat(30)}/calls`)
+        .expect(404);
+
+      const answered = next<{ call: { status: string } }>(riderSocket, 'call.answered');
+      await request(ctx.http)
+        .post(`/v1/public/tracking/${token}/calls/${callId}/answer`)
+        .expect(200);
+      expect((await answered).call.status).toBe('ONGOING');
+
+      // Livreur → page : dans la boîte relue par la page.
+      expect(
+        await riderSocket.emitWithAck('call.signal', { callId, type: 'offer', sdp: 'v=0 offre' }),
+      ).toEqual({ ok: true });
+      const mail = await request(ctx.http)
+        .get(`/v1/public/tracking/${token}/calls?after=0`)
+        .expect(200);
+      expect(mail.body.signals).toEqual([
+        expect.objectContaining({
+          event: 'call.signal',
+          payload: expect.objectContaining({ type: 'offer', sdp: 'v=0 offre' }),
+        }),
+      ]);
+      const again = await request(ctx.http)
+        .get(`/v1/public/tracking/${token}/calls?after=${mail.body.next}`)
+        .expect(200);
+      expect(again.body.signals).toEqual([]);
+      // Page → livreur : temps réel.
+      const answer = next<{ type: string; sdp: string }>(riderSocket, 'call.signal');
+      await request(ctx.http)
+        .post(`/v1/public/tracking/${token}/calls/${callId}/signal`)
+        .send({ type: 'answer', sdp: 'v=0 reponse' })
+        .expect(204);
+      expect(await answer).toMatchObject({ callId, type: 'answer', sdp: 'v=0 reponse' });
+
+      const ended = next<{ call: { status: string } }>(riderSocket, 'call.ended');
+      await request(ctx.http)
+        .post(`/v1/public/tracking/${token}/calls/${callId}/end`)
+        .send({})
+        .expect(200);
+      expect((await ended).call.status).toBe('ENDED');
+
+      // Rappel tout de suite, page ouverte depuis peu : pas de nouveau SMS.
+      const second = await request(ctx.http)
+        .post(`/v1/orders/${orderId}/calls`)
+        .set(rider.auth)
+        .send({ to: 'RECIPIENT' })
+        .expect(201);
+      await request(ctx.http)
+        .post(`/v1/calls/${second.body.call.id}/end`)
+        .set(rider.auth)
+        .send({})
+        .expect(200);
+      expect(await smsCount(orderId)).toBe(1);
+
+      // L'expéditeur ne voit pas ces appels ; l'équipe les voit tous.
+      const shopTrace = await request(ctx.http)
+        .get(`/v1/orders/${orderId}/calls`)
+        .set(shop.auth)
+        .expect(200);
+      expect(shopTrace.body.calls).toEqual([]);
+      const staffTrace = await request(ctx.http)
+        .get(`/v1/orders/${orderId}/calls`)
+        .set(admin.auth)
+        .expect(200);
+      expect(staffTrace.body.calls).toHaveLength(2);
+      // L'expéditeur n'appelle pas le destinataire.
+      await request(ctx.http)
+        .post(`/v1/orders/${orderId}/calls`)
+        .set(shop.auth)
+        .send({ to: 'RECIPIENT' })
+        .expect(403);
+    });
+
+    it('un SMS d’appel au plus toutes les 2 minutes par course', async () => {
+      const { orderId, rider } = await assigned();
+      for (let i = 0; i < 2; i += 1) {
+        const started = await request(ctx.http)
+          .post(`/v1/orders/${orderId}/calls`)
+          .set(rider.auth)
+          .send({ to: 'RECIPIENT' })
+          .expect(201);
+        await request(ctx.http)
+          .post(`/v1/calls/${started.body.call.id}/end`)
+          .set(rider.auth)
+          .send({})
+          .expect(200);
+      }
+      expect(await smsCount(orderId)).toBe(1);
+    });
+
+    it('le destinataire appelle son livreur ; plus rien après la course', async () => {
+      const { orderId, rider } = await assigned();
+      const token = await tokenOf(orderId);
+      const incoming = next<{ call: { id: string }; peerName: string }>(
+        await connect(rider),
+        'call.incoming',
+      );
+      const started = await request(ctx.http)
+        .post(`/v1/public/tracking/${token}/calls`)
+        .expect(201);
+      expect(started.body.call).toMatchObject({ mine: true, callerRole: 'RECIPIENT' });
+      expect((await incoming).call.id).toBe(started.body.call.id);
+      expect(push.lastTo(rider.pushToken)).toMatchObject({
+        data: { type: 'call.incoming', callId: started.body.call.id },
+      });
+      // Sans réponse : manqué, le livreur est prévenu.
+      await ctx.app.get(CallsService).expire(new Date(Date.now() + 31_000));
+      expect(push.lastTo(rider.pushToken)).toMatchObject({ data: { type: 'call.missed' } });
+      // Le lien ne donne pas accès aux appels des autres.
+      const other = await assigned();
+      const theirs = await request(ctx.http)
+        .post(`/v1/orders/${other.orderId}/calls`)
+        .set(other.rider.auth)
+        .expect(201);
+      await request(ctx.http)
+        .post(`/v1/public/tracking/${token}/calls/${theirs.body.call.id}/answer`)
+        .expect(404);
+
+      await request(ctx.http)
+        .post(`/v1/rider/orders/${orderId}/release`)
+        .set(rider.auth)
+        .send({ reason: 'Crevaison' })
+        .expect(204);
+      const closed = await request(ctx.http).post(`/v1/public/tracking/${token}/calls`).expect(409);
+      expect(closed.body.error.code).toBe('CALL_CLOSED');
+      const poll = await request(ctx.http).get(`/v1/public/tracking/${token}/calls`).expect(200);
+      expect(poll.body.session).toBeNull();
+    });
+  });
 });

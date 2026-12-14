@@ -63,6 +63,16 @@ l'inverse. À noter : la sonnerie arrive app fermée, le son est clair dans les 
 haut-parleur et micro coupé marchent, sans réponse en 30 s « Appel normal » est proposé, et
 l'appel apparaît sur la fiche de la course du back-office. Résultat : _à remplir_.
 
+## Essai des appels gratuits avec le destinataire (A2)
+
+Après `tara update`, pendant une course d'essai : le destinataire ouvre le lien de suivi sur un
+téléphone de 2 Go (Chrome), en données mobiles. Le livreur l'appelle depuis l'écran de remise
+(« Appel gratuit ») : ça sonne sur la page, il décroche, le son passe dans les deux sens. Puis
+page fermée : le SMS « Votre livreur Tara vous appelle » arrive avec le lien ; un second appel
+dans les 2 minutes n'envoie pas de second SMS. Enfin le destinataire appelle le livreur depuis la
+page. L'appel apparaît sur la fiche de la course du back-office (« Livreur → Destinataire »).
+Résultat : _à remplir_.
+
 ## 4. Fiche de mesures sur un vrai téléphone (L8)
 
 À faire avec **un téléphone Android de 2 Go de mémoire** (le plus modeste visé), les apps

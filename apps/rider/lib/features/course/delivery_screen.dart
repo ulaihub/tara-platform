@@ -24,6 +24,7 @@ import '../map/tara_map.dart';
 import 'address_help.dart';
 import 'course_page.dart';
 import 'course_scaffold.dart';
+import 'free_call.dart';
 import 'order_chat.dart';
 
 /// Au-delà, le livreur est prévenu que sa livraison sera signalée au support.
@@ -261,10 +262,9 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
       dropoff: true,
       label: name,
     );
-    // Noté dans le journal d'appels : preuve d'appel en cas d'échec (10).
-    final VoidCallback? call = phone == null
-        ? null
-        : () => ref.read(callJournalProvider).call(order.id, to: 'RECIPIENT', phone: phone);
+    // Appel gratuit (A2) ou normal, noté dans le journal : preuve d'appel en cas d'échec (10).
+    void call() =>
+        unawaited(callRecipient(context, ref, orderId: order.id, reference: order.reference, name: name, phone: phone));
     final kicker = '${l.stepDelivery} · ${order.reference}';
     final collect = due
         ? CollectBox(amount: order.collectAtDelivery, title: l.collectAtDeliveryTitle, body: l.collectAtDeliveryBody)
@@ -441,10 +441,8 @@ class _DeliveryScreenState extends ConsumerState<DeliveryScreen> {
                   l.resendCodeNoneLeft,
                   style: TaraText.small.copyWith(fontSize: 12, fontWeight: FontWeight.w700, color: c.textPrimary),
                 ),
-              if (call != null) ...[
-                const SizedBox(height: 8),
-                GlassButton(label: l.callCustomerAction, icon: TaraIcons.phone, onPressed: call),
-              ],
+              const SizedBox(height: 8),
+              GlassButton(label: l.callCustomerAction, icon: TaraIcons.phone, onPressed: call),
               if (_notice case final notice?) ...[
                 const SizedBox(height: 10),
                 Text(

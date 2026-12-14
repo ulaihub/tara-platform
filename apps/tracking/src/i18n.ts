@@ -58,6 +58,24 @@ const fr: Strings = {
   callName: (first: string) => `Appeler ${first}`,
   callLabel: (name: string) => `Appeler ${name}, votre livreur`,
   myPoint: 'Mon point',
+  freeCall: 'Appel gratuit',
+  freeCallLabel: (name: string) => `Appel gratuit par internet à ${name}, votre livreur`,
+  normalCall: (first: string) => `Appel normal à ${first}`,
+  callBadge: 'Appel gratuit Tara',
+  callYourRider: (reference: string) => `Votre livreur · ${reference}`,
+  callRinging: 'Ça sonne…',
+  callIncoming: 'vous appelle…',
+  callConnecting: 'Connexion…',
+  callAnswer: 'Décrocher',
+  callDecline: 'Refuser',
+  callHangUp: 'Raccrocher',
+  callMute: 'Micro',
+  callSoundCut: 'Le son coupe ?',
+  callNormalLink: 'Passer un appel normal',
+  callNoAnswer: 'Pas de réponse. Essayez l’appel normal.',
+  callCut: 'L’appel a été coupé. Essayez l’appel normal.',
+  callMicDenied: 'Autorisez le micro pour appeler gratuitement.',
+  callClose: 'Fermer',
   toPay: 'À payer à la livraison',
   parcel: 'Colis',
   delivery: 'Livraison',
@@ -224,6 +242,24 @@ const en: Strings = {
   callName: (first: string) => `Call ${first}`,
   callLabel: (name: string) => `Call ${name}, your rider`,
   myPoint: 'My spot',
+  freeCall: 'Free call',
+  freeCallLabel: (name: string) => `Free internet call to ${name}, your rider`,
+  normalCall: (first: string) => `Regular call to ${first}`,
+  callBadge: 'Free Tara call',
+  callYourRider: (reference: string) => `Your rider · ${reference}`,
+  callRinging: 'Ringing…',
+  callIncoming: 'is calling you…',
+  callConnecting: 'Connecting…',
+  callAnswer: 'Answer',
+  callDecline: 'Decline',
+  callHangUp: 'Hang up',
+  callMute: 'Mic',
+  callSoundCut: 'Sound breaking up?',
+  callNormalLink: 'Make a regular call',
+  callNoAnswer: 'No answer. Try a regular call.',
+  callCut: 'The call dropped. Try a regular call.',
+  callMicDenied: 'Allow the microphone to call for free.',
+  callClose: 'Close',
   toPay: 'To pay on delivery',
   parcel: 'Parcel',
   delivery: 'Delivery',
@@ -383,6 +419,24 @@ export interface Strings {
   callName: Template;
   callLabel: Template;
   myPoint: Text;
+  freeCall: Text;
+  freeCallLabel: Template;
+  normalCall: Template;
+  callBadge: Text;
+  callYourRider: Template;
+  callRinging: Text;
+  callIncoming: Text;
+  callConnecting: Text;
+  callAnswer: Text;
+  callDecline: Text;
+  callHangUp: Text;
+  callMute: Text;
+  callSoundCut: Text;
+  callNormalLink: Text;
+  callNoAnswer: Text;
+  callCut: Text;
+  callMicDenied: Text;
+  callClose: Text;
   toPay: Text;
   parcel: Text;
   delivery: Text;

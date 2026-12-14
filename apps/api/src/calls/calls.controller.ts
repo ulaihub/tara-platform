@@ -5,7 +5,13 @@ import type { z } from 'zod';
 import type { AuthUser } from '../auth/auth.types.js';
 import { CurrentUser } from '../auth/decorators.js';
 import { ApiZodBody, ApiZodResponse, ValidBody } from '../common/validation/zod.js';
-import { CallDto, CallSessionDto, EndCallBody, OrderCallsDto } from './calls.schemas.js';
+import {
+  CallDto,
+  CallSessionDto,
+  EndCallBody,
+  OrderCallsDto,
+  StartCallBody,
+} from './calls.schemas.js';
 import { CallsService } from './calls.service.js';
 
 @ApiTags('Appels')
@@ -14,16 +20,22 @@ import { CallsService } from './calls.service.js';
 export class CallsController {
   constructor(private readonly calls: CallsService) {}
 
-  /** Appeler l'autre personne de la course (expéditeur ↔ livreur), par internet. */
+  /**
+   * Appeler par internet une autre personne de la course : l'expéditeur appelle le livreur ;
+   * le livreur appelle l'expéditeur, ou le destinataire avec `to: RECIPIENT` (A2 : page de
+   * suivi, SMS avec le lien si elle n'est pas ouverte).
+   */
   @Post('orders/:id/calls')
   @HttpCode(201)
   @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  @ApiZodBody(StartCallBody)
   @ApiZodResponse(CallSessionDto)
   start(
     @CurrentUser() user: AuthUser,
     @Param('id', ParseUUIDPipe) id: string,
+    @ValidBody(StartCallBody) body: z.output<typeof StartCallBody>,
   ): Promise<z.output<typeof CallSessionDto>> {
-    return this.calls.start(user, id);
+    return this.calls.start(user, id, body.to);
   }
 
   /** Trace des appels de la course (sans la voix, jamais enregistrée). */

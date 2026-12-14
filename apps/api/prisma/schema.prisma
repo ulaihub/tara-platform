@@ -2191,18 +2191,22 @@ enum CallStatus {
 model OrderCall {
   id         String     @id @default(uuid(7)) @db.Uuid
   orderId    String     @map("order_id") @db.Uuid
-  callerId   String     @map("caller_id") @db.Uuid
-  /// SENDER ou RIDER.
+  /// Vide quand c'est le destinataire (sans compte, accès par le lien de suivi, A2).
+  callerId   String?    @map("caller_id") @db.Uuid
+  /// SENDER, RIDER ou RECIPIENT.
   callerRole ActorRole  @map("caller_role")
-  calleeId   String     @map("callee_id") @db.Uuid
+  /// Vide quand c'est le destinataire qui est appelé (A2).
+  calleeId   String?    @map("callee_id") @db.Uuid
+  /// SENDER, RIDER ou RECIPIENT.
+  calleeRole ActorRole  @default(SENDER) @map("callee_role")
   status     CallStatus @default(RINGING)
   createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
   answeredAt DateTime?  @map("answered_at") @db.Timestamptz(3)
   endedAt    DateTime?  @map("ended_at") @db.Timestamptz(3)
 
   order  Order @relation(fields: [orderId], references: [id])
-  caller User  @relation("CallCaller", fields: [callerId], references: [id])
-  callee User  @relation("CallCallee", fields: [calleeId], references: [id])
+  caller User? @relation("CallCaller", fields: [callerId], references: [id])
+  callee User? @relation("CallCallee", fields: [calleeId], references: [id])
 
   @@index([orderId, createdAt])
   @@index([status, createdAt])

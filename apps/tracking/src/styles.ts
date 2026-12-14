@@ -113,6 +113,37 @@ header.over{position:absolute;left:0;right:0;top:0;padding:16px 20px 0;display:f
 .btn.call{background:rgba(74,222,155,.14);color:var(--ok)}
 .btn.glass{background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);color:var(--text)}
 .btn.glass svg{color:var(--accent)}
+.normal-call{margin:2px 0 0;text-align:center;font-size:13px}
+.normal-call a{color:var(--muted);font-weight:700}
+.call-screen{position:fixed;inset:0;z-index:50;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:96px 24px 40px;background:var(--sheet);color:var(--text);text-align:center}
+.call-screen[hidden]{display:none}
+.call-glow{position:absolute;left:50%;top:110px;width:520px;height:520px;margin-left:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,0,.30) 0%,rgba(255,61,0,.10) 38%,transparent 70%);filter:blur(10px);pointer-events:none}
+.call-head{position:relative;display:flex;flex-direction:column;align-items:center}
+.call-avatar{position:relative;width:112px;height:112px;margin-top:34px}
+.call-avatar .ring{position:absolute;border-radius:50%;border:1.5px solid rgba(255,138,0,.45)}
+.call-avatar .r1{inset:-16px}.call-avatar .r2{inset:-34px;border-color:rgba(255,138,0,.22)}.call-avatar .r3{inset:-54px;border-color:rgba(255,138,0,.10)}
+.call-avatar .face{position:absolute;inset:0;border-radius:50%;background:var(--grad);box-shadow:0 20px 60px rgba(255,90,0,.55),inset 0 2px 0 rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center;font:800 40px/1 Jakarta,system-ui,sans-serif;color:#16120E}
+.call-screen[data-phase=incoming] .face,.call-screen[data-phase=calling] .face{animation:call-pulse 1.6s ease-in-out infinite}
+@keyframes call-pulse{50%{transform:scale(1.06)}}
+.call-name{margin:64px 0 0;font:800 30px/1.15 Jakarta,system-ui,sans-serif;letter-spacing:-.01em}
+.call-sub{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.call-badge{display:inline-flex;align-items:center;gap:6px;margin:18px 0 0;padding:7px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-line);font-size:13px;font-weight:700}
+.call-badge svg{fill:none;stroke:#16A34A;stroke-width:2.4;stroke-linecap:round}.call-badge circle{fill:#16A34A}
+.call-state{margin:22px 0 0;min-height:1.4em;font-size:18px;font-weight:700;color:var(--muted)}
+.call-screen[data-phase=talk] .call-state{font-size:34px;letter-spacing:.04em;color:var(--text)}
+.call-buttons{position:relative;display:none;justify-content:center;gap:12px;margin-top:auto}
+.call-screen[data-phase=incoming] [data-for=incoming]{display:flex;gap:96px}
+.call-screen[data-phase=calling] [data-for=talk],.call-screen[data-phase=connecting] [data-for=talk],.call-screen[data-phase=talk] [data-for=talk],.call-screen[data-phase=over] [data-for=over]{display:flex}
+.call-btn{display:flex;flex-direction:column;align-items:center;gap:8px;width:96px;padding:0;border:0;background:none;color:var(--muted);font:600 13px/1.2 Jakarta,system-ui,sans-serif;cursor:pointer}
+.call-btn .disc{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.25)}
+.call-btn svg{fill:none;stroke:#FFF;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.call-btn.red .disc{background:linear-gradient(160deg,#FF6B75,#E5252F)}.call-btn.red svg{transform:rotate(135deg)}
+.call-btn.green .disc{background:linear-gradient(160deg,#4ADE80,#16A34A)}
+.call-btn.glassy .disc{background:var(--glass)}.call-btn.glassy svg{stroke:var(--text)}
+.call-btn.glassy[aria-pressed=true] .disc{background:var(--text)}.call-btn.glassy[aria-pressed=true] svg{stroke:var(--sheet)}
+.call-normal{position:relative;margin:28px 0 0;font-size:13px;color:var(--muted)}
+.call-normal a{color:var(--accent);font-weight:700}
+@media (prefers-reduced-motion:reduce){.call-avatar .face{animation:none!important}}
 .sheet .note{margin:0}
 .sheet footer{margin-top:18px}
 @media (prefers-reduced-motion:reduce){.flow{animation:none}}
