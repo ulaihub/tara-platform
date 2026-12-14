@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tara_call/tara_call.dart' show callNormalKey;
 import 'package:tara_client/app/providers.dart';
 import 'package:tara_client/core/api/client_models.dart';
 import 'package:tara_client/core/location.dart';
@@ -455,7 +456,11 @@ void main() {
       surface: const Size(390, 1000),
     );
     await settle(tester);
+    // Appel gratuit proposé d'abord (A1) ; « Appel normal » ouvre le Téléphone.
     await tester.tap(find.bySemanticsLabel('Appeler Jean M.'));
+    await settle(tester);
+    expect(find.text('Appel gratuit (internet)'), findsOneWidget);
+    await tester.tap(find.byKey(callNormalKey));
     await settle(tester);
     expect(launched.single, Uri(scheme: 'tel', path: '+237677445566'));
 

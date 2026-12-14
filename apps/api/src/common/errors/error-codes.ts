@@ -695,6 +695,18 @@ export const ERROR_MESSAGES = {
     fr: 'La course est terminée : vous ne pouvez plus écrire.',
     en: 'The job is over: you can no longer write.',
   },
+  CALL_CLOSED: {
+    fr: 'Les appels ne sont possibles que pendant la course.',
+    en: 'Calls are only possible during the job.',
+  },
+  CALL_NOT_FOUND: {
+    fr: 'Cet appel est terminé.',
+    en: 'This call has ended.',
+  },
+  CALL_BUSY: {
+    fr: 'Un appel est déjà en cours pour cette course.',
+    en: 'A call is already in progress for this job.',
+  },
 } as const satisfies Record<string, { fr: string; en: string }>;
 
 export type ErrorCode = keyof typeof ERROR_MESSAGES;

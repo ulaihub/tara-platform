@@ -294,6 +294,14 @@ toutes les 5 minutes, 24 h/24 ; l'objectif mesuré reste 99,5 % de 6 h à 23 h (
 
 `/health` répond 200 quand l'API et la base répondent, 503 sinon.
 
+## Appels gratuits (A1)
+
+`tara update` installe le serveur d'appels **coturn**, ouvre les ports 3478 (udp et tcp) et
+49160 à 49460 (udp) du pare-feu, tire `TURN_SECRET` au hasard et écrit dans `api.env` :
+`TURN_URLS` (`turn:api.<domaine>:3478`, udp et tcp), `TURN_SECRET`, `TURN_TTL_SECONDS` (600).
+Rien à saisir. Si l'hébergeur a son propre pare-feu (console du VPS), y ouvrir les mêmes ports.
+Essai : un appel entre deux téléphones sur deux réseaux différents (`docs/RECETTE.md`).
+
 ## Ce qui tourne sur le serveur
 
 | Service                    | Rôle                                                                              |
@@ -304,6 +312,7 @@ toutes les 5 minutes, 24 h/24 ; l'objectif mesuré reste 99,5 % de 6 h à 23 h (
 | PostgreSQL + PostGIS       | base de données (l'API n'utilise que le compte restreint `tara_app`)              |
 | Redis                      | positions des livreurs, files de tâches, limitation de débit (mot de passe)       |
 | SeaweedFS                  | stockage objet compatible S3 (photos, notes vocales, pièces d'identité chiffrées) |
+| coturn                     | serveur d'appels (relais de la voix quand les téléphones ne se joignent pas)      |
 | OSRM                       | itinéraires et distances sur la carte du Cameroun                                 |
 
 Fichiers : `infra/production/` (assemblage, commande `tara`, construction des apps), `Dockerfile` à la racine (images des services).

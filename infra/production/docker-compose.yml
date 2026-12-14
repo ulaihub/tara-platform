@@ -174,6 +174,37 @@ services:
       SENTRY_DSN: ${SENTRY_DSN:-}
       APP_RELEASE: ${TARA_RELEASE:-}
 
+  # Appels gratuits (A1) : serveur STUN/TURN. Il relaie la voix quand deux téléphones ne
+  # peuvent pas se joindre directement (réseaux mobiles). Rien n'est enregistré. Réseau de
+  # l'hôte : coturn a besoin d'une plage de ports UDP (ouverte par `tara`, voir turn_firewall).
+  coturn:
+    image: coturn/coturn:4.7.0
+    restart: unless-stopped
+    network_mode: host
+    command:
+      - --listening-port=3478
+      - --min-port=49160
+      - --max-port=49460
+      - --fingerprint
+      - --use-auth-secret
+      - --static-auth-secret=${TURN_SECRET:?}
+      - --realm=api.${TARA_DOMAIN:?}
+      - --no-cli
+      - --no-tls
+      - --no-dtls
+      - --no-multicast-peers
+      # Adresses de bouclage refusées d'office depuis coturn 4.7.
+      # Jamais de relais vers le réseau interne du serveur (base, Redis, services Docker).
+      - --denied-peer-ip=10.0.0.0-10.255.255.255
+      - --denied-peer-ip=172.16.0.0-172.31.255.255
+      - --denied-peer-ip=192.168.0.0-192.168.255.255
+      - --denied-peer-ip=100.64.0.0-100.127.255.255
+      - --denied-peer-ip=169.254.0.0-169.254.255.255
+      - --total-quota=300
+      - --user-quota=4
+      - --log-file=stdout
+      - --simple-log
+
   caddy:
     image: caddy:2.11.7-alpine
     restart: unless-stopped

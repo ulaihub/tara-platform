@@ -189,6 +189,13 @@ Les listes d'écarts ci-dessous datent du premier passage (25 nov.).
 - Mes gains : jauge du jour, tuiles courses / en ligne / distance / note, meilleures heures
 - (à finir : 01-02, 05-06, 08-11)
 
+## Appels gratuits (A1) — fidèles
+
+- Livreur : Appel-Choix, Appel, Appel-Entrant, Appel-Sans-Reponse (et variantes claires) :
+  captures `A1_appel_*` de l'app livreur, conformes.
+- Expéditeur : Appel-Choix, Appel-Entrant, Appel (et variantes sombres) : conformes.
+- Petits écrans (360×640) : mise en page resserrée, défilement si besoin (écart voulu).
+
 ## Back-office, pages web : à vérifier
 
 - **Finance › Recettes Tara** (H11a, PR 131) : pas de maquette ; écran construit sur le modèle

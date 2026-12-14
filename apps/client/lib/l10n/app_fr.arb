@@ -2295,5 +2295,49 @@
   "vehicleChoiceTricycle": "Le moins cher pour un gros objet.",
   "vehicleChoiceVan": "Fourgon ou camionnette : meubles, électroménager, gros volumes.",
   "priceBaseCar": "Course en voiture",
-  "priceBaseVan": "Course en camionnette"
+  "priceBaseVan": "Course en camionnette",
+  "callSheetTitle": "Appeler {name}",
+  "@callSheetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "callFree": "Appel gratuit (internet)",
+  "callFreeHint": "Recommandé · sans crédit",
+  "callNormal": "Appel normal",
+  "callNormalHint": "Avec votre crédit · si internet ne passe pas",
+  "callPrivacy": "Son numéro reste caché. La voix n’est jamais enregistrée.",
+  "callBadge": "Appel gratuit Tara",
+  "callCalling": "Appel en cours…",
+  "callIncoming": "vous appelle…",
+  "callConnecting": "Connexion…",
+  "callNoAnswer": "Ne répond pas",
+  "callNoAnswerHint": "Sa connexion est peut-être coupée.\nEssayez un appel normal (avec votre crédit).",
+  "callNormally": "Appel normal · {name}",
+  "@callNormally": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "callRetry": "Réessayer gratuitement",
+  "callClose": "Fermer",
+  "callMute": "Micro",
+  "callSpeaker": "Haut-parleur",
+  "callHangUp": "Raccrocher",
+  "callDecline": "Refuser",
+  "callAnswer": "Décrocher",
+  "callSoundCuts": "Le son coupe ?",
+  "callSwitchToNormal": "Passer un appel normal",
+  "callRiderRole": "Votre livreur · {reference}",
+  "@callRiderRole": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  }
 }

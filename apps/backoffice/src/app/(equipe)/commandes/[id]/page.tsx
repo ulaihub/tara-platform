@@ -20,11 +20,12 @@ import {
   PROOF_LABELS,
   SIZE_LABELS,
   STATUS_TONE,
+  callOutcome,
   orderPermissions,
   statusLabel,
 } from '@/lib/orders';
 import { displayPhone } from '@/lib/phone';
-import type { AdminOrder, DispatchCandidate } from '@/lib/schemas';
+import type { AdminOrder, DispatchCandidate, OrderCall, OrderCalls } from '@/lib/schemas';
 import { VEHICLE_LABELS } from '@/lib/riders';
 import { AssignButton, CancelForm, NoteForm, ValidateDeliveryForm } from './order-actions';
 
@@ -79,6 +80,11 @@ export default async function OrderPage({
           (proof) => proof.kind === 'DELIVERY' && !proof.codeVerified && !proof.validatedBySupport,
         )
       : undefined;
+  // Appels gratuits entre l'expéditeur et le livreur (A1) : trace seulement, jamais la voix.
+  const calls = await staffApi<OrderCalls>(`/orders/${id}/calls`).then(
+    (result) => result.calls,
+    () => [] as OrderCall[],
+  );
   const candidates =
     can.reassign && reattribuer === '1'
       ? await staffApi<DispatchCandidate[]>(`/admin/orders/${id}/candidates`)
@@ -426,6 +432,24 @@ export default async function OrderPage({
             </Section>
           ) : null}
 
+          {calls.length > 0 ? (
+            <Section title="Appels dans l’app" aside="La voix n’est jamais enregistrée">
+              <ul className="space-y-2 text-[13px]">
+                {calls.map((call) => (
+                  <li key={call.id}>
+                    <span className="font-bold">
+                      {call.callerRole === 'RIDER'
+                        ? 'Livreur → expéditeur'
+                        : 'Expéditeur → livreur'}
+                    </span>
+                    <span className="text-faint"> · {dateTime(call.createdAt)} · </span>
+                    <span className={CALL_TONE[call.status]}>{callOutcome(call)}</span>
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          ) : null}
+
           {order.courseAlerts.length > 0 ? (
             <Section title="Alertes de trajet">
               <ul className="space-y-2 text-[13px]">
@@ -444,6 +468,15 @@ export default async function OrderPage({
     </div>
   );
 }
+
+const CALL_TONE: Record<OrderCall['status'], string> = {
+  RINGING: 'text-accent',
+  ONGOING: 'text-accent',
+  ENDED: 'text-ok',
+  MISSED: 'text-warn',
+  DECLINED: 'text-warn',
+  FAILED: 'text-danger',
+};
 
 function Section({
   title,

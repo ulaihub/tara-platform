@@ -36,6 +36,7 @@ import '../../app/providers.dart';
 import '../../core/api/client_models.dart';
 import '../../core/orders/pickup_codes.dart';
 import '../../l10n/app_localizations.dart';
+import '../call/free_call.dart';
 import '../common/error_text.dart';
 import '../common/pickup_qr.dart';
 import '../home/home_screen.dart';
@@ -834,7 +835,24 @@ class _TrackingScreenState extends ConsumerState<TrackingScreen> {
                           failureCode: _orderPayFailureCode,
                           onPay: () => unawaited(_payOrder(order)),
                         ),
-                        onCall: (phone) => unawaited(ref.read(launcherProvider)(Uri(scheme: 'tel', path: phone))),
+                        onCall: (phone) {
+                          final rider = order.rider;
+                          // Le livreur : appel gratuit proposé d'abord (A1) ; les autres : Téléphone.
+                          if (rider != null && rider.phone == phone) {
+                            unawaited(
+                              callRider(
+                                context,
+                                ref,
+                                orderId: order.id,
+                                reference: order.reference,
+                                name: rider.name,
+                                phone: phone,
+                              ),
+                            );
+                          } else {
+                            unawaited(ref.read(launcherProvider)(Uri(scheme: 'tel', path: phone)));
+                          }
+                        },
                         onMessage: () => unawaited(_openChat(order)),
                         unread: _unread,
                         riderPhoto: _riderPhoto,

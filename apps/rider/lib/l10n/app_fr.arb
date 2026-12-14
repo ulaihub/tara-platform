@@ -2095,5 +2095,49 @@
   "blockerDeviceModified": "Ce téléphone a été modifié. Pour la sécurité des colis et de l’argent, Tara ne fonctionne pas dessus. Utilisez un téléphone d’origine.",
   "blockerAppNotFromPlay": "Cette app ne vient pas de Google Play. Installez Tara Livreur depuis Google Play.",
   "blockerDeviceUnchecked": "Le contrôle du téléphone n’a pas abouti. Vérifiez votre connexion, mettez l’app à jour, puis réessayez.",
-  "blockersDeviceTitle": "Ce téléphone ne peut pas passer en ligne"
+  "blockersDeviceTitle": "Ce téléphone ne peut pas passer en ligne",
+  "callSheetTitle": "Appeler {name}",
+  "@callSheetTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "callFree": "Appel gratuit (internet)",
+  "callFreeHint": "Recommandé · sans crédit",
+  "callNormal": "Appel normal",
+  "callNormalHint": "Avec votre crédit · si internet ne passe pas",
+  "callPrivacy": "Son numéro reste caché. La voix n’est jamais enregistrée.",
+  "callBadge": "Appel gratuit Tara",
+  "callCalling": "Appel en cours…",
+  "callIncoming": "vous appelle…",
+  "callConnecting": "Connexion…",
+  "callNoAnswer": "Ne répond pas",
+  "callNoAnswerHint": "Sa connexion est peut-être coupée.\nEssayez un appel normal (avec votre crédit).",
+  "callNormally": "Appel normal · {name}",
+  "@callNormally": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "callRetry": "Réessayer gratuitement",
+  "callClose": "Fermer",
+  "callMute": "Micro",
+  "callSpeaker": "Haut-parleur",
+  "callHangUp": "Raccrocher",
+  "callDecline": "Refuser",
+  "callAnswer": "Décrocher",
+  "callSoundCuts": "Le son coupe ?",
+  "callSwitchToNormal": "Passer un appel normal",
+  "callSenderRole": "Expéditeur · {reference}",
+  "@callSenderRole": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  }
 }

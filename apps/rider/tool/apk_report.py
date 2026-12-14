@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ce qui pèse dans un APK : poids par famille, poids à télécharger, et contrôle des plafonds.
 
-Usage : python3 tool/apk_report.py [--download-max-mo 25] [--installed-max-mo 32] app-*.apk
+Usage : python3 tool/apk_report.py [--download-max-mo 25] [--installed-max-mo 45] app-*.apk
 
 Plafonds (cahier des charges) contrôlés sur les APK ARM, ceux des téléphones ; l'APK x86_64
 (émulateurs) est seulement décrit.

@@ -164,6 +164,15 @@ const TEMPLATES = {
     fr: { title: 'Message de {name} (livreur)', body: '{body}' },
     en: { title: 'Message from {name} (rider)', body: '{body}' },
   },
+  /** Appel gratuit entrant (A1) : la sonnerie est jouée par l'app. */
+  CALL_INCOMING: {
+    fr: { title: 'Appel de {name}', body: 'Appel gratuit Tara · course {reference}' },
+    en: { title: 'Call from {name}', body: 'Free Tara call · job {reference}' },
+  },
+  CALL_MISSED: {
+    fr: { title: 'Appel manqué de {name}', body: 'Course {reference} : rappelez depuis l’app.' },
+    en: { title: 'Missed call from {name}', body: 'Job {reference}: call back from the app.' },
+  },
   MESSAGE_FROM_SENDER: {
     fr: { title: 'Message de {name} · {reference}', body: '{body}' },
     en: { title: 'Message from {name} · {reference}', body: '{body}' },
@@ -349,6 +358,7 @@ export type PushTemplate = keyof typeof TEMPLATES;
 const MONEY_TEMPLATES = new Set<PushTemplate>(['PAYOUT_SENT']);
 
 export function pushChannel(template: PushTemplate, urgent: boolean): PushChannel {
+  if (template === 'CALL_INCOMING') return 'calls';
   if (urgent) return 'offers';
   return MONEY_TEMPLATES.has(template) ? 'money' : 'orders';
 }

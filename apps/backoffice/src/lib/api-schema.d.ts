@@ -2404,6 +2404,86 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/orders/{id}/calls': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Calls_list'];
+    put?: never;
+    post: operations['Calls_start'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/calls/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['Calls_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/calls/{id}/answer': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Calls_answer'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/calls/{id}/decline': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Calls_decline'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/v1/calls/{id}/end': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['Calls_end'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/orders/parcel-analysis': {
     parameters: {
       query?: never;
@@ -4582,6 +4662,30 @@ export interface components {
     BiometricKey: {
       key: string;
     };
+    Call: {
+      /** Format: uuid */
+      id: string;
+      /** Format: uuid */
+      orderId: string;
+      mine: boolean;
+      /** @enum {string} */
+      callerRole: 'SENDER' | 'RIDER';
+      /** @enum {string} */
+      status: 'RINGING' | 'ONGOING' | 'ENDED' | 'MISSED' | 'DECLINED' | 'FAILED';
+      /** Format: date-time */
+      createdAt: string;
+      /** Format: date-time */
+      answeredAt: string | null;
+      /** Format: date-time */
+      endedAt: string | null;
+      durationSeconds: number;
+    };
+    CallSession: {
+      call: components['schemas']['Call'];
+      peerName: string;
+      reference: string;
+      iceServers: components['schemas']['IceServer'][];
+    };
     Collection: {
       due: {
         fee: number;
@@ -5018,7 +5122,10 @@ export interface components {
           | 'DROPOFF_ARRIVAL_NOT_EXPECTED'
           | 'ARRIVAL_AT_DROPOFF_REQUIRED'
           | 'DELIVERY_WAIT_REQUIRED'
-          | 'CONVERSATION_CLOSED';
+          | 'CONVERSATION_CLOSED'
+          | 'CALL_CLOSED'
+          | 'CALL_NOT_FOUND'
+          | 'CALL_BUSY';
         /** @description Message prêt à afficher, en français ou en anglais */
         message: string;
         details?: unknown;
@@ -5113,6 +5220,11 @@ export interface components {
           | 'CANCELLED'
           | null;
       }[];
+    };
+    IceServer: {
+      urls: string[];
+      username?: string;
+      credential?: string;
     };
     Inbox: {
       items: components['schemas']['InboxItem'][];
@@ -5608,6 +5720,9 @@ export interface components {
       timeline: components['schemas']['OrderEvent'][];
       /** Format: date-time */
       createdAt: string;
+    };
+    OrderCalls: {
+      calls: components['schemas']['Call'][];
     };
     OrderConversation: {
       open: boolean;
@@ -11186,6 +11301,148 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['OrderMessage'];
+        };
+      };
+    };
+  };
+  Calls_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OrderCalls'];
+        };
+      };
+    };
+  };
+  Calls_start: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CallSession'];
+        };
+      };
+    };
+  };
+  Calls_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CallSession'];
+        };
+      };
+    };
+  };
+  Calls_answer: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CallSession'];
+        };
+      };
+    };
+  };
+  Calls_decline: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Call'];
+        };
+      };
+    };
+  };
+  Calls_end: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': {
+          /**
+           * @default hangup
+           * @enum {string}
+           */
+          reason?: 'hangup' | 'failed';
+        };
+      };
+    };
+    responses: {
+      /** @description Succès */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Call'];
         };
       };
     };

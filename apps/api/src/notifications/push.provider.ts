@@ -21,7 +21,7 @@ export interface PushMessage {
   channel?: PushChannel;
 }
 
-export type PushChannel = 'offers' | 'orders' | 'money';
+export type PushChannel = 'offers' | 'orders' | 'money' | 'calls';
 
 /** Jeton d'appareil refusé définitivement (app désinstallée) : à effacer. */
 export class PushTokenInvalidError extends Error {}

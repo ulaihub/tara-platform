@@ -24,6 +24,7 @@ import '../course/course_banner.dart';
 import '../course/course_scaffold.dart' show parcelForWhom, parcelWhat;
 import '../course/delivery_screen.dart';
 import '../course/failure_screen.dart';
+import '../course/free_call.dart';
 import '../course/pickup_screen.dart';
 import '../course/refuse_parcel_screen.dart';
 import '../course/return_screen.dart';
@@ -88,6 +89,8 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
   Timer? _noticeTimer;
   StreamSubscription<RealtimeEvent>? _realtime;
   StreamSubscription<Json>? _push;
+  StreamSubscription<Json>? _pushOpened;
+  StreamSubscription<String>? _incomingCalls;
 
   @override
   void initState() {
@@ -99,6 +102,33 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
       // Pièce refusée par l'équipe : le profil la montre à renvoyer.
       if (data['type'] == 'kyc.document_rejected') ref.invalidate(documentsControllerProvider);
     });
+    // Appel gratuit de l'expéditeur (A1) : écran d'appel par-dessus tout, sonnerie.
+    final calls = ref.read(callControllerProvider);
+    _incomingCalls = calls.incoming.listen((_) => unawaited(_showIncomingCall()));
+    _pushOpened = ref.read(pushServiceProvider).opened.listen((data) {
+      final callId = data['callId'];
+      if (data['type'] == 'call.incoming' && callId is String) {
+        unawaited(calls.openFromPush(callId, subtitle: _activeOrder.order?.reference ?? ''));
+      }
+    });
+  }
+
+  Future<void> _showIncomingCall() async {
+    if (!mounted) return;
+    final l = AppLocalizations.of(context);
+    final calls = ref.read(callControllerProvider);
+    final order = _activeOrder.order;
+    if (order != null && calls.orderId == order.id) calls.subtitle = l.callSenderRole(order.reference);
+    final phone = order?.sender.phone;
+    final journal = ref.read(callJournalProvider);
+    await openCallScreen(
+      context,
+      calls,
+      callStrings(l),
+      onNormalCall: order == null || phone == null
+          ? null
+          : () => unawaited(journal.call(order.id, to: 'SENDER', phone: phone)),
+    );
   }
 
   /// Course annulée ou réattribuée : le livreur en est averti.
@@ -119,6 +149,8 @@ class _HomeFlowState extends ConsumerState<HomeFlow> {
     _activeOrder.removeListener(_onOrderChanged);
     unawaited(_realtime?.cancel());
     unawaited(_push?.cancel());
+    unawaited(_pushOpened?.cancel());
+    unawaited(_incomingCalls?.cancel());
     _noticeTimer?.cancel();
     super.dispose();
   }

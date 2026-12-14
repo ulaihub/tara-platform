@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:tara_call/tara_call.dart';
 import 'package:tara_core/api/api_client.dart';
 import 'package:tara_core/api/auth_api.dart';
 import 'package:tara_core/api/legal_api.dart';
@@ -171,6 +172,19 @@ final realtimeProvider = Provider<RealtimeClient>((ref) {
 /// déconnexion efface le jeton côté serveur.
 /// Protections du téléphone (L10), remplaçable dans les tests.
 final deviceIntegrityProvider = Provider<DeviceIntegrity>((ref) => DeviceIntegrity(ref.watch(apiClientProvider)));
+
+/// Appels gratuits par internet avec le livreur (A1). Connexion audio remplacée en test.
+final callMediaFactoryProvider = Provider<CallMedia Function()>((ref) => WebRtcCallMedia.new);
+
+final callControllerProvider = Provider<CallController>((ref) {
+  final controller = CallController(
+    api: CallApi(ref.watch(apiClientProvider)),
+    realtime: ref.watch(realtimeProvider),
+    createMedia: ref.watch(callMediaFactoryProvider),
+  );
+  ref.onDispose(controller.dispose);
+  return controller;
+});
 
 final pushServiceProvider = Provider<PushService>((ref) {
   final api = ref.watch(clientApiProvider);

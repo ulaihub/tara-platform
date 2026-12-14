@@ -566,6 +566,8 @@ model User {
   validatedProofs          DeliveryProof[]
   ratingsGiven             Rating[]               @relation("RatingsGiven")
   orderMessages            OrderMessage[]
+  callsMade                OrderCall[]            @relation("CallCaller")
+  callsReceived            OrderCall[]            @relation("CallCallee")
   ratingsReceived          Rating[]               @relation("RatingsReceived")
   payments                 Payment[]
   promoRedemptions         PromoRedemption[]
@@ -1205,6 +1207,7 @@ model Order {
   offers          DispatchOffer[]
   ratings         Rating[]
   messages        OrderMessage[]
+  calls           OrderCall[]
   pendingDelivery PendingDelivery?
   notes           OrderNote[]
   codCollection   CodCollection?
@@ -2164,4 +2167,44 @@ model Landmark {
 
   @@index([city, active])
   @@map("landmarks")
+}
+
+enum CallStatus {
+  /// Ça sonne chez l'autre personne.
+  RINGING
+  /// Décroché, conversation en cours.
+  ONGOING
+  /// Conversation finie normalement.
+  ENDED
+  /// Pas de réponse en 30 s (ou l'appelant a raccroché avant).
+  MISSED
+  /// Refusé par la personne appelée.
+  DECLINED
+  /// Connexion impossible ou coupée (réseau).
+  FAILED
+
+  @@map("call_status")
+}
+
+/// Appel gratuit par internet (A1) entre l'expéditeur et le livreur d'une course. Seule la trace
+/// est gardée : qui, quand, combien de temps. La voix n'est jamais enregistrée.
+model OrderCall {
+  id         String     @id @default(uuid(7)) @db.Uuid
+  orderId    String     @map("order_id") @db.Uuid
+  callerId   String     @map("caller_id") @db.Uuid
+  /// SENDER ou RIDER.
+  callerRole ActorRole  @map("caller_role")
+  calleeId   String     @map("callee_id") @db.Uuid
+  status     CallStatus @default(RINGING)
+  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  answeredAt DateTime?  @map("answered_at") @db.Timestamptz(3)
+  endedAt    DateTime?  @map("ended_at") @db.Timestamptz(3)
+
+  order  Order @relation(fields: [orderId], references: [id])
+  caller User  @relation("CallCaller", fields: [callerId], references: [id])
+  callee User  @relation("CallCallee", fields: [calleeId], references: [id])
+
+  @@index([orderId, createdAt])
+  @@index([status, createdAt])
+  @@map("order_calls")
 }

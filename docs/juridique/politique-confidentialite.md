@@ -44,6 +44,11 @@ reste dans votre téléphone : Tara ne la reçoit jamais, seulement le fait que 
 confirmée. Les codes de connexion peuvent vous être envoyés par WhatsApp, le SMS restant en
 secours.
 
+**Appels gratuits dans l'application** : pendant une course, le livreur et l'expéditeur peuvent
+s'appeler par internet sans voir le numéro de l'autre. **Votre voix n'est jamais enregistrée.**
+Tara garde seulement la trace de l'appel (qui, quand, durée, réponse ou non), pour vous aider
+en cas de désaccord. Le micro n'est utilisé que pendant l'appel, après votre accord.
+
 Nous ne vendons aucune donnée. Les numéros ne sont montrés qu'aux personnes qui en ont besoin
 pendant la course (le livreur voit le numéro du destinataire tant que la course est en cours).
 

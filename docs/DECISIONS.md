@@ -477,6 +477,13 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - **Aucun enregistrement de la voix** ; seule la trace (qui, quand, durée) est gardée.
   Politique de confidentialité à mettre à jour et à faire relire par l'avocat.
 
+## Appels : écrans et poids (décision du 13/12, A1)
+
+- Maquettes « premium » des écrans d'appel validées (halo, photo qui pulse, badge « Appel
+  gratuit Tara ») ; la consommation (Mo par minute) n'est **pas affichée**.
+- Poids des apps : au plus **45 Mo une fois installées** (au lieu de 32, décision 31 révisée
+  pour le moteur d'appel) ; toujours moins de **25 Mo au téléchargement**.
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures

@@ -1,0 +1,22 @@
+name: tara_call
+description: "Appels gratuits par internet entre l'expéditeur et le livreur (A1) : routes, connexion audio WebRTC, écrans d'appel."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Connexion audio d'un téléphone à l'autre (voix seulement, jamais enregistrée).
+  flutter_webrtc: ^1.2.0
+  tara_core:
+    path: ../tara_core
+  tara_ui:
+    path: ../tara_ui
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

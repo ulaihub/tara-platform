@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:tara_call/tara_call.dart';
 import 'package:tara_core/api/api_client.dart';
 import 'package:tara_core/api/auth_api.dart';
 import 'package:tara_core/api/legal_api.dart';
@@ -360,6 +361,19 @@ final callJournalProvider = Provider<CallJournal>((ref) {
   );
   ref.onDispose(journal.dispose);
   return journal;
+});
+
+/// Appels gratuits par internet avec l'expéditeur (A1). Connexion audio remplacée en test.
+final callMediaFactoryProvider = Provider<CallMedia Function()>((ref) => WebRtcCallMedia.new);
+
+final callControllerProvider = Provider<CallController>((ref) {
+  final controller = CallController(
+    api: CallApi(ref.watch(apiClientProvider)),
+    realtime: ref.watch(realtimeProvider),
+    createMedia: ref.watch(callMediaFactoryProvider),
+  );
+  ref.onDispose(controller.dispose);
+  return controller;
 });
 
 /// Alerte SOS (14) : gardée sur le téléphone sans réseau, suivie en direct ensuite.

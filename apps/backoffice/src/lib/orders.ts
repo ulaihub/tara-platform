@@ -1,5 +1,5 @@
 import { STATUS_LABELS } from './live';
-import type { AdminOrder, DispatchCandidate, OrderStatus } from './schemas';
+import type { AdminOrder, DispatchCandidate, OrderCall, OrderStatus } from './schemas';
 
 /** Vues de la liste des commandes (H2), dans l'ordre des onglets. */
 export const ORDER_VIEWS = [
@@ -134,3 +134,25 @@ export const PAYMENT_STATUS_LABELS: Record<string, string> = {
   FAILED: 'échouée',
   CANCELLED: 'annulée',
 };
+
+/** Issue d'un appel, en mots simples (« Répondu · 1 min 24 s »). */
+export function callOutcome(call: Pick<OrderCall, 'status' | 'durationSeconds'>): string {
+  const length =
+    call.durationSeconds >= 60
+      ? `${Math.floor(call.durationSeconds / 60)} min ${call.durationSeconds % 60} s`
+      : `${call.durationSeconds} s`;
+  switch (call.status) {
+    case 'RINGING':
+      return 'Sonne';
+    case 'ONGOING':
+      return 'En cours';
+    case 'ENDED':
+      return `Répondu · ${length}`;
+    case 'MISSED':
+      return 'Manqué';
+    case 'DECLINED':
+      return 'Refusé';
+    case 'FAILED':
+      return `Coupé (réseau) · ${length}`;
+  }
+}

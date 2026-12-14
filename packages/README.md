@@ -8,6 +8,7 @@ Code partagé entre les applications :
 - `tara_core` : client de l'API, session, connexion par code SMS, temps réel, notifications,
   réseau, numéros camerounais ;
 - `tara_map` : carte Tara (styles MapLibre sombre et clair, tuiles, choix d'un point) ;
+- `tara_call` : appels gratuits par internet (WebRTC audio, déroulé de l'appel, écran d'appel et choix « Appel gratuit » / « Appel normal », faux pour les tests) ;
 - `tara_test` (tests seulement) : variantes d'écran vérifiées, captures de référence, polices.
 
 L'app livreur (`apps/rider`) et l'app expéditeur (`apps/client`) en dépendent par chemin

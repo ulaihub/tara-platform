@@ -40,6 +40,11 @@ class RealtimeClient {
     'payout.status',
     'location-link.submitted',
     'rider.position',
+    // Appels gratuits (A1).
+    'call.incoming',
+    'call.answered',
+    'call.ended',
+    'call.signal',
   ];
 
   /// Demandes au service client qui viennent de recevoir une réponse de l'équipe.
@@ -151,6 +156,14 @@ class RealtimeClient {
         if (data is Map) onAck(Map<String, Object?>.from(data));
       },
     );
+  }
+
+  /// Appel gratuit (A1) : message WebRTC (offre, réponse, candidat) pour l'autre personne.
+  bool sendCallSignal(Json signal) {
+    final socket = _socket;
+    if (socket == null || !connected.value) return false;
+    socket.emit('call.signal', signal);
+    return true;
   }
 
   void unsubscribeOrder(String orderId) => _socket?.emit('order.unsubscribe', {'orderId': orderId});

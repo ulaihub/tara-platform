@@ -6175,6 +6175,144 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Course en camionnette'**
   String get priceBaseVan;
+
+  /// No description provided for @callSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler {name}'**
+  String callSheetTitle(String name);
+
+  /// No description provided for @callFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel gratuit (internet)'**
+  String get callFree;
+
+  /// No description provided for @callFreeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recommandé · sans crédit'**
+  String get callFreeHint;
+
+  /// No description provided for @callNormal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel normal'**
+  String get callNormal;
+
+  /// No description provided for @callNormalHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec votre crédit · si internet ne passe pas'**
+  String get callNormalHint;
+
+  /// No description provided for @callPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Son numéro reste caché. La voix n’est jamais enregistrée.'**
+  String get callPrivacy;
+
+  /// No description provided for @callBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel gratuit Tara'**
+  String get callBadge;
+
+  /// No description provided for @callCalling.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel en cours…'**
+  String get callCalling;
+
+  /// No description provided for @callIncoming.
+  ///
+  /// In fr, this message translates to:
+  /// **'vous appelle…'**
+  String get callIncoming;
+
+  /// No description provided for @callConnecting.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connexion…'**
+  String get callConnecting;
+
+  /// No description provided for @callNoAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne répond pas'**
+  String get callNoAnswer;
+
+  /// No description provided for @callNoAnswerHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sa connexion est peut-être coupée.\nEssayez un appel normal (avec votre crédit).'**
+  String get callNoAnswerHint;
+
+  /// No description provided for @callNormally.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appel normal · {name}'**
+  String callNormally(String name);
+
+  /// No description provided for @callRetry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer gratuitement'**
+  String get callRetry;
+
+  /// No description provided for @callClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get callClose;
+
+  /// No description provided for @callMute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Micro'**
+  String get callMute;
+
+  /// No description provided for @callSpeaker.
+  ///
+  /// In fr, this message translates to:
+  /// **'Haut-parleur'**
+  String get callSpeaker;
+
+  /// No description provided for @callHangUp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Raccrocher'**
+  String get callHangUp;
+
+  /// No description provided for @callDecline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get callDecline;
+
+  /// No description provided for @callAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrocher'**
+  String get callAnswer;
+
+  /// No description provided for @callSoundCuts.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le son coupe ?'**
+  String get callSoundCuts;
+
+  /// No description provided for @callSwitchToNormal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer un appel normal'**
+  String get callSwitchToNormal;
+
+  /// No description provided for @callRiderRole.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre livreur · {reference}'**
+  String callRiderRole(String reference);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

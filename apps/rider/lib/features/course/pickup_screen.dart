@@ -23,6 +23,7 @@ import '../map/tara_map.dart';
 import 'address_help.dart';
 import 'course_page.dart';
 import 'course_scaffold.dart';
+import 'free_call.dart';
 import 'order_chat.dart';
 import 'scan_code_screen.dart';
 
@@ -322,8 +323,11 @@ class _PickupScreenState extends ConsumerState<PickupScreen> {
         onBack: widget.onBack,
         onSos: widget.onSos,
         callLabel: l.callPerson(senderName),
-        // Appels gardés dans le journal : ils prouvent l'attente si l'expéditeur ne vient pas.
-        onCall: phone == null ? null : () => ref.read(callJournalProvider).call(order.id, to: 'SENDER', phone: phone),
+        // Appel gratuit ou normal (A1), gardés dans le journal : ils prouvent l'attente si
+        // l'expéditeur ne vient pas.
+        onCall: () => unawaited(
+          callSender(context, ref, orderId: order.id, reference: order.reference, name: senderName, phone: phone),
+        ),
         messageLabel: l.chatWithSender(senderName),
         unread: ref.watch(chatInboxProvider).unread(order.id),
         onMessage: () => unawaited(openOrderChat(context, ref, order)),
