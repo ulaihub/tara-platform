@@ -23,6 +23,7 @@ import {
 } from './ledger.accounts.js';
 import { mobileMoneySurcharge } from '../payments/mobile-money-fees.js';
 import { cancellationFee } from '../orders/cancellation-fee.js';
+import { CARRIED } from '../orders/order-state-machine.js';
 import { waitingFeeFor, waitingFeeMax } from '../orders/waiting-fee.js';
 import type { ActorRole, PaymentFailureCode } from '../generated/prisma/enums.js';
 import { LedgerService, type PostingInput } from './ledger.service.js';
@@ -1042,9 +1043,27 @@ export class OrderFinanceService implements OnModuleInit {
     before: Order | null,
     by: ActorRole,
   ): Promise<void> {
+    if (before && CARRIED.includes(before.status)) await this.assertNothingCollected(tx, order);
     await this.releasePrepaid(tx, order);
     await this.agencyOrders.release(tx, order, 'course annulée');
     if (by === 'SENDER' && before) await this.chargeCancellation(tx, before);
+  }
+
+  /**
+   * Annulation par l'équipe d'une course dont le colis est chez le livreur (14/12) : tout ce que
+   * l'expéditeur avait payé lui revient et le livreur n'est pas payé. Refusée si le destinataire
+   * a déjà payé, ou paie en ce moment : cet argent n'aurait plus de course où aller.
+   */
+  private async assertNothingCollected(tx: Prisma.TransactionClient, order: Order): Promise<void> {
+    const collected = await tx.codCollection.findUnique({
+      where: { orderId: order.id },
+      select: { id: true },
+    });
+    const pending = await tx.payment.findFirst({
+      where: { orderId: order.id, purpose: { in: ['COD', 'DELIVERY_FEE'] }, status: 'PENDING' },
+      select: { id: true },
+    });
+    if (collected || pending) throw AppError.conflict('ORDER_CANCEL_PAYMENT_STARTED');
   }
 
   /**

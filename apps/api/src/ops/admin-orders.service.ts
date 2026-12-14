@@ -7,6 +7,7 @@ import { ENV } from '../config/config.module.js';
 import type { Env } from '../config/env.js';
 import type { OrderStatus } from '../generated/prisma/enums.js';
 import type { Prisma } from '../generated/prisma/client.js';
+import { CARRIED } from '../orders/order-state-machine.js';
 import { OrdersService, readyForDispatch } from '../orders/orders.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { lateness, latenessRules } from './lateness.js';
@@ -368,7 +369,8 @@ export class AdminOrdersService {
           }
         : null,
       can: {
-        cancel: BEFORE_PICKUP.includes(order.status),
+        // Colis chez le livreur : l'équipe peut encore annuler (frais rendus, livreur non payé).
+        cancel: BEFORE_PICKUP.includes(order.status) || CARRIED.includes(order.status),
         // Pas de livreur tant que les frais Mobile Money ne sont pas payés ; une commande
         // programmée peut être confiée tout de suite (le départ est avancé).
         reassign: BEFORE_PICKUP.includes(order.status) && waitingFor !== 'PAYMENT',
@@ -390,7 +392,10 @@ export class AdminOrdersService {
     return noteDto(note);
   }
 
-  /** Annulation par l'équipe, avant l'enlèvement, avec une raison (tracée et notifiée). */
+  /**
+   * Annulation par l'équipe, avec une raison (tracée et notifiée). Après l'enlèvement aussi,
+   * pour une course bloquée : l'expéditeur est remboursé, le livreur n'est pas payé (14/12).
+   */
   async cancel(
     user: AuthUser,
     orderId: string,
@@ -402,7 +407,7 @@ export class AdminOrdersService {
       select: { status: true },
     });
     if (!order) throw AppError.notFound('ORDER_NOT_FOUND');
-    if (!BEFORE_PICKUP.includes(order.status)) {
+    if (!BEFORE_PICKUP.includes(order.status) && !CARRIED.includes(order.status)) {
       throw AppError.conflict('ORDER_NOT_CANCELLABLE', { status: order.status });
     }
     await this.orders.adminTransition(user, orderId, { to: 'CANCELLED', note: reason }, request);

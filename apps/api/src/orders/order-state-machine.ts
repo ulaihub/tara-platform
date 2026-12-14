@@ -14,6 +14,9 @@ import type { ActorRole, FailureReason, OrderStatus } from '../generated/prisma/
  *                                                             │ jamais réclamé (garde finie)
  *                                                             ▼
  *                                                         UNCLAIMED
+ *
+ * Après l'enlèvement (PICKED_UP, IN_DELIVERY, DELIVERY_FAILED), seule l'équipe des
+ * opérations peut encore annuler : frais rendus à l'expéditeur, livreur non payé (14/12).
  */
 export const ORDER_TRANSITIONS: Record<OrderStatus, Partial<Record<OrderStatus, ActorRole[]>>> = {
   CREATED: {
@@ -33,13 +36,16 @@ export const ORDER_TRANSITIONS: Record<OrderStatus, Partial<Record<OrderStatus, 
   },
   PICKED_UP: {
     IN_DELIVERY: ['RIDER', 'DISPATCHER', 'SYSTEM'],
+    CANCELLED: ['DISPATCHER'],
   },
   IN_DELIVERY: {
     DELIVERED: ['RIDER', 'DISPATCHER', 'SUPPORT'],
     DELIVERY_FAILED: ['RIDER', 'DISPATCHER'],
+    CANCELLED: ['DISPATCHER'],
   },
   DELIVERY_FAILED: {
     IN_DELIVERY: ['RIDER', 'DISPATCHER'],
+    CANCELLED: ['DISPATCHER'],
     RETURNED: ['RIDER', 'DISPATCHER', 'SUPPORT'],
     // Retour non payé : le livreur dépose le colis au bureau Tara (photo).
     HELD_AT_OFFICE: ['RIDER', 'DISPATCHER', 'SUPPORT'],
@@ -62,6 +68,9 @@ export const RIDER_DONE_STATUSES: OrderStatus[] = [...TERMINAL_STATUSES, 'HELD_A
 
 /** Statuts où l'expéditeur peut encore modifier ou annuler : le colis n'est pas enlevé. */
 export const BEFORE_PICKUP: OrderStatus[] = ['CREATED', 'SEARCHING_RIDER', 'ASSIGNED'];
+
+/** Colis chez le livreur : l'équipe peut encore annuler (frais rendus, livreur non payé). */
+export const CARRIED: OrderStatus[] = ['PICKED_UP', 'IN_DELIVERY', 'DELIVERY_FAILED'];
 
 export interface TransitionCheck {
   from: OrderStatus;

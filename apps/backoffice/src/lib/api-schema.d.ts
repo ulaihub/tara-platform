@@ -5124,6 +5124,7 @@ export interface components {
           | 'PARCEL_REFUSAL_NOT_ALLOWED'
           | 'VEHICLE_NOT_SUITABLE'
           | 'ORDER_NOT_CANCELLABLE'
+          | 'ORDER_CANCEL_PAYMENT_STARTED'
           | 'SAME_PICKUP_AND_DROPOFF'
           | 'SCHEDULE_INVALID'
           | 'MERCHANT_REQUIRED_FOR_COD'

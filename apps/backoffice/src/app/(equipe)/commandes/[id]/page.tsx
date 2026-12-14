@@ -286,7 +286,12 @@ export default async function OrderPage({
                     </Link>
                   )
                 ) : null}
-                {can.cancel ? <CancelForm orderId={order.id} /> : null}
+                {can.cancel ? (
+                  <CancelForm
+                    orderId={order.id}
+                    carried={['PICKED_UP', 'IN_DELIVERY', 'DELIVERY_FAILED'].includes(order.status)}
+                  />
+                ) : null}
               </div>
               {candidates ? (
                 <Candidates

@@ -3,6 +3,7 @@ import { ENV } from '../config/config.module.js';
 import type { Env } from '../config/env.js';
 import { type OrderChange, OrderEventsBus } from '../events/order-events.bus.js';
 import { trackingUrl } from '../orders/tracking-url.js';
+import { CARRIED } from '../orders/order-state-machine.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { NotificationService } from './notification.service.js';
 import type { PushTemplate } from './push-templates.js';
@@ -134,6 +135,15 @@ export class OrderNotificationsListener implements OnModuleInit {
           template: 'ORDER_CANCELLED_RECIPIENT',
           params: { sender: senderName, reference: order.reference },
         });
+        // Colis chez le livreur, course annulée par l'équipe : il garde le colis, on l'appelle.
+        if (from && CARRIED.includes(from) && full.rider) {
+          await this.notifications.toUser(full.rider.userId, {
+            template: 'RIDER_ORDER_CANCELLED_CARRIED',
+            params: { reference: order.reference },
+            data: { type: 'order.cancelled', orderId: order.id },
+            orderId: order.id,
+          });
+        }
         // Le livreur déjà en route vers le point d'enlèvement est prévenu, sauf si c'est lui
         // qui a refusé le colis.
         if (from === 'ASSIGNED' && full.rider && actor.id !== full.rider.userId) {
