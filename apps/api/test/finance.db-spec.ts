@@ -967,6 +967,29 @@ describe('Argent : paiements, encaissements, portefeuilles, reversements (G1 à 
     expect((await order(placed.id)).status).toBe('IN_DELIVERY');
   });
 
+  it('refuse l’annulation après l’enlèvement quand le destinataire a payé les frais en espèces', async () => {
+    const shop = await merchant(ctx);
+    const rider = await activeRider(ctx);
+    const placed = await placeOrder(ctx, shop, { feePayer: 'RECIPIENT' });
+    await toTheDoor(placed, rider);
+    await request(ctx.http)
+      .post(`/v1/rider/orders/${placed.id}/collect`)
+      .set(rider.auth)
+      .send({ method: 'CASH' })
+      .expect(200);
+    const o = await order(placed.id);
+    expect(o.feePaidAt).not.toBeNull();
+    const res = await request(ctx.http)
+      .post(`/v1/admin/orders/${placed.id}/cancel`)
+      .set(ops.auth)
+      .send({ reason: 'Course bloquée' })
+      .expect(409);
+    expect(res.body.error.code).toBe('ORDER_CANCEL_PAYMENT_STARTED');
+    expect((await order(placed.id)).status).toBe('IN_DELIVERY');
+    // Rien n'est rendu à l'expéditeur, qui n'a rien payé.
+    expect(await ledger.balance(merchantPayable(o.merchantId ?? ''))).toBe(0);
+  });
+
   it('interdit à l’équipe de se servir elle-même', async () => {
     const self = await request(ctx.http)
       .post(`/v1/admin/finance/users/${finance.userId}/credits`)

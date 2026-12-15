@@ -503,8 +503,11 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   tentative, retour) ; le livreur n'est pas payé ; aucun contre-remboursement. Frais reçus en
   espèces par le livreur à l'enlèvement : rendus sur le solde Tara de l'expéditeur et repris
   sur le solde du livreur. Les frais d'attente à l'enlèvement restent dus.
-- Refusée si le destinataire a déjà payé ou paie en ce moment : il faut finir par la remise
-  ou le retour.
+- Refusée si le destinataire a déjà payé quoi que ce soit (frais de livraison ou vente, en
+  espèces ou par Mobile Money) ou paie en ce moment : il faut finir par la remise ou le retour.
+  Précisé le 15/12 après la course d'essai TR-7C3335 (frais payés en espèces par le
+  destinataire, versés à tort à l'expéditeur, corrigé : 1 000 F repris à l'expéditeur et
+  rendus au livreur, qui rend les espèces au destinataire).
 - Le livreur est prévenu de garder le colis ; l'équipe l'appelle pour qu'il le rapporte.
 
 ## Façon de travailler

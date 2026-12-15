@@ -1052,9 +1052,14 @@ export class OrderFinanceService implements OnModuleInit {
   /**
    * Annulation par l'équipe d'une course dont le colis est chez le livreur (14/12) : tout ce que
    * l'expéditeur avait payé lui revient et le livreur n'est pas payé. Refusée si le destinataire
-   * a déjà payé, ou paie en ce moment : cet argent n'aurait plus de course où aller.
+   * a déjà payé quoi que ce soit (frais ou vente, espèces ou Mobile Money), ou paie en ce
+   * moment : cet argent n'est pas à l'expéditeur et n'aurait plus de course où aller.
    */
   private async assertNothingCollected(tx: Prisma.TransactionClient, order: Order): Promise<void> {
+    // Frais à la charge du destinataire et déjà réglés : c'est lui qui a payé (15/12, TR-7C3335).
+    if (order.feePayer === 'RECIPIENT' && order.feePaidAt) {
+      throw AppError.conflict('ORDER_CANCEL_PAYMENT_STARTED');
+    }
     const collected = await tx.codCollection.findUnique({
       where: { orderId: order.id },
       select: { id: true },

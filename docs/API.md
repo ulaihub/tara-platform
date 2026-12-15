@@ -250,7 +250,8 @@ le trajet enregistré pendant la course est lu.
   que l'expéditeur avait payé lui revient (solde Tara, ou compte habituel), le livreur n'est
   pas payé (frais reçus en espèces repris sur son solde), notification
   `RIDER_ORDER_CANCELLED_CARRIED` au livreur ; refusé (409 `ORDER_CANCEL_PAYMENT_STARTED`)
-  si le destinataire a déjà payé ou a un paiement Mobile Money en cours. La réattribution
+  si le destinataire a déjà payé (frais ou vente, espèces comprises) ou a un paiement Mobile
+  Money en cours. La réattribution
   passe par `GET /admin/orders/{id}/candidates` et `POST /admin/orders/{id}/assign`.
 
 ## Couverture des exigences de la phase 1
