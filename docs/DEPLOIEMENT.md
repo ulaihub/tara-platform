@@ -174,6 +174,13 @@ nouvelles migrations puis vérifie que la base est à jour ; sinon il s'arrête 
 jour » avant de redémarrer l'API. Relancer alors `tara update` et transmettre le message si
 l'arrêt se répète.
 
+**Choix de `tara config`** : le fournisseur de SMS (`twilio` ou `orange`), l'envoi des codes
+par WhatsApp (`oui` ou `non`) et le contrôle des téléphones (`off`, `observe` ou `enforce`)
+n'acceptent que ces réponses (majuscules et espaces corrigés) ; une autre réponse fait reposer
+la question, et après 5 essais `tara config` s'arrête sans rien changer à cette question. Une
+faute de frappe (« twillio ») empêchait sinon l'API de démarrer : `tara status` montrait
+« Restarting » et `tara logs api` « Configuration invalide : SMS_PROVIDER ».
+
 **Repères de Douala (OpenStreetMap)** : `tara update` les importe aussi, après les données de
 départ, depuis le fichier `apps/api/prisma/data/douala-reperes-osm.json` du dépôt (aucun
 accès à Internet). Relançable : rien n'est ajouté deux fois, les repères de l'équipe et ceux
