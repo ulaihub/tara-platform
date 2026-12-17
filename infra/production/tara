@@ -55,6 +55,25 @@ ask() {
   if [[ -n $default ]]; then read -r -p "$prompt [$default] : " answer; else read -r -p "$prompt : " answer; fi
   printf '%s' "${answer:-$default}"
 }
+# Pose la question jusqu'à une réponse permise (minuscules, espaces retirés) ; la réponse vide
+# garde la valeur par défaut. Une faute de frappe (« twillio ») empêchait l'API de démarrer (17/12).
+ask_choice() {
+  local prompt=$1 default=$2 answer choice tries
+  shift 2
+  for tries in 1 2 3 4 5; do
+    answer=$(ask "$prompt" "$default")
+    answer=$(printf '%s' "$answer" | tr '[:upper:]' '[:lower:]' | tr -d '[:space:]')
+    for choice in "$@"; do
+      if [[ $answer == "$choice" ]]; then
+        printf '%s' "$answer"
+        return
+      fi
+    done
+    echo "Réponse non reconnue : écrivez $(printf '%s, ' "$@" | sed 's/, $//')." >&2
+    default=""
+  done
+  die "Trop de réponses non reconnues : rien n'a été changé pour cette question."
+}
 ask_secret() {
   local prompt=$1 answer
   read -r -s -p "$prompt (caché) : " answer
@@ -255,8 +274,10 @@ cmd_config() {
   echo
   echo "1. SMS des codes de connexion"
   local sms
-  sms=$(ask "Fournisseur : twilio ou orange" "$(get_var "$API_ENV" SMS_PROVIDER)")
-  sms=${sms:-twilio}
+  local current_sms
+  current_sms=$(get_var "$API_ENV" SMS_PROVIDER)
+  [[ $current_sms == twilio || $current_sms == orange ]] || current_sms=""
+  sms=$(ask_choice "Fournisseur : twilio ou orange" "$current_sms" twilio orange)
   set_var "$API_ENV" SMS_PROVIDER "$sms"
   if [[ $sms == twilio ]]; then
     local sid token from
@@ -323,8 +344,8 @@ cmd_config() {
   fi
   if [[ $(get_var "$API_ENV" WHATSAPP_PROVIDER) == meta ]]; then
     local otp
-    otp=$(ask "Envoyer les codes de connexion par WhatsApp (modèle tara_otp approuvé) ? oui/non" \
-      "$([[ $(get_var "$API_ENV" WHATSAPP_OTP) == true ]] && echo oui || echo non)")
+    otp=$(ask_choice "Envoyer les codes de connexion par WhatsApp (modèle tara_otp approuvé) ? oui/non" \
+      "$([[ $(get_var "$API_ENV" WHATSAPP_OTP) == true ]] && echo oui || echo non)" oui non)
     set_var "$API_ENV" WHATSAPP_OTP "$([[ $otp == oui ]] && echo true || echo false)"
   fi
 
@@ -369,7 +390,8 @@ cmd_config() {
   echo "   off : coupé ; observe : noté sans bloquer ; enforce : livreur au téléphone modifié"
   echo "   refusé au passage en ligne. Les expéditeurs ne sont jamais bloqués."
   local integrity
-  integrity=$(ask "Mode (off, observe ou enforce)" "$(get_var "$API_ENV" DEVICE_INTEGRITY_MODE)")
+  integrity=$(ask_choice "Mode (off, observe ou enforce)" "$(get_var "$API_ENV" DEVICE_INTEGRITY_MODE | sed 's/^$/off/')" \
+    off observe enforce)
   case $integrity in
     off) set_var "$API_ENV" DEVICE_INTEGRITY_MODE off ;;
     observe | enforce)
@@ -378,8 +400,6 @@ cmd_config() {
       set_var "$API_ENV" PLAY_INTEGRITY_PROVIDER google
       set_var "$API_ENV" DEVICE_INTEGRITY_MODE "$integrity"
       ;;
-    "") ;;
-    *) echo "Mode non reconnu, ignoré." ;;
   esac
 
   ok "Clés enregistrées"
