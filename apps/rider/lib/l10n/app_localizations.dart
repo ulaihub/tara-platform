@@ -3395,7 +3395,7 @@ abstract class AppLocalizations {
   /// No description provided for @damagedNotice.
   ///
   /// In fr, this message translates to:
-  /// **'Le destinataire refuse un colis abîmé : photographiez le dommage et décrivez-le. L’équipe Tara ouvre une réclamation pour l’expéditeur ; ramenez le colis comme un retour.'**
+  /// **'Le destinataire refuse un colis abîmé : photographiez le dommage et décrivez-le. Le service client de Tara enregistre le signalement et transmet les preuves ; ramenez le colis comme un retour.'**
   String get damagedNotice;
 
   /// No description provided for @damagedNoteHint.

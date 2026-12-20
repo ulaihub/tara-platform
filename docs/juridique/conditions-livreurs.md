@@ -1,19 +1,24 @@
 # Conditions des livreurs partenaires de Tara
 
-Version 2026-12.2 · Rédigé au regard du droit camerounais et du droit OHADA (sources et points
-à faire confirmer par un avocat : `docs/juridique/README.md`). Les informations marquées
-**[À COMPLÉTER]** sont à renseigner avant la publication.
+Version 2026-12.5 (version officielle, relue par l'avocat) · Rédigé au regard du droit
+camerounais et du droit OHADA (loi n° 2010/021, loi n° 2024/017 et AUCTMR). En vigueur à
+compter du 20 décembre 2026.
 
 Ces conditions s'appliquent à toute personne qui livre avec l'application Tara Livreur. Elles
-complètent le contrat de partenariat signé au bureau de Tara lors de la validation des pièces.
+complètent le contrat de partenariat signé au bureau de Tara (Douala, Bali — tél. :
+640-1140-64) lors de la validation des pièces. Tara est rattachée à l'écosystème Ulaï et
+exploitée à titre provisoire par Harissone dans l'attente de l'immatriculation de la société
+dédiée (SARLU).
 
 ## 1. Votre statut
 
 Vous êtes un partenaire **indépendant**, pas un salarié de Tara : vous choisissez quand vous
 êtes en ligne et quelles courses vous acceptez, vous utilisez votre propre véhicule et vous
-pouvez travailler pour d'autres. Vous déclarez vous-même votre activité aux impôts (impôt
-libératoire ou patente, selon votre situation) et assurez votre véhicule ; Tara peut vous
-orienter vers les démarches.
+pouvez travailler pour d'autres. Deux réseaux coexistent sur la plateforme : (1) le réseau des
+agences partenaires, qui gèrent leurs propres vendeurs et livreurs et assument la
+responsabilité de leurs courses, et (2) le réseau direct Tara (livreurs indépendants non
+rattachés à une agence). Vous déclarez vous-même votre activité aux impôts (impôt libératoire
+ou patente, selon votre situation) et assurez votre véhicule.
 
 ## 2. Inscription et pièces
 
@@ -70,7 +75,9 @@ remplacer sur votre téléphone. Ne le donnez à personne : Tara ne vous le dema
   destinataire ; le nouveau code remplace l'ancien) ou appelez-le depuis l'application.
 - **Colis abîmé** : si le destinataire refuse un colis abîmé, choisissez « Colis abîmé,
   refusé » dans « Livraison impossible », photographiez le dommage et ramenez le colis comme un
-  retour. L'équipe Tara ouvre une réclamation pour l'expéditeur.
+  retour. Le service client de Tara enregistre le signalement et transmet les preuves, sans
+  trancher le litige ni verser d'indemnisation : le différend relève des parties concernées
+  (expéditeur, agence partenaire ou livreur indépendant).
 - **Colis de valeur** : un colis déclaré à plus de 25 000 FCFA vous est proposé après 20
   livraisons réussies ; au-delà de 100 000 FCFA, après 50 livraisons et avec une note d'au
   moins 4,5 sur 5. La valeur ne vous est jamais montrée.
@@ -84,10 +91,13 @@ remplacer sur votre téléphone. Ne le donnez à personne : Tara ne vous le dema
 
 ## 4. Votre argent
 
-- **Gain par course** : 70 % du prix de la course (**75 %** pour une course demandée en
-  utilitaire), plus 70 % des frais de nouvelle tentative et
-  de retour quand il y en a, et 70 % du déplacement facturé à l'expéditeur quand vous refusez
-  un colis non conforme.
+- **Gain par course** : sur les courses du réseau direct Tara, la commission de Tara est de
+  **30 %** (**25 %** pour une course demandée en utilitaire) : vous recevez 70 % du prix de la
+  course (75 % en utilitaire), plus 70 % des frais de nouvelle tentative et de retour quand il
+  y en a, et 70 % du déplacement facturé à l'expéditeur quand vous refusez un colis non
+  conforme. Sur les courses faites par une agence partenaire, Tara prélève **20 %** et reverse
+  **80 % à l'agence**, qui gère seule la répartition avec ses livreurs et paie elle-même ses
+  frais (paiement et SMS).
 - **Annulation pendant que vous êtes en route** vers l'enlèvement : l'expéditeur paie 300 FCFA,
   dont **200 FCFA pour vous**, ajoutés à votre solde. Rien si c'est l'équipe Tara qui annule,
   ou si un autre colis du même envoi part quand même avec vous.
@@ -101,7 +111,8 @@ remplacer sur votre téléphone. Ne le donnez à personne : Tara ne vous le dema
   Partir sans avoir vraiment attendu ou appelé est une fraude (article 9). Le pourcentage exact est celui affiché dans l'application. Une remise
   accordée à l'expéditeur (code promo, tarif pro) ne réduit jamais votre gain : Tara la prend
   sur sa part.
-- **Primes payées par Tara**, en plus de votre gain :
+- **Primes promotionnelles éventuelles**, payées par Tara en plus de votre gain et affichées
+  dans l'application avant que vous acceptiez :
   - **prime d'approche** quand le vendeur est loin de vous au moment de la proposition (par
     exemple 200 FCFA au-delà de 3 km) ;
   - **primes de renfort** annoncées dans l'application quand Tara a besoin de plus de livreurs
@@ -126,8 +137,8 @@ remplacer sur votre téléphone. Ne le donnez à personne : Tara ne vous le dema
   (bouton « Retirer », écran Activité), à partir du **minimum d'envoi** de notre prestataire de
   paiement (affiché dans l'application ; 30 000 FCFA aujourd'hui). En dessous, votre solde reste
   à vous, chez Tara, et couvre l'argent mis de côté pour vos courses. Le retrait est gratuit à partir d'un montant fixé pour vous selon votre
-  activité (affiché dans l'application) ; en dessous, des frais de retrait (1,25 %
-  aujourd'hui) sont retenus sur le montant reçu. Les frais et le montant reçu sont affichés
+  activité (affiché dans l'application) ; en dessous, les frais du prestataire de paiement sont
+  partagés : **la moitié est retenue sur le montant reçu, Tara paie l'autre moitié**. Les frais et le montant reçu sont affichés
   avant que vous confirmiez.
 
 ## 5. Encaisser correctement
@@ -163,17 +174,22 @@ position. Utilisez-le en cas de danger. Ne prenez aucun risque pour un colis.
   destinataire.
 - Garder ou détourner un colis est une infraction pénale (vol, abus de confiance) : Tara porte
   plainte et transmet à la police vos pièces, le trajet enregistré et les photos.
-- **Si Tara dédommage un expéditeur pour un colis perdu, volé ou abîmé par votre faute**, Tara
-  vous demande de rembourser :
-  - la totalité de ce que Tara a payé, en cas de vol, de fraude ou de faute volontaire ;
-  - la moitié, sans dépasser 25 000 FCFA par course, en cas de négligence (chute, colis mal
-    attaché, consignes non suivies).
-- Avant toute retenue, vous êtes prévenu dans l'application et vous avez **7 jours** pour donner
-  votre version (photos, explications). La somme est ensuite prise sur votre solde Tara ; s'il ne
-  suffit pas, elle est demandée à votre garant, dans la limite de son engagement écrit.
-- Pendant l'enquête, votre compte peut être suspendu : vous ne recevez plus de courses et vous
-  ne pouvez plus retirer votre solde. Si votre responsabilité n'est pas retenue, tout est
-  débloqué et votre solde reste à vous.
+- **Tara ne répond d'aucun colis et ne dédommage jamais un expéditeur** pour un colis perdu,
+  volé, abîmé ou en retard. Pour une course du réseau direct Tara, c'est vous, livreur
+  indépendant, qui répondez **directement envers l'expéditeur** du dommage dû à votre
+  exécution : la totalité de la valeur retenue en cas de vol, de fraude ou de faute
+  volontaire ; en cas de négligence (chute, colis mal attaché, consignes non suivies), dans la
+  limite de 25 000 FCFA par course ou des plafonds de l'AUCTMR. Tout règlement ou contestation
+  se fait directement entre les parties, à l'aide des preuves enregistrées dans l'application.
+- **Tara ne prend rien sur votre solde pour un colis et ne demande rien à votre garant pour un
+  colis.** Si Tara accorde un avoir à un expéditeur, à titre commercial, il ne vous est jamais
+  repris.
+- Si vous relevez d'une agence partenaire, c'est l'agence qui gère le dossier avec
+  l'expéditeur et ses livreurs.
+- En cas d'incident signalé sur une course, votre compte peut être suspendu le temps des
+  vérifications : vous ne recevez plus de courses et vous
+  ne pouvez plus retirer votre solde. Une fois les vérifications terminées, tout est débloqué et votre
+  solde reste à vous.
 
 ## 9. Comportement attendu et suspension
 
@@ -181,7 +197,8 @@ Respect des clients et du code de la route, colis intact, aucun colis ouvert, au
 demandée en plus. Tara peut suspendre votre compte en cas de fraude (fausse livraison, faux
 échec, position falsifiée), de vol, de violence ou de pièces expirées. Les espèces d'avant le
 solde prépayé encore dues doivent être déposées sous 24 heures ; au-delà de 72 heures de retard,
-le compte est suspendu jusqu'au règlement.
+le compte est suspendu jusqu'au règlement. Votre
+garant ne répond que de ces sommes dues à Tara, dans la limite de son engagement écrit.
 
 ## 10. Notes
 
@@ -191,7 +208,9 @@ dans l'attribution des courses : les livreurs les mieux notés en reçoivent dav
 ## 11. Données personnelles
 
 Tara traite vos pièces, vos positions pendant les courses et vos paiements pour faire
-fonctionner le service, payer vos gains et assurer la sécurité. Le détail figure dans la
+fonctionner le service, payer vos gains et assurer la sécurité, conformément à la loi
+n° 2024/017 relative à la protection des données à caractère personnel au Cameroun, avec une
+séparation stricte des données par agence partenaire. Le détail figure dans la
 politique de confidentialité. Vous pouvez télécharger vos données depuis l'application.
 
 Pour arrêter, demandez la fermeture de votre compte depuis l'application (Profil). L'équipe Tara
@@ -219,5 +238,6 @@ dans l'application et doit être acceptée pour recevoir de nouvelles courses.
 - Dans tous les cas, les gains déjà acquis vous restent dus et vous sont versés une fois les
   sommes dues à Tara réglées.
 - Ces conditions et le contrat de partenariat relèvent du droit camerounais et du droit OHADA.
-  En cas de désaccord, cherchons d'abord une solution amiable pendant 30 jours ; à défaut, les
-  tribunaux compétents de Douala peuvent être saisis.
+  Tara n'intervient pas dans le règlement des litiges commerciaux ou de transport entre
+  utilisateurs et agences ; à défaut d'accord direct, les tribunaux compétents de Douala
+  peuvent être saisis.

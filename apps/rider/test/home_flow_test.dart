@@ -254,7 +254,7 @@ void main() {
     expect(find.byType(DeliveryScreen), findsOneWidget);
   });
 
-  testWidgets('colis abîmé : refus déclaré tout de suite, aucun appel exigé, réclamation annoncée', (tester) async {
+  testWidgets('colis abîmé : refus déclaré tout de suite, aucun appel exigé, signalement annoncé', (tester) async {
     await pumpHome(tester, order(status: 'IN_DELIVERY'));
     await tester.tap(find.text('Je suis arrivé'));
     await settle(tester);
@@ -266,7 +266,7 @@ void main() {
     await tester.ensureVisible(find.text('Colis abîmé, refusé'));
     await tester.tap(find.text('Colis abîmé, refusé'));
     await settle(tester);
-    expect(find.textContaining('L’équipe Tara ouvre une réclamation pour l’expéditeur'), findsOneWidget);
+    expect(find.textContaining('Le service client de Tara enregistre le signalement'), findsOneWidget);
     expect(find.text('Photo du colis abîmé · obligatoire'), findsOneWidget);
     expect(find.text('Encore 2 appels à passer.'), findsNothing);
   });

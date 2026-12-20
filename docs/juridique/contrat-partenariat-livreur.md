@@ -40,16 +40,13 @@ lui paraît non conforme ou interdit est refusé avant l'enlèvement, photo à l
 
 ### 5. Responsabilité du livreur
 
-Si Tara dédommage un expéditeur pour un colis perdu, volé ou abîmé par la faute du livreur,
-celui-ci rembourse à Tara :
-
-- la totalité de la somme versée, en cas de vol, de fraude ou de faute volontaire ;
-- la moitié de la somme versée, sans dépasser 25 000 FCFA par course, en cas de négligence.
-
-Avant toute retenue, le livreur est informé et dispose de 7 jours pour présenter sa version.
-Les parties conviennent que la somme due est ensuite compensée avec le solde Tara du livreur ;
-le surplus est demandé au garant, dans la limite de son engagement. Garder ou détourner un colis
-expose en outre à des poursuites pénales.
+Tara est une plateforme de mise en relation et ne répond d'aucun colis. Le livreur répond
+directement envers l'expéditeur du colis perdu, volé, abîmé ou en retard par sa faute : la
+totalité de la valeur retenue en cas de vol, de fraude ou de faute volontaire ; en cas de
+négligence, dans la limite de 25 000 FCFA par course ou des plafonds de l'AUCTMR. Tara ne
+retient rien sur le solde du livreur pour un colis et ne demande rien au garant pour un colis ;
+un avoir commercial accordé par Tara à un expéditeur n'est jamais repris au livreur. Garder ou
+détourner un colis expose en outre à des poursuites pénales.
 
 ### 6. Argent encaissé
 
@@ -71,8 +68,8 @@ caractère personnel).
 
 ### 9. Litiges
 
-Le contrat relève du droit camerounais et du droit OHADA. Les parties cherchent d'abord une
-solution amiable pendant 30 jours ; à défaut, les tribunaux compétents de Douala sont saisis.
+Le contrat relève du droit camerounais et du droit OHADA. À défaut d'accord direct, les
+tribunaux compétents de Douala sont saisis.
 
 Fait à Douala, le [date], en deux exemplaires.
 
@@ -89,7 +86,7 @@ domicilié(e) à [adresse], téléphone [+237 …],
 
 me porte caution de M./Mme [nom du livreur] envers [raison sociale de Tara] pour les sommes que
 le livreur devrait à Tara au titre de son contrat de partenariat : espèces encaissées et non
-reversées, remboursement d'un colis perdu, volé ou abîmé par sa faute.
+reversées. Je ne réponds pas des colis perdus, volés ou abîmés.
 
 Si le livreur ne paie pas ces sommes, je m'engage à les payer à Tara, dans la limite indiquée
 ci-dessous de ma main. Tara m'informe par écrit (SMS ou lettre) de toute somme restée impayée par

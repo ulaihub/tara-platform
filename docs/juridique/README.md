@@ -68,6 +68,25 @@ repris avec les ajustements décidés par le porteur le 20/12 pour coller à ce 
 - **Encore vides** : raison sociale, forme, capital, RCCM, NIU (SARLU à immatriculer),
   e-mail du service client, adresse précise du bureau.
 
+## Conditions livreurs 2026-12.5 (version officielle de l'avocat, 20/12/2026)
+
+Texte de l'avocat repris avec les ajustements du porteur (20/12) pour suivre l'app :
+
+- Deux réseaux (agences partenaires, réseau direct Tara) ; commission 30 % (**25 % en
+  utilitaire**, le livreur y reçoit 75 %) sur le réseau direct, 20 % sur les courses d'agence
+  (80 % à l'agence, qui paie ses frais).
+- Frais de retrait sous le montant gratuit : moitié pour le livreur, moitié pour Tara.
+- **Article 8** : Tara ne répond d'aucun colis ; le livreur indépendant répond directement
+  envers l'expéditeur (toute la valeur en cas de vol, fraude ou faute volontaire ; en cas de
+  négligence, 25 000 F par course au plus ou plafonds AUCTMR). Tara ne prend rien sur son
+  solde et ne demande rien au garant pour un colis ; un avoir commercial accordé à un
+  expéditeur n'est jamais repris au livreur. Les deux anciennes lignes laissées par l'avocat
+  (« ce que Tara a payé », « la moitié ») sont retirées.
+- **Garant** : ne répond plus que des sommes dues à Tara (espèces d'avant le solde prépayé).
+  Contrat de partenariat papier et engagement du garant mis d'accord (articles 5 et 9).
+- Colis abîmé : le service client enregistre et transmet, sans trancher ni indemniser.
+- Fin des 30 jours d'accord amiable (texte de l'avocat).
+
 ## Perte, vol et dommage (version 2026-11.3, remplacée pour les expéditeurs par 2026-12.5)
 
 Rédigé à partir de l'Acte uniforme OHADA relatif aux contrats de transport de marchandises par
@@ -221,3 +240,7 @@ retraits gelés en mode restreint (l'argent reste sur le compte).
     à titre commercial ; (c) la cohérence avec les conditions livreurs et le contrat de
     partenariat livreur, qui disent encore que le livreur rembourse Tara (à traiter avec les
     conditions livreurs) ; (d) la page « À savoir » du destinataire (2026-12.2) alignée.
+20. Conditions livreurs 2026-12.5 (20/12) : **validées par l'avocat**, avec les ajustements
+    ci-dessus. **À lui faire relire** : le contrat de partenariat et l'engagement du garant
+    modifiés (le garant ne couvre plus les colis), la commission de 25 % en utilitaire, et le
+    livreur qui répond seul envers l'expéditeur (point (c) du 19 réglé).
