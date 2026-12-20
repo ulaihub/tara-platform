@@ -605,7 +605,7 @@
   "reasonDamaged": "Damaged parcel, refused",
   "photoDamaged": "Photo of the damaged parcel · required",
   "photoDamagedHint": "The damage clearly visible",
-  "damagedNotice": "The recipient refuses a damaged parcel: photograph the damage and describe it. The Tara team opens a claim for the sender; bring the parcel back as a return.",
+  "damagedNotice": "The recipient refuses a damaged parcel: photograph the damage and describe it. Tara customer service records the report and passes on the evidence; bring the parcel back as a return.",
   "damagedNoteHint": "E.g. crushed box, broken bottle",
   "pinCreateTitle": "Choose your secret PIN",
   "pinCreateBody": "4 digits, like for Orange Money or MoMo. It protects your balance and withdrawals. Never share it, not even with Tara.",

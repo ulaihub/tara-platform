@@ -1942,7 +1942,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get damagedNotice =>
-      'Le destinataire refuse un colis abîmé : photographiez le dommage et décrivez-le. L’équipe Tara ouvre une réclamation pour l’expéditeur ; ramenez le colis comme un retour.';
+      'Le destinataire refuse un colis abîmé : photographiez le dommage et décrivez-le. Le service client de Tara enregistre le signalement et transmet les preuves ; ramenez le colis comme un retour.';
 
   @override
   String get damagedNoteHint => 'Ex. carton écrasé, bouteille cassée';

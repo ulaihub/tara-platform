@@ -527,6 +527,16 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - Textes de l'app et page « À savoir » du destinataire mis d'accord. Conditions livreurs
   (fichier de l'avocat reçu le 20/12) : lot suivant.
 
+## Conditions livreurs officielles 2026-12.5 (décision du 20/12)
+
+- Texte de l'avocat repris, ajusté pour suivre l'app : commission de Tara 30 % (25 % en
+  utilitaire) sur le réseau direct, 20 % sur les courses d'agence ; retraits sous le montant
+  gratuit partagés 50/50.
+- Le livreur indépendant répond **directement envers l'expéditeur** d'un colis perdu, volé ou
+  abîmé ; Tara ne prend rien sur son solde ni à son garant pour un colis, et ne lui reprend
+  jamais un avoir commercial. Le garant ne couvre plus que les sommes dues à Tara (espèces).
+- Contrat de partenariat papier aligné ; app livreur : message « colis abîmé » corrigé.
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures

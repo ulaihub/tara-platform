@@ -1344,7 +1344,7 @@
   "reasonDamaged": "Colis abîmé, refusé",
   "photoDamaged": "Photo du colis abîmé · obligatoire",
   "photoDamagedHint": "Le dommage bien visible",
-  "damagedNotice": "Le destinataire refuse un colis abîmé : photographiez le dommage et décrivez-le. L’équipe Tara ouvre une réclamation pour l’expéditeur ; ramenez le colis comme un retour.",
+  "damagedNotice": "Le destinataire refuse un colis abîmé : photographiez le dommage et décrivez-le. Le service client de Tara enregistre le signalement et transmet les preuves ; ramenez le colis comme un retour.",
   "damagedNoteHint": "Ex. carton écrasé, bouteille cassée",
   "pinCreateTitle": "Choisissez votre code secret",
   "pinCreateBody": "4 chiffres, comme pour Orange Money ou MoMo. Il protège votre solde et vos retraits. Ne le donnez à personne, même à Tara.",

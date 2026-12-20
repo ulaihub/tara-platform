@@ -1934,7 +1934,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get damagedNotice =>
-      'The recipient refuses a damaged parcel: photograph the damage and describe it. The Tara team opens a claim for the sender; bring the parcel back as a return.';
+      'The recipient refuses a damaged parcel: photograph the damage and describe it. Tara customer service records the report and passes on the evidence; bring the parcel back as a return.';
 
   @override
   String get damagedNoteHint => 'E.g. crushed box, broken bottle';

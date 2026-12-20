@@ -170,3 +170,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [152](historique/PR-152.md) | 2026-12-15 | Annulation après l'enlèvement : refusée si le destinataire a payé en espèces                                                   |
 | [153](historique/PR-153.md) | 2026-12-17 | tara config : réponses vérifiées (fournisseur de SMS, WhatsApp, contrôle des téléphones)                                       |
 | [154](historique/PR-154.md) | 2026-12-20 | Conditions expéditeurs officielles 2026-12.5 (texte de l'avocat, Tara ne répond d'aucun colis)                                 |
+| [155](historique/PR-155.md) | 2026-12-20 | Conditions livreurs officielles 2026-12.5 (le livreur répond seul envers l'expéditeur)                                         |
