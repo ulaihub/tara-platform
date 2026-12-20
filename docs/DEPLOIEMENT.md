@@ -226,15 +226,15 @@ Les colis dont le retour n'est pas payé sont gardés au bureau Tara. Adresse, h
 position sont réglables dans `/opt/tara/api.env`, puis `tara update` (valeurs par défaut
 provisoires) :
 
-| Variable               | Défaut                                             | Rôle                                 |
-| ---------------------- | -------------------------------------------------- | ------------------------------------ |
-| `OFFICE_ADDRESS`       | Bureau Tara, Bonabéri, Douala (adresse provisoire) | adresse montrée aux apps et dans SMS |
-| `OFFICE_HOURS`         | Lundi au vendredi, 8 h - 17 h                      | horaires en français                 |
-| `OFFICE_HOURS_EN`      | Monday to Friday, 8 am - 5 pm                      | horaires en anglais                  |
-| `OFFICE_LATITUDE`      | 4.0717                                             | position du bureau (itinéraire)      |
-| `OFFICE_LONGITUDE`     | 9.6625                                             |                                      |
-| `OFFICE_HOLD_DAYS`     | 30                                                 | garde sans frais, en jours           |
-| `OFFICE_REMINDER_DAYS` | 1,7,25                                             | jours des rappels après le dépôt     |
+| Variable               | Défaut                        | Rôle                                 |
+| ---------------------- | ----------------------------- | ------------------------------------ |
+| `OFFICE_ADDRESS`       | Bureau Tara, Bali, Douala     | adresse montrée aux apps et dans SMS |
+| `OFFICE_HOURS`         | Lundi au vendredi, 8 h - 17 h | horaires en français                 |
+| `OFFICE_HOURS_EN`      | Monday to Friday, 8 am - 5 pm | horaires en anglais                  |
+| `OFFICE_LATITUDE`      | 4.0435                        | position du bureau (itinéraire)      |
+| `OFFICE_LONGITUDE`     | 9.6945                        |                                      |
+| `OFFICE_HOLD_DAYS`     | 30                            | garde sans frais, en jours           |
+| `OFFICE_REMINDER_DAYS` | 1,7,25                        | jours des rappels après le dépôt     |
 
 Quand l'adresse définitive est connue : la mettre ici **et** dans les conditions
 (`docs/juridique/conditions-expediteurs.md`, article 8), puis `pnpm --filter @tara/api legal`.

@@ -29,8 +29,8 @@ import { activeRider, proofPhoto, type TestRider } from './helpers/riders.js';
 
 const HERE = nearAkwa(0.001);
 const DAY = 86_400_000;
-/** Bureau Tara par défaut (Bonabéri, valeurs réglables sur le serveur). */
-const OFFICE = { latitude: 4.0717, longitude: 9.6625 };
+/** Bureau Tara par défaut (Bali, valeurs réglables sur le serveur). */
+const OFFICE = { latitude: 4.0435, longitude: 9.6945 };
 
 /**
  * Retour du colis sans dette : le retour se paie d'avance (solde, puis Mobile Money) ; sans
@@ -186,7 +186,7 @@ describe('Retour du colis sans dette (bureau Tara)', () => {
       latitude: OFFICE.latitude,
       longitude: OFFICE.longitude,
     });
-    expect(job.body.office.address).toContain('Bonabéri');
+    expect(job.body.office.address).toContain('Bali');
     expect(job.body.navigation.googleMaps).toContain(`${OFFICE.latitude},${OFFICE.longitude}`);
     const wrongPlace = await request(ctx.http)
       .post(`/v1/rider/orders/${placed.id}/return`)

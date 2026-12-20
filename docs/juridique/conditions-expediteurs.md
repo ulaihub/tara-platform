@@ -1,8 +1,8 @@
 # Conditions générales d'utilisation de Tara — expéditeurs
 
-Version 2026-12.1 · Rédigé au regard du droit camerounais et du droit OHADA (sources et points
-à faire confirmer par un avocat : `docs/juridique/README.md`). Les informations marquées
-**[À COMPLÉTER]** sont à renseigner avant la publication.
+Version 2026-12.5 (version officielle, relue par l'avocat) · Rédigé au regard du droit
+camerounais et du droit OHADA (loi n° 2010/021, loi-cadre n° 2011/012, loi n° 2024/017 et
+AUCTMR). En vigueur à compter du 20 décembre 2026.
 
 Ces conditions s'appliquent à toute personne qui envoie un colis avec l'application Tara, qu'elle
 soit un particulier ou une boutique. Elles sont écrites pour être comprises sans connaissances
@@ -10,13 +10,19 @@ juridiques. En cas de doute, appelez le service client de Tara avant de commande
 
 ## 1. Qui sommes-nous
 
-Tara est un service de livraison de colis à la demande à Douala, exploité par **[À COMPLÉTER :
-raison sociale, forme, capital, RCCM, NIU, adresse du siège, téléphone et e-mail du service
-client]**.
+Tara est une plateforme de livraison de colis à la demande à Douala, rattachée à l'écosystème
+Ulaï et exploitée à titre provisoire par Harissone, demeurant à Douala, Bali (Cameroun), dans
+l'attente de l'immatriculation définitive de la société dédiée (SARLU). Service client :
+640-1140-64.
 
-Tara organise et assure la livraison de votre colis avec des livreurs partenaires indépendants :
-Tara fixe les prix, encaisse les paiements, suit chaque course et **répond envers vous du colis
-qui lui est confié**, de l'enlèvement à la remise (article 13).
+Tara est exclusivement une plateforme technique de mise en relation entre expéditeurs,
+destinataires, agences partenaires de livraison et livreurs indépendants. Tara n'est pas
+transporteur, ne réalise aucune livraison pour son propre compte et **ne répond d'aucun colis**.
+Le rôle de Tara se limite à fournir l'outil de mise en relation (prix, paiements, suivi de chaque
+course, preuves enregistrées) et à prélever sa commission sur chaque course (article 3). Tout
+différend relatif au colis, à la livraison ou au comportement d'un intervenant relève des parties
+concernées (expéditeur, destinataire, agence partenaire ou livreur indépendant) ; le service
+client de Tara reçoit les signalements et transmet les preuves (article 13).
 
 ## 2. Votre compte
 
@@ -41,6 +47,16 @@ qui lui est confié**, de l'enlèvement à la remise (article 13).
   distance et, s'il y a lieu, des suppléments affichés : livraison express, colis très
   volumineux (XL), livraison de nuit (de 20 h à 6 h), fortes pluies. Un code promo réduit le
   prix affiché.
+- **Agences partenaires et commissions** : lorsqu'une boutique est rattachée à une agence
+  partenaire, ses commandes sont proposées d'abord aux livreurs de cette agence pendant
+  **2 minutes** ; passé ce délai, la commande est proposée à tous les livreurs disponibles.
+  Tara prélève une commission de **20 %** sur les courses réalisées par un livreur d'une agence
+  partenaire (les 80 % restants reviennent à l'agence, qui gère seule sa répartition avec ses
+  livreurs) et de **30 %** sur les courses réalisées par un livreur indépendant du réseau Tara
+  (70 % pour le livreur). **L'agence paie elle-même ses frais** (frais de paiement et de SMS),
+  en plus de la commission. Pour les livreurs indépendants, **Tara paie les frais de SMS**. Les
+  boutiques et livreurs non rattachés à une agence font partie du réseau Tara. Ces partages ne
+  changent jamais le prix que vous payez, toujours affiché avant de commander.
 - **Tarif pro des boutiques** : en mode marchand, une remise s'applique automatiquement selon
   le nombre de vos livraisons réussies du mois en cours (par exemple 10 % à partir de 100
   livraisons). Elle est affichée avant que vous commandiez et ne se cumule pas avec
@@ -132,15 +148,17 @@ Vous pouvez contester auprès du service client : la photo prise par le livreur 
 
 Indiquez la valeur du contenu à la commande (500 000 FCFA au plus ; pour un colis de plus
 grande valeur, appelez le service client avant d'envoyer). Elle n'est jamais montrée au livreur.
-Elle fixe le plafond de ce que Tara vous rembourse en cas de perte ou de dommage (article 13).
+Elle fixe le plafond de ce que doit le livreur ou son agence en cas de perte ou de dommage
+(article 13). Tara ne rembourse pas le colis.
 
-**Garantie de la valeur déclarée** : gratuite jusqu'à 25 000 FCFA. Au-delà, un supplément de
-**1 % de la valeur qui dépasse 25 000 FCFA**, arrondi aux 50 FCFA supérieurs, s'ajoute au prix
-de la livraison (par exemple 1 250 FCFA pour 150 000 FCFA déclarés). Il est affiché avant que
-vous commandiez, revient entièrement à Tara et n'est réduit ni par un code promo ni par le
-tarif pro. C'est la déclaration de valeur prévue par le droit OHADA du transport, pas une
-assurance.
-Un colis de grande valeur est confié seulement à un livreur expérimenté et bien noté.
+**Frais de déclaration de valeur** : gratuits jusqu'à 25 000 FCFA. Au-delà, des frais de
+**1 % de la valeur qui dépasse 25 000 FCFA**, arrondis aux 50 FCFA supérieurs, s'ajoutent au
+prix de la livraison (par exemple 1 250 FCFA pour 150 000 FCFA déclarés). Ils sont affichés
+avant que vous commandiez, reviennent entièrement à Tara et ne sont réduits ni par un code
+promo ni par le tarif pro. Ce sont des frais de service : Tara enregistre la valeur déclarée,
+qui sert de preuve et de plafond (déclaration de valeur prévue par le droit OHADA du transport),
+et confie le colis seulement à un livreur expérimenté et bien noté. **Ce n'est ni une assurance
+ni une garantie de remboursement par Tara.**
 
 ## 5. Payer la livraison
 
@@ -185,8 +203,9 @@ Vous choisissez, avant de commander :
   pouvez changer le montant ou retirer votre solde Tara à tout moment.
 - **Frais de retrait** : un reversement de vos ventes, comme un retrait de votre solde Tara, est
   gratuit à partir d'un montant fixé pour votre boutique selon vos transactions avec Tara
-  (affiché dans l'application). En dessous, des frais de retrait (1,25 % aujourd'hui) sont
-  retenus sur le montant reçu.
+  (affiché dans l'application). En dessous, les frais du prestataire de paiement sont partagés :
+  **la moitié est retenue sur le montant reçu, Tara paie l'autre moitié** (montant affiché avant
+  le retrait).
 - Votre relevé mensuel est disponible dans l'application.
 
 Pour ces encaissements, Tara agit **en votre nom, comme votre mandataire**. Les paiements Mobile
@@ -241,9 +260,9 @@ reste dû : c'est vous qui le payez, en plus des frais de retour.
 Si les frais de retour ne sont pas payés avant la fin des 15 minutes (ou si vous ne répondez pas),
 le livreur dépose le colis au **bureau Tara**, photo à l'appui :
 
-- **Adresse et horaires** : **[À COMPLÉTER : adresse définitive]** (adresse provisoire :
-  Bonabéri, Douala), **du lundi au vendredi, de 8 h à 17 h**. L'adresse et les horaires à jour
-  sont toujours affichés dans l'application.
+- **Adresse et horaires** : **Douala, Bali (Cameroun), du lundi au vendredi, de 8 h à 17 h**
+  (téléphone : 640-1140-64). L'adresse et les horaires à jour sont toujours affichés dans
+  l'application.
 - **Garde gratuite pendant 30 jours** à partir du dépôt : aucun frais de garde.
 - **Pour récupérer le colis**, vous payez les mêmes frais de retour (plus la course si elle
   n'était pas payée) : dans l'application (votre solde d'abord, puis Mobile Money), ou en
@@ -277,13 +296,18 @@ Votre commentaire n'est lu que par l'équipe Tara. Le livreur peut aussi vous no
 
 ## 11. Comportement attendu
 
-Respectez les livreurs. Tara peut suspendre un compte en cas de fraude, d'envoi d'objets
-interdits, d'insultes ou de violences, ou d'impayés répétés.
+Respectez les livreurs et les clients. Tara peut suspendre l'accès à la plateforme en cas de
+fraude technique, d'envoi d'objets interdits ou d'abus manifeste. En revanche, Tara ne règle
+aucun litige de comportement entre utilisateurs : un problème avec un livreur d'une agence
+partenaire se règle avec cette agence ; un problème avec un livreur indépendant se règle
+directement entre les parties concernées. Vous pouvez le signaler au service client, qui
+garde la trace du signalement.
 
 ## 12. Vos données personnelles
 
-Tara traite les données nécessaires aux livraisons (numéro, adresses, destinataires, paiements).
-Le détail figure dans la politique de confidentialité, que vous acceptez en même temps que ces
+Tara traite les données nécessaires aux livraisons (numéro, adresses, destinataires, paiements)
+conformément à la loi n° 2024/017 relative à la protection des données à caractère personnel au
+Cameroun. Les données opérationnelles sont séparées par agence partenaire. Le détail figure dans la politique de confidentialité, que vous acceptez en même temps que ces
 conditions. Vous pouvez télécharger vos données ou supprimer votre compte depuis l'application.
 
 La suppression est refusée tant qu'il vous reste de l'argent chez Tara (solde, ventes à recevoir)
@@ -294,21 +318,26 @@ compte.
 
 ## 13. Perte, vol, dommage et réclamations
 
-Tara répond du colis de l'enlèvement à la remise, selon l'Acte uniforme OHADA relatif aux
-contrats de transport de marchandises par route (AUCTMR), en vigueur au Cameroun.
+**Tara ne répond d'aucun colis.** Tara n'est pas partie au contrat de transport et n'assume
+aucune responsabilité quant à l'exécution de la livraison (perte, vol, dommage, retard). Le
+transporteur effectif est l'agence partenaire, si la course a été faite par un de ses livreurs,
+ou le livreur indépendant dans les autres cas. Les règles ci-dessous, tirées de l'Acte uniforme
+OHADA relatif aux contrats de transport de marchandises par route (AUCTMR), encadrent la
+relation entre vous et ce transporteur effectif.
 
-### Ce que Tara rembourse
+### Ce que doit le transporteur effectif (agence ou livreur indépendant)
 
 - **Colis perdu, volé ou abîmé pendant la course** : la valeur du contenu, prouvée (facture,
   reçu, prix de vente), et le prix de la livraison.
-- **Plafond** : la valeur déclarée à la commande. Sans valeur déclarée : 25 000 FCFA par colis,
-  ou 5 000 FCFA par kilogramme si ce montant est plus élevé (plafond légal, AUCTMR art. 18).
-- En cas de faute volontaire ou inexcusable de Tara ou du livreur (un vol, par exemple), le
-  plafond ne s'applique pas : la valeur prouvée est remboursée (AUCTMR art. 21).
-- **Retard** : si le retard est dû à Tara et signalé par écrit dans les 21 jours, Tara rembourse
-  au plus le prix de la livraison.
+- **Plafond** : la valeur déclarée à la commande (article 4). Sans valeur déclarée :
+  25 000 FCFA par colis, ou 5 000 FCFA par kilogramme si ce montant est plus élevé (plafond
+  légal, AUCTMR art. 18).
+- En cas de faute volontaire ou inexcusable du livreur (un vol, par exemple), le plafond ne
+  s'applique pas : la valeur prouvée est due (AUCTMR art. 21).
+- **Retard** : un retard signalé par écrit dans les 21 jours donne droit au plus au prix de la
+  livraison, dû par le transporteur effectif.
 
-### Ce que Tara ne rembourse pas
+### Exclusions légales de responsabilité du transporteur
 
 Le dommage qui vient (AUCTMR art. 17) :
 
@@ -321,16 +350,19 @@ Le dommage qui vient (AUCTMR art. 17) :
 ### Comment et quand réclamer
 
 - **Dommage visible** : le destinataire refuse le colis à la remise (le livreur le
-  photographie et une réclamation s'ouvre aussitôt), ou vous le signalez au plus tard le jour
-  ouvrable qui suit la livraison.
+  photographie), ou vous le signalez au plus tard le jour ouvrable qui suit la livraison.
 - **Dommage caché**, découvert à l'ouverture : signalez-le dans les **7 jours** qui suivent la
   livraison, dimanches et jours fériés non compris, avec des photos. Passé ces délais, le colis
   est présumé remis en bon état (AUCTMR art. 14).
 - **Colis ni livré ni rendu 7 jours après la commande** : il est considéré comme perdu ;
   signalez-le.
-- Réclamez depuis l'application (« Signaler un problème » sur la commande) ou par téléphone au
-  service client. Tara vous répond sous 7 jours et, une fois le montant arrêté, vous rembourse
-  sous 15 jours sur votre solde Tara ou par Mobile Money.
+- **Signalez le problème dans l'application** (« Signaler un problème » sur la commande, motifs
+  « Colis perdu ou non reçu », « Colis abîmé »…) ou par téléphone au service client. Le service
+  client de Tara **enregistre le signalement, vous répond et transmet les preuves** à l'agence
+  partenaire ou au livreur indépendant concerné. Tara ne tranche pas le litige et ne verse aucune
+  indemnisation : la réclamation se règle entre vous et le transporteur effectif.
+- **Geste commercial** : Tara peut, à sa seule appréciation, créditer un avoir sur votre solde
+  Tara. Cet avoir n'est pas une indemnisation et ne vaut pas reconnaissance de responsabilité.
 - Chaque étape de la course est enregistrée (heures, photos, codes, position du livreur) et sert
   de preuve en cas de désaccord.
 - Toute action en justice se prescrit par un an à compter de la livraison (ou de la date où le
@@ -349,9 +381,9 @@ loi-cadre n° 2011/012 du 6 mai 2011 portant protection du consommateur.
   À la création du compte, l'acceptation est confirmée par le code reçu par WhatsApp ou SMS sur votre
   numéro ; une nouvelle version s'accepte ensuite depuis votre compte, ouvert avec ce numéro
   vérifié. Tara enregistre la version acceptée, la date, l'heure, l'appareil utilisé et son
-  adresse IP : cet enregistrement vaut signature électronique. Le texte accepté et son enregistrement sont conservés sous forme électronique,
-  qui fait foi comme un écrit sur papier (loi n° 2010/021 du 21 décembre 2010 régissant le
-  commerce électronique au Cameroun).
+  adresse IP afin d'établir la preuve de votre consentement électronique. Le texte accepté et son
+  enregistrement sont conservés sous forme électronique dans les conditions prévues par la loi
+  n° 2010/021 du 21 décembre 2010 régissant le commerce électronique au Cameroun.
 - Une copie de la version acceptée reste consultable à tout moment dans l'application.
 - Si les conditions changent, la nouvelle version vous est présentée à l'ouverture de
   l'application. Vous devez l'accepter pour passer une nouvelle commande ; les commandes en

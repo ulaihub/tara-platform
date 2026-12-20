@@ -165,11 +165,11 @@ const envSchema = z
      * du bureau (valeurs provisoires, à régler sur le serveur), durée de la garde sans frais,
      * jours des rappels à l'expéditeur (comptés depuis le dépôt).
      */
-    OFFICE_ADDRESS: z.string().min(3).default('Bureau Tara, Bonabéri, Douala (adresse provisoire)'),
+    OFFICE_ADDRESS: z.string().min(3).default('Bureau Tara, Bali, Douala'),
     OFFICE_HOURS: z.string().min(3).default('Lundi au vendredi, 8 h - 17 h'),
     OFFICE_HOURS_EN: z.string().min(3).default('Monday to Friday, 8 am - 5 pm'),
-    OFFICE_LATITUDE: z.coerce.number().min(3.8).max(4.3).default(4.0717),
-    OFFICE_LONGITUDE: z.coerce.number().min(9.5).max(9.9).default(9.6625),
+    OFFICE_LATITUDE: z.coerce.number().min(3.8).max(4.3).default(4.0435),
+    OFFICE_LONGITUDE: z.coerce.number().min(9.5).max(9.9).default(9.6945),
     OFFICE_HOLD_DAYS: z.coerce.number().int().min(1).max(365).default(30),
     OFFICE_REMINDER_DAYS: z
       .string()

@@ -727,7 +727,7 @@ void main() {
     expect(find.text('Valeur du contenu (facultatif)'), findsOneWidget);
   });
 
-  testWidgets('garantie : annoncée dès la saisie de la valeur, ajoutée au prix', (tester) async {
+  testWidgets('déclaration de valeur : annoncée dès la saisie de la valeur, ajoutée au prix', (tester) async {
     final api = orderApi();
     await pumpVariant(tester, Variant.matrix.first, flow(api, me: person), surface: const Size(390, 1600));
     await toPackage(tester);
@@ -737,15 +737,18 @@ void main() {
     await tester.ensureVisible(value);
     await tester.enterText(value, '25000');
     await settle(tester);
-    expect(find.textContaining('Garantie :'), findsNothing);
+    expect(find.textContaining('Frais de déclaration de valeur :'), findsNothing);
     await tester.enterText(value, '150000');
     await settle(tester);
-    expect(find.text('Garantie : +1\u00a0250\u00a0F sur le prix de la livraison.'), findsOneWidget);
+    expect(
+      find.text('Frais de déclaration de valeur : +1\u00a0250\u00a0F sur le prix de la livraison.'),
+      findsOneWidget,
+    );
     await tapVisible(tester, 'Continuer');
     await tester.tap(find.text('Continuer'));
     await settle(tester);
     expect(api.quotes.last['declaredValue'], 150000);
-    expect(find.text('Garantie de la valeur'), findsOneWidget);
+    expect(find.text('Frais de déclaration de valeur'), findsOneWidget);
     expect(find.text('+1\u00a0250\u00a0F'), findsOneWidget);
   });
 
