@@ -1138,23 +1138,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get valueHelp =>
-      'En FCFA. Jamais montrée au livreur. Fixe ce que Tara vous rembourse en cas de perte ou de dommage : gratuit jusqu’à 25 000 F, puis 1 % de la valeur au-delà.';
+      'En FCFA. Jamais montrée au livreur. Fixe le plafond de ce que doit le livreur ou son agence en cas de perte ou de dommage : frais gratuits jusqu’à 25 000 F, puis 1 % de la valeur au-delà.';
 
   @override
-  String get valueHelpShort => 'Jamais montrée au livreur. Fixe ce que Tara vous rembourse en cas de perte.';
+  String get valueHelpShort =>
+      'Jamais montrée au livreur. Fixe le plafond de ce que doit le livreur ou son agence en cas de perte.';
 
   @override
   String guaranteeFree(String amount) {
-    return 'Garantie offerte jusqu’à $amount de valeur.';
+    return 'Déclaration de valeur gratuite jusqu’à $amount.';
   }
 
   @override
   String valueFeeHint(String amount) {
-    return 'Garantie : +$amount sur le prix de la livraison.';
+    return 'Frais de déclaration de valeur : +$amount sur le prix de la livraison.';
   }
 
   @override
-  String get valueFeeLine => 'Garantie de la valeur';
+  String get valueFeeLine => 'Frais de déclaration de valeur';
 
   @override
   String get valueTooHigh =>
@@ -1328,7 +1329,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get totalLabel => 'Total';
 
   @override
-  String get courseFreeCover => 'Course · garantie offerte';
+  String get courseFreeCover => 'Course · déclaration de valeur gratuite';
 
   @override
   String get quoting => 'Calcul du prix…';

@@ -2117,31 +2117,31 @@ abstract class AppLocalizations {
   /// No description provided for @valueHelp.
   ///
   /// In fr, this message translates to:
-  /// **'En FCFA. Jamais montrée au livreur. Fixe ce que Tara vous rembourse en cas de perte ou de dommage : gratuit jusqu’à 25 000 F, puis 1 % de la valeur au-delà.'**
+  /// **'En FCFA. Jamais montrée au livreur. Fixe le plafond de ce que doit le livreur ou son agence en cas de perte ou de dommage : frais gratuits jusqu’à 25 000 F, puis 1 % de la valeur au-delà.'**
   String get valueHelp;
 
   /// No description provided for @valueHelpShort.
   ///
   /// In fr, this message translates to:
-  /// **'Jamais montrée au livreur. Fixe ce que Tara vous rembourse en cas de perte.'**
+  /// **'Jamais montrée au livreur. Fixe le plafond de ce que doit le livreur ou son agence en cas de perte.'**
   String get valueHelpShort;
 
   /// No description provided for @guaranteeFree.
   ///
   /// In fr, this message translates to:
-  /// **'Garantie offerte jusqu’à {amount} de valeur.'**
+  /// **'Déclaration de valeur gratuite jusqu’à {amount}.'**
   String guaranteeFree(String amount);
 
   /// No description provided for @valueFeeHint.
   ///
   /// In fr, this message translates to:
-  /// **'Garantie : +{amount} sur le prix de la livraison.'**
+  /// **'Frais de déclaration de valeur : +{amount} sur le prix de la livraison.'**
   String valueFeeHint(String amount);
 
   /// No description provided for @valueFeeLine.
   ///
   /// In fr, this message translates to:
-  /// **'Garantie de la valeur'**
+  /// **'Frais de déclaration de valeur'**
   String get valueFeeLine;
 
   /// No description provided for @valueTooHigh.
@@ -2429,7 +2429,7 @@ abstract class AppLocalizations {
   /// No description provided for @courseFreeCover.
   ///
   /// In fr, this message translates to:
-  /// **'Course · garantie offerte'**
+  /// **'Course · déclaration de valeur gratuite'**
   String get courseFreeCover;
 
   /// No description provided for @quoting.

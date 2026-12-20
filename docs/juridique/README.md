@@ -44,7 +44,31 @@ expéditeurs (article 8) et rappelé à trois moments dans l'app :
 - au moment de choisir après un échec : prix sur chaque choix ;
 - une fois le retour choisi : rappel des frais et du paiement à la remise.
 
-## Perte, vol et dommage (version 2026-11.3)
+## Conditions expéditeurs 2026-12.5 (version officielle de l'avocat, 20/12/2026)
+
+Texte relu et validé par l'avocat (fichier Word « Conditions générales expéditeurs officiel »),
+repris avec les ajustements décidés par le porteur le 20/12 pour coller à ce que fait l'app :
+
+- **Tara est une plateforme de mise en relation et ne répond d'aucun colis** : le transporteur
+  effectif est l'agence partenaire ou le livreur indépendant. Les règles AUCTMR (plafonds,
+  exclusions, délais) encadrent la relation entre l'expéditeur et ce transporteur.
+- **Exploitant provisoire** : Harissone, Douala, Bali, en attendant la SARLU ; service client
+  640-1140-64 ; bureau Tara : Douala, Bali.
+- **Agences** : 2 minutes réservées aux livreurs de l'agence (comme l'app ; l'avocat avait
+  écrit « 5 à 15 minutes ») ; commission 20 % agence, 30 % réseau Tara ; l'agence paie ses
+  frais de paiement et de SMS, Tara paie les SMS des livreurs indépendants.
+- **Frais de retrait** (indépendants, sous le montant gratuit) : moitié pour la personne qui
+  retire, moitié pour Tara (comme l'app).
+- **1 % au-delà de 25 000 F** : renommés « frais de déclaration de valeur », payés à Tara ; la
+  valeur déclarée fixe le plafond de ce que doit l'agence ou le livreur ; ni assurance ni
+  remboursement par Tara.
+- **Réclamations** : « Signaler un problème » reste dans l'app ; le service client enregistre,
+  répond et transmet les preuves, sans trancher ni indemniser ; avoir possible à titre
+  commercial, sans reconnaissance de responsabilité.
+- **Encore vides** : raison sociale, forme, capital, RCCM, NIU (SARLU à immatriculer),
+  e-mail du service client, adresse précise du bureau.
+
+## Perte, vol et dommage (version 2026-11.3, remplacée pour les expéditeurs par 2026-12.5)
 
 Rédigé à partir de l'Acte uniforme OHADA relatif aux contrats de transport de marchandises par
 route (AUCTMR, 2003), de la loi-cadre n° 2011/012 du 6 mai 2011 portant protection du
@@ -190,3 +214,10 @@ retraits gelés en mode restreint (l'argent reste sur le compte).
     qu'il a payé pour la course, le livreur n'est pas payé et rend les frais reçus en espèces
     (repris sur son solde). **À faire valider par l'avocat** : faut-il l'écrire dans les
     conditions livreurs (course annulée sans paiement alors qu'il a roulé) et expéditeurs ?
+19. Conditions expéditeurs 2026-12.5 (20/12) : **validées par l'avocat**, sauf les
+    ajustements du porteur ci-dessus (« Conditions expéditeurs 2026-12.5 »). **À lui faire
+    relire** : (a) les « frais de déclaration de valeur » de 1 % payés à Tara alors que Tara ne
+    répond plus du colis (option A du porteur, plutôt que de supprimer ces frais) ; (b) l'avoir
+    à titre commercial ; (c) la cohérence avec les conditions livreurs et le contrat de
+    partenariat livreur, qui disent encore que le livreur rembourse Tara (à traiter avec les
+    conditions livreurs) ; (d) la page « À savoir » du destinataire (2026-12.2) alignée.

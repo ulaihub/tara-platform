@@ -510,6 +510,23 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   rendus au livreur, qui rend les espèces au destinataire).
 - Le livreur est prévenu de garder le colis ; l'équipe l'appelle pour qu'il le rapporte.
 
+## Conditions expéditeurs officielles 2026-12.5 (décision du 20/12)
+
+- Texte de l'avocat repris : **Tara est une plateforme de mise en relation et ne répond
+  d'aucun colis** ; le transporteur effectif est l'agence partenaire ou le livreur indépendant.
+  Exploitant provisoire : le porteur, à Douala, Bali (SARLU à venir) ; service client
+  640-1140-64 ; bureau Tara à Bali (`OFFICE_ADDRESS` « Bureau Tara, Bali, Douala »).
+- Le texte suit l'app, qui ne change pas : 2 minutes réservées aux livreurs de l'agence ;
+  commission 20 % (agence) et 30 % (réseau Tara) ; l'agence paie ses frais de paiement et de
+  SMS ; Tara paie les SMS des livreurs indépendants ; frais de retrait des indépendants sous
+  le montant gratuit partagés 50/50 avec Tara.
+- **Option A** pour le 1 % au-delà de 25 000 F : renommé « frais de déclaration de valeur »,
+  gardé pour Tara, ni assurance ni remboursement ; la valeur fixe le plafond de ce que doit
+  l'agence ou le livreur. « Signaler un problème » reste : Tara enregistre, répond, transmet
+  les preuves ; avoir possible à titre commercial.
+- Textes de l'app et page « À savoir » du destinataire mis d'accord. Conditions livreurs
+  (fichier de l'avocat reçu le 20/12) : lot suivant.
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures

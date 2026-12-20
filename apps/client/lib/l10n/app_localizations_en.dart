@@ -1133,23 +1133,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get valueHelp =>
-      'In FCFA. Never shown to the rider. Sets what Tara repays for loss or damage: free up to 25,000 F, then 1% of the value above.';
+      'In FCFA. Never shown to the rider. Sets the cap on what the rider or their agency owes for loss or damage: free up to 25,000 F, then a 1% fee on the value above.';
 
   @override
-  String get valueHelpShort => 'Never shown to the rider. Sets what Tara refunds if it is lost.';
+  String get valueHelpShort =>
+      'Never shown to the rider. Sets the cap on what the rider or their agency owes if it is lost.';
 
   @override
   String guaranteeFree(String amount) {
-    return 'Free cover up to $amount of value.';
+    return 'Value declaration free up to $amount.';
   }
 
   @override
   String valueFeeHint(String amount) {
-    return 'Guarantee: +$amount on the delivery price.';
+    return 'Value declaration fee: +$amount on the delivery price.';
   }
 
   @override
-  String get valueFeeLine => 'Value guarantee';
+  String get valueFeeLine => 'Value declaration fee';
 
   @override
   String get valueTooHigh => '500,000 F at most. For a more valuable parcel, call customer service before sending.';
@@ -1321,7 +1322,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get totalLabel => 'Total';
 
   @override
-  String get courseFreeCover => 'Delivery · free cover';
+  String get courseFreeCover => 'Delivery · free value declaration';
 
   @override
   String get quoting => 'Working out the price…';
