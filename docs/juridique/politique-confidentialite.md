@@ -1,17 +1,19 @@
 # Politique de confidentialité de Tara
 
-Version 2026-11.6 · Rédigée au regard de la loi n° 2024/017 du 23 décembre 2024 relative à la
-protection des données à caractère personnel au Cameroun. Les informations marquées
-**[À COMPLÉTER]** sont à renseigner avant la publication.
+Version 2026-12.1 · Rédigée au regard de la loi n° 2024/017 du 23 décembre 2024 relative à la
+protection des données à caractère personnel au Cameroun.
 
 ## Responsable du traitement
 
-**[À COMPLÉTER : raison sociale, forme, RCCM, NIU, adresse du siège à Douala.]**
+Tara, plateforme rattachée à l'écosystème Ulaï, exploitée à titre provisoire par Harissone,
+Douala, Bali (Cameroun), dans l'attente de l'immatriculation de la société dédiée (SARLU),
+dont les numéros RCCM et NIU seront indiqués dès son immatriculation.
 
-Référent pour la protection des données : **[À COMPLÉTER : nom ou fonction]**, joignable à
-**[À COMPLÉTER : adresse électronique dédiée]** et depuis les applications (Profil, « Écrire au
-service client »). Tara déclare les traitements décrits ici à l'Autorité de protection des
-données à caractère personnel (APDP) et lui demande les autorisations nécessaires.
+Référent pour la protection des données : Harissone (référent provisoire), joignable au
+640-1140-64 et depuis les applications
+(Profil, « Écrire au service client »). Tara déclare les traitements décrits ici à l'Autorité de
+protection des données à caractère personnel (APDP) et lui demande les autorisations
+nécessaires.
 
 ## Ce que nous collectons et pourquoi
 

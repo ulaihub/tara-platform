@@ -537,6 +537,12 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   jamais un avoir commercial. Le garant ne couvre plus que les sommes dues à Tara (espèces).
 - Contrat de partenariat papier aligné ; app livreur : message « colis abîmé » corrigé.
 
+## Registre des traitements officiel 2026-12.5 (décision du 21/12)
+
+- Texte de l'avocat repris ; « 25 % en utilitaire » ajouté à la répartition.
+- La politique de confidentialité (2026-12.1) reprend le responsable et le référent
+  provisoires, **avec le nom du porteur**, visible dans les apps (accord du porteur).
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures

@@ -1,8 +1,8 @@
 # Documents juridiques de Tara
 
 Textes rédigés en langage simple au regard du droit camerounais et du droit OHADA (sources
-ci-dessous). Les informations sur la société, à renseigner avant la publication, sont marquées
-**[À COMPLÉTER]**. Les points à faire confirmer par un avocat sont regroupés en fin de document.
+ci-dessous). Tara est exploitée à titre provisoire en attendant l'immatriculation de la SARLU : son
+RCCM et son NIU seront ajoutés dès qu'ils existent (nouvelle version des textes). Les points à faire confirmer par un avocat sont regroupés en fin de document.
 
 | Document                                                         | Pour qui                    | Où il apparaît                                           |
 | ---------------------------------------------------------------- | --------------------------- | -------------------------------------------------------- |
@@ -244,3 +244,8 @@ retraits gelés en mode restreint (l'argent reste sur le compte).
     ci-dessus. **À lui faire relire** : le contrat de partenariat et l'engagement du garant
     modifiés (le garant ne couvre plus les colis), la commission de 25 % en utilitaire, et le
     livreur qui répond seul envers l'expéditeur (point (c) du 19 réglé).
+21. Registre des traitements 2026-12.5 (version officielle de l'avocat, 21/12) : responsable,
+    représentant et référent provisoires (le porteur, Douala, Bali, 640-1140-64), répartition
+    20/80 et 30 % (25 % en utilitaire) ajoutée, service client sans litige à trancher. Politique
+    de confidentialité 2026-12.1 alignée (responsable et référent). Restent : adresse
+    électronique dédiée, RCCM et NIU.
