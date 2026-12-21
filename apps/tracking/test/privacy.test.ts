@@ -24,9 +24,12 @@ describe('politique de confidentialité (L12, page publique pour Google Play)', 
     expect(res.headers.get('set-cookie')).toBeNull();
   });
 
-  it('les blancs [À COMPLÉTER] ressortent surlignés', async () => {
+  it('un blanc [À COMPLÉTER] ressortirait surligné ; le texte publié n’en a plus', async () => {
+    expect(markdownToHtml('Société : **[À COMPLÉTER : RCCM]**')).toMatch(
+      /<mark>\[À COMPLÉTER[^<]*\]<\/mark>/,
+    );
     const html = await (await app.request('/confidentialite')).text();
-    expect(html).toMatch(/<mark>\[À COMPLÉTER[^<]*\]<\/mark>/);
+    expect(html).not.toContain('À COMPLÉTER');
   });
 
   it('aucune donnée personnelle ni script', async () => {

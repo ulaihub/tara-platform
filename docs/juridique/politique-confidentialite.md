@@ -6,11 +6,11 @@ protection des données à caractère personnel au Cameroun.
 ## Responsable du traitement
 
 Tara, plateforme rattachée à l'écosystème Ulaï, exploitée à titre provisoire par Harissone,
-Douala, Bali (Cameroun), dans l'attente de l'immatriculation de la société dédiée (SARLU ;
-RCCM et NIU **[À COMPLÉTER]**).
+Douala, Bali (Cameroun), dans l'attente de l'immatriculation de la société dédiée (SARLU),
+dont les numéros RCCM et NIU seront indiqués dès son immatriculation.
 
 Référent pour la protection des données : Harissone (référent provisoire), joignable au
-640-1140-64, à **[À COMPLÉTER : adresse électronique dédiée]** et depuis les applications
+640-1140-64 et depuis les applications
 (Profil, « Écrire au service client »). Tara déclare les traitements décrits ici à l'Autorité de
 protection des données à caractère personnel (APDP) et lui demande les autorisations
 nécessaires.

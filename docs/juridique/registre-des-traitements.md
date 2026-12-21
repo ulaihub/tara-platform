@@ -2,16 +2,16 @@
 
 Dossier de conformité à la loi n° 2024/017 relative à la protection des données à caractère personnel, à remettre au juriste puis à l'Autorité de protection des données personnelles (APDP). Version officielle 2026-12.5 · Établi le 13 novembre 2026, mis à jour le 21 décembre 2026 (en vigueur à compter du 20 décembre 2026) à partir du code de la plateforme : chaque durée et chaque destinataire cités ci-dessous correspondent à ce que le logiciel fait réellement.
 
-Exploitation provisoire sous Harissone (Douala, Bali — tél. : 640-1140-64), rattachée à l'écosystème Ulaï, dans l'attente de l'immatriculation de la SARLU. Restent à compléter, marqués **[À COMPLÉTER]** : l'adresse électronique dédiée, le RCCM et le NIU. Le registre est à tenir à jour à chaque nouvelle fonction qui touche des données personnelles.
+Exploitation provisoire sous Harissone (Douala, Bali — tél. : 640-1140-64), rattachée à l'écosystème Ulaï, dans l'attente de l'immatriculation de la SARLU. Le RCCM et le NIU de la SARLU seront indiqués dès son immatriculation. Le registre est à tenir à jour à chaque nouvelle fonction qui touche des données personnelles.
 
 ## Responsable du traitement
 
-| Rubrique                              | Valeur                                                                                                                                            |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Société                               | Exploitation provisoire : Harissone (écosystème Ulaï), Douala, Bali (Cameroun) — SARLU en cours d'immatriculation (RCCM et NIU **[À COMPLÉTER]**) |
-| Représentant                          | Harissone (exploitant provisoire, futur gérant)                                                                                                   |
-| Contact pour les personnes concernées | téléphone 640-1140-64 (Douala, Bali), adresse électronique **[À COMPLÉTER]** ; aussi depuis les apps (Profil, « Signaler un problème »)           |
-| Délégué à la protection des données   | désigné par prudence (traitement à grande échelle : positions, pièces d'identité) : Harissone (référent provisoire, 640-1140-64)                  |
+| Rubrique                              | Valeur                                                                                                                                                         |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Société                               | Exploitation provisoire : Harissone (écosystème Ulaï), Douala, Bali (Cameroun) — SARLU en cours d'immatriculation (RCCM et NIU indiqués dès l'immatriculation) |
+| Représentant                          | Harissone (exploitant provisoire, futur gérant)                                                                                                                |
+| Contact pour les personnes concernées | téléphone 640-1140-64 (Douala, Bali) ; aussi depuis les apps (Profil, « Signaler un problème »)                                                                |
+| Délégué à la protection des données   | désigné par prudence (traitement à grande échelle : positions, pièces d'identité) : Harissone (référent provisoire, 640-1140-64)                               |
 
 ## Les traitements
 
