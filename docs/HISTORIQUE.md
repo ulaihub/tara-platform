@@ -171,3 +171,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [153](historique/PR-153.md) | 2026-12-17 | tara config : réponses vérifiées (fournisseur de SMS, WhatsApp, contrôle des téléphones)                                       |
 | [154](historique/PR-154.md) | 2026-12-20 | Conditions expéditeurs officielles 2026-12.5 (texte de l'avocat, Tara ne répond d'aucun colis)                                 |
 | [155](historique/PR-155.md) | 2026-12-20 | Conditions livreurs officielles 2026-12.5 (le livreur répond seul envers l'expéditeur)                                         |
+| [156](historique/PR-156.md) | 2026-12-21 | Registre des traitements officiel 2026-12.5, politique de confidentialité 2026-12.1                                            |
