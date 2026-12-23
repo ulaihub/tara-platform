@@ -549,6 +549,8 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
     expect(before).toContain('Moto rouge Honda · LT 123 AB');
     // Sans attestation, pas de bouton « C'est mon livreur ».
     expect(before).not.toContain('C’est mon livreur');
+    // Texte de l'avocat (2026-12.5) : l'agence répond seule de ses livreurs et de leurs colis.
+    expect(before).toContain('j’assume seule la responsabilité de mes livreurs, de leurs colis');
     expect((await post('/agence/attestation', {})).status).toBe(422);
     expect((await post('/agence/attestation', { checksRiders: '1' })).status).toBe(303);
     expect(portal.attested).toBe(1);

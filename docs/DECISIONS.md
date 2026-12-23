@@ -543,6 +543,15 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - La politique de confidentialité (2026-12.1) reprend le responsable et le référent
   provisoires, **avec le nom du porteur**, visible dans les apps (accord du porteur).
 
+## Textes affichés aux agences 2026-12.5 (décision du 21/12)
+
+- Textes de l'avocat repris sur `/agence` (« Vos données », attestation, reconnaissance).
+- L'attestation contient désormais l'engagement de responsabilité de l'agence : **les
+  attestations faites avant le 21/12/2026 ne comptent plus**, l'agence atteste de nouveau
+  avant de reconnaître un livreur.
+- La partie « documents qui n'existent pas encore » n'est pas affichée : base du contrat et des
+  CGU agences, dans `docs/juridique/textes-agences.md`.
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures
