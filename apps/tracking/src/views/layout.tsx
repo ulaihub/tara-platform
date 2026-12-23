@@ -13,6 +13,8 @@ export const Layout: FC<{
   fingerprint?: string;
   langHref: string;
   refreshHref?: string;
+  /** Page « À savoir pour le destinataire », en pied de la page de suivi. */
+  noticeHref?: string;
   /** Titre de l'onglet (par défaut : suivi du colis). */
   title?: string;
   /** Script propre à la page (lien de localisation). */
@@ -37,6 +39,7 @@ export const Layout: FC<{
   fingerprint,
   langHref,
   refreshHref,
+  noticeHref,
   title,
   script,
   map,
@@ -88,6 +91,7 @@ export const Layout: FC<{
                 fingerprint={fingerprint}
                 langHref={langHref}
                 refreshHref={refreshHref}
+                noticeHref={noticeHref}
               />
             </div>
           </div>
@@ -103,7 +107,13 @@ export const Layout: FC<{
               {reference ? <span class="ref">{reference}</span> : null}
             </header>
             <main>{children}</main>
-            <Footer t={t} fingerprint={fingerprint} langHref={langHref} refreshHref={refreshHref} />
+            <Footer
+              t={t}
+              fingerprint={fingerprint}
+              langHref={langHref}
+              refreshHref={refreshHref}
+              noticeHref={noticeHref}
+            />
           </div>
         )}
         {fingerprint ? (
@@ -136,17 +146,23 @@ const BrandHeader: FC<{ t: Strings; sub: string }> = ({ t, sub }) => (
   </header>
 );
 
-const Footer: FC<{ t: Strings; fingerprint?: string; langHref: string; refreshHref?: string }> = ({
-  t,
-  fingerprint,
-  langHref,
-  refreshHref,
-}) => (
+const Footer: FC<{
+  t: Strings;
+  fingerprint?: string;
+  langHref: string;
+  refreshHref?: string;
+  noticeHref?: string;
+}> = ({ t, fingerprint, langHref, refreshHref, noticeHref }) => (
   <footer>
     {refreshHref ? (
       <p>
         {fingerprint ? `${t.liveHint} ` : null}
         <a href={refreshHref}>{t.refresh}</a>
+      </p>
+    ) : null}
+    {noticeHref ? (
+      <p>
+        <a href={noticeHref}>{t.noticeLink}</a>
       </p>
     ) : null}
     <p>

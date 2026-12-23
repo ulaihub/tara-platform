@@ -174,3 +174,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [156](historique/PR-156.md) | 2026-12-21 | Registre des traitements officiel 2026-12.5, politique de confidentialité 2026-12.1                                            |
 | [157](historique/PR-157.md) | 2026-12-23 | Textes affichés aux agences 2026-12.5 (attestation à refaire)                                                                  |
 | [158](historique/PR-158.md) | 2026-12-23 | Politique de confidentialité officielle 2026-12.5                                                                              |
+| [159](historique/PR-159.md) | 2026-12-23 | « À savoir pour le destinataire » officiel 2026-12.5, affiché sur la page de suivi                                             |

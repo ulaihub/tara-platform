@@ -22,3 +22,4 @@ packages/tara_test
 packages/tara_map/lib
 packages/tara_map/tool
 !docs/juridique/politique-confidentialite.md
+!docs/juridique/conditions-destinataires.md

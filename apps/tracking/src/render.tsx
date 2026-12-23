@@ -48,6 +48,7 @@ export const renderPage = {
         fingerprint={p.fingerprint}
         langHref={langHref(c, p.t)}
         refreshHref={p.fingerprint ? `${page}${p.langQuery}` : undefined}
+        noticeHref={`/a-savoir${p.langQuery}`}
         realMap={live}
         script={canCall(p.data) ? CALL_SCRIPT : undefined}
         map={
@@ -89,6 +90,21 @@ export const renderPage = {
         title={t.privacyTitle}
         extraCss={PRIVACY_CSS}
         indexable
+      >
+        <article class="card legal">{raw(body)}</article>
+      </Layout>
+    );
+  },
+
+  /** « À savoir pour le destinataire » : HTML déjà échappé par `markdownToHtml`. */
+  notice(c: Context, t: Strings, nonce: string, body: string) {
+    return (
+      <Layout
+        t={t}
+        nonce={nonce}
+        langHref={langHref(c, t)}
+        title={t.noticeTitle}
+        extraCss={PRIVACY_CSS}
       >
         <article class="card legal">{raw(body)}</article>
       </Layout>

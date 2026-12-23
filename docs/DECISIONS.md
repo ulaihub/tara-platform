@@ -563,6 +563,7 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   destinataire s'adresse à l'expéditeur, à l'agence ou au livreur ; Tara n'aide que pour le suivi.
 - Page de suivi : « Colis abîmé ? … Tara s'en occupe » remplacé par « … le livreur le
   photographie et le ramène, puis voyez avec l'expéditeur » (français et anglais).
+- Texte affiché sur une page `/a-savoir`, avec un lien en bas de la page de suivi.
 
 ## Façon de travailler
 

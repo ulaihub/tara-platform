@@ -84,6 +84,12 @@ copiée dans `dist/juridique/` par `pnpm build` (et par le `Dockerfile`), lue da
 développement. Les blancs « [À COMPLÉTER…] » sont surlignés en jaune. Texte en français
 seulement tant que l'avocat n'a pas fourni la traduction. Test : `test/privacy.test.ts`.
 
+## À savoir pour le destinataire
+
+`/a-savoir` : même principe, texte de `docs/juridique/conditions-destinataires.md`, lien en bas de
+la page de suivi (toutes les étapes). Pas proposée aux moteurs de recherche. Un nouveau texte affiché
+doit être ajouté à trois endroits : `build` du `package.json`, `Dockerfile` et `.dockerignore`.
+
 ## Lancer
 
 ```sh

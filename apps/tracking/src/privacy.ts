@@ -1,21 +1,22 @@
 import { existsSync, readFileSync } from 'node:fs';
 
 /**
- * Politique de confidentialité (L12) : une seule source, `docs/juridique/politique-confidentialite.md`.
+ * Textes juridiques affichés : politique de confidentialité (L12) et « À savoir pour le
+ * destinataire ». Une seule source, `docs/juridique/`.
  * Copiée dans `dist/juridique/` à la construction (image Docker) ; en développement et en test,
  * lue directement dans `docs/`.
  */
-const FILE = 'politique-confidentialite.md';
-const CANDIDATES = [
-  new URL(`./juridique/${FILE}`, import.meta.url),
-  new URL(`../../../docs/juridique/${FILE}`, import.meta.url),
-];
-
-export function loadPrivacyPolicy(): string {
-  const found = CANDIDATES.find((u) => existsSync(u));
-  if (!found) throw new Error(`${FILE} introuvable (copié par « pnpm build »)`);
+function loadLegalText(file: string): string {
+  const found = [
+    new URL(`./juridique/${file}`, import.meta.url),
+    new URL(`../../../docs/juridique/${file}`, import.meta.url),
+  ].find((u) => existsSync(u));
+  if (!found) throw new Error(`${file} introuvable (copié par « pnpm build »)`);
   return markdownToHtml(readFileSync(found, 'utf8'));
 }
+
+export const loadPrivacyPolicy = () => loadLegalText('politique-confidentialite.md');
+export const loadRecipientNotice = () => loadLegalText('conditions-destinataires.md');
 
 const escape = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -38,7 +39,7 @@ const cells = (row: string) =>
 
 /**
  * Convertisseur réduit aux formes du texte juridique : titres, paragraphes, listes (puces ou
- * numéros, avec lignes de suite), tableaux. Pas de HTML brut, pas de liens externes.
+ * numéros, avec lignes de suite et sous-liste de puces), tableaux. Pas de HTML brut, pas de liens externes.
  */
 export function markdownToHtml(md: string): string {
   const out: string[] = [];
@@ -75,14 +76,21 @@ export function markdownToHtml(md: string): string {
       );
     } else if (/^\s*([-*]|\d+\.)\s/.test(line)) {
       const tag = /^\s*\d+\./.test(line) ? 'ol' : 'ul';
-      const items: string[] = [];
+      const indent = line.search(/\S/);
+      const items: { text: string; sub: string[] }[] = [];
       while (i < lines.length && lines[i]!.trim()) {
         const l = lines[i++]!;
         const item = /^\s*(?:[-*]|\d+\.)\s+(.*)$/.exec(l);
-        if (item) items.push(item[1]!);
-        else items[items.length - 1] += ` ${l.trim()}`;
+        const last = items[items.length - 1];
+        // Puce plus en retrait : elle appartient au point en cours, sans décaler les numéros.
+        if (item && last && l.search(/\S/) > indent) last.sub.push(item[1]!);
+        else if (item) items.push({ text: item[1]!, sub: [] });
+        else if (last?.sub.length) last.sub[last.sub.length - 1] += ` ${l.trim()}`;
+        else if (last) last.text += ` ${l.trim()}`;
       }
-      out.push(`<${tag}>${items.map((it) => `<li>${inline(it)}</li>`).join('')}</${tag}>`);
+      const li = (text: string, sub: string[] = []): string =>
+        `<li>${inline(text)}${sub.length ? `<ul>${sub.map((s) => li(s)).join('')}</ul>` : ''}</li>`;
+      out.push(`<${tag}>${items.map((it) => li(it.text, it.sub)).join('')}</${tag}>`);
     } else {
       const para: string[] = [];
       while (
