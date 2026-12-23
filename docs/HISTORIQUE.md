@@ -173,3 +173,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [155](historique/PR-155.md) | 2026-12-20 | Conditions livreurs officielles 2026-12.5 (le livreur répond seul envers l'expéditeur)                                         |
 | [156](historique/PR-156.md) | 2026-12-21 | Registre des traitements officiel 2026-12.5, politique de confidentialité 2026-12.1                                            |
 | [157](historique/PR-157.md) | 2026-12-23 | Textes affichés aux agences 2026-12.5 (attestation à refaire)                                                                  |
+| [158](historique/PR-158.md) | 2026-12-23 | Politique de confidentialité officielle 2026-12.5                                                                              |

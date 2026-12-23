@@ -1,19 +1,19 @@
 # Politique de confidentialité de Tara
 
-Version 2026-12.1 · Rédigée au regard de la loi n° 2024/017 du 23 décembre 2024 relative à la
-protection des données à caractère personnel au Cameroun.
+Version 2026-12.5 (version officielle) · Rédigée au regard de la loi n° 2024/017 du 23 décembre
+2024 relative à la protection des données à caractère personnel au Cameroun. En vigueur à
+compter du 20 décembre 2026.
 
 ## Responsable du traitement
 
-Tara, plateforme rattachée à l'écosystème Ulaï, exploitée à titre provisoire par Harissone,
-Douala, Bali (Cameroun), dans l'attente de l'immatriculation de la société dédiée (SARLU),
-dont les numéros RCCM et NIU seront indiqués dès son immatriculation.
+**Plateforme Tara, rattachée à l'écosystème Ulaï et exploitée à titre provisoire par Harissone,
+demeurant à Douala, Bali (Cameroun), dans l'attente de l'immatriculation définitive de la
+société dédiée (SARLU). Service client / contact : 640-1140-64.**
 
 Référent pour la protection des données : Harissone (référent provisoire), joignable au
-640-1140-64 et depuis les applications
-(Profil, « Écrire au service client »). Tara déclare les traitements décrits ici à l'Autorité de
-protection des données à caractère personnel (APDP) et lui demande les autorisations
-nécessaires.
+640-1140-64 (Douala, Bali) et depuis les applications (Profil, « Écrire au service client »).
+Tara déclare les traitements décrits ici à l'Autorité de protection des données personnelles
+(APDP) et lui demande les autorisations nécessaires.
 
 ## Ce que nous collectons et pourquoi
 
@@ -92,15 +92,19 @@ protection des données (ci-dessus) : réponse sous **30 jours**. Vous pouvez au
 ## Où sont les données et qui y accède
 
 Les données sont hébergées chez Hostinger, dans un centre de données à Paris (France), protégées
-par le chiffrement des échanges, l'accès restreint de l'équipe (double authentification) et la
-journalisation des actions sensibles. Les pièces des livreurs sont chiffrées.
+par le chiffrement des échanges, le cloisonnement strict par agence partenaire, l'accès
+restreint de l'équipe (double authentification) et la journalisation des actions sensibles.
+Les pièces des livreurs sont chiffrées. Tara agit comme plateforme technique de mise en
+relation et ne gère aucun litige entre utilisateurs ou agences.
 
 Prestataires qui reçoivent des données pour le service : opérateurs SMS et WhatsApp (numéro,
 message), agrégateur Mobile Money Sebpay (numéro, montant, nom du bénéficiaire d'un
-reversement), service de notifications des téléphones, et Anthropic (États-Unis) pour
-l'analyse automatique de la photo du colis : seule la photo lui est envoyée, sans nom ni
-numéro, pour proposer la taille et la nature du colis et signaler un objet interdit visible.
-Cette analyse ne décide rien seule : vous confirmez ou corrigez la proposition.
+reversement — répartition 20 % Tara / 80 % agence sur courses d'agence, 30 % Tara sur réseau
+direct, 25 % en utilitaire), service de notifications des téléphones, remontée des plantages
+Sentry (Union européenne, Allemagne), et Anthropic (États-Unis) pour l'analyse automatique de
+la photo du colis : seule la photo lui est envoyée, sans nom ni numéro, pour proposer la taille
+et la nature du colis et signaler un objet interdit visible. Cette analyse ne décide rien
+seule : vous confirmez ou corrigez la proposition.
 
 | Prestataire                     | Pays                         | Données reçues                                      |
 | ------------------------------- | ---------------------------- | --------------------------------------------------- |
@@ -111,6 +115,7 @@ Cette analyse ne décide rien seule : vous confirmez ou corrigez la proposition.
 | Google Firebase (notifications) | États-Unis                   | identifiant de l'appareil, texte de la notification |
 | Sebpay (Mobile Money)           | Cameroun                     | numéro, montant, nom du bénéficiaire                |
 | Anthropic (photo du colis)      | États-Unis                   | photo du colis seule                                |
+| Sentry (plantages)              | Union européenne (Allemagne) | journaux d'erreurs nettoyés                         |
 
 Ces envois hors du Cameroun font l'objet d'une demande d'autorisation auprès de l'APDP. Ils se
 limitent aux données nécessaires au service de chaque prestataire, lié par des engagements de

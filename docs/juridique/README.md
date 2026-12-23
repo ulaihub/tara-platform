@@ -255,3 +255,8 @@ retraits gelés en mode restreint (l'argent reste sur le compte).
     l'engagement « j'assume seule la responsabilité de mes livreurs, de leurs colis et du
     règlement de tout litige » (les attestations d'avant le 21/12 sont à refaire). **Reste à
     faire rédiger** : le contrat et les CGU agences, sur la base de la partie 4.
+23. Politique de confidentialité 2026-12.5 (version officielle de l'avocat, 23/12) : responsable
+    reformulé (Harissone, Douala, Bali, 640-1140-64), cloisonnement par agence, Tara ne gère
+    aucun litige, Sentry ajouté aux prestataires et aux transferts (Union européenne), répartition
+    20/80, 30 % et 25 % en utilitaire (ajouté pour suivre l'app). Tout le monde l'accepte de
+    nouveau à l'ouverture de l'app après `tara update`.

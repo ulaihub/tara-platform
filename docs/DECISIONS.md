@@ -552,6 +552,11 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - La partie « documents qui n'existent pas encore » n'est pas affichée : base du contrat et des
   CGU agences, dans `docs/juridique/textes-agences.md`.
 
+## Politique de confidentialité 2026-12.5 (décision du 23/12)
+
+- Texte officiel de l'avocat repris tel quel, avec « 25 % en utilitaire » ajouté à la
+  répartition pour suivre l'app. Sentry figure désormais parmi les prestataires.
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures
