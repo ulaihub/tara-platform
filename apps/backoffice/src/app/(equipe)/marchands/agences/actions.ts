@@ -33,6 +33,7 @@ function detailsFrom(form: FormData):
       name: string;
       managerName: string;
       managerPhone: string;
+      customerPhone: string | null;
       rccm: string;
       niu: string;
       address: string;
@@ -44,11 +45,16 @@ function detailsFrom(form: FormData):
   if (managerName.length < 2) return { problem: 'Donnez le nom du responsable.' };
   const managerPhone = cameroonMobile(field(form, 'managerPhone'));
   if (!managerPhone) return { problem: 'Téléphone du responsable : un mobile camerounais.' };
+  const typedCustomer = field(form, 'customerPhone');
+  const customerPhone = typedCustomer ? cameroonMobile(typedCustomer) : null;
+  if (typedCustomer && !customerPhone)
+    return { problem: 'Numéro du service client : un mobile camerounais, ou vide.' };
   // Vides : non renseignés (le serveur les enregistre comme absents).
   return {
     name,
     managerName,
     managerPhone,
+    customerPhone,
     rccm: field(form, 'rccm'),
     niu: field(form, 'niu'),
     address: field(form, 'address'),

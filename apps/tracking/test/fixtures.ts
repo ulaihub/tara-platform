@@ -67,6 +67,7 @@ export function tracking(status: OrderStatus, patch: Partial<PublicTracking> = {
           phone: coming ? '+237677445566' : null,
         }
       : null,
+    contact: withRider ? { agency: null, who: 'TARA', phone: '+237699000111' } : null,
     eta: status === 'IN_DELIVERY' ? { minutes: 8, distanceMeters: 2350, progress: 0.62 } : null,
     due: { fee: 1500, cod: 12500, total: 14000 },
     mobileMoneyFee: 0,

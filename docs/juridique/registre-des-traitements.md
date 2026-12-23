@@ -122,13 +122,19 @@ l'avocat** avec les autres transferts.
 
 ### 9. Agences partenaires (H11-1)
 
-| Rubrique      | Contenu                                                                                                                                 |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| Données       | nom et téléphone du responsable de l'agence ; RCCM, NIU et adresse de l'agence (facultatifs) ; agence de chaque livreur et boutique     |
-| Finalité      | gérer le partenariat : alertes de solde par SMS, accès à l'espace agence, contrat et factures ; rattacher les livreurs et les boutiques |
-| Base légale   | exécution du contrat « agence partenaire » (à faire relire par l'avocat)                                                                |
-| Destinataires | équipe Tara (administrateurs, opérations, finance) ; jamais montrées aux expéditeurs ni aux destinataires                               |
-| Durée         | durée du partenariat, puis 5 ans (prescription commerciale)                                                                             |
+| Rubrique      | Contenu                                                                                                                                                                                                                  |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Données       | nom et téléphone du responsable de l'agence ; RCCM, NIU et adresse de l'agence (facultatifs) ; agence de chaque livreur et boutique                                                                                      |
+| Finalité      | gérer le partenariat : alertes de solde par SMS, accès à l'espace agence, contrat et factures ; rattacher les livreurs et les boutiques                                                                                  |
+| Base légale   | exécution du contrat « agence partenaire » (à faire relire par l'avocat)                                                                                                                                                 |
+| Destinataires | équipe Tara (administrateurs, opérations, finance) ; jamais montrées aux expéditeurs ; le destinataire voit seulement le nom de l'agence de son livreur et le numéro de service client qu'elle a choisi de rendre public |
+| Durée         | durée du partenariat, puis 5 ans (prescription commerciale)                                                                                                                                                              |
+
+Ajout du 24/12 (**à faire valider par l'avocat**) : **numéro du service client de l'agence**,
+facultatif, donné par elle en sachant qu'il est visible. Montré sur la page de suivi, avec le nom
+de l'agence, dès que son livreur prend la course et jusqu'à la fin du délai de réclamation, puis
+retiré. Le numéro du responsable n'est jamais montré. Chaque changement est au journal d'audit.
+Finalité : le destinataire peut joindre le transporteur en cas de problème.
 
 Ajout H11-1b : **pièces de l'agence** (CNI du gérant, plan de localisation, contrat signé,
 liste des livreurs, RCCM, NIU, ACF ou patente, justificatif du bureau, RIB ou compte Mobile

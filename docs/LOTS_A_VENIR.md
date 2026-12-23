@@ -255,7 +255,8 @@ fonctions de `pricing`, `dispatch`, `finance`, 75 % des cas « si… sinon ». B
    **Reste, à l'avis de l'avocat** : les autorisations d'exercer de l'agence (pièce à
    ajouter au niveau 2 ou 1 selon son avis) et le texte d'information des livreurs d'agence.
    Mettre à jour `docs/API.md`, `docs/ARCHITECTURE.md`, `docs/SECURITE.md`, conditions et
-   contrat agence (avocat). Seule la marque Tara est visible.
+   contrat agence (avocat). Seule la marque Tara est visible, sauf pour le destinataire (nom et
+   service client de l'agence sur la page de suivi, décision du 24/12).
 
 ## 2. Décisions et réglages en attente (pas de code sans réponse)
 

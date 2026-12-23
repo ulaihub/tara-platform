@@ -101,6 +101,13 @@ function DetailsFields({ agency }: { agency?: Agency }) {
         inputMode="tel"
         required
       />
+      <Field
+        label="Service client (visible par les destinataires)"
+        name="customerPhone"
+        value={agency?.customerPhone ? displayPhone(agency.customerPhone) : null}
+        placeholder="Avec l’accord de l’agence"
+        inputMode="tel"
+      />
       <Field label="RCCM" name="rccm" value={agency?.rccm} placeholder="RC/DLA/2026/B/123" />
       <Field label="NIU" name="niu" value={agency?.niu} placeholder="M012600012345A" />
       <Field

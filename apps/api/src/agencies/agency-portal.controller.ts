@@ -45,6 +45,7 @@ import { PaymentDto, PayoutDto, WalletLineDto } from '../finance/finance.schemas
 import {
   AgencyAccountDto,
   AgencyAttestBody,
+  AgencyCustomerPhoneBody,
   AgencyRiderListDto,
   AgencyVouchBody,
   AgencyHistoryQuery,
@@ -164,6 +165,18 @@ export class AgencyPortalController {
     if (!file)
       throw AppError.badRequest('VALIDATION_FAILED', {}, [{ path: 'file', message: 'requis' }]);
     return this.portal.upload(phone, body, file);
+  }
+
+  /** Numéro du service client montré aux destinataires sur la page de suivi. */
+  @Put('customer-phone')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  @ApiZodBody(AgencyCustomerPhoneBody)
+  async setCustomerPhone(
+    @Headers(SESSION_HEADER) token: string | undefined,
+    @ValidBody(AgencyCustomerPhoneBody) body: z.output<typeof AgencyCustomerPhoneBody>,
+  ): Promise<void> {
+    await this.portal.setCustomerPhone(await this.portal.phoneOf(token), body.phone);
   }
 
   // --- Compte de l'agence (H11-2) -------------------------------------------------------------

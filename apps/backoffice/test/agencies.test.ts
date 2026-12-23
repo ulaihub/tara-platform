@@ -16,6 +16,7 @@ const agency = (id: string, name: string, status: Agency['status'] = 'VERIFIED')
   status,
   managerName: 'Jean Mbarga',
   managerPhone: '+237677000021',
+  customerPhone: null,
   rccm: null,
   niu: null,
   address: null,

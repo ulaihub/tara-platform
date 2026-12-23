@@ -464,6 +464,18 @@ export const PublicTrackingDto = z
       })
       .nullable(),
     /**
+     * Qui appeler en cas de problème, dès qu'un livreur a la course et jusqu'à la fin du délai
+     * de réclamation : `agency`, nom de l'agence du livreur (null : livreur indépendant) ;
+     * `phone`, son service client (`AGENCY`) ou, à défaut, le support Tara (`TARA`).
+     */
+    contact: z
+      .object({
+        agency: z.string().nullable(),
+        who: z.enum(['AGENCY', 'TARA']),
+        phone: z.string(),
+      })
+      .nullable(),
+    /**
      * Arrivée estimée (prudente) quand le livreur roule vers le destinataire, d'après sa
      * dernière position (de moins de 5 min). `progress` : part du trajet faite, de 0 à 1.
      */

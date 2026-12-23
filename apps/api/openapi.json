@@ -1012,6 +1012,13 @@
                     "type": "string",
                     "maxLength": 32
                   },
+                  "customerPhone": {
+                    "nullable": true,
+                    "description": "Mobile camerounais ; toutes les écritures courantes sont acceptées",
+                    "example": "+237690000000",
+                    "type": "string",
+                    "maxLength": 32
+                  },
                   "rccm": {
                     "type": "string"
                   },
@@ -1211,6 +1218,13 @@
                     "type": "string"
                   },
                   "managerPhone": {
+                    "description": "Mobile camerounais ; toutes les écritures courantes sont acceptées",
+                    "example": "+237690000000",
+                    "type": "string",
+                    "maxLength": 32
+                  },
+                  "customerPhone": {
+                    "nullable": true,
                     "description": "Mobile camerounais ; toutes les écritures courantes sont acceptées",
                     "example": "+237690000000",
                     "type": "string",
@@ -1947,6 +1961,39 @@
                 }
               }
             }
+          }
+        },
+        "tags": [
+          "Public · agences partenaires"
+        ]
+      }
+    },
+    "/v1/public/agency-portal/customer-phone": {
+      "put": {
+        "operationId": "AgencyPortal_setCustomerPhone",
+        "parameters": [
+          {
+            "name": "x-agency-session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgencyCustomerPhoneBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
           }
         },
         "tags": [
@@ -15733,6 +15780,10 @@
           "managerPhone": {
             "type": "string"
           },
+          "customerPhone": {
+            "nullable": true,
+            "type": "string"
+          },
           "rccm": {
             "nullable": true,
             "type": "string"
@@ -15783,6 +15834,7 @@
           "status",
           "managerName",
           "managerPhone",
+          "customerPhone",
           "rccm",
           "niu",
           "address",
@@ -16006,6 +16058,21 @@
           "checksRiders"
         ]
       },
+      "AgencyCustomerPhoneBody": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "nullable": true,
+            "description": "Mobile camerounais ; toutes les écritures courantes sont acceptées",
+            "example": "+237690000000",
+            "type": "string",
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "phone"
+        ]
+      },
       "AgencyDetail": {
         "type": "object",
         "properties": {
@@ -16029,6 +16096,10 @@
             "type": "string"
           },
           "managerPhone": {
+            "type": "string"
+          },
+          "customerPhone": {
+            "nullable": true,
             "type": "string"
           },
           "rccm": {
@@ -16116,6 +16187,7 @@
           "status",
           "managerName",
           "managerPhone",
+          "customerPhone",
           "rccm",
           "niu",
           "address",
@@ -16382,6 +16454,10 @@
                 "nullable": true,
                 "type": "string",
                 "format": "date-time"
+              },
+              "customerPhone": {
+                "nullable": true,
+                "type": "string"
               }
             },
             "required": [
@@ -16392,7 +16468,8 @@
               "restricted",
               "documents",
               "requirements",
-              "ridersAttestedAt"
+              "ridersAttestedAt",
+              "customerPhone"
             ],
             "additionalProperties": false
           }
@@ -21935,6 +22012,32 @@
             ],
             "additionalProperties": false
           },
+          "contact": {
+            "nullable": true,
+            "type": "object",
+            "properties": {
+              "agency": {
+                "nullable": true,
+                "type": "string"
+              },
+              "who": {
+                "type": "string",
+                "enum": [
+                  "AGENCY",
+                  "TARA"
+                ]
+              },
+              "phone": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "agency",
+              "who",
+              "phone"
+            ],
+            "additionalProperties": false
+          },
           "eta": {
             "nullable": true,
             "type": "object",
@@ -22101,6 +22204,7 @@
           "canRespond",
           "timeline",
           "rider",
+          "contact",
           "eta",
           "deliveryCode",
           "map",

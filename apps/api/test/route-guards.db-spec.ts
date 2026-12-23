@@ -100,6 +100,7 @@ const PUBLIC_ROUTES = [
   'POST /webhooks/whatsapp',
   'PUT /public/agency-portal/account/payout-phone',
   'PUT /public/agency-portal/account/pin',
+  'PUT /public/agency-portal/customer-phone',
 ];
 
 describe('Garde des routes (revue de sécurité)', () => {

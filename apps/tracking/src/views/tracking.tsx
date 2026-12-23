@@ -190,6 +190,7 @@ export const TrackingPage: FC<Props> = (props) => {
           </p>
         </div>
       </section>
+      <Contact data={data} t={t} />
       <Availability {...props} />
       {settled ? null : (
         <>
@@ -265,6 +266,37 @@ const DeliveryCode: FC<Props & { code: NonNullable<PublicTracking['deliveryCode'
     ) : null}
   </section>
 );
+
+/** Qui appeler en cas de problème : l'agence du livreur, sinon le support Tara. */
+const Contact: FC<{ data: PublicTracking; t: Strings }> = ({ data, t }) => {
+  const { contact } = data;
+  if (!contact) return null;
+  const byAgency = contact.who === 'AGENCY';
+  return (
+    <section class="card code-card" id="contact" aria-labelledby="contact-title">
+      <div class="row">
+        <span class="tile">
+          <Icon name="phone" />
+        </span>
+        <div class="grow">
+          <h2 id="contact-title" class="name">
+            {contact.agency ? t.contactAgency(contact.agency) : t.contactTitle}
+          </h2>
+          <p class="small">
+            {byAgency
+              ? t.contactAgencyBody
+              : contact.agency
+                ? t.contactTaraAgencyBody
+                : t.contactTaraBody}
+          </p>
+        </div>
+      </div>
+      <a class="btn glass block" href={`tel:${contact.phone}`}>
+        {byAgency ? t.contactCallAgency : t.contactCallTara}
+      </a>
+    </section>
+  );
+};
 
 const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name;
 

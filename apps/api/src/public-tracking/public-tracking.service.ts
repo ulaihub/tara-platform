@@ -10,6 +10,7 @@ import type { z } from 'zod';
 import { AppError } from '../common/errors/app-error.js';
 import { PresenceService } from '../dispatch/presence.service.js';
 import { OrderFinanceService } from '../finance/order-finance.service.js';
+import { damageClaimDeadline } from '../common/time.js';
 import type { Order } from '../generated/prisma/client.js';
 import type { OrderStatus, PaymentFailureCode } from '../generated/prisma/enums.js';
 import type { PublicTrackingDto } from '../orders/orders.schemas.js';
@@ -120,6 +121,31 @@ export class PublicTrackingService {
     return { failureCode: last.failureCode ?? 'UNKNOWN' };
   }
 
+  /**
+   * Contact du destinataire (décision du 24/12) : l'agence du livreur par le numéro public
+   * qu'elle a choisi, sinon le support Tara. Jamais le numéro du responsable. Plus rien après
+   * le délai pour signaler un dommage : le lien de suivi peut circuler.
+   */
+  private contactOf(
+    order: Pick<Order, 'riderId' | 'deliveredAt' | 'returnedAt' | 'cancelledAt' | 'officeAt'> & {
+      riderAgency: { name: string; customerPhone: string | null; status: string } | null;
+    },
+    now: Date,
+  ): z.output<typeof PublicTrackingDto>['contact'] {
+    if (!order.riderId) return null;
+    const ended = order.deliveredAt ?? order.returnedAt ?? order.cancelledAt ?? order.officeAt;
+    if (ended && now >= damageClaimDeadline(ended)) return null;
+    const agency = order.riderAgency;
+    // Agence suspendue : son numéro n'est plus montré, Tara prend le relais.
+    if (agency?.customerPhone && agency.status !== 'SUSPENDED')
+      return { agency: agency.name, who: 'AGENCY', phone: agency.customerPhone };
+    return {
+      agency: agency?.name ?? null,
+      who: 'TARA',
+      phone: this.env.SUPPORT_PHONE ?? this.env.SAFETY_HOTLINE_PHONE,
+    };
+  }
+
   async view(token: string, now = new Date()): Promise<z.output<typeof PublicTrackingDto>> {
     const order = await this.prisma.order.findUnique({
       where: { trackingToken: token },
@@ -135,6 +161,7 @@ export class PublicTrackingService {
         },
         merchant: { select: { shopName: true } },
         sender: { select: { fullName: true } },
+        riderAgency: { select: { name: true, customerPhone: true, status: true } },
         rider: {
           select: {
             id: true,
@@ -198,6 +225,7 @@ export class PublicTrackingService {
             phone: coming ? order.rider.user.phone : null,
           }
         : null,
+      contact: this.contactOf(order, now),
       eta,
       deliveryCode:
         codeActive(order) && order.pickedUpAt

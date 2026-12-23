@@ -769,6 +769,34 @@ export const AgencyActivitySection: FC<{ activity: AgencyActivity }> = ({ activi
   );
 };
 
+/** Numéro du service client, choisi par l'agence et montré aux destinataires. */
+const CustomerPhone: FC<{ phone: string | null }> = ({ phone }) => (
+  <section class="card account" id="service-client">
+    <h2>Mon service client</h2>
+    <p class="small">
+      Le destinataire voit le nom de votre agence sur la page de suivi de vos livreurs. Donnez le
+      numéro qu’il peut appeler en cas de problème : <b>il sera visible par lui</b>, de la prise de
+      la course jusqu’à la fin du délai de réclamation. Sans numéro, il appelle le support Tara.
+    </p>
+    <form method="post" action="/agence/service-client" class="sub">
+      <label for="service-client-numero">Numéro du service client (vide pour le retirer)</label>
+      <input
+        id="service-client-numero"
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="off"
+        maxlength={20}
+        placeholder="6XX XX XX XX"
+        value={phone ? shownPhone(phone) : ''}
+      />
+      <button type="submit" class="btn primary block">
+        Enregistrer
+      </button>
+    </form>
+  </section>
+);
+
 /** Suivi de l'agence : niveau, code, délai des papiers, pièces par niveau. */
 export const AgencyDashboard: FC<{
   view: PortalAgency & { agency: NonNullable<PortalAgency['agency']> };
@@ -812,6 +840,10 @@ export const AgencyDashboard: FC<{
       ) : null}
       {agency.status === 'SUSPENDED' ? (
         <p class="note error">Votre agence est suspendue. Contactez Tara.</p>
+      ) : null}
+
+      {agency.code && agency.status !== 'SUSPENDED' ? (
+        <CustomerPhone phone={agency.customerPhone} />
       ) : null}
 
       {activity ?? null}

@@ -51,6 +51,8 @@ Principes : défense en profondeur (chaque risque est couvert par au moins deux 
   de demande à usage unique (un double envoi ne retire qu'une fois).
 - Aucune dette : un déclencheur en base refuse toute écriture qui mettrait un compte
   d'agence sous zéro, même lancée à la main.
+- Numéro du service client de l'agence : le seul visible du destinataire, retiré de la page de
+  suivi à la fin du délai de réclamation ; celui du responsable ne sort jamais de l'API publique.
 - Nouvelle donnée : numéro Mobile Money de retrait de l'agence (registre, traitement 9).
 
 ### Espace agence (H11-4)

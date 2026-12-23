@@ -128,7 +128,8 @@ describe('page de suivi du destinataire (F2)', () => {
     const { html } = await page(app);
     expect(text(html)).toContain('Remis à 10:35');
     // Livré : plus de somme à payer ni de numéro du livreur.
-    expect(html).not.toContain('tel:');
+    // Le numéro du livreur disparaît ; reste celui du support (délai de réclamation).
+    expect(html).not.toContain('tel:+237677445566');
     expect(text(html)).not.toContain('À payer');
   });
 
@@ -472,5 +473,42 @@ describe('vraie carte et code de livraison', () => {
       api.down = true;
       expect((await app.request(`/t/${TOKEN}/appel`)).status).toBe(503);
     });
+  });
+});
+
+describe('contact en cas de problème', () => {
+  const visible = async (contact: ReturnType<typeof tracking>['contact'], query = '') => {
+    const { app } = setup(new FakeApi(tracking('DELIVERED', { contact })));
+    const { html } = await page(app, `/t/${TOKEN}${query}`);
+    return { html, seen: text(html) };
+  };
+
+  it('agence avec un numéro : son nom et « Appeler l’agence »', async () => {
+    const { html, seen } = await visible({
+      agency: 'Express Akwa',
+      who: 'AGENCY',
+      phone: '+237699112233',
+    });
+    expect(seen).toContain('Livraison assurée par Express Akwa');
+    expect(seen).toContain('Appeler l’agence');
+    expect(html).toContain('href="tel:+237699112233"');
+    expect(seen).not.toContain('support Tara');
+  });
+
+  it('agence sans numéro ou livreur indépendant : support Tara, sans trancher', async () => {
+    const byAgency = await visible({ agency: 'Express Akwa', who: 'TARA', phone: '+237699000111' });
+    expect(byAgency.seen).toContain('Livraison assurée par Express Akwa');
+    expect(byAgency.seen).toContain('le transmet à l’agence');
+    const alone = await visible({ agency: null, who: 'TARA', phone: '+237699000111' });
+    expect(alone.seen).toContain('Un problème avec ce colis ?');
+    expect(alone.seen).toContain('sans trancher le litige');
+    expect(alone.seen).toContain('Appeler le support Tara');
+    expect(alone.html).toContain('href="tel:+237699000111"');
+  });
+
+  it('pas de contact à montrer : pas de carte ; en anglais aussi', async () => {
+    expect((await visible(null)).html).not.toContain('id="contact"');
+    const en = await visible({ agency: null, who: 'TARA', phone: '+237699000111' }, '?lang=en');
+    expect(en.seen).toContain('Call Tara support');
   });
 });

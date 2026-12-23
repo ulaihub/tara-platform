@@ -565,6 +565,16 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   photographie et le ramène, puis voyez avec l'expéditeur » (français et anglais).
 - Texte affiché sur une page `/a-savoir`, avec un lien en bas de la page de suivi.
 
+## Contact du destinataire (décision du 24/12)
+
+- Livreur d'agence : la page de suivi montre **le nom de l'agence et son numéro de service
+  client**, choisi par elle ; jamais le numéro du responsable. Remplace « seule la marque Tara
+  est visible » pour le destinataire (l'expéditeur ne voit toujours pas l'agence).
+- Agence sans numéro ou suspendue : son nom et le support Tara. Livreur indépendant : le support
+  Tara, qui enregistre et transmet, sans trancher ni indemniser.
+- Montré dès qu'un livreur a la course, jusqu'à la fin du délai de réclamation. L'agence est
+  retenue sur la course : un livreur qui change d'agence ne change pas le contact.
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures

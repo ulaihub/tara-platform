@@ -225,6 +225,8 @@ Les listes d'écarts ci-dessous datent du premier passage (25 nov.).
   que « Mon compte », barres en SVG sans style écrit (politique de sécurité de la page).
 - **« Mon compte » de la page agence et « Compte de l'agence » du back-office** (H11-2) : pas de
   maquette ; mêmes cartes, champs et boutons que le reste de la page et de la fiche.
+- **Contact en cas de problème** (page de suivi) et **« Mon service client »** (page agence) : pas
+  de maquette ; mêmes cartes, pastille et boutons que le reste de ces pages.
 - **« À savoir pour le destinataire »** (`/a-savoir`, PR 159) : pas de maquette ; même présentation
   que la politique de confidentialité, lien dans le pied de la page de suivi.
 - **Politique de confidentialité** (`/confidentialite`, L12, PR 138) : pas de maquette ; en-tête

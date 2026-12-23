@@ -406,6 +406,11 @@ acceptedNotice: true }` (une agence par numéro), `POST /public/agency-portal/do
 
 Page publique (en-tête `x-agency-session`, agence du numéro de la session) :
 
+- `PUT /public/agency-portal/customer-phone` `{ phone | null }` → 204 : numéro du service client,
+  montré aux destinataires (`customerPhone` dans `AgencyPortal` et `Agency`) ; `null` le retire.
+  `GET /public/tracking/{token}` rend `contact` `{ agency, who: AGENCY | TARA, phone }` : agence du
+  livreur, sinon support Tara (`SUPPORT_PHONE`, à défaut `SAFETY_HOTLINE_PHONE`) ; `null` avant
+  qu'un livreur ait la course et après le délai de réclamation.
 - `GET /public/agency-portal/account` → `AgencyAccount` : `balance`, `reserved` (part de Tara
   mise de côté), `cashWithRiders`, `taraSharePercent`, `smsFeePerOrder`, `payoutPhone`,
   `payoutOperator`, `payoutHoldUntil`, `minimumWithdrawal`, `withdrawalsPerWeek` et

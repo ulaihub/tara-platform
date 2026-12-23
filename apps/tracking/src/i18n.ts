@@ -104,7 +104,16 @@ const fr: Strings = {
   },
   mapLabel: 'Carte : votre point de livraison et le livreur',
   codeHint:
-    'À la remise, vérifiez d’abord l’état du colis, puis donnez au livreur le code à 4 chiffres reçu par SMS. Colis abîmé ? Refusez-le : le livreur le photographie et le ramène, puis voyez avec l’expéditeur.',
+    'À la remise, vérifiez d’abord l’état du colis, puis donnez au livreur le code à 4 chiffres reçu par SMS. Colis abîmé ? Refusez-le : le livreur le photographie et le ramène. Le numéro à appeler est plus bas sur cette page.',
+  contactTitle: 'Un problème avec ce colis ?',
+  contactAgency: (name: string) => `Livraison assurée par ${name}`,
+  contactAgencyBody: 'Un problème avec ce colis ? Appelez directement l’agence.',
+  contactTaraBody:
+    'Tara enregistre votre signalement et le transmet au livreur et à l’expéditeur, sans trancher le litige. Du lundi au vendredi, de 8 h à 17 h.',
+  contactTaraAgencyBody:
+    'Un problème avec ce colis ? Tara enregistre votre signalement et le transmet à l’agence et à l’expéditeur, sans trancher le litige. Du lundi au vendredi, de 8 h à 17 h.',
+  contactCallAgency: 'Appeler l’agence',
+  contactCallTara: 'Appeler le support Tara',
   address: 'Adresse de livraison',
   available: 'Serez-vous là pour recevoir le colis ?',
   notePlaceholder: 'Précision pour le livreur (facultatif)',
@@ -290,7 +299,16 @@ const en: Strings = {
   },
   mapLabel: 'Map: your delivery point and the rider',
   codeHint:
-    'At handover, first check the parcel, then give the rider the 4-digit code you got by SMS. Damaged parcel? Refuse it: the rider photographs it and takes it back, then contact the sender.',
+    'At handover, first check the parcel, then give the rider the 4-digit code you got by SMS. Damaged parcel? Refuse it: the rider photographs it and takes it back. The number to call is further down this page.',
+  contactTitle: 'A problem with this parcel?',
+  contactAgency: (name: string) => `Delivered by ${name}`,
+  contactAgencyBody: 'A problem with this parcel? Call the agency directly.',
+  contactTaraBody:
+    'Tara records your report and passes it on to the rider and the sender, without settling the dispute. Monday to Friday, 8 am to 5 pm.',
+  contactTaraAgencyBody:
+    'A problem with this parcel? Tara records your report and passes it on to the agency and the sender, without settling the dispute. Monday to Friday, 8 am to 5 pm.',
+  contactCallAgency: 'Call the agency',
+  contactCallTara: 'Call Tara support',
   address: 'Delivery address',
   available: 'Will you be there to receive the parcel?',
   notePlaceholder: 'Note for the rider (optional)',
@@ -472,6 +490,13 @@ export interface Strings {
   privacyTitle: string;
   noticeTitle: string;
   noticeLink: Text;
+  contactTitle: Text;
+  contactAgency: (name: string) => string;
+  contactAgencyBody: Text;
+  contactTaraBody: Text;
+  contactTaraAgencyBody: Text;
+  contactCallAgency: Text;
+  contactCallTara: Text;
   switchLang: Text;
   notFoundTitle: Text;
   notFoundBody: Text;
