@@ -123,10 +123,22 @@ export class OrderTransitionsService {
     const now = new Date();
     let deliveryCode: string | null = null;
     let returnCode: string | null = null;
-    const data: Prisma.OrderUpdateManyMutationInput & { riderId?: string | null } = { status: to };
+    const data: Prisma.OrderUpdateManyMutationInput & {
+      riderId?: string | null;
+      riderAgencyId?: string | null;
+    } = { status: to };
     switch (to) {
       case 'ASSIGNED':
         data.riderId = options.riderId ?? null;
+        // Figée ici : le destinataire garde le bon contact si le livreur change d'agence.
+        data.riderAgencyId = options.riderId
+          ? ((
+              await tx.riderProfile.findUnique({
+                where: { id: options.riderId },
+                select: { agencyId: true },
+              })
+            )?.agencyId ?? null)
+          : null;
         data.assignedAt = now;
         data.searchingSince = null;
         data.approachBonus = options.bonuses?.approachBonus ?? 0;
@@ -135,6 +147,7 @@ export class OrderTransitionsService {
       case 'SEARCHING_RIDER':
         if (order.status === 'ASSIGNED') {
           data.riderId = null;
+          data.riderAgencyId = null;
           data.assignedAt = null;
           // Les primes suivent le livreur : le suivant aura les siennes.
           data.approachBonus = 0;

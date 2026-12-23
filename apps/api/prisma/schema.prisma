@@ -1191,11 +1191,15 @@ model Order {
   /// Part de Tara (points de base) et frais de SMS, figés à la création.
   agencyShareBps       Int              @default(0) @map("agency_share_bps")
   agencySmsFee         Int              @default(0) @map("agency_sms_fee")
+  /// Agence du livreur au moment où il a pris la course : contact du destinataire, même si le
+  /// livreur change d'agence ensuite. Null : livreur indépendant (support Tara).
+  riderAgencyId        String?          @map("rider_agency_id") @db.Uuid
   /// Montant mis de côté sur le compte de l'agence (0 : course payée en ligne).
   agencyHold           Int              @default(0) @map("agency_hold")
 
   sender          User               @relation(fields: [senderId], references: [id])
   agency          Agency?            @relation(fields: [agencyId], references: [id])
+  riderAgency     Agency?            @relation("OrderRiderAgency", fields: [riderAgencyId], references: [id])
   merchant        MerchantProfile?   @relation(fields: [merchantId], references: [id])
   batch           OrderBatch?        @relation(fields: [batchId], references: [id])
   pickupAddress   Address            @relation("OrderPickup", fields: [pickupAddressId], references: [id])
@@ -1759,6 +1763,9 @@ model Agency {
   managerName          String               @map("manager_name")
   /// Mobile camerounais au format international (+237…).
   managerPhone         String               @map("manager_phone")
+  /// Numéro du service client de l'agence, donné par elle pour être montré aux destinataires
+  /// (page de suivi). Null : le support Tara est montré à la place. Jamais `managerPhone`.
+  customerPhone        String?              @map("customer_phone")
   rccm                 String?
   niu                  String?
   /// Adresse ou quartier du bureau de l'agence.
@@ -1798,6 +1805,7 @@ model Agency {
   merchants      MerchantProfile[]
   documents      AgencyDocument[]
   orders         Order[]
+  carriedOrders  Order[]           @relation("OrderRiderAgency")
   payments       Payment[]
   payouts        Payout[]
   levelChangedBy User?             @relation("AgencyLevelChangedBy", fields: [levelChangedById], references: [id])

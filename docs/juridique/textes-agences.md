@@ -37,6 +37,12 @@ nouveau avant de reconnaître un livreur.
 - « Le retirer de l'agence » (« Il ne travaille plus pour l'agence ») : « Il redevient livreur
   de Tara et ne prend plus les courses de l'agence. »
 
+## 3 bis. « Mon service client » (ajout du 24/12, à faire valider par l'avocat)
+
+> Le destinataire voit le nom de votre agence sur la page de suivi de vos livreurs. Donnez le
+> numéro qu'il peut appeler en cas de problème : **il sera visible par lui**, de la prise de la
+> course jusqu'à la fin du délai de réclamation. Sans numéro, il appelle le support Tara.
+
 ## 4. Base du contrat et des CGU agences (non affichée, à faire rédiger par l'avocat)
 
 - **Règles de référence** : commission de Tara de 20 % sur les courses d'agence (80 % reversés

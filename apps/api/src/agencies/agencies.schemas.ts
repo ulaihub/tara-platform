@@ -49,6 +49,8 @@ export const CreateAgencyBody = z.object({
   /** Responsable : alertes de solde par SMS (H11-2) et accès à l'espace agence (H11-4). */
   managerName: AgencyName,
   managerPhone: CameroonMobile,
+  /** Service client de l'agence, montré aux destinataires (avec son accord). */
+  customerPhone: CameroonMobile.nullable().optional(),
   rccm: OptionalText(40).optional(),
   niu: OptionalText(40).optional(),
   /** Adresse ou quartier du bureau. */
@@ -63,6 +65,7 @@ export const UpdateAgencyBody = z
     status: z.literal('SUSPENDED').optional(),
     managerName: AgencyName.optional(),
     managerPhone: CameroonMobile.optional(),
+    customerPhone: CameroonMobile.nullable().optional(),
     rccm: OptionalText(40).optional(),
     niu: OptionalText(40).optional(),
     address: OptionalText(160).optional(),
@@ -78,6 +81,8 @@ export const AgencyDto = z
     status: AgencyStatusEnum,
     managerName: z.string(),
     managerPhone: z.string(),
+    /** Numéro public du service client ; null : le support Tara est montré. */
+    customerPhone: z.string().nullable(),
     rccm: z.string().nullable(),
     niu: z.string().nullable(),
     address: z.string().nullable(),
@@ -232,6 +237,8 @@ export const PortalAgencyDto = z
         requirements: z.array(AgencyRequirementDto),
         /** Attestation « je vérifie les pièces de mes livreurs » (H11-4), datée. */
         ridersAttestedAt: z.iso.datetime().nullable(),
+        /** Numéro montré aux destinataires ; null : support Tara. */
+        customerPhone: z.string().nullable(),
       })
       .nullable(),
   })
@@ -275,6 +282,11 @@ export const AgencyVouchBody = z.object({ seen: z.literal(true) }).meta({ id: 'A
 export const AgencyAttestBody = z
   .object({ checksRiders: z.literal(true) })
   .meta({ id: 'AgencyAttest' });
+
+/** Numéro du service client montré aux destinataires ; null : le retirer. */
+export const AgencyCustomerPhoneBody = z
+  .object({ phone: CameroonMobile.nullable() })
+  .meta({ id: 'AgencyCustomerPhoneBody' });
 
 export const AgencyListDto = z.object({ items: z.array(AgencyDto) }).meta({ id: 'AgencyList' });
 

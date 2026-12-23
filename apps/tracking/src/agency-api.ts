@@ -41,6 +41,8 @@ export interface PortalAgency {
       met: boolean;
     }[];
     ridersAttestedAt: string | null;
+    /** Numéro montré aux destinataires ; null : support Tara. */
+    customerPhone: string | null;
   } | null;
 }
 
@@ -54,6 +56,7 @@ export const PORTAL_AGENCY_FIELDS = [
   'documents',
   'requirements',
   'ridersAttestedAt',
+  'customerPhone',
 ] as const;
 
 export interface PortalRegister {
@@ -198,6 +201,8 @@ export interface AgencyPortalApi {
     clientIp?: string,
   ): Promise<'ok' | Failure>;
   close(token: string): Promise<void>;
+  /** Numéro du service client montré aux destinataires ; null : le retirer. */
+  setCustomerPhone(token: string, phone: string | null, clientIp?: string): Promise<'ok' | Failure>;
   /** Compte de l'agence et ses derniers mouvements (H11-2). */
   account(token: string, clientIp?: string): Promise<AgencyAccount | 'expired'>;
   history(token: string, clientIp?: string): Promise<AccountLine[] | 'expired'>;
@@ -318,6 +323,15 @@ export function httpAgencyPortalApi(
         { method: 'POST', headers: headers(clientIp, token), body: form },
         UPLOAD_TIMEOUT_MS,
       );
+      return response.ok ? 'ok' : failure(response);
+    },
+    async setCustomerPhone(token, phone, clientIp) {
+      const { body, ...type } = json({ phone });
+      const response = await call('/customer-phone', {
+        method: 'PUT',
+        headers: { ...headers(clientIp, token), ...type },
+        body,
+      });
       return response.ok ? 'ok' : failure(response);
     },
     async account(token, clientIp) {

@@ -31,6 +31,8 @@ export interface PublicTracking {
     failureCode: 'INSUFFICIENT_FUNDS' | 'OPERATOR_REFUSED' | 'DECLINED' | 'EXPIRED' | 'UNKNOWN';
   } | null;
   failureDecision: 'RETRY' | 'RETURN' | 'OFFICE' | null;
+  /** Qui appeler : agence du livreur, sinon support Tara (null : personne à montrer). */
+  contact: { agency: string | null; who: 'AGENCY' | 'TARA'; phone: string } | null;
   /** Code de livraison (jamais montré) : numéro masqué, dernier envoi, renvois possibles. */
   deliveryCode: { phone: string; sentAt: string; resendsLeft: number } | null;
   /** Carte : point de livraison, livreur seulement quand il vient (position récente). */
@@ -70,6 +72,7 @@ export const PUBLIC_TRACKING_FIELDS: (keyof PublicTracking)[] = [
   'canRespond',
   'timeline',
   'rider',
+  'contact',
   'eta',
   'due',
   'mobileMoneyFee',

@@ -596,6 +596,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v1/public/agency-portal/customer-phone': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AgencyPortal_setCustomerPhone'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/v1/public/agency-portal/account': {
     parameters: {
       query?: never;
@@ -4428,6 +4444,7 @@ export interface components {
       status: components['schemas']['AgencyStatus'];
       managerName: string;
       managerPhone: string;
+      customerPhone: string | null;
       rccm: string | null;
       niu: string | null;
       address: string | null;
@@ -4492,6 +4509,13 @@ export interface components {
       /** @enum {boolean} */
       checksRiders: true;
     };
+    AgencyCustomerPhoneBody: {
+      /**
+       * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+       * @example +237690000000
+       */
+      phone: string | null;
+    };
     AgencyDetail: {
       /** Format: uuid */
       id: string;
@@ -4501,6 +4525,7 @@ export interface components {
       status: components['schemas']['AgencyStatus'];
       managerName: string;
       managerPhone: string;
+      customerPhone: string | null;
       rccm: string | null;
       niu: string | null;
       address: string | null;
@@ -4604,6 +4629,7 @@ export interface components {
         requirements: components['schemas']['AgencyRequirement'][];
         /** Format: date-time */
         ridersAttestedAt: string | null;
+        customerPhone: string | null;
       } | null;
     };
     AgencyPortalSession: {
@@ -6182,6 +6208,12 @@ export interface components {
         vehicleColor: components['schemas']['VehicleColor'] | null;
         phone: string | null;
       } | null;
+      contact: {
+        agency: string | null;
+        /** @enum {string} */
+        who: 'AGENCY' | 'TARA';
+        phone: string;
+      } | null;
       eta: {
         minutes: number;
         distanceMeters: number;
@@ -7477,6 +7509,11 @@ export interface operations {
            * @example +237690000000
            */
           managerPhone: string;
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          customerPhone?: string | null;
           rccm?: string;
           niu?: string;
           address?: string;
@@ -7589,6 +7626,11 @@ export interface operations {
            * @example +237690000000
            */
           managerPhone?: string;
+          /**
+           * @description Mobile camerounais ; toutes les écritures courantes sont acceptées
+           * @example +237690000000
+           */
+          customerPhone?: string | null;
           rccm?: string;
           niu?: string;
           address?: string;
@@ -7990,6 +8032,29 @@ export interface operations {
         content: {
           'application/json': components['schemas']['AgencyDocument'];
         };
+      };
+    };
+  };
+  AgencyPortal_setCustomerPhone: {
+    parameters: {
+      query?: never;
+      header?: {
+        'x-agency-session'?: string;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AgencyCustomerPhoneBody'];
+      };
+    };
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
       };
     };
   };

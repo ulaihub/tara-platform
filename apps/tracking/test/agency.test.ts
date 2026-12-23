@@ -119,7 +119,13 @@ class FakePortal implements AgencyPortalApi {
       documents: [],
       requirements: REQUIREMENTS,
       ridersAttestedAt: null,
+      customerPhone: null,
     };
+    return Promise.resolve('ok' as const);
+  }
+  setCustomerPhone(token: string, phone: string | null) {
+    if (token !== SESSION || !this.agency) return Promise.resolve('expired' as const);
+    this.agency.customerPhone = phone;
     return Promise.resolve('ok' as const);
   }
   upload(
@@ -351,6 +357,7 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
       ],
       requirements: REQUIREMENTS,
       ridersAttestedAt: null,
+      customerPhone: null,
     };
     const { app } = setup(portal);
     const page = text(await (await app.request('/agence', { headers: withSession })).text());
@@ -421,6 +428,7 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
       documents: [],
       requirements: REQUIREMENTS,
       ridersAttestedAt: null,
+      customerPhone: null,
     };
     const { app } = setup(portal);
     const page = text(await (await app.request('/agence', { headers: withSession })).text());
@@ -490,6 +498,7 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
       documents: [],
       requirements: REQUIREMENTS,
       ridersAttestedAt: null,
+      customerPhone: null,
     };
     const { app } = setup(portal);
     const page = text(await (await app.request('/agence', { headers: withSession })).text());
@@ -517,6 +526,7 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
       documents: [],
       requirements: REQUIREMENTS,
       ridersAttestedAt: null,
+      customerPhone: null,
     };
     portal.riderList = [
       {
@@ -587,6 +597,7 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
       documents: [],
       requirements: REQUIREMENTS,
       ridersAttestedAt: '2026-12-10T09:00:00.000Z',
+      customerPhone: null,
     };
     portal.wallet.balance = 1_200;
     portal.wallet.lowBalance = { threshold: 3_500, below: true };
@@ -617,6 +628,7 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
       documents: [],
       requirements: REQUIREMENTS,
       ridersAttestedAt: '2026-12-01T09:00:00.000Z',
+      customerPhone: null,
     };
     portal.figures.months[5] = {
       month: '2026-12',
@@ -672,5 +684,46 @@ describe('page « Devenir agence partenaire » (H11-1b)', () => {
     expect(Object.keys(months?.items?.properties ?? {})).toEqual(
       expect.arrayContaining([...AGENCY_ACTIVITY_MONTH_FIELDS]),
     );
+  });
+});
+
+describe('service client de l’agence, montré aux destinataires', () => {
+  const site = (status: 'STARTER' | 'PENDING') => {
+    const portal = new FakePortal();
+    portal.agency = {
+      name: 'Express Akwa',
+      status,
+      code: status === 'STARTER' ? 'KMR-4825' : null,
+      papersDueAt: null,
+      restricted: false,
+      documents: [],
+      requirements: REQUIREMENTS,
+      ridersAttestedAt: null,
+      customerPhone: null,
+    };
+    const app = createApp({ api: new FakeApi(), agencyPortal: portal, now: () => NOW });
+    const headers = { cookie: `tara_agence=${SESSION}` };
+    const send = (phone: string) =>
+      app.request('/agence/service-client', {
+        method: 'POST',
+        headers: { ...headers, 'content-type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ phone }).toString(),
+      });
+    const html = async () => (await app.request('/agence', { headers })).text();
+    return { portal, send, html };
+  };
+
+  it('dit que le numéro est visible, l’enregistre, le retire', async () => {
+    const { portal, send, html } = site('STARTER');
+    expect(await html()).toContain('il sera visible par lui');
+    expect((await send('12')).status).toBe(422);
+    expect((await send('6 99 11 22 33')).headers.get('location')).toBe('/agence?ok=contact');
+    expect(portal.agency?.customerPhone).toBe('+237699112233');
+    expect((await send('')).headers.get('location')).toBe('/agence?ok=contact-retire');
+    expect(portal.agency?.customerPhone).toBeNull();
+  });
+
+  it('pas proposé tant que l’agence est en attente', async () => {
+    expect(await site('PENDING').html()).not.toContain('id="service-client"');
   });
 });

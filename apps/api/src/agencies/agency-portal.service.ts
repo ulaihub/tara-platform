@@ -114,6 +114,7 @@ export class AgencyPortalService {
         }),
         requirements: requirementsOf(documents),
         ridersAttestedAt: currentAttestation(agency)?.toISOString() ?? null,
+        customerPhone: agency.customerPhone,
       },
     };
   }
@@ -178,6 +179,26 @@ export class AgencyPortalService {
       after: { agencyId: agency.id, type: doc.type, byTeam: false },
     });
     return doc;
+  }
+
+  /** Numéro du service client, choisi par l'agence et montré aux destinataires ; null : retiré. */
+  async setCustomerPhone(phone: string, customerPhone: string | null): Promise<void> {
+    const agency = await this.requireAgency(phone);
+    if (agency.status === 'SUSPENDED') throw AppError.conflict('AGENCY_SUSPENDED');
+    await this.prisma.$transaction(async (tx) => {
+      await tx.agency.update({ where: { id: agency.id }, data: { customerPhone } });
+      await this.audit.record(
+        {
+          actor: null,
+          action: 'agency.customer_phone_changed',
+          entityType: 'agency',
+          entityId: agency.id,
+          before: { customerPhone: agency.customerPhone },
+          after: { customerPhone, byManager: true },
+        },
+        tx,
+      );
+    });
   }
 
   /** Agence du responsable connecté ; aucune : 404. */

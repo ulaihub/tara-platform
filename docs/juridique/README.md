@@ -264,5 +264,12 @@ retraits gelés en mode restreint (l'argent reste sur le compte).
     traite aucune réclamation, le destinataire s'adresse à l'expéditeur, à l'agence ou au
     livreur ; Tara (640-1140-64) n'aide que pour le suivi. Aucune acceptation demandée (pas de
     compte). Affiché sur `/a-savoir`, lien en bas
-    de la page de suivi. **À voir avec l'avocat** : la page de suivi ne donne ni le numéro de
-    l'expéditeur ni le nom de l'agence, vers qui le texte renvoie.
+    de la page de suivi. Contact du destinataire : voir le point 25.
+25. Contact du destinataire (décision du porteur, 24/12), « À savoir » 2026-12.6 : livreur
+    d'agence, le destinataire appelle l'agence (nom et numéro de service client affichés sur la
+    page de suivi) ; livreur indépendant ou agence sans numéro, il appelle le support Tara, qui
+    enregistre et transmet **sans trancher ni indemniser** (déjà écrit dans les conditions
+    expéditeurs et livreurs). **À faire valider par l'avocat** : (a) les points 2 et 6 du texte,
+    qui modifient sa version officielle ; (b) le nom de l'agence visible du destinataire, même si
+    elle n'a pas donné de numéro (à prévoir au contrat agences) ; (c) la ligne du registre ;
+    (d) la durée d'affichage (délai de réclamation de 7 jours, avec 2 jours de marge).

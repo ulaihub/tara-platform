@@ -64,6 +64,8 @@ const OK_MESSAGES: Record<string, string> = {
   'pin-sms': 'Code envoyé par SMS : tapez-le ci-dessous avec votre nouveau code PIN.',
   atteste: 'Attestation enregistrée. Vous pouvez reconnaître vos livreurs.',
   reconnu: 'Livreur reconnu. Tara vérifie ses pièces avant sa première course.',
+  contact: 'Numéro enregistré : les destinataires de vos livreurs le voient sur la page de suivi.',
+  'contact-retire': 'Numéro retiré : les destinataires voient le support Tara.',
   retire: 'Livreur retiré de l’agence : il est prévenu par SMS.',
 };
 
@@ -337,6 +339,25 @@ export function mountAgencyPortal(
       if (result === 'expired') return expired(c);
       if (result !== 'ok') return home(c, { error: result.error }, 422);
       return c.redirect('/agence?ok=piece#pieces', 303);
+    }),
+  );
+
+  /** Numéro du service client montré aux destinataires ; vide : retiré. */
+  app.post(
+    '/agence/service-client',
+    guarded(async (c) => {
+      const token = session(c);
+      if (!token) return c.redirect('/agence', 303);
+      const form = await c.req.parseBody();
+      const typed = typeof form['phone'] === 'string' ? form['phone'].trim().slice(0, 20) : '';
+      const phone = typed === '' ? null : cameroonMobile(typed);
+      if (typed !== '' && !phone) {
+        return home(c, { error: 'Tapez un numéro de mobile camerounais.' }, 422);
+      }
+      const result = await portal.setCustomerPhone(token, phone, clientIp(c));
+      if (result === 'expired') return expired(c);
+      if (result !== 'ok') return home(c, { error: result.error }, 422);
+      return c.redirect(`/agence?ok=${phone ? 'contact' : 'contact-retire'}`, 303);
     }),
   );
 

@@ -175,3 +175,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [157](historique/PR-157.md) | 2026-12-23 | Textes affichés aux agences 2026-12.5 (attestation à refaire)                                                                  |
 | [158](historique/PR-158.md) | 2026-12-23 | Politique de confidentialité officielle 2026-12.5                                                                              |
 | [159](historique/PR-159.md) | 2026-12-23 | « À savoir pour le destinataire » officiel 2026-12.5, affiché sur la page de suivi                                             |
+| [160](historique/PR-160.md) | 2026-12-24 | Contact du destinataire : agence du livreur, sinon support Tara                                                                |

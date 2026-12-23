@@ -57,7 +57,7 @@ describe('« À savoir pour le destinataire »', () => {
     expect(res.status).toBe(200);
     const html = await res.text();
     expect(html).toContain('<title>À savoir pour le destinataire · Tara</title>');
-    expect(text(html)).toContain("Tara n'intervient pas");
+    expect(text(html)).toContain('Tara ne tranche pas les réclamations');
     // Les deux puces du point 2 restent dans le point 2 : les numéros ne sont pas décalés.
     const list = /<ol>(.*)<\/ol>/s.exec(html)![1]!;
     expect(list.replace(/<ul>.*?<\/ul>/gs, '').match(/<li>/g)).toHaveLength(6);

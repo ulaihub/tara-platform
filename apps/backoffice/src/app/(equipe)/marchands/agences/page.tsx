@@ -17,7 +17,8 @@ const CELL = 'bg-track px-3 py-3 first:rounded-l-[14px] last:rounded-r-[14px]';
 /**
  * Agences partenaires (H11-1, H11-1b) : chacune a un code que ses livreurs tapent à
  * l'inscription, utilisable une fois le niveau 1 validé ; pièces à vérifier, limites du
- * démarrage encadré. Jamais montrées aux expéditeurs ni aux destinataires.
+ * démarrage encadré. Jamais montrées aux expéditeurs ; le destinataire ne voit que
+ * le nom et le numéro du service client de l'agence de son livreur (page de suivi).
  */
 export default async function AgenciesPage() {
   await requireStaff(PRICING_ROLES);
