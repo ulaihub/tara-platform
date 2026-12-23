@@ -438,7 +438,10 @@ Page publique (en-tête `x-agency-session`, agence du numéro de la session) :
 - `GET /public/agency-portal/riders/:id/photo` : dernière photo du visage (non refusée),
   `Cache-Control: no-store` ; `404` hors de l'agence.
 - `POST /public/agency-portal/riders/attestation` `{ checksRiders: true }` → 204 : attestation
-  « je vérifie les pièces de mes livreurs », datée (`AgencyPortal.agency.ridersAttestedAt`).
+  « je vérifie les pièces de mes livreurs » et « j'assume seule la responsabilité de mes livreurs,
+  de leurs colis et du règlement de tout litige », datée (`AgencyPortal.agency.ridersAttestedAt`).
+  Une attestation d'avant le 21/12/2026 (texte 2026-12.5 de l'avocat) ne compte plus : `null`,
+  et l'agence atteste de nouveau.
 - `POST /public/agency-portal/riders/:id/vouch` `{ seen: true }` → 204 : « c'est mon livreur,
   pièces et véhicule vus ». `422 AGENCY_ATTESTATION_REQUIRED`, `409
 AGENCY_RIDER_ALREADY_VOUCHED`, `404 AGENCY_RIDER_NOT_FOUND`, `409 AGENCY_SUSPENDED`.

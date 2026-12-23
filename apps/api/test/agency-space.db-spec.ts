@@ -184,6 +184,27 @@ describe('Espace agence (H11-4)', () => {
     const me = await request(ctx.http).get('/v1/public/agency-portal/me').set(session).expect(200);
     expect(me.body.agency.ridersAttestedAt).not.toBeNull();
 
+    // Une attestation d'avant le texte 2026-12.5 de l'avocat ne compte plus : à refaire.
+    await ctx.prisma.agency.update({
+      where: { id: a.id },
+      data: { ridersAttestedAt: new Date('2026-12-01T09:00:00Z') },
+    });
+    const old = await request(ctx.http).get('/v1/public/agency-portal/me').set(session).expect(200);
+    expect(old.body.agency.ridersAttestedAt).toBeNull();
+    const oldVouch = await request(ctx.http)
+      .post(`/v1/public/agency-portal/riders/${rider.riderId}/vouch`)
+      .set(session)
+      .send({ seen: true })
+      .expect(422);
+    expect(oldVouch.body.error.code).toBe('AGENCY_ATTESTATION_REQUIRED');
+    await request(ctx.http)
+      .post('/v1/public/agency-portal/riders/attestation')
+      .set(session)
+      .send({ checksRiders: true })
+      .expect(204);
+    const renewed = await ctx.prisma.agency.findUniqueOrThrow({ where: { id: a.id } });
+    expect(renewed.ridersAttestedAt!.getTime()).toBeGreaterThan(Date.parse('2026-12-20T23:00:00Z'));
+
     // La case « pièces et véhicule vus » est exigée.
     await request(ctx.http)
       .post(`/v1/public/agency-portal/riders/${rider.riderId}/vouch`)

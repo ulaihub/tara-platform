@@ -205,11 +205,13 @@ export const AgencyRegisterStep: FC<{
       <input id="niu" name="niu" type="text" maxlength={40} value={values.niu} />
 
       <div class="note notice">
-        <b>Vos données.</b> Tara (exploitant de la plateforme, Douala) garde les informations et les
-        pièces de votre agence pour vérifier qu’elle peut travailler avec Tara, et pour la durée du
-        partenariat puis le temps exigé par la loi. Les pièces sont chiffrées ; seule l’équipe Tara
-        chargée de la vérification les ouvre, et chaque ouverture est enregistrée. Vous pouvez
-        demander à les voir, les corriger ou les supprimer auprès de Tara (loi n° 2024/017).
+        <b>Vos données.</b> Tara (rattachée à l’écosystème Ulaï, exploitée à titre provisoire par
+        Harissone à Douala, Bali — tél. : 640-1140-64, dans l’attente de la SARLU) garde les
+        informations et les pièces de votre agence pour vérifier qu’elle peut travailler avec Tara,
+        et pour la durée du partenariat puis le temps exigé par la loi. Les pièces sont chiffrées ;
+        seule l’équipe Tara chargée de la vérification les ouvre, et chaque ouverture est
+        enregistrée. Vous pouvez demander à les voir, les corriger ou les supprimer auprès de Tara
+        (loi n° 2024/017).
       </div>
       <label class="check">
         <input type="checkbox" name="acceptedNotice" value="yes" required />
@@ -547,7 +549,9 @@ export const AgencyRidersSection: FC<{
             <input type="checkbox" name="checksRiders" value="1" required />
             <span>
               Je vérifie moi-même les pièces (CNI, permis, carte grise) et le véhicule de chaque
-              livreur avant de le reconnaître.
+              livreur avant de le reconnaître. En tant qu’agence partenaire, j’assume seule la
+              responsabilité de mes livreurs, de leurs colis et du règlement direct de tout litige
+              lié à mes courses.
             </span>
           </label>
           <button type="submit" class="btn primary block">

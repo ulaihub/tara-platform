@@ -16,6 +16,7 @@ import {
   requirementsOf,
   toAgencyDocumentDto,
 } from './agencies.service.js';
+import { currentAttestation } from './agency-riders.service.js';
 import type { OtpChallengeDto } from '../auth/auth.schemas.js';
 import type {
   AgencyDocumentDto,
@@ -112,7 +113,7 @@ export class AgencyPortalService {
           };
         }),
         requirements: requirementsOf(documents),
-        ridersAttestedAt: agency.ridersAttestedAt?.toISOString() ?? null,
+        ridersAttestedAt: currentAttestation(agency)?.toISOString() ?? null,
       },
     };
   }

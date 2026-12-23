@@ -10,6 +10,7 @@ RCCM et son NIU seront ajoutés dès qu'ils existent (nouvelle version des texte
 | [Conditions livreurs](conditions-livreurs.md)                    | livreurs partenaires        | app Tara Livreur + contrat papier au bureau              |
 | [À savoir pour le destinataire](conditions-destinataires.md)     | destinataires (sans compte) | page de suivi web, lien des SMS                          |
 | [Politique de confidentialité](politique-confidentialite.md)     | tous                        | les deux apps et la page de suivi                        |
+| [Textes affichés aux agences](textes-agences.md)                 | agences partenaires         | page `/agence` (inscription, « Mes livreurs »)           |
 | [Registre des traitements](registre-des-traitements.md)          | juriste, APDP               | dossier de déclaration (pas affiché dans les apps)       |
 | [Contrat de partenariat livreur](contrat-partenariat-livreur.md) | livreurs et leurs garants   | imprimé et signé au bureau (avec l'engagement du garant) |
 
@@ -249,3 +250,8 @@ retraits gelés en mode restreint (l'argent reste sur le compte).
     20/80 et 30 % (25 % en utilitaire) ajoutée, service client sans litige à trancher. Politique
     de confidentialité 2026-12.1 alignée (responsable et référent). Restent : adresse
     électronique dédiée, RCCM et NIU.
+22. Textes affichés aux agences 2026-12.5 (version officielle de l'avocat, 21/12,
+    `textes-agences.md`) : « Vos données » avec l'exploitant provisoire ; attestation avec
+    l'engagement « j'assume seule la responsabilité de mes livreurs, de leurs colis et du
+    règlement de tout litige » (les attestations d'avant le 21/12 sont à refaire). **Reste à
+    faire rédiger** : le contrat et les CGU agences, sur la base de la partie 4.

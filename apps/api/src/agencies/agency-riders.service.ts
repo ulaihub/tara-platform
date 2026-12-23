@@ -22,6 +22,17 @@ export function agencyRiderState(
 /** Photo du visage montrée à l'agence : la dernière déposée, sauf refusée. */
 const PHOTO_WHERE = { type: 'SELFIE', status: { not: 'REJECTED' } } as const;
 
+/** Version du texte d'attestation affiché sur /agence (textes de l'avocat, 2026-12.5). */
+export const ATTESTATION_VERSION = '2026-12.5';
+/** Début de cette version : le 21/12/2026 à 0 h, heure de Douala. */
+export const ATTESTATION_SINCE = new Date('2026-12-20T23:00:00Z');
+
+/** Date de l'attestation de l'agence si elle porte sur le texte en vigueur, sinon null. */
+export function currentAttestation(agency: Pick<Agency, 'ridersAttestedAt'>): Date | null {
+  const at = agency.ridersAttestedAt;
+  return at && at >= ATTESTATION_SINCE ? at : null;
+}
+
 /**
  * « Mes livreurs » de l'espace agence (H11-4, décision du 09/12) : l'agence voit les livreurs
  * qui ont tapé son code et **les reconnaît d'abord** (« pièces et véhicule vus », attestation
@@ -85,9 +96,14 @@ export class AgencyRidersService {
     return this.media.read(doc.storageKey);
   }
 
-  /** Attestation générale « je vérifie les pièces de mes livreurs », datée, une fois. */
+  /**
+   * Attestation générale, datée, une fois par version du texte : « je vérifie les pièces de mes
+   * livreurs » et, depuis la version 2026-12.5 de l'avocat, « j'assume seule la responsabilité
+   * de mes livreurs, de leurs colis et du règlement de tout litige ». Une attestation plus
+   * ancienne ne compte plus : l'agence atteste de nouveau.
+   */
   async attest(agency: Agency, phone: string): Promise<void> {
-    if (agency.ridersAttestedAt) return;
+    if (currentAttestation(agency)) return;
     const at = new Date();
     await this.prisma.$transaction(async (tx) => {
       await tx.agency.update({ where: { id: agency.id }, data: { ridersAttestedAt: at } });
@@ -97,7 +113,11 @@ export class AgencyRidersService {
           action: 'agency.riders_attested',
           entityType: 'agency',
           entityId: agency.id,
-          after: { ridersAttestedAt: at.toISOString(), phone: maskPhone(phone) },
+          after: {
+            ridersAttestedAt: at.toISOString(),
+            text: ATTESTATION_VERSION,
+            phone: maskPhone(phone),
+          },
         },
         tx,
       );
@@ -107,7 +127,7 @@ export class AgencyRidersService {
   /** « C'est mon livreur » : pièces et véhicule vus. Tara peut ensuite le valider. */
   async vouch(agency: Agency, phone: string, riderId: string): Promise<void> {
     this.assertOpen(agency);
-    if (!agency.ridersAttestedAt) throw AppError.unprocessable('AGENCY_ATTESTATION_REQUIRED');
+    if (!currentAttestation(agency)) throw AppError.unprocessable('AGENCY_ATTESTATION_REQUIRED');
     const rider = await this.riderOf(agency, riderId);
     if (rider.agencyVouchedAt) throw AppError.conflict('AGENCY_RIDER_ALREADY_VOUCHED');
     const at = new Date();
