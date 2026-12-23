@@ -15,7 +15,7 @@ import { landmarksGeoJson, LANDMARKS_TTL_MS, loadMapAssets, TILES_ORIGIN } from 
 import type { AgencyPortalApi } from './agency-api.js';
 import { mountAgencyPortal } from './agency-routes.js';
 import { cameroonMobile } from './cameroon-mobile.js';
-import { loadPrivacyPolicy } from './privacy.js';
+import { loadPrivacyPolicy, loadRecipientNotice } from './privacy.js';
 import { renderPage } from './render.js';
 import type { ErrorReporter } from './error-report.js';
 import { EMPTY_PLACE, type PlaceValues } from './views/place.js';
@@ -202,6 +202,14 @@ export function createApp(options: AppOptions): Hono {
     const t = strings(locale(c));
     c.header('Cache-Control', 'public, max-age=3600');
     return c.html(renderPage.privacy(c, t, nonce(c), privacy));
+  });
+
+  /** « À savoir pour le destinataire » : lien en bas de la page de suivi. */
+  const notice = loadRecipientNotice();
+  app.get('/a-savoir', (c) => {
+    const t = strings(locale(c));
+    c.header('Cache-Control', 'public, max-age=3600');
+    return c.html(renderPage.notice(c, t, nonce(c), notice));
   });
 
   app.get('/', (c) => {

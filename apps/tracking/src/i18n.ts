@@ -104,7 +104,7 @@ const fr: Strings = {
   },
   mapLabel: 'Carte : votre point de livraison et le livreur',
   codeHint:
-    'À la remise, vérifiez d’abord l’état du colis, puis donnez au livreur le code à 4 chiffres reçu par SMS. Colis abîmé ? Refusez-le : le livreur le photographie et Tara s’en occupe.',
+    'À la remise, vérifiez d’abord l’état du colis, puis donnez au livreur le code à 4 chiffres reçu par SMS. Colis abîmé ? Refusez-le : le livreur le photographie et le ramène, puis voyez avec l’expéditeur.',
   address: 'Adresse de livraison',
   available: 'Serez-vous là pour recevoir le colis ?',
   notePlaceholder: 'Précision pour le livreur (facultatif)',
@@ -117,6 +117,8 @@ const fr: Strings = {
   liveHint: 'La page se met à jour toute seule.',
   footer: 'Tara · livraison à la demande à Douala',
   privacyTitle: 'Politique de confidentialité · Tara',
+  noticeTitle: 'À savoir pour le destinataire · Tara',
+  noticeLink: 'À savoir quand vous recevez un colis',
   switchLang: 'English',
   notFoundTitle: 'Lien introuvable',
   notFoundBody: 'Ce lien de suivi n’existe pas ou a expiré. Vérifiez le SMS reçu.',
@@ -288,7 +290,7 @@ const en: Strings = {
   },
   mapLabel: 'Map: your delivery point and the rider',
   codeHint:
-    'At handover, first check the parcel, then give the rider the 4-digit code you got by SMS. Damaged parcel? Refuse it: the rider photographs it and Tara handles it.',
+    'At handover, first check the parcel, then give the rider the 4-digit code you got by SMS. Damaged parcel? Refuse it: the rider photographs it and takes it back, then contact the sender.',
   address: 'Delivery address',
   available: 'Will you be there to receive the parcel?',
   notePlaceholder: 'Note for the rider (optional)',
@@ -302,6 +304,8 @@ const en: Strings = {
   footer: 'Tara · on-demand delivery in Douala',
   // Texte en français tant que l'avocat n'a pas fourni la traduction.
   privacyTitle: 'Privacy policy · Tara',
+  noticeTitle: 'Receiving a parcel · Tara',
+  noticeLink: 'Good to know when you receive a parcel (in French)',
   switchLang: 'Français',
   notFoundTitle: 'Link not found',
   notFoundBody: 'This tracking link doesn’t exist or has expired. Check the SMS you received.',
@@ -466,6 +470,8 @@ export interface Strings {
   liveHint: Text;
   footer: Text;
   privacyTitle: string;
+  noticeTitle: string;
+  noticeLink: Text;
   switchLang: Text;
   notFoundTitle: Text;
   notFoundBody: Text;
