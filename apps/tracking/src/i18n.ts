@@ -104,7 +104,7 @@ const fr: Strings = {
   },
   mapLabel: 'Carte : votre point de livraison et le livreur',
   codeHint:
-    'À la remise, vérifiez d’abord l’état du colis, puis donnez au livreur le code à 4 chiffres reçu par SMS. Colis abîmé ? Refusez-le : le livreur le photographie et Tara s’en occupe.',
+    'À la remise, vérifiez d’abord l’état du colis, puis donnez au livreur le code à 4 chiffres reçu par SMS. Colis abîmé ? Refusez-le : le livreur le photographie et le ramène, puis voyez avec l’expéditeur.',
   address: 'Adresse de livraison',
   available: 'Serez-vous là pour recevoir le colis ?',
   notePlaceholder: 'Précision pour le livreur (facultatif)',
@@ -288,7 +288,7 @@ const en: Strings = {
   },
   mapLabel: 'Map: your delivery point and the rider',
   codeHint:
-    'At handover, first check the parcel, then give the rider the 4-digit code you got by SMS. Damaged parcel? Refuse it: the rider photographs it and Tara handles it.',
+    'At handover, first check the parcel, then give the rider the 4-digit code you got by SMS. Damaged parcel? Refuse it: the rider photographs it and takes it back, then contact the sender.',
   address: 'Delivery address',
   available: 'Will you be there to receive the parcel?',
   notePlaceholder: 'Note for the rider (optional)',

@@ -557,6 +557,13 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - Texte officiel de l'avocat repris tel quel, avec « 25 % en utilitaire » ajouté à la
   répartition pour suivre l'app. Sentry figure désormais parmi les prestataires.
 
+## « À savoir pour le destinataire » 2026-12.5 (fichier de l'avocat reçu le 23/12)
+
+- Texte officiel de l'avocat repris tel quel : Tara ne traite aucune réclamation, le
+  destinataire s'adresse à l'expéditeur, à l'agence ou au livreur ; Tara n'aide que pour le suivi.
+- Page de suivi : « Colis abîmé ? … Tara s'en occupe » remplacé par « … le livreur le
+  photographie et le ramène, puis voyez avec l'expéditeur » (français et anglais).
+
 ## Façon de travailler
 
 - Voir `CLAUDE.md` : une branche par lot, fusion seulement sur « ouvre et fusionne », captures

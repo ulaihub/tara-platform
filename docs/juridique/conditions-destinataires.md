@@ -1,6 +1,7 @@
 # Ce qu'il faut savoir quand vous recevez un colis Tara
 
-Version 2026-12.2 · Texte affiché sur la page de suivi et accessible depuis le lien des SMS.
+Version 2026-12.5 (version officielle) · Texte affiché sur la page de suivi et accessible depuis
+le lien des SMS. En vigueur à compter du 20 décembre 2026.
 
 Vous recevez un colis envoyé par une boutique ou un particulier avec Tara. Vous n'avez pas besoin
 de compte ni d'application.
@@ -12,12 +13,13 @@ de compte ni d'application.
    état apparent. **Le colis n'est jamais remis sans ce code.** Pas reçu ? Demandez un nouvel
    envoi depuis la page de suivi, ou au livreur (3 renvois au plus par livraison) : le nouveau
    code remplace l'ancien. Ne donnez jamais le code par téléphone.
-   - **Colis abîmé** : refusez-le. Le livreur le photographie et le ramène ; le service client
-     de Tara enregistre le signalement et transmet les preuves à l'expéditeur. Tara ne répond
-     d'aucun colis : la réclamation se règle entre l'expéditeur et le livreur ou son agence.
-   - **Dommage découvert à l'ouverture** : prévenez l'expéditeur ou le service client de Tara
-     dans les 7 jours qui suivent la livraison (dimanches et jours fériés non compris), avec
-     des photos.
+   - **Colis abîmé** : refusez-le. Le livreur le photographie et le ramène comme un retour. Tara
+     agit uniquement comme plateforme technique de mise en relation et ne gère aucun litige ni
+     indemnisation : le dossier se règle directement avec l'expéditeur et l'agence partenaire ou
+     le livreur indépendant concerné.
+   - **Dommage découvert à l'ouverture** : prévenez directement l'expéditeur dans les 7 jours qui
+     suivent la livraison (dimanches et jours fériés non compris), avec des photos. Tara
+     n'intervient pas dans le traitement des réclamations.
 3. **Paiement à la porte** : si l'expéditeur l'a prévu, vous payez au livreur la somme affichée
    sur la page de suivi (prix de l'article et/ou livraison), en espèces ou par Mobile Money.
    Le livreur ne peut pas vous demander plus. Par Mobile Money, la demande arrive sur votre
@@ -28,7 +30,8 @@ de compte ni d'application.
    repartir. L'expéditeur décide alors d'une nouvelle tentative ou du retour du colis. Ces
    frais ne vous sont jamais demandés.
 5. **Vos données** : votre nom, votre numéro et votre adresse servent uniquement à cette
-   livraison. Ils sont masqués 30 jours après la fin de la livraison.
-6. **Un problème ?** Contactez le service client de Tara : **640-1140-64**, du lundi au
-   vendredi, de 8 h à 17 h. Tara est une plateforme de mise en relation : elle reçoit votre
-   signalement et le transmet, sans trancher le litige.
+   livraison (loi n° 2024/017 ; cloisonnement strict par agence). Ils sont masqués 30 jours après
+   la fin de la livraison.
+6. **Un problème ?** Adressez-vous directement à l'expéditeur ou à l'agence partenaire / livreur
+   concerné. Pour toute assistance technique sur le suivi, contactez Tara (exploitation
+   provisoire : Harissone, Douala, Bali) : **640-1140-64**, du lundi au vendredi, de 8 h à 17 h.

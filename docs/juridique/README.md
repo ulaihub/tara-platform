@@ -260,3 +260,9 @@ retraits gelés en mode restreint (l'argent reste sur le compte).
     aucun litige, Sentry ajouté aux prestataires et aux transferts (Union européenne), répartition
     20/80, 30 % et 25 % en utilitaire (ajouté pour suivre l'app). Tout le monde l'accepte de
     nouveau à l'ouverture de l'app après `tara update`.
+24. « À savoir pour le destinataire » 2026-12.5 (version officielle de l'avocat, 23/12) : Tara ne
+    traite aucune réclamation, le destinataire s'adresse à l'expéditeur, à l'agence ou au
+    livreur ; Tara (640-1140-64) n'aide que pour le suivi. Aucune acceptation demandée (pas de
+    compte). **À régler** : (a) le texte se dit « affiché sur la page de suivi », mais aucune page
+    ne l'affiche aujourd'hui (seulement publié par l'API, `/legal/destinataires`) ; (b) la page de
+    suivi ne donne ni le numéro de l'expéditeur ni le nom de l'agence, vers qui le texte renvoie.
