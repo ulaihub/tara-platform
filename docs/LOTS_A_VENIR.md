@@ -197,15 +197,15 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 14  | A1           | **Fait** (appels livreur ↔ expéditeur, coturn, trace au back-office)                                                                                      | L10       |
 | 15  | ~~A2~~ ✓     | Appels gratuits avec le destinataire depuis la page de suivi : fait (PR 150)                                                                              | A1        |
 
-**Suite proposée au porteur le 27/12, en attente de son accord** (détail : « Lots proposés le
+**Suite proposée au porteur le 27/12 : L13 accepté et fait ; L14 à L16 en attente de son accord** (détail : « Lots proposés le
 27/12 » ci-dessous) :
 
-| N°  | Lot | Contenu en bref                                                       | Dépend de |
-| --- | --- | --------------------------------------------------------------------- | --------- |
-| 16  | L13 | Course complète en un seul test automatique (recette C1) : recommandé | rien      |
-| 17  | L14 | Mesure du contraste des couleurs (recette N17)                        | rien      |
-| 18  | L15 | Tests des cas rares de l'argent (courses, reversements)               | rien      |
-| 19  | L16 | Plantages du navigateur et plantages natifs Android signalés          | rien      |
+| N°  | Lot       | Contenu en bref                                                 | Dépend de |
+| --- | --------- | --------------------------------------------------------------- | --------- |
+| 16  | ~~L13~~ ✓ | Course complète en un seul test automatique (recette C1) : fait | rien      |
+| 17  | L14       | Mesure du contraste des couleurs (recette N17)                  | rien      |
+| 18  | L15       | Tests des cas rares de l'argent (courses, reversements)         | rien      |
+| 19  | L16       | Plantages du navigateur et plantages natifs Android signalés    | rien      |
 
 En parallèle, côté porteur : contrat « agence partenaire » chez l'avocat (avant la mise en
 service de H11-2), compte Mobile Money de la société (à régler par `tara config`, partie 6), tâches de `CLAUDE.md`.
@@ -216,20 +216,20 @@ service de H11-2), compte Mobile Money de la société (à régler par `tara con
 
 Aucun ne change une règle d'argent. Une branche et une conversation par lot.
 
-### L13 · Course complète en un seul test (recette C1)
+### ~~L13~~ fait (27/12)
 
-**But** : prouver d'une traite commande, attribution, enlèvement, livraison, reversement et
-relevé. Aujourd'hui chaque étape est testée à part.
+`apps/api/test/full-course.db-spec.ts` : une course en espèces avec vente, de l'inscription du
+livreur au relevé, avec le cas demandé par le porteur « solde du livreur trop bas, puis
+rechargé ». Bon à savoir pour la suite :
 
-- Où : nouveau fichier `apps/api/test/*.db-spec.ts`, avec les aides de `apps/api/test/helpers`
-  (`app`, `orders`, `riders`, `finance`, `geo`). S'inspirer de `orders`, `dispatch`,
-  `rider-actions`, `finance` et `finance-reports` `.db-spec.ts`.
-- Passer par les routes de l'API comme les apps, sans écrire dans la base pour sauter une étape.
-- À vérifier : statuts, codes d'enlèvement et de livraison exigés, partage 70/30, contre-
-  remboursement versé à la boutique, relevé juste, grand livre équilibré.
-- Un défaut trouvé : le montrer au porteur avant de le corriger s'il touche à l'argent.
-- Fini quand : test vert deux fois de suite et avec toute la suite ; `RECETTE.md` C1 complété.
-  C1 reste « à vérifier » : la démonstration sur de vrais téléphones est au porteur.
+- les montants attendus sont écrits à la main d'après `DECISIONS.md` : si le porteur change une
+  règle d'argent, ce test échoue et ses constantes sont à corriger avec la règle ;
+- relancer la recherche avec `runRound(order.id)`, pas `sweep()` : la base de test partagée garde
+  des courses sans livreur laissées par d'autres tests ;
+- pas couverts ici (testés à part) : minimum de 30 000 F de Sebpay, frais Mobile Money, agences ;
+- **constat à décider par le porteur** : le livreur en ligne dont le solde est trop bas ne reçoit
+  aucune proposition et rien ne lui dit pourquoi ; seul le dispatch voit la raison. Proposition :
+  un message « Une course vous attend, rechargez votre solde », sans changer de règle d'argent.
 
 ### L14 · Contraste des couleurs (recette N17)
 

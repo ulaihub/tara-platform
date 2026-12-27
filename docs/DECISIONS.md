@@ -455,6 +455,12 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - Toutes les sauvegardes du serveur sont **chiffrées** ; la clé est gardée par le porteur, hors
   du serveur (`tara cle-sauvegarde`). Sans elle, si le serveur est perdu, elles sont illisibles.
 
+## Course complète en un seul test (accord du 27/12, lot L13)
+
+- Le test joue aussi, juste après la commande, le cas d'un livreur dont le solde Tara ne couvre
+  pas la course (demande du porteur) : pas de proposition, puis recharge et proposition.
+- Aucune règle d'argent changée. L14 à L16 ne sont pas encore acceptés.
+
 ## Mesures (décision du 12/12, lot L8)
 
 - `tara apk` **refuse de publier** une app de plus de 25 Mo.
