@@ -176,3 +176,5 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [158](historique/PR-158.md) | 2026-12-23 | Politique de confidentialité officielle 2026-12.5                                                                              |
 | [159](historique/PR-159.md) | 2026-12-23 | « À savoir pour le destinataire » officiel 2026-12.5, affiché sur la page de suivi                                             |
 | [160](historique/PR-160.md) | 2026-12-24 | Contact du destinataire : agence du livreur, sinon support Tara                                                                |
+| [161](historique/PR-161.md) | 2026-12-27 | Failles de paquets corrigées : hono, semver et minimatch                                                                       |
+| [162](historique/PR-162.md) | 2026-12-27 | Sauvegardes du serveur chiffrées, clé gardée par le porteur                                                                    |
