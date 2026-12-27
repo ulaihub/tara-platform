@@ -450,6 +450,11 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - Surveillance de disponibilité **24 h/24** (UptimeRobot, gratuit) ; l'objectif reste 99,5 %
   de 6 h à 23 h, les alertes de nuit peuvent être ignorées.
 
+## Sauvegardes chiffrées (accord du 27/12)
+
+- Toutes les sauvegardes du serveur sont **chiffrées** ; la clé est gardée par le porteur, hors
+  du serveur (`tara cle-sauvegarde`). Sans elle, si le serveur est perdu, elles sont illisibles.
+
 ## Mesures (décision du 12/12, lot L8)
 
 - `tara apk` **refuse de publier** une app de plus de 25 Mo.

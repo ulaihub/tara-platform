@@ -52,7 +52,7 @@ bash /opt/tara/src/infra/production/tara install
 - la carte des itinéraires du Cameroun ;
 - la base de données (comptes à moindre privilège, zone « tout Douala » et ses 134 quartiers tirés d'OpenStreetMap, grilles de prix, administrateur) ;
 - les services : API, back-office, page de suivi, stockage des fichiers, HTTPS automatique ;
-- une sauvegarde chaque nuit à 2 h.
+- une sauvegarde chiffrée chaque nuit à 2 h, et sa clé (à copier hors du serveur : `tara cle-sauvegarde`).
 
 Compter 30 à 45 minutes la première fois (jusqu'à 1 h 30 sur un KVM 1). À la fin : `https://admin.<domaine>` ouvre le back-office (connexion par code SMS, puis double authentification à activer avec une app comme Google Authenticator).
 
@@ -158,7 +158,8 @@ Ne jamais y mettre le numéro d'un vrai client : il ne recevrait plus aucun SMS.
 | `tara logs api`            | journal de l'API en direct (Ctrl+C pour sortir)                                       |
 | `tara update`              | installe la dernière version validée (migrations comprises, données conservées)       |
 | `tara config`              | change les clés des prestataires                                                      |
-| `tara backup`              | sauvegarde immédiate (automatique chaque nuit, 30 jours gardés)                       |
+| `tara backup`              | sauvegarde chiffrée immédiate (automatique chaque nuit, 30 jours gardés)              |
+| `tara cle-sauvegarde`      | montre la clé des sauvegardes, à garder hors du serveur                               |
 | `tara restore [date]`      | essai de restauration dans une base à part (voir « Restaurer une sauvegarde »)        |
 | `tara apk`                 | reconstruit les apps après une mise à jour                                            |
 | `tara aab`                 | fabrique les apps pour Google Play (voir plus haut)                                   |
@@ -188,7 +189,28 @@ qu'elle a retirés ne sont jamais touchés. Le journal affiche « Repères OpenS
 ajouté(s) ». Commande sur le serveur : **`tara update`** (on peut la relancer sans risque). En local :
 `pnpm --filter @tara/api db:landmarks`.
 
-**Sauvegardes** : base et fichiers dans `/opt/tara/backups`, **30 jours** gardés. Activer aussi les instantanés automatiques du VPS dans Hostinger, et copier de temps en temps une sauvegarde hors du serveur. Sans la clé `STORAGE_ENCRYPTION_KEY` (dans `/opt/tara/api.env`), les pièces d'identité sauvegardées sont illisibles : la garder en lieu sûr, hors du serveur.
+**Sauvegardes** : base et fichiers, chiffrés, dans `/opt/tara/backups`, **30 jours** gardés. Activer aussi les instantanés automatiques du VPS dans Hostinger, et copier de temps en temps une sauvegarde hors du serveur. Sans la clé `STORAGE_ENCRYPTION_KEY` (dans `/opt/tara/api.env`), les pièces d'identité sauvegardées sont illisibles : la garder en lieu sûr, hors du serveur.
+
+### Clé des sauvegardes
+
+Les sauvegardes sont chiffrées dès leur création (outil `age`, installé par `tara update`) ;
+celles faites avant sont chiffrées sur place au premier `tara update`. La clé est créée une
+seule fois, dans `/opt/tara/cle-sauvegarde.txt` (root seulement).
+
+1. Se connecter au serveur et lancer `tara cle-sauvegarde`.
+2. Copier la ligne `AGE-SECRET-KEY-…` dans un gestionnaire de mots de passe ou sur papier,
+   jamais par message, jamais à côté des sauvegardes.
+3. Retaper les 6 derniers caractères de la copie. Le rappel affiché par `tara update` et
+   `tara backup` disparaît.
+
+**Si le serveur est perdu et que la clé n'a pas été copiée, les sauvegardes sont perdues.** Sur
+un serveur réinstallé, copier les deux fichiers du jour (`base_….dump.age` et
+`fichiers_….tar.gz.age`) dans `/opt/tara/backups`, puis `tara restore` : la commande demande
+l'ancienne clé.
+
+Limite : la clé est aussi sur le serveur, pour que `tara restore` marche seul. Le chiffrement
+protège les copies gardées ailleurs, pas contre quelqu'un qui aurait pris le contrôle du
+serveur, ni les instantanés Hostinger, qui contiennent la clé.
 
 ### Restaurer une sauvegarde
 
@@ -196,7 +218,7 @@ ajouté(s) ». Commande sur le serveur : **`tara update`** (on peut la relancer 
 
 1. Se connecter au serveur, puis `tara restore` (la plus récente) ou `tara restore 2026-12-11`
    (celle de ce jour-là).
-2. La commande relit l'archive des fichiers (nombre de fichiers), remet la base dans une base à
+2. La commande vérifie que la sauvegarde est entière, relit l'archive des fichiers (nombre de fichiers), remet la base dans une base à
    part (`tara_essai`), vérifie que **le grand livre est équilibré** (chaque écriture et
    l'ensemble), affiche le nombre de commandes, d'écritures et de comptes, fait la même chose
    sur la base en service pour comparer, puis efface la base d'essai.
@@ -211,14 +233,15 @@ les fichiers, vérifie le grand livre et redémarre tout. Tout ce qui s'est pass
 sauvegarde est perdu (courses, paiements, comptes) : vérifier ensuite les paiements Sebpay du
 jour avec `tara paiements` et le rapprochement dans le back-office.
 
-Sans la clé `STORAGE_ENCRYPTION_KEY`, les pièces d'identité remises restent illisibles. Les
-sauvegardes elles-mêmes ne sont pas chiffrées : la copie hors du serveur doit aller dans un
-endroit privé (disque ou espace personnel du porteur).
+Sans la clé `STORAGE_ENCRYPTION_KEY`, les pièces d'identité remises restent illisibles : la
+garder avec la clé des sauvegardes. Les copies faites hors du serveur avant le 27/12/2026 ne sont
+pas chiffrées : les effacer ou les garder dans un endroit privé.
 
-| Date        | Où                                     | Résultat                                                                                                                                                            |
-| ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-11  | Essai local (Docker), données fictives | Essai réussi (12 comptes, 40 écritures, 3 fichiers) ; grand livre faussé exprès de 700 F : repéré ; remise en service : base et fichiers revenus, `REMPLACER` exigé |
-| (trimestre) | Serveur de production                  | à faire par le porteur après `tara update`                                                                                                                          |
+| Date        | Où                                     | Résultat                                                                                                                                                                                                             |
+| ----------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-11  | Essai local (Docker), données fictives | Essai réussi (12 comptes, 40 écritures, 3 fichiers) ; grand livre faussé exprès de 700 F : repéré ; remise en service : base et fichiers revenus, `REMPLACER` exigé                                                  |
+| 2026-12-27  | Essai local (Docker), données fictives | Sauvegardes chiffrées : essai réussi (103 commandes, 270 écritures, 40 fichiers), ancienne sauvegarde chiffrée sur place, fichier abîmé et mauvaise clé refusés, remise avec la clé gardée à part, remise en service |
+| (trimestre) | Serveur de production                  | à faire par le porteur après `tara update`                                                                                                                                                                           |
 
 ## Bureau Tara (retour non payé)
 

@@ -57,6 +57,11 @@ Déroulé commun à chaque lot :
   sur demande seulement (« Run workflow » de `rider.yml` / `client.yml`) : **le lancer avant
   une publication sur Google Play**.
 
+- **Sauvegardes chiffrées** (27/12) : `infra/production/tara` (`make_backup`, `decrypt`,
+  `encrypt_old_backups`). Proposés ensuite au porteur, sans accord pour l'instant : course
+  complète en un seul test automatique, mesure du contraste, tests des cas rares de l'argent,
+  plantages du navigateur et natifs Android, notes dépassées (bureau de Bonabéri, crédit GitHub).
+
 ### Mises à jour de paquets (à refaire à chaque vague de Dependabot)
 
 Dependabot ouvre des demandes de fusion (« Bump … ») sur `apps/rider`, `apps/client` (Flutter)
