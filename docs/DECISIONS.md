@@ -40,7 +40,7 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
   l'expéditeur a 15 min pour choisir nouvelle tentative ou retour.
 - **Retour sans dette** (27/11, PR 94) : le retour se paie **avant** de partir (solde Tara,
   puis Mobile Money dans l'app) ; **rien n'est encaissé à la porte**. Sans paiement dans les
-  15 min : colis déposé au **bureau Tara** (provisoire : Bonabéri, Douala, lundi-vendredi
+  15 min : colis déposé au **bureau Tara** (**à Bali** depuis le 20/12, Bonabéri avant ; lundi-vendredi
   8 h - 17 h), gardé **30 jours sans frais**, rendu contre paiement (app ou espèces, code de
   retrait). Rappels à J+1, J+7, J+25 et à la fin. Après 30 jours : **don à une association**,
   ou destruction s'il est périssable, dangereux ou sans valeur ; **jamais de vente** ; frais
@@ -450,7 +450,7 @@ Précisions validées le 08/12 avant le lot (PR 114) :
 - Surveillance de disponibilité **24 h/24** (UptimeRobot, gratuit) ; l'objectif reste 99,5 %
   de 6 h à 23 h, les alertes de nuit peuvent être ignorées.
 
-## Sauvegardes chiffrées (accord du 27/12)
+## Sauvegardes chiffrées (accord du 27/12, PR 162)
 
 - Toutes les sauvegardes du serveur sont **chiffrées** ; la clé est gardée par le porteur, hors
   du serveur (`tara cle-sauvegarde`). Sans elle, si le serveur est perdu, elles sont illisibles.
