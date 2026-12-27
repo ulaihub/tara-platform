@@ -178,3 +178,4 @@ qui en découlent sont résumées dans [DECISIONS.md](DECISIONS.md) ; les lots �
 | [160](historique/PR-160.md) | 2026-12-24 | Contact du destinataire : agence du livreur, sinon support Tara                                                                |
 | [161](historique/PR-161.md) | 2026-12-27 | Failles de paquets corrigées : hono, semver et minimatch                                                                       |
 | [162](historique/PR-162.md) | 2026-12-27 | Sauvegardes du serveur chiffrées, clé gardée par le porteur                                                                    |
+| [163](historique/PR-163.md) | 2026-12-27 | L13 : course complète en un seul test, de la commande au relevé                                                                |

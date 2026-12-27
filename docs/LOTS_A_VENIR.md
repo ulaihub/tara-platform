@@ -216,7 +216,7 @@ service de H11-2), compte Mobile Money de la société (à régler par `tara con
 
 Aucun ne change une règle d'argent. Une branche et une conversation par lot.
 
-### ~~L13~~ fait (27/12)
+### ~~L13~~ fait (PR 163, 27/12)
 
 `apps/api/test/full-course.db-spec.ts` : une course en espèces avec vente, de l'inscription du
 livreur au relevé, avec le cas demandé par le porteur « solde du livreur trop bas, puis
