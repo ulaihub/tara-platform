@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { Public } from '../auth/decorators.js';
 import { ENV } from '../config/config.module.js';
 import type { Env } from '../config/env.js';
+import { PaymentsService } from '../payments/payments.service.js';
 import { ApiZodResponse } from '../common/validation/zod.js';
 import { waitingFeeMax } from '../orders/waiting-fee.js';
 
@@ -41,7 +42,10 @@ export const AppConfigDto = z
 @Throttle({ default: { limit: 60, ttl: 60_000 } })
 @Controller('public/config')
 export class PublicConfigController {
-  constructor(@Inject(ENV) private readonly env: Env) {}
+  constructor(
+    @Inject(ENV) private readonly env: Env,
+    private readonly payments: PaymentsService,
+  ) {}
 
   @Get()
   @ApiZodResponse(AppConfigDto)
@@ -53,7 +57,7 @@ export class PublicConfigController {
         { code: 'MTN', name: 'MTN MoMo' },
         { code: 'ORANGE', name: 'Orange Money' },
       ],
-      mobileMoneyFeeBps: this.env.MOBILE_MONEY_FEE_BPS,
+      mobileMoneyFeeBps: this.payments.payerFeeBps,
       waiting: {
         freeMinutes: this.env.WAITING_FREE_MINUTES,
         stepMinutes: this.env.WAITING_STEP_MINUTES,

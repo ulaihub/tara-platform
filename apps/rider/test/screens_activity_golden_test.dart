@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -146,9 +148,12 @@ FakeRiderApi activityApi({bool legacyCash = false}) {
 }
 
 /// Activité ; [shown] : solde déjà affiché (code secret donné plus tôt), sinon masqué.
-Widget activity(FakeRiderApi api, {bool shown = false}) => ProviderScope(
+Widget activity(FakeRiderApi api, {bool shown = false, int feeBps = 0}) => ProviderScope(
   overrides: [
-    keyValueStoreProvider.overrideWithValue(MemoryKeyValueStore()),
+    keyValueStoreProvider.overrideWithValue(
+      MemoryKeyValueStore()
+        ..values['tara.rider-config'] = jsonEncode({...RiderConfigController.fallback, 'mobileMoneyFeeBps': feeBps}),
+    ),
     riderApiProvider.overrideWithValue(api),
     ...pinOverrides(api, shown: shown),
   ],
@@ -194,7 +199,7 @@ void main() {
     });
 
     goldenTest('13 recharger ${variant.name}', (tester) async {
-      await pumpVariant(tester, variant, activity(activityApi()));
+      await pumpVariant(tester, variant, activity(activityApi(), feeBps: 600));
       await settle(tester);
       await Scrollable.ensureVisible(tester.element(find.text('Recharger')), alignment: .3);
       await tester.pump();

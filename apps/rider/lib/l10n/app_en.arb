@@ -399,7 +399,7 @@
   "topUpAmount": "Amount",
   "topUpOther": "Other amount (F)",
   "topUpOtherHint": "e.g. 15000",
-  "topUpBody": "A payment request for {amount} is sent to your phone. Tara pays the Mobile Money fees: your balance receives {amount}.",
+  "topUpBody": "A payment request for {amount} is sent to your phone. Your balance receives {amount}.",
   "@topUpBody": {
     "placeholders": {
       "amount": {
@@ -934,5 +934,6 @@
   "callSoundCuts": "Sound cutting out?",
   "callSwitchToNormal": "Make a normal call",
   "callSenderRole": "Sender · {reference}",
-  "callRecipientRole": "Recipient · {reference}"
+  "callRecipientRole": "Recipient · {reference}",
+  "topUpBodyFee": "A payment request for {total} is sent to your phone, including {fee} in Mobile Money fees. Your balance receives {amount}."
 }

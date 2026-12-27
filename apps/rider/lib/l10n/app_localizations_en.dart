@@ -1373,7 +1373,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String topUpBody(String amount) {
-    return 'A payment request for $amount is sent to your phone. Tara pays the Mobile Money fees: your balance receives $amount.';
+    return 'A payment request for $amount is sent to your phone. Your balance receives $amount.';
   }
 
   @override
@@ -3069,5 +3069,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String callRecipientRole(String reference) {
     return 'Recipient · $reference';
+  }
+
+  @override
+  String topUpBodyFee(String total, String fee, String amount) {
+    return 'A payment request for $total is sent to your phone, including $fee in Mobile Money fees. Your balance receives $amount.';
   }
 }

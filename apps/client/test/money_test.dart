@@ -4,9 +4,11 @@ import 'package:tara_core/money/mobile_money_fees.dart';
 /// Mêmes exemples que le serveur (mobile-money-fees.spec.ts) : l'app annonce ce qui sera demandé.
 void main() {
   test('frais Mobile Money payés par le client', () {
-    expect(mobileMoneyFee(1500, 600), 96);
-    expect(mobileMoneyFee(6000, 600), 383);
-    expect(mobileMoneyFee(10000, 600), 639);
+    expect(mobileMoneyFee(1500, 600), 90);
+    expect(mobileMoneyFee(6000, 600), 360);
+    expect(mobileMoneyFee(10000, 600), 600);
+    expect(mobileMoneyFee(152000, 600), 9120);
+    expect(mobileMoneyFee(101, 600), 7);
     expect(mobileMoneyFee(1500, 0), 0);
   });
 

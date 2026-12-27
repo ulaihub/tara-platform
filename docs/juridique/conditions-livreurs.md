@@ -1,6 +1,6 @@
 # Conditions des livreurs partenaires de Tara
 
-Version 2026-12.5 (version officielle, relue par l'avocat) · Rédigé au regard du droit
+Version 2026-12.6 (modifiée après la version officielle 2026-12.5, à valider par l'avocat) · Rédigé au regard du droit
 camerounais et du droit OHADA (loi n° 2010/021, loi n° 2024/017 et AUCTMR). En vigueur à
 compter du 20 décembre 2026.
 
@@ -122,8 +122,9 @@ remplacer sur votre téléphone. Ne le donnez à personne : Tara ne vous le dema
   reste acquis pour cette course. Pour une **tournée**, chaque colis vous rapporte son gain
   normal (70 % de son prix) et les primes sont payées une seule fois pour toute la tournée.
 
-- **Solde prépayé** : vous rechargez votre solde par Mobile Money (frais payés par Tara) ou au
-  bureau. Quand vous encaissez de l'argent en espèces (frais de livraison, prix d'un article),
+- **Solde prépayé** : vous rechargez votre solde par Mobile Money ou au bureau. Par Mobile
+  Money, vous payez en plus les frais de notre prestataire de paiement, affichés avant que vous
+  validiez ; Tara n'y ajoute rien et votre solde reçoit le montant choisi. Quand vous encaissez de l'argent en espèces (frais de livraison, prix d'un article),
   **vous gardez les espèces** et le même montant est pris sur votre solde.
   L'argent à encaisser pour une course est mis de côté sur votre solde dès que vous
   l'acceptez : votre solde ne peut jamais devenir négatif, et vous ne devez jamais rien à Tara.

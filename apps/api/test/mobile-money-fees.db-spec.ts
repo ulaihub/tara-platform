@@ -22,9 +22,9 @@ import { activeRider, RIDER_START_BALANCE } from './helpers/riders.js';
 import { ownDiscrepancies } from './helpers/finance.js';
 
 /**
- * Frais Mobile Money répercutés (choix du fondateur) : le client paie une ligne « Frais
- * Mobile Money » en plus ; les retraits des boutiques et des livreurs supportent les frais de
- * retrait sous leur seuil de retrait gratuit. Tara reçoit et verse toujours le montant entier.
+ * Frais de l'agrégateur (décision du 27/12) : comme Sebpay, il les ajoute lui-même au montant
+ * demandé. Tara les annonce au payeur (client, livreur, agence) et n'ajoute rien ; les retraits des boutiques et des livreurs supportent les frais de
+ * retrait sous leur seuil de retrait gratuit. Tara reçoit toujours le montant entier.
  */
 describe('Frais Mobile Money payés par le client', () => {
   const since = new Date();
@@ -78,7 +78,7 @@ describe('Frais Mobile Money payés par le client', () => {
     const shop = await merchant(ctx);
     const placed = await placeOrder(ctx, shop, { feePaymentMethod: 'MOMO_MTN' });
     const stored = await ctx.prisma.order.findUniqueOrThrow({ where: { id: placed.id } });
-    const fee = Math.ceil((stored.totalPrice * 600) / 9400);
+    const fee = Math.ceil((stored.totalPrice * 600) / 10_000);
     const charged = await ledger.balance(PLATFORM_ACCOUNTS.mobileMoneyFeesCharged);
 
     const pay = await request(ctx.http)
@@ -92,14 +92,14 @@ describe('Frais Mobile Money payés par le client', () => {
       total: stored.totalPrice + fee,
     });
     const payment = await ctx.prisma.payment.findUniqueOrThrow({ where: { id: pay.body.id } });
-    // La demande envoyée au téléphone porte le total, frais compris.
-    expect(await providerAmount(payment.providerReference)).toBe(stored.totalPrice + fee);
+    // Tara demande le prix seul : l'agrégateur ajoute ses frais, jamais comptés deux fois.
+    expect(await providerAmount(payment.providerReference)).toBe(stored.totalPrice);
 
     await settle(pay.body.id);
     expect(await ctx.prisma.order.findUniqueOrThrow({ where: { id: placed.id } })).toMatchObject({
       status: 'SEARCHING_RIDER',
     });
-    expect(await ledger.balance(PLATFORM_ACCOUNTS.mobileMoneyFeesCharged)).toBe(charged + fee);
+    expect(await ledger.balance(PLATFORM_ACCOUNTS.mobileMoneyFeesCharged)).toBe(charged);
   });
 
   it('recharge du solde client : frais en plus, solde crédité du montant demandé', async () => {
@@ -110,20 +110,25 @@ describe('Frais Mobile Money payés par le client', () => {
       .set('Idempotency-Key', key())
       .send({ amount: 6000, phone: customer.phone, operator: 'MTN' })
       .expect(201);
-    expect(topUp.body).toMatchObject({ amount: 6000, mobileMoneyFee: 383, total: 6383 });
+    expect(topUp.body).toMatchObject({ amount: 6000, mobileMoneyFee: 360, total: 6360 });
     await settle(topUp.body.id);
     expect(await ledger.balance(customerWallet(customer.userId))).toBe(6000);
   });
 
-  it('recharge du solde d’un livreur : frais payés par Tara, rien en plus', async () => {
+  it('recharge du solde d’un livreur : il paie les frais, son solde reçoit le montant demandé', async () => {
     const rider = await activeRider(ctx, { balance: 0 });
     const topUp = await request(ctx.http)
       .post('/v1/rider/topups')
       .set(rider.auth)
       .set('Idempotency-Key', key())
-      .send({ amount: 5000, phone: rider.phone, operator: 'MTN' })
+      .send({ amount: 500, phone: rider.phone, operator: 'MTN' })
       .expect(201);
-    expect(topUp.body).toMatchObject({ amount: 5000, mobileMoneyFee: 0, total: 5000 });
+    // Cas réel du 23/11/2026 : 530 F payés, 500 F reçus par Tara, 500 F sur le solde.
+    expect(topUp.body).toMatchObject({ amount: 500, mobileMoneyFee: 30, total: 530 });
+    const payment = await ctx.prisma.payment.findUniqueOrThrow({ where: { id: topUp.body.id } });
+    expect(await providerAmount(payment.providerReference)).toBe(500);
+    await settle(topUp.body.id);
+    expect(await ledger.balance(riderPayable(rider.riderId))).toBe(500);
   });
 
   it('à la porte : le livreur voit les frais si le client paie par Mobile Money', async () => {
@@ -145,25 +150,25 @@ describe('Frais Mobile Money payés par le client', () => {
       .get(`/v1/rider/orders/${placed.id}/collection`)
       .set(rider.auth)
       .expect(200);
-    expect(state.body).toMatchObject({ due: { total: 10_000 }, mobileMoneyFee: 639 });
+    expect(state.body).toMatchObject({ due: { total: 10_000 }, mobileMoneyFee: 600 });
     const order = await request(ctx.http).get(`/v1/orders/${placed.id}`).set(shop.auth).expect(200);
     const token = (order.body.trackingUrl as string).split('/t/')[1];
     const page = await request(ctx.http).get(`/v1/public/tracking/${token}`).expect(200);
     expect(page.body).toMatchObject({
       due: { total: 10_000 },
-      mobileMoneyFee: 639,
+      mobileMoneyFee: 600,
       paymentPending: null,
     });
 
-    // Le livreur envoie la demande : 10 639 F arrivent sur le téléphone du client.
+    // Le livreur envoie la demande : 10 600 F arrivent sur le téléphone du client.
     const asked = await request(ctx.http)
       .post(`/v1/rider/orders/${placed.id}/collect`)
       .set(rider.auth)
       .send({ method: 'MOBILE_MONEY', phone: randomPhone(), operator: 'MTN' }) // Numéro neuf : au plus 5 invites sans réponse par numéro en 10 min.
       .expect(200);
-    expect(asked.body.payment).toMatchObject({ amount: 10_000, total: 10_639 });
+    expect(asked.body.payment).toMatchObject({ amount: 10_000, total: 10_600 });
     const pending = await request(ctx.http).get(`/v1/public/tracking/${token}`).expect(200);
-    expect(pending.body.paymentPending).toEqual({ amount: 10_639 });
+    expect(pending.body.paymentPending).toEqual({ amount: 10_600 });
     // Même taux dans les réglages de l'app livreur, gardés pour le hors connexion.
     const config = await request(ctx.http).get('/v1/rider/config').set(rider.auth).expect(200);
     expect(config.body.mobileMoneyFeeBps).toBe(600);
@@ -294,6 +299,48 @@ describe('Frais Mobile Money payés par le client', () => {
       minimum: 0,
     });
     expect(await ledger.balance(riderPayable(rider.riderId))).toBe(RIDER_START_BALANCE - 4000);
+  });
+
+  it('frais donnés par l’agrégateur : jamais comptés comme une dépense de Tara', async () => {
+    provider.collectFeeBps = 600;
+    try {
+      const customer = await signIn(ctx);
+      const topUp = await request(ctx.http)
+        .post('/v1/me/wallet/topup')
+        .set(customer.auth)
+        .set('Idempotency-Key', key())
+        .send({ amount: 1000, phone: customer.phone, operator: 'MTN' })
+        .expect(201);
+      const bank = await ledger.balance(PLATFORM_ACCOUNTS.mobileMoney);
+      const spent = await ledger.balance(PLATFORM_ACCOUNTS.providerFees);
+      await settle(topUp.body.id);
+      expect(await ledger.balance(PLATFORM_ACCOUNTS.mobileMoney)).toBe(bank + 1000);
+      expect(await ledger.balance(PLATFORM_ACCOUNTS.providerFees)).toBe(spent);
+    } finally {
+      provider.collectFeeBps = 0;
+    }
+  });
+
+  it('agrégateur qui retient ses frais : Tara les demande en plus et garde le montant entier', async () => {
+    provider.addsFeeToPayer = false;
+    provider.collectFeeBps = 600;
+    try {
+      const customer = await signIn(ctx);
+      const topUp = await request(ctx.http)
+        .post('/v1/me/wallet/topup')
+        .set(customer.auth)
+        .set('Idempotency-Key', key())
+        .send({ amount: 10_000, phone: customer.phone, operator: 'MTN' })
+        .expect(201);
+      expect(topUp.body).toMatchObject({ amount: 10_000, mobileMoneyFee: 639, total: 10_639 });
+      const bank = await ledger.balance(PLATFORM_ACCOUNTS.mobileMoney);
+      await settle(topUp.body.id);
+      expect(await ledger.balance(PLATFORM_ACCOUNTS.mobileMoney)).toBe(bank + 10_639 - 638);
+      expect(await ledger.balance(customerWallet(customer.userId))).toBe(10_000);
+    } finally {
+      provider.addsFeeToPayer = true;
+      provider.collectFeeBps = 0;
+    }
   });
 
   it('le contrôle quotidien des comptes tombe juste, frais compris', async () => {

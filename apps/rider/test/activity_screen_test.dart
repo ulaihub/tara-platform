@@ -84,6 +84,21 @@ void main() {
     expect(find.text('Couvre l’argent à encaisser sur vos courses'), findsOneWidget);
   });
 
+  testWidgets('recharger : le livreur voit les frais qu’il paie en plus', (tester) async {
+    await pumpVariant(tester, Variant.matrix.first, activity(activityApi(), shown: true, feeBps: 600));
+    await settle(tester);
+    await tapText(tester, 'Recharger');
+    await tapText(tester, '20\u00a0000');
+    // 6 % de 20 000 F : 21 200 F payés, 20 000 F sur le solde.
+    expect(
+      find.textContaining(
+        'Une demande de paiement de 21\u00a0200\u00a0F part sur votre téléphone, dont 1\u00a0200\u00a0F de frais Mobile '
+        'Money. Votre solde reçoit 20\u00a0000\u00a0F.',
+      ),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('recharger : montant au choix, demande Mobile Money, solde mis à jour', (tester) async {
     final api = activityApi()..paymentStatuses = ['PENDING', 'SUCCEEDED'];
     await pumpVariant(tester, Variant.matrix.first, activity(api, shown: true));

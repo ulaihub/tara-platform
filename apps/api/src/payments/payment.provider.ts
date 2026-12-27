@@ -84,6 +84,11 @@ export class InvalidWebhookError extends Error {}
  */
 export interface PaymentProvider {
   readonly name: string;
+  /**
+   * L'agrégateur ajoute lui-même ses frais au montant demandé : le payeur les paie en plus et
+   * Tara reçoit le montant entier. Sinon il les retient sur ce qu'il encaisse.
+   */
+  readonly addsFeeToPayer: boolean;
   /** Demande de paiement envoyée au téléphone du payeur (validation par code secret). */
   collect(request: CollectRequest): Promise<ProviderOperation>;
   /** Envoi d'argent vers un compte Mobile Money. */
@@ -128,6 +133,8 @@ const STORE_KEY = 'fake-payment-provider:operations';
  */
 export class FakePaymentProvider implements PaymentProvider {
   readonly name = 'fake';
+  /** Comme Sebpay ; mettre à false pour jouer un agrégateur qui retient ses frais. */
+  addsFeeToPayer = true;
   /**
    * Relevé du prestataire factice, gardé aussi dans Redis quand il est fourni : comme chez un
    * vrai prestataire, il survit au redémarrage de l'API (rapprochement, simulateur).

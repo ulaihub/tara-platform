@@ -541,7 +541,7 @@ void main() {
     final api = FakeClientApi()
       ..tracked[orderId] = tracked('CREATED', feePaymentMethod: 'MOMO_ORANGE', feePaid: false)
       ..paymentStatuses = ['PENDING', 'FAILED'];
-    // Frais Mobile Money à 6 % : 1 500 F de course + 96 F de frais, comme à la commande.
+    // Frais Mobile Money à 6 % : 1 500 F de course + 90 F de frais, comme à la commande.
     await pumpVariant(
       tester,
       Variant.matrix.first,
@@ -555,13 +555,13 @@ void main() {
 
     // Numéro incomplet : refusé avant toute demande.
     await tester.enterText(find.byType(EditableText), '655 44');
-    await tester.tap(find.text('Payer 1\u00a0596 F par Mobile Money'));
+    await tester.tap(find.text('Payer 1\u00a0590 F par Mobile Money'));
     await settle(tester);
     expect(api.paid, isEmpty);
 
     // Première demande refusée sur le téléphone : on le dit, le bouton revient.
     await tester.enterText(find.byType(EditableText), '655 44 33 22');
-    await tester.tap(find.text('Payer 1\u00a0596 F par Mobile Money'));
+    await tester.tap(find.text('Payer 1\u00a0590 F par Mobile Money'));
     await settle(tester);
     expect(api.paid, [(orderId: orderId, phone: '+237655443322', operator: 'ORANGE')]);
     expect(find.text('Validez la demande de paiement sur votre téléphone…'), findsOneWidget);
@@ -574,7 +574,7 @@ void main() {
     api
       ..paymentStatuses = ['PENDING', 'FAILED']
       ..paymentFailureCode = 'INSUFFICIENT_FUNDS';
-    await tester.tap(find.text('Payer 1\u00a0596 F par Mobile Money'));
+    await tester.tap(find.text('Payer 1\u00a0590 F par Mobile Money'));
     await settle(tester);
     await tester.pump(const Duration(seconds: 3));
     await tester.pump(const Duration(seconds: 3));
@@ -590,7 +590,7 @@ void main() {
     // Deuxième demande validée : la commande est payée et cherche un livreur.
     api.paymentStatuses = ['SUCCEEDED'];
     api.tracked[orderId] = tracked('SEARCHING_RIDER', feePaymentMethod: 'MOMO_ORANGE');
-    await tester.tap(find.text('Payer 1\u00a0596 F par Mobile Money'));
+    await tester.tap(find.text('Payer 1\u00a0590 F par Mobile Money'));
     await settle(tester);
     await tester.pump(const Duration(seconds: 3));
     await settle(tester);

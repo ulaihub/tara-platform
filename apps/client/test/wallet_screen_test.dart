@@ -194,9 +194,9 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('Recharger'));
     await settle(tester);
-    // 5 000\u00a0F crédités, 320\u00a0F de frais Mobile Money (6 %) en plus.
-    expect(find.text('+ 320\u00a0F de frais Mobile Money (frais de l’opérateur).'), findsOneWidget);
-    await tester.tap(find.text('Payer 5\u00a0320\u00a0F'));
+    // 5 000\u00a0F crédités, 300\u00a0F de frais Mobile Money (6 %) en plus.
+    expect(find.text('+ 300\u00a0F de frais Mobile Money (frais de l’opérateur).'), findsOneWidget);
+    await tester.tap(find.text('Payer 5\u00a0300\u00a0F'));
     await tester.pump(const Duration(seconds: 1));
     await settle(tester);
     expect(api.topUps, [(5000, '699112233', 'MTN')]);

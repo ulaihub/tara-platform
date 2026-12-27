@@ -1,8 +1,8 @@
-/// Frais Mobile Money payés par le client en plus du montant (même formule que le serveur) :
-/// arrondi supérieur de montant × taux / (10 000 − taux), taux en points de base.
+/// Frais de l'agrégateur payés en plus du montant (même formule que le serveur) : arrondi
+/// supérieur de montant × taux / 10 000, taux en points de base donné par le serveur.
 int mobileMoneyFee(int amount, int bps) {
   if (bps <= 0 || amount <= 0) return 0;
-  return (amount * bps + (10000 - bps) - 1) ~/ (10000 - bps);
+  return (amount * bps + 9999) ~/ 10000;
 }
 
 /// Frais retenus sur un retrait sous le seuil gratuit (même formule que le serveur) : frais

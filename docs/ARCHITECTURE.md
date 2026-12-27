@@ -252,7 +252,7 @@ tara-platform/
     encaissement, le montant est mis de côté sur son solde (refusée s'il ne le couvre pas,
     comptes verrouillés contre deux acceptations simultanées) ; à l'encaissement en espèces,
     il est pris sur le solde : le livreur garde les espèces, le marchand est crédité aussitôt.
-    Le solde ne devient jamais négatif. Recharge par Mobile Money (frais payés par Tara) ou au
+    Le solde ne devient jamais négatif. Recharge par Mobile Money (frais payés par le livreur) ou au
     bureau ; les gains des courses déjà payées l'alimentent. Garant facultatif, sa CNI n'est
     plus exigée. Une course
     dont le destinataire paiera peut-être par Mobile Money est aussi couverte (on ne le sait

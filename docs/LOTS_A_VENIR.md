@@ -231,6 +231,37 @@ rechargé ». Bon à savoir pour la suite :
   aucune proposition et rien ne lui dit pourquoi ; seul le dispatch voit la raison. Proposition :
   un message « Une course vous attend, rechargez votre solde », sans changer de règle d'argent.
 
+### ~~Frais de l'agrégateur~~ fait (27/12)
+
+Frais comptés deux fois corrigés, recharge du livreur à ses frais : voir `DECISIONS.md`.
+
+### Nouveau paiement à la livraison (plan présenté le 27/12, **attendre l'accord du porteur**)
+
+Ce qu'il veut, dit dans la conversation du 27/12 :
+
+- la marchandise se paie **seulement par Mobile Money**, quel que soit le montant : bouton
+  « Payer » sur la page de suivi (le client tape son numéro, puis son code secret) ;
+- l'argent va sur les **ventes à recevoir de la boutique**, jamais chez le livreur ; la boutique
+  retire quand elle veut (aujourd'hui réservé aux offres Pro et Business) ou attend 18 h ;
+- le client paie tous les frais de l'agrégateur, ceux du retrait de la boutique compris ;
+- les **2 % (250 F au moins)** de Tara sur la vente sont supprimés : la boutique reçoit son prix entier ;
+- le solde du livreur ne sert qu'entre Tara et lui : seule la part de Tara est prise pour une
+  livraison payée en espèces (600 F sur 2 000 F), plus d'avance de la marchandise ;
+- le livreur est prévenu « Le client a payé, vous pouvez remettre le colis », message distinct de
+  « Solde rechargé » (aucune notification de recharge aujourd'hui) ; le paiement vient **avant** la
+  remise, le code de livraison après.
+
+- retrait de la boutique **seulement après le code de livraison** (décidé le 27/12) ;
+- le client paie la vente et la livraison en une somme : Tara les **sépare** (décidé le 27/12). La
+  vente va à la boutique ; la livraison va au compte Tara du livreur, moins la part de Tara
+  (30 %, ou 20 % en agence). Le serveur sépare déjà les deux (`postCollection`) ; à montrer sur
+  deux lignes au livreur et à la boutique.
+
+Questions ouvertes : livreur d'agence, le reste va-t-il à l'agence (règle actuelle : 80 %, moins
+50 F de SMS) ou au livreur (conseil : ne pas changer) ; qui perd les frais si le client a payé et que le colis n'est pas remis ; les 6 % de Sebpay
+couvrent-ils l'envoi (sinon 2,5 % en plus : supprimer les 2 % ferait perdre de l'argent à Tara) ;
+Tara garde l'argent des boutiques jusqu'au retrait (avocat). Conditions à revoir : les trois.
+
 ### L14 · Contraste des couleurs (recette N17)
 
 **But** : mesurer le contraste texte et fond (AA : 4,5 pour le texte, 3 pour le grand texte et

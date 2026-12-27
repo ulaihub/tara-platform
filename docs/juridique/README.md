@@ -273,3 +273,6 @@ retraits gelés en mode restreint (l'argent reste sur le compte).
     qui modifient sa version officielle ; (b) le nom de l'agence visible du destinataire, même si
     elle n'a pas donné de numéro (à prévoir au contrat agences) ; (c) la ligne du registre ;
     (d) la durée d'affichage (délai de réclamation de 7 jours, avec 2 jours de marge).
+26. Conditions livreurs 2026-12.6 (décision du porteur, 27/12) : le livreur paie lui-même les frais
+    Mobile Money de ses recharges, affichés avant de valider (avant : payés par Tara). Tous les
+    livreurs acceptent de nouveau leurs conditions. **À faire valider par l'avocat.**

@@ -21,7 +21,6 @@ import {
   riderCashHeld,
   riderPayable,
 } from './ledger.accounts.js';
-import { mobileMoneySurcharge } from '../payments/mobile-money-fees.js';
 import { cancellationFee } from '../orders/cancellation-fee.js';
 import { CARRIED } from '../orders/order-state-machine.js';
 import { waitingFeeFor, waitingFeeMax } from '../orders/waiting-fee.js';
@@ -55,8 +54,8 @@ export interface CollectionState {
 }
 
 function pendingPayment(payment: Payment): NonNullable<CollectionState['payment']> {
-  const { id, status, amount, surcharge } = payment;
-  return { id, status, amount, total: amount + surcharge };
+  const { id, status, amount, surcharge, payerFee } = payment;
+  return { id, status, amount, total: amount + surcharge + payerFee };
 }
 
 /** Colis qui repart chez l'expéditeur (retour décidé, pas encore rendu). */
@@ -476,7 +475,7 @@ export class OrderFinanceService implements OnModuleInit {
     const cod = order.codAmount > 0 && !collection ? order.codAmount : 0;
     return {
       due: { fee, cod, total: fee + cod },
-      mobileMoneyFee: mobileMoneySurcharge(fee + cod, this.env.MOBILE_MONEY_FEE_BPS),
+      mobileMoneyFee: this.payments.payerFee(fee + cod),
       reason: 'DELIVERY',
       complete: fee + cod === 0,
       payment: payment ? pendingPayment(payment) : null,

@@ -125,17 +125,17 @@ void main() {
     await pumpCollection(tester, mobileMoneyFeeBps: 600);
     expect(find.text('À encaisser auprès de Paul Ekwalla'), findsOneWidget);
     await tapText(tester, 'Mobile Money');
-    // 12 500 F à encaisser, 798 F de frais (6 %) demandés en plus au client.
+    // 12 500 F à encaisser, 750 F de frais (6 %) demandés en plus au client.
     expect(find.text('À demander par Mobile Money'), findsOneWidget);
     expect(
-      find.text('12\u00A0500\u00A0F de course et de colis, plus 798\u00A0F de frais Mobile Money payés par le client.'),
+      find.text('12\u00A0500\u00A0F de course et de colis, plus 750\u00A0F de frais Mobile Money payés par le client.'),
       findsOneWidget,
     );
-    expect(find.textContaining('13\u00A0298'), findsOneWidget);
+    expect(find.textContaining('13\u00A0250'), findsOneWidget);
     // En espèces : le montant de la course, sans frais.
     await tapText(tester, 'Espèces');
     expect(find.text('À encaisser auprès de Paul Ekwalla'), findsOneWidget);
-    expect(find.textContaining('13\u00A0298'), findsNothing);
+    expect(find.textContaining('13\u00A0250'), findsNothing);
   });
 
   testWidgets('Mobile Money refusé, solde du client insuffisant : message clair (R1)', (tester) async {

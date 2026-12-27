@@ -12,7 +12,7 @@ import { Prisma, type Payment } from '../generated/prisma/client.js';
 import type { PaymentFailureCode, PaymentPurpose } from '../generated/prisma/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { RealtimeService } from '../realtime/realtime.service.js';
-import { mobileMoneySurcharge, SURCHARGED_PURPOSES } from './mobile-money-fees.js';
+import { payerFee, payerFeeBps } from './mobile-money-fees.js';
 import {
   PAYMENT_PROVIDER,
   type PaymentProvider,
@@ -105,6 +105,16 @@ export class PaymentsService {
     return this.provider.name;
   }
 
+  /** Taux des frais de l'agrégateur payés en plus du montant, en points de base. */
+  get payerFeeBps(): number {
+    return payerFeeBps(this.env.MOBILE_MONEY_FEE_BPS, this.provider.addsFeeToPayer);
+  }
+
+  /** Frais de l'agrégateur payés en plus de ce montant, annoncés avant le paiement. */
+  payerFee(amount: number): number {
+    return payerFee(amount, this.payerFeeBps);
+  }
+
   on(
     purpose: PaymentPurpose,
     onSucceeded: PaymentSucceededHandler,
@@ -140,10 +150,12 @@ export class PaymentsService {
       },
     });
     if (unanswered >= MAX_UNANSWERED_PROMPTS) throw AppError.tooMany('RATE_LIMITED');
-    // Le client paie les frais Mobile Money en plus : le montant reste celui dû à Tara.
-    const surcharge = SURCHARGED_PURPOSES.has(input.purpose)
-      ? mobileMoneySurcharge(input.amount, this.env.MOBILE_MONEY_FEE_BPS)
-      : 0;
+    // Le payeur paie les frais de l'agrégateur en plus. S'il les ajoute lui-même (Sebpay), Tara
+    // demande le montant seul et ne fait que les annoncer : sinon ils seraient payés deux fois.
+    const fee = this.payerFee(input.amount);
+    const fees = this.provider.addsFeeToPayer
+      ? { payerFee: fee, surcharge: 0 }
+      : { payerFee: 0, surcharge: fee };
     let payment: Payment;
     try {
       payment = await this.prisma.payment.create({
@@ -151,7 +163,7 @@ export class PaymentsService {
           purpose: input.purpose,
           method: input.method ?? 'MOMO_MTN',
           amount: input.amount,
-          surcharge,
+          ...fees,
           payerPhone: input.phone,
           payerId: input.payerId ?? null,
           orderId: input.orderId ?? null,
@@ -262,7 +274,10 @@ export class PaymentsService {
       return false;
     }
 
-    const fee = Math.max(0, Math.min(requested, details.fee ?? 0));
+    // Frais ajoutés par l'agrégateur : payés par le client, Tara reçoit le montant entier.
+    const fee = this.provider.addsFeeToPayer
+      ? 0
+      : Math.max(0, Math.min(requested, details.fee ?? 0));
     const confirmed = await this.prisma.$transaction(async (tx) => {
       const { count } = await tx.payment.updateMany({
         where: { id: paymentId, status: { in: ['PENDING', 'FAILED', 'CANCELLED'] } },

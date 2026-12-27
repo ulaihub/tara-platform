@@ -958,7 +958,7 @@
   "topUpAmount": "Montant",
   "topUpOther": "Autre montant (F)",
   "topUpOtherHint": "Ex. 15000",
-  "topUpBody": "Une demande de paiement de {amount} part sur votre téléphone. Les frais Mobile Money sont pour Tara : votre solde reçoit {amount}.",
+  "topUpBody": "Une demande de paiement de {amount} part sur votre téléphone. Votre solde reçoit {amount}.",
   "@topUpBody": {
     "placeholders": {
       "amount": {
@@ -2144,6 +2144,20 @@
   "@callRecipientRole": {
     "placeholders": {
       "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "topUpBodyFee": "Une demande de paiement de {total} part sur votre téléphone, dont {fee} de frais Mobile Money. Votre solde reçoit {amount}.",
+  "@topUpBodyFee": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "fee": {
+        "type": "String"
+      },
+      "amount": {
         "type": "String"
       }
     }

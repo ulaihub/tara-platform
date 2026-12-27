@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:tara_core/api/api_exception.dart';
+import 'package:tara_core/money/mobile_money_fees.dart';
 import 'package:tara_core/phone/phone_format.dart';
 import 'package:tara_core/realtime/realtime_client.dart';
 import 'package:tara_ui/components/inputs.dart';
@@ -241,10 +242,13 @@ class _DepositScreenState extends ConsumerState<DepositScreen> {
     final topUp = widget.topUp;
     final busy = _state == _DepositState.sending || _state == _DepositState.waiting;
     final done = _state == _DepositState.done;
-    final amount = _f(done ? _sent : _amount);
+    final paid = done ? _sent : _amount;
+    final amount = _f(paid);
+    // Le livreur paie les frais de l'agrégateur en plus de sa recharge (décision du 27/12).
+    final fee = mobileMoneyFee(paid, ref.watch(riderConfigProvider).value?.mobileMoneyFeeBps ?? 0);
     final body = topUp
         ? [
-            l.topUpBody(amount),
+            fee > 0 ? l.topUpBodyFee(_f(paid + fee), _f(fee), amount) : l.topUpBody(amount),
             if (widget.withdrawalMinimum > 0) l.topUpWithdrawRule(_f(widget.withdrawalMinimum)),
             l.topUpOffice,
           ]

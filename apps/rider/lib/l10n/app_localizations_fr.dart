@@ -1379,7 +1379,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String topUpBody(String amount) {
-    return 'Une demande de paiement de $amount part sur votre téléphone. Les frais Mobile Money sont pour Tara : votre solde reçoit $amount.';
+    return 'Une demande de paiement de $amount part sur votre téléphone. Votre solde reçoit $amount.';
   }
 
   @override
@@ -3093,5 +3093,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String callRecipientRole(String reference) {
     return 'Destinataire · $reference';
+  }
+
+  @override
+  String topUpBodyFee(String total, String fee, String amount) {
+    return 'Une demande de paiement de $total part sur votre téléphone, dont $fee de frais Mobile Money. Votre solde reçoit $amount.';
   }
 }

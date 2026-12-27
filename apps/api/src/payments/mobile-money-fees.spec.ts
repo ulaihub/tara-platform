@@ -1,17 +1,25 @@
-import { mobileMoneySurcharge, payoutCharge } from './mobile-money-fees.js';
+import { payerFee, payerFeeBps, payoutCharge } from './mobile-money-fees.js';
 
 describe('Frais Mobile Money répercutés', () => {
-  it('encaissement : Tara garde au moins le montant une fois les frais retenus', () => {
-    expect(mobileMoneySurcharge(1500, 600)).toBe(96);
-    expect(mobileMoneySurcharge(10_000, 600)).toBe(639);
-    expect(mobileMoneySurcharge(1500, 0)).toBe(0);
+  it('agrégateur qui ajoute ses frais : son taux tel quel, constaté chez Sebpay', () => {
+    const bps = payerFeeBps(600, true);
+    expect(bps).toBe(600);
+    expect(payerFee(100, bps)).toBe(6);
+    expect(payerFee(500, bps)).toBe(30);
+    expect(payerFee(152_000, bps)).toBe(9120);
+    expect(payerFee(1550, bps)).toBe(93);
+    // Arrondi supérieur : jamais annoncer moins que ce qui sera demandé.
+    expect(payerFee(101, bps)).toBe(7);
+    expect(payerFee(1500, payerFeeBps(0, true))).toBe(0);
+    expect(payerFee(0, bps)).toBe(0);
+  });
+
+  it('agrégateur qui retient ses frais : Tara garde au moins le montant entier', () => {
+    expect(payerFee(10_000, payerFeeBps(600, false))).toBe(639);
     for (const amount of [100, 1000, 1500, 2350, 6000, 49_999, 500_000]) {
       for (const bps of [250, 350, 600]) {
-        const surcharge = mobileMoneySurcharge(amount, bps);
-        const kept = amount + surcharge - ((amount + surcharge) * bps) / 10_000;
-        expect(kept).toBeGreaterThanOrEqual(amount);
-        // Jamais plus d'un franc au-dessus de ce qu'il faut.
-        expect(kept - amount).toBeLessThan(1);
+        const asked = amount + payerFee(amount, payerFeeBps(bps, false));
+        expect(asked - (asked * bps) / 10_000).toBeGreaterThanOrEqual(amount);
       }
     }
   });

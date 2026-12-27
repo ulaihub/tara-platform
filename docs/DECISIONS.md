@@ -45,7 +45,8 @@ décision est dans la PR citée (`docs/historique/PR-NNN.md`).
   retrait). Rappels à J+1, J+7, J+25 et à la fin. Après 30 jours : **don à une association**,
   ou destruction s'il est périssable, dangereux ou sans valeur ; **jamais de vente** ; frais
   abandonnés. Un retour ne crée jamais de dette. Point juridique à faire valider par l'avocat.
-- Frais Mobile Money payés par le client ; retraits gratuits au-dessus d'un seuil (50 000 F),
+- Frais Mobile Money payés par le client (et par le livreur ou l'agence qui recharge, voir
+  « Frais de l'agrégateur », 27/12) ; retraits gratuits au-dessus d'un seuil (50 000 F),
   sinon frais partagés.
 - Reversements : rien ne part sous le minimum du prestataire (Sebpay 30 000 F) ; on le dit avant
   la recharge.
@@ -585,6 +586,21 @@ Précisions validées le 08/12 avant le lot (PR 114) :
   Tara, qui enregistre et transmet, sans trancher ni indemniser.
 - Montré dès qu'un livreur a la course, jusqu'à la fin du délai de réclamation. L'agence est
   retenue sur la course : un livreur qui change d'agence ne change pas le contact.
+
+## Frais de l'agrégateur (décision du 27/12)
+
+- **Seulement les frais de l'agrégateur** : Tara n'ajoute rien et n'y gagne rien. Celui qui paie
+  par Mobile Money les paie en plus : 6 % du total chez Sebpay aujourd'hui (152 000 F → 9 120 F).
+- **Recharge du livreur** : il paie lui-même les frais (remplace « payés par Tara »).
+- Constat qui a mené là : Sebpay ajoute déjà ses 6 % (recharge de 500 F du 23/11 : 530 F payés,
+  500 F reçus). Tara les ajoutait aussi pour les clients : ils les auraient payés deux fois.
+- Sebpay affiche 3,5 % (paiement), 2,5 % (envoi) et 1 % (« settlement ») pour le Cameroun sur
+  `sebpay.africa/tarifs` ; le compte paie 6 %, soit peut-être 3,5 + 2,5. **À confirmer par Sebpay** :
+  les 6 % couvrent-ils l'envoi vers la boutique ?
+
+## Paiement à la livraison (discuté le 27/12, plan à valider par le porteur)
+
+Voir « Nouveau paiement à la livraison » dans `docs/LOTS_A_VENIR.md`. Rien n'est codé.
 
 ## Façon de travailler
 

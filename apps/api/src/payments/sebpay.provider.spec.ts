@@ -185,20 +185,17 @@ describe('Sebpay', () => {
     expect(await sebpay.disburseStatus('payout-2')).toBeNull();
   });
 
-  it('paiement réussi : frais lus au tarif du compte', async () => {
+  it('paiement réussi : Tara reçoit le montant demandé, les frais sont payés en plus', async () => {
     const { sebpay, calls } = provider([
       ok({ transaction_id: 'sp-1', status: 'approved', amount: 1500 }),
-      ok({ fee_amount: 52.5, fee_percentage: 3.5, pricing: 'account' }),
     ]);
     expect(await sebpay.collectStatus('sp-1')).toEqual({
       providerReference: 'sp-1',
       status: 'SUCCEEDED',
       amount: 1500,
-      fee: 53,
     });
-    expect(calls[1]?.url).toBe(
-      `${BASE}/c/calculate-fee?amount=1500&source_country=cm&transaction_type=collection`,
-    );
+    expect(calls).toHaveLength(1);
+    expect(sebpay.addsFeeToPayer).toBe(true);
   });
 
   it('notification : signature HMAC du corps brut exigée', async () => {
@@ -303,7 +300,6 @@ describe('Sebpay', () => {
         amount: 2000,
         created_at: '2026-11-11T10:00:00.000000Z',
       }),
-      ok({ fee_amount: 70 }),
       json(404, { success: false, message: 'Not found' }),
     ]);
     expect(await sebpay.lookup('COLLECT', 'pay-9')).toEqual({
@@ -311,7 +307,7 @@ describe('Sebpay', () => {
       reference: 'pay-9',
       kind: 'COLLECT',
       amount: 2000,
-      fee: 70,
+      fee: 0,
       status: 'SUCCEEDED',
       at: new Date('2026-11-11T10:00:00.000Z'),
     });

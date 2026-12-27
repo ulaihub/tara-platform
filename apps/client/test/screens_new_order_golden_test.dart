@@ -356,10 +356,10 @@ void main() {
       await toSummary(tester);
       await tapVisible(tester, 'MTN Mobile Money');
       await settle(tester);
-      // 1 200 F de course, 77 F de frais Mobile Money (6 %), payés en plus.
+      // 1 200 F de course, 72 F de frais Mobile Money (6 %), payés en plus.
       expect(find.text('Frais Mobile Money'), findsOneWidget);
-      expect(find.text('+77\u00a0F'), findsOneWidget);
-      expect(orderFor('1\u00a0277\u00a0F'), findsOneWidget);
+      expect(find.text('+72\u00a0F'), findsOneWidget);
+      expect(orderFor('1\u00a0272\u00a0F'), findsOneWidget);
       await expectLater(capture, matchesGoldenFile('goldens/05_recapitulatif/mobile_money_${brightness.name}.png'));
 
       // En espèces : rien de plus.

@@ -119,6 +119,12 @@ const amountOf = (value: number | string | undefined): number | null =>
 export class SebpayPaymentProvider implements PaymentProvider {
   private readonly logger = new Logger('Sebpay');
   readonly name = 'sebpay';
+  /**
+   * Compte Sebpay réglé sur « Frais — API Développeur : Client supporte les frais » : Sebpay
+   * ajoute ses frais au montant demandé et crédite Tara du montant entier (constaté le 23/11/2026 :
+   * 500 F demandés, 530 F payés, 500 F reçus).
+   */
+  readonly addsFeeToPayer = true;
   private readonly http: typeof fetch;
 
   constructor(private readonly config: SebpayConfig) {
@@ -219,7 +225,7 @@ export class SebpayPaymentProvider implements PaymentProvider {
       'GET',
       `/collections/${encodeURIComponent(providerReference)}`,
     );
-    return this.withCollectionFee(this.operation(body, providerReference));
+    return this.operation(body, providerReference);
   }
 
   async disburseStatus(reference: string): Promise<ProviderOperation | null> {
@@ -254,26 +260,6 @@ export class SebpayPaymentProvider implements PaymentProvider {
       ...(fee !== null ? { fee } : {}),
       ...(reason ? { failureReason: reason } : {}),
     };
-  }
-
-  /**
-   * Sebpay retient ses frais sur l'encaissement sans les donner dans la collecte : ils sont
-   * lus au tarif du compte (GET /c/calculate-fee) une fois le paiement réussi.
-   */
-  private async withCollectionFee(operation: ProviderOperation): Promise<ProviderOperation> {
-    if (operation.status !== 'SUCCEEDED' || operation.amount === undefined) return operation;
-    if (operation.fee !== undefined) return operation;
-    const query = new URLSearchParams({
-      amount: String(operation.amount),
-      source_country: 'cm',
-      transaction_type: 'collection',
-    });
-    const fee = await this.call<{ fee_amount?: number | string }>(
-      'GET',
-      `/c/calculate-fee?${query.toString()}`,
-    );
-    const value = amountOf(fee.fee_amount);
-    return value === null ? operation : { ...operation, fee: value };
   }
 
   /** Signature : HMAC-SHA256 hexadécimal du corps brut, avec la clé secrète. */
@@ -313,7 +299,7 @@ export class SebpayPaymentProvider implements PaymentProvider {
 
   /**
    * Sebpay recommande de relire la transaction avant de livrer : la lecture revérifie auprès
-   * de l'opérateur et donne les frais. La notification ne dit pas s'il s'agit d'une collecte
+   * de l'opérateur. La notification ne dit pas s'il s'agit d'une collecte
    * ou d'un payout : la collecte est lue d'abord.
    */
   async confirmEvent(event: ProviderEvent): Promise<ProviderEvent> {
@@ -345,10 +331,7 @@ export class SebpayPaymentProvider implements PaymentProvider {
       if (error instanceof SebpayError && error.status === 404) return null;
       throw error;
     }
-    const operation =
-      kind === 'COLLECT'
-        ? await this.withCollectionFee(this.operation(body, reference))
-        : this.operation(body, reference);
+    const operation = this.operation(body, reference);
     return {
       providerReference: operation.providerReference,
       reference: body.external_reference ?? null,

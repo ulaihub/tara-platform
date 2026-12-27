@@ -139,8 +139,8 @@ const MONEY_HEADER = IdempotencyHeader(
 
 export function toPaymentDto(payment: Payment): z.output<typeof PaymentDto> {
   return {
-    mobileMoneyFee: payment.surcharge,
-    total: payment.amount + payment.surcharge,
+    mobileMoneyFee: payment.surcharge + payment.payerFee,
+    total: payment.amount + payment.surcharge + payment.payerFee,
     id: payment.id,
     purpose: payment.purpose,
     status: payment.status,
@@ -516,7 +516,7 @@ export class RiderFinanceController {
 
   /**
    * Recharge du solde prépayé par Mobile Money (G5) : demande au téléphone du livreur,
-   * confirmée par `payment.status`. Crédité du montant entier (frais payés par Tara).
+   * confirmée par `payment.status`. Crédité du montant entier (il paie les frais de l'agrégateur en plus).
    */
   @Post('topups')
   @MONEY_HEADER

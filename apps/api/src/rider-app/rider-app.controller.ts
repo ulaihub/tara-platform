@@ -75,6 +75,7 @@ import {
   ValidateDeliveryBody,
 } from './rider-app.schemas.js';
 import { RiderOrdersService } from './rider-orders.service.js';
+import { PaymentsService } from '../payments/payments.service.js';
 import { RidersService } from '../riders/riders.service.js';
 import { SafetyAlertsService } from './safety-alerts.service.js';
 import { waitingFeeMax } from '../orders/waiting-fee.js';
@@ -107,6 +108,7 @@ export class RiderAppController {
     private readonly ratings: RatingsService,
     private readonly legal: LegalService,
     private readonly riders: RidersService,
+    private readonly payments: PaymentsService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -137,7 +139,7 @@ export class RiderAppController {
       ],
       offerTimeoutSeconds: this.env.DISPATCH_OFFER_TIMEOUT_SECONDS,
       silentWithdrawSeconds: this.env.RIDER_SILENT_WITHDRAW_SECONDS,
-      mobileMoneyFeeBps: this.env.MOBILE_MONEY_FEE_BPS,
+      mobileMoneyFeeBps: this.payments.payerFeeBps,
       waiting: {
         freeMinutes: this.env.WAITING_FREE_MINUTES,
         stepMinutes: this.env.WAITING_STEP_MINUTES,

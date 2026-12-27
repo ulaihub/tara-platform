@@ -227,7 +227,7 @@ export class WalletsService implements OnModuleInit {
 
   /**
    * Recharge du solde prépayé depuis le téléphone du livreur. Il est crédité du montant
-   * entier : Tara paie les frais Mobile Money.
+   * demandé et paie lui-même les frais de l'agrégateur en plus (décision du 27/12).
    */
   async topUpRider(
     userId: string,

@@ -1588,9 +1588,11 @@ model Payment {
   confirmedAt       DateTime?           @map("confirmed_at") @db.Timestamptz(3)
   /// Frais retenus par le prestataire Mobile Money, s'il les communique.
   fee               Int                 @default(0)
-  /// Frais Mobile Money payés par le payeur, en plus du montant : le prestataire encaisse
-  /// amount + surcharge (0 pour les espèces et les recharges des livreurs).
+  /// Frais que Tara ajoute à sa demande quand le prestataire retient les siens : il encaisse
+  /// amount + surcharge. 0 quand il les ajoute lui-même (Sebpay).
   surcharge         Int                 @default(0)
+  /// Frais annoncés au payeur et ajoutés par le prestataire lui-même : Tara reçoit amount.
+  payerFee          Int                 @default(0) @map("payer_fee")
   /// Dernière interrogation du prestataire (paiement en attente).
   lastCheckedAt     DateTime?           @map("last_checked_at") @db.Timestamptz(3)
 

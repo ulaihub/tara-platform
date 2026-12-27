@@ -2429,7 +2429,7 @@ abstract class AppLocalizations {
   /// No description provided for @topUpBody.
   ///
   /// In fr, this message translates to:
-  /// **'Une demande de paiement de {amount} part sur votre téléphone. Les frais Mobile Money sont pour Tara : votre solde reçoit {amount}.'**
+  /// **'Une demande de paiement de {amount} part sur votre téléphone. Votre solde reçoit {amount}.'**
   String topUpBody(String amount);
 
   /// No description provided for @topUpWithdrawRule.
@@ -5359,6 +5359,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Destinataire · {reference}'**
   String callRecipientRole(String reference);
+
+  /// No description provided for @topUpBodyFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une demande de paiement de {total} part sur votre téléphone, dont {fee} de frais Mobile Money. Votre solde reçoit {amount}.'**
+  String topUpBodyFee(String total, String fee, String amount);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

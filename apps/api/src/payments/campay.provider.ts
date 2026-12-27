@@ -57,6 +57,8 @@ const msisdn = (phone: string): string => phone.replace(/^\+/, '');
  */
 export class CamPayPaymentProvider implements PaymentProvider {
   readonly name = 'campay';
+  /** CamPay retient ses frais sur le montant encaissé. */
+  readonly addsFeeToPayer = false;
   private token: { value: string; expiresAt: number } | null = null;
   private readonly http: typeof fetch;
 

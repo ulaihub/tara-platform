@@ -58,6 +58,12 @@ Compter 30 à 45 minutes la première fois (jusqu'à 1 h 30 sur un KVM 1). À la
 
 Chez Sebpay, déclarer l'adresse IP du serveur et l'adresse de notification `https://api.<domaine>/v1/webhooks/payments/sebpay`. Premier essai : un paiement réel de 100 F.
 
+**Réglage obligatoire** : Sebpay › Préférences › « Frais — API Développeur » sur **« Client supporte
+les frais »**. Tara compte dessus : elle demande le montant seul et annonce les frais. Sur « Marchand »,
+Tara recevrait moins que ce qu'elle inscrit dans ses comptes. Contrôle : une recharge de 500 F par un
+livreur doit demander 530 F sur le téléphone (taux de 6 %, `MOBILE_MONEY_FEE_BPS=600`) et donner 500 F
+chez Sebpay et sur son solde.
+
 ## 4. Apps sur les téléphones de test (sans Google Play)
 
 ```bash
