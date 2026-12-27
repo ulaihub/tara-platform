@@ -57,10 +57,13 @@ Déroulé commun à chaque lot :
   sur demande seulement (« Run workflow » de `rider.yml` / `client.yml`) : **le lancer avant
   une publication sur Google Play**.
 
-- **Sauvegardes chiffrées** (27/12) : `infra/production/tara` (`make_backup`, `decrypt`,
-  `encrypt_old_backups`). Proposés ensuite au porteur, sans accord pour l'instant : course
-  complète en un seul test automatique, mesure du contraste, tests des cas rares de l'argent,
-  plantages du navigateur et natifs Android, notes dépassées (bureau de Bonabéri, crédit GitHub).
+- **Failles de paquets** (PR 161, 27/12) : hono, semver, minimatch ; `pnpm audit` sans alerte.
+- **Sauvegardes chiffrées** (PR 162, 27/12) : `infra/production/tara` (`make_backup`, `decrypt`,
+  `encrypt_old_backups`). Bon à savoir pour la suite :
+  - pour essayer sans toucher à la base de développement : `TARA_HOME` vers un dossier
+    provisoire (`src` : lien vers le dépôt), `COMPOSE_PROJECT_NAME` à part, et un faux `docker`
+    qui neutralise le `up -d` final ; le volume `tara_s3data` a un nom fixe ;
+  - pas encore vu sur le vrai serveur : installation de `age`, redémarrage après `--remplacer`.
 
 ### Mises à jour de paquets (à refaire à chaque vague de Dependabot)
 
@@ -194,10 +197,67 @@ Commencer chaque conversation par « Lançons le <code> ». Cocher ici à la fus
 | 14  | A1           | **Fait** (appels livreur ↔ expéditeur, coturn, trace au back-office)                                                                                      | L10       |
 | 15  | ~~A2~~ ✓     | Appels gratuits avec le destinataire depuis la page de suivi : fait (PR 150)                                                                              | A1        |
 
+**Suite proposée au porteur le 27/12 : L13 accepté et fait ; L14 à L16 en attente de son accord** (détail : « Lots proposés le
+27/12 » ci-dessous) :
+
+| N°  | Lot       | Contenu en bref                                                 | Dépend de |
+| --- | --------- | --------------------------------------------------------------- | --------- |
+| 16  | ~~L13~~ ✓ | Course complète en un seul test automatique (recette C1) : fait | rien      |
+| 17  | L14       | Mesure du contraste des couleurs (recette N17)                  | rien      |
+| 18  | L15       | Tests des cas rares de l'argent (courses, reversements)         | rien      |
+| 19  | L16       | Plantages du navigateur et plantages natifs Android signalés    | rien      |
+
 En parallèle, côté porteur : contrat « agence partenaire » chez l'avocat (avant la mise en
 service de H11-2), compte Mobile Money de la société (à régler par `tara config`, partie 6), tâches de `CLAUDE.md`.
 
 ---
+
+## Lots proposés le 27/12 (demander l'accord avant de coder)
+
+Aucun ne change une règle d'argent. Une branche et une conversation par lot.
+
+### ~~L13~~ fait (PR 163, 27/12)
+
+`apps/api/test/full-course.db-spec.ts` : une course en espèces avec vente, de l'inscription du
+livreur au relevé, avec le cas demandé par le porteur « solde du livreur trop bas, puis
+rechargé ». Bon à savoir pour la suite :
+
+- les montants attendus sont écrits à la main d'après `DECISIONS.md` : si le porteur change une
+  règle d'argent, ce test échoue et ses constantes sont à corriger avec la règle ;
+- relancer la recherche avec `runRound(order.id)`, pas `sweep()` : la base de test partagée garde
+  des courses sans livreur laissées par d'autres tests ;
+- pas couverts ici (testés à part) : minimum de 30 000 F de Sebpay, frais Mobile Money, agences ;
+- **constat à décider par le porteur** : le livreur en ligne dont le solde est trop bas ne reçoit
+  aucune proposition et rien ne lui dit pourquoi ; seul le dispatch voit la raison. Proposition :
+  un message « Une course vous attend, rechargez votre solde », sans changer de règle d'argent.
+
+### L14 · Contraste des couleurs (recette N17)
+
+**But** : mesurer le contraste texte et fond (AA : 4,5 pour le texte, 3 pour le grand texte et
+les icônes).
+
+- Où : `packages/tara_ui/lib/tara_colors.dart` et `tara_theme.dart` (clair et sombre),
+  `apps/tracking/src/styles.ts`, `apps/backoffice/src/app/globals.css`.
+- Livrer un tableau des couples de couleurs réellement utilisés, avec captures des échecs.
+- **Ne changer aucune couleur sans l'accord du porteur** (maquettes, R4 clos).
+
+### L15 · Cas rares de l'argent
+
+**But** : tester davantage les cas « si… sinon » de `order-finance.service.ts` et
+`payouts.service.ts` (`apps/api/src/finance`), puis monter leur seuil de 75 à 80 % dans
+`apps/api/vitest.config.coverage.ts`. Lire d'abord « L9 fait » plus bas : la mesure varie
+d'environ 2 points, garder une marge. Des tests seulement, aucune règle changée.
+
+### L16 · Plantages du navigateur et natifs Android
+
+**But** : recevoir ce que la surveillance (L7) ne voit pas encore.
+
+- Navigateur : back-office et page de suivi (`error-report.ts` de chaque app, côté serveur
+  aujourd'hui). Attention à la page de suivi : moins de 200 Ko, et règles de sécurité du
+  navigateur (CSP). Aucune donnée personnelle : retirer le lien de suivi des adresses.
+- Android natif : `packages/tara_core/lib/monitoring/error_report.dart` ne voit que Dart. Ne pas
+  ajouter `sentry_flutter` sans revoir le poids (25 Mo à télécharger).
+- Utile en service seulement quand le porteur a ouvert le compte Sentry.
 
 ## 1. Lots qui ne dépendent pas du porteur (ordre fixé le 09/12)
 
@@ -275,8 +335,9 @@ fonctions de `pricing`, `dispatch`, `finance`, 75 % des cas « si… sinon ». B
   serveur et l'adresse de notification ; premier essai réel de 100 F (`docs/DEPLOIEMENT.md`).
 - **WhatsApp (Meta)** : le porteur doit d'abord faire vérifier son compte Meta (SMS non reçu) ;
   ensuite brancher le webhook en suivant `docs/DEPLOIEMENT.md`.
-- **GitHub Actions** : crédit épuisé, la CI ne démarre plus ; à recharger par le porteur. En
-  attendant, lancer les tests en local avant chaque fusion.
+- **GitHub Actions** : la CI tourne (vérifié le 27/12, environ 15 minutes par demande de
+  fusion). Si elle s'arrête faute de minutes, le dire au porteur ; tests en local avant chaque
+  fusion dans tous les cas.
 - **Lecture automatique du SMS** (tâche ouverte) : vérifier sur un vrai téléphone, après
   `tara update` et `tara apk`, que le code se remplit seul ; sinon relever le message exact.
 
