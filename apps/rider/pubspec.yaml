@@ -26,7 +26,7 @@ dependencies:
   connectivity_plus: ^7.3.2
   url_launcher: ^6.3.3
   image_picker: ^1.2.4
-  path_provider: ^2.1.6
+  path_provider: ^2.1.7
   share_plus: ^13.3.1
   maplibre_gl: ^0.28.0
   tara_call:
